@@ -132,7 +132,7 @@ const PRESET_LANGS=[
 {code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
 {code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
 {code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`,comingSoon:true},
-{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`,comingSoon:true}
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
 ];
 function renderLangButtons(){const box=document.getElementById('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:EXTERNAL_LANGS[c]._name||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLanguage(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;const c=String(pack.code).toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!c)return;EXTERNAL_LANGS[c]={_name:pack.name,...pack.messages};try{localStorage.setItem('bruchTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshExternalLanguageOptions();const sel=document.getElementById('langSelect');if(sel)sel.value=c;setLanguage(c);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}

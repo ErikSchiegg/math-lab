@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Algebra-Trainer – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:130px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}label.ck input[type="checkbox"]{accent-color:var(--blue);width:16px;height:16px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red)}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:110px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head>
+<body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1>Algebra-Trainer</h1><div class="sub" data-i18n="app.sub">Terme · Gleichungen · LGS · Offline · v1.0</div>
+<div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" id="btnLangDe" data-lang="de">DE</button><button type="button" id="btnLangEn" data-lang="en">EN</button></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Algebra-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Algebra-Training von Termen bis zu linearen Gleichungssystemen – mit stufenweisen Tipps, vollständigen Lösungswegen und adaptive Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Terme vereinfachen &amp; einfache Gleichungen</option>
+<option value="2" data-i18n="lvl.2">2 – Zweischritt-Gleichungen &amp; Klammern</option>
+<option value="3" data-i18n="lvl.3">3 – Brüche, Dezimalzahlen &amp; Textaufgaben</option>
+<option value="4" data-i18n="lvl.4">4 – Lineare Gleichungssysteme (Ein- &amp; Gleichsetzen)</option>
+<option value="5" data-i18n="lvl.5">5 – LGS: Additionsverfahren &amp; Textaufgaben</option>
+</select>
+<label class="ck"><input type="checkbox" id="chkProg" checked><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section>
+<section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Algebra-Kurzreferenz: Terme, Klammern, Gleichungen, Gleichungssysteme – zum Nachschlagen vor dem Training.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Terme, Variablen, Koeffizienten &amp; Konstanten</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1">Eine <b>Variable</b> (z. B. x oder y) steht für eine unbekannte Zahl. Ein <b>Koeffizient</b> ist die Zahl direkt vor der Variablen (bei 3x ist es 3), eine <b>Konstante</b> ein Term ohne Variable (bei x + 5 ist es 5).</p>
+<p data-i18n="acc1.p2">Nur <b>gleichartige Terme</b> – also Terme mit derselben Variablenkombination – dürfen addiert oder subtrahiert werden:</p>
+<span class="formula">3x + 2y − x + 4y = (3 − 1)x + (2 + 4)y = 2x + 6y</span>
+<div class="rule-example" data-i18n="acc1.ex">Beispiel: 5a + 3b + 2a − b = 7a + 2b</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Klammern auflösen &amp; Ausmultiplizieren</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1">Jedes Glied in der Klammer wird mit dem Faktor davor multipliziert (<b>Distributivgesetz</b>):</p>
+<span class="formula">a(b + c) = ab + ac</span>
+<p data-i18n="acc2.p2">Eine <b>Minusklammer</b> dreht alle Vorzeichen in der Klammer um:</p>
+<span class="formula trap">−(x − 4) = −x + 4</span>
+<p data-i18n="acc2.p3">Das <b>Ausklammern</b> ist der umgekehrte Weg:</p>
+<span class="formula">6x + 9 = 3(2x + 3)</span>
+<div class="rule-example" data-i18n="acc2.ex">Beispiel: 2(x − 3) + 4x = 2x − 6 + 4x = 6x − 6</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc3.title">3. Lineare Gleichungen &amp; Äquivalenzumformungen</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1">Stell dir eine <b>Waage</b> vor: Eine Gleichung bleibt nur dann gleichwertig, wenn du auf <b>beiden Seiten dasselbe</b> tust:</p>
+<span class="formula">Add/Sub: x + 5 = 12 ⟺ x + 5 − 5 = 12 − 5 ⟺ x = 7</span>
+<span class="formula">Mult/Div: 3x = 12 ⟺ 3x : 3 = 12 : 3 ⟺ x = 4</span>
+<p data-i18n="acc3.p2"><b>Probe durch Einsetzen:</b> Setze das Ergebnis in die ursprüngliche Gleichung ein – beide Seiten müssen denselben Wert ergeben:</p>
+<span class="formula">Probe: 7 + 5 = 12 ✓</span>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc4.title">4. Lineare Gleichungssysteme (LGS) mit x und y</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1">Jede lineare Gleichung mit zwei Variablen ist eine <b>Gerade</b> im Koordinatensystem. Die Lösung des Systems ist der <b>Schnittpunkt</b> der beiden Geraden:</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc4.c1">Genau eine Lösung</h3><p data-i18n="acc4.c1t">Die Geraden schneiden sich in genau einem Punkt (unterschiedliche Steigungen).</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.c2">Keine Lösung</h3><p data-i18n="acc4.c2t">Die Geraden sind parallel – gleiche Steigung, verschiedener y-Achsenabschnitt.</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.c3">Unendlich viele Lösungen</h3><p data-i18n="acc4.c3t">Beide Gleichungen beschreiben dieselbe Gerade.</p></div>
+</div>
+<p data-i18n="acc4.m1"><b>Gleichsetzungsverfahren:</b> Sind beide Gleichungen nach derselben Variable aufgelöst (y = … und y = …), so setzt man die rechten Seiten gleich.</p>
+<p data-i18n="acc4.m2"><b>Einsetzungsverfahren:</b> Eine Gleichung nach einer Variable auflösen und diesen Ausdruck in die andere Gleichung einsetzen.</p>
+<p data-i18n="acc4.m3"><b>Additionsverfahren:</b> Gleichungen so multiplizieren, dass beim Addieren eine Variable wegfällt; dann rueckwaertig einsetzen.</p>
+<span class="formula">I: y = 2x + 1 &nbsp;und&nbsp; II: y = −x + 7 → 2x + 1 = −x + 7 → x = 2, y = 5</span>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc5.title">5. Typische Fehler &amp; Tipps</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc5.t1">Vorzeichenfehler bei Minusklammern</h3><p data-i18n="acc5.t1x">−(x − 4) = −x + 4, nicht −x − 4. Das Minus vor der Klammer gilt fuer jedes Glied darin.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t2">Term vergessen beim Ausmultiplizieren</h3><p data-i18n="acc5.t2x">2(x + 3) = 2x + 6, nicht 2x + 3. Jeder Term in der Klammer wird multipliziert.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t3">Division durch 0</h3><p data-i18n="acc5.t3x">Division durch 0 ist nicht definiert. Pruefe immer, ob dein Divisor null werden kann.</p></div>
+</div>
+<div class="rule-example" data-i18n="acc5.note">Merksatz: Gleichung = Waage. Was du auf einer Seite tust, musst du auf beiden tun – und am Ende lohnt sich immer die Probe.</div>
+</div>
+</details>
+<div class="card">
+<h3 data-i18n="quiz.title">6. Schnellcheck: Terme, Umformungen &amp; Gleichungssysteme</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit Erklaerung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zuruecksetzen</button></div>
+</div>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --algebra --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="stat.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 12 oder 3/4"></div>
+<div class="answer-row" id="ansXY" style="display:none"><label for="ansX">x =</label><input id="ansX" class="ui" inputmode="text"><label for="ansY">y =</label><input id="ansY" class="ui" inputmode="text"></div>
+<label class="ck" id="midBox" style="display:none"><input type="checkbox" id="chkMid"><span data-i18n="mid.chk">Zwischenschritt-Feld anzeigen &amp; pruefen</span></label>
+<div class="answer-row" id="midRow" style="display:none"><label for="ansMid" id="midLabel" data-i18n="mid.label">Zwischenschritt</label><input id="ansMid" class="ui" inputmode="text"></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Pruefen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Algebra-Trainer: Eine einzige HTML-Datei, keine Abhaengigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Terme → Gleichungen → LGS</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Strategie → Erster Schritt → Loesungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten uebertragen.</p>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const r=a%b;a=b;b=r}return a||1}
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function ct(k){return k<0?' - '+fmt(-k):' + '+fmt(k)}
+function tc(co,v){if(co===1)return v;if(co===-1)return '-'+v;return fmt(co)+v}
+/* (duplicate sum removed – canonical constant-aware version lives in the generator block) */
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+let LANG=localStorage.getItem('algebraTrainerLang')==='en'?'en':'de';
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('algebraTrainerExternalLangs')||'{}');
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});$('btnLangDe').classList.toggle('active',LANG==='de');$('btnLangEn').classList.toggle('active',LANG==='en')}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('algebraTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderActive()}
+/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='algebraTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+Object.assign(I18N.de,{
+'app.sub':'Terme · Gleichungen · LGS · Offline · v1.0',
+'nav.start':'🏠 Start & Fortschritt','nav.basics':'📚 Grundlagen & Definitionen','nav.train':'🎯 Algebra-Trainer','nav.info':'📐 Architektur & Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'lang.installed':'Sprache installiert und aktiviert.','lang.invalid':'Ungueltige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Algebra-Training von Termen bis zu linearen Gleichungssystemen – mit stufenweisen Tipps, vollstaendigen Loesungswegen und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','start.levels':'Level-Auswahl (gezieltes Training)','start.progmode':'Adaptive Stufung: automatisch hoch & runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).','start.manage':'Fortschritt verwalten','start.weakTypes':'Haeufig verpasste Typen:',
+'stat.solved':'Geloeste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zuruecksetzen','confirm.reset':'Wirklich gesamten Fortschritt loeschen?',
+'level.up':'⬆ Stufe aufgestiegen! Neue Stufe: {level}','level.down':'⬇ Stufe zurueckgesetzt. Neue Stufe: {level}',
+'lvl.1':'Stufe 1 – Terme vereinfachen & einfache Gleichungen (x + a = b, a·x = b)',
+'lvl.2':'Stufe 2 – Zweischritt-Gleichungen & Klammern (a·x + b = c, Variable auf beiden Seiten)',
+'lvl.3':'Stufe 3 – Brüche, Dezimalzahlen & Textaufgaben (Ergebnis auch als Bruch eingbar)',
+'lvl.4':'Stufe 4 – Lineare Gleichungssysteme: Gleich- & Einsetzungsverfahren (x und y)',
+'lvl.5':'Stufe 5 – LGS: Additionsverfahren & Textaufgaben (x und y)',
+'weak.term-eval':'Term auswerten','weak.term-coef':'Terme zusammenfassen','weak.eq-einfach':'Einfache Gleichungen','weak.eq-zweischritt':'Zweischritt-Gleichungen','weak.eq-seitig':'Variable auf beiden Seiten','weak.eq-klammern':'Klammern & Gleichungen','weak.rat':'Brüche & Dezimalzahlen','weak.text':'Textaufgaben','weak.lgs-eq':'LGS: Gleich-/Einsetzen','weak.lgs-allg':'LGS: Additionsverfahren','weak.lgs-text':'LGS-Textaufgaben',
+'basics.h2':'grundlagen --theorie','basics.lead':'Algebra-Kurzreferenz: Terme, Klammern, Gleichungen, Gleichungssysteme – zum Nachschlagen vor dem Training.',
+'acc1.title':'1. Terme, Variablen, Koeffizienten & Konstanten','acc1.p1':'Eine <b>Variable</b> (z. B. x oder y) steht fuer eine unbekannte Zahl. Ein <b>Koeffizient</b> ist die Zahl direkt vor der Variablen (bei 3x ist es 3), eine <b>Konstante</b> ein Term ohne Variable (bei x + 5 ist es 5).','acc1.p2':'Nur <b>gleichartige Terme</b> – also Terme mit derselben Variablenkombination – duerfen addiert oder subtrahiert werden:','acc1.ex':'Beispiel: 5a + 3b + 2a − b = 7a + 2b',
+'acc2.title':'2. Klammern aufloesen & Ausmultiplizieren','acc2.p1':'Jedes Glied in der Klammer wird mit dem Faktor davor multipliziert (<b>Distributivgesetz</b>):','acc2.p2':'Eine <b>Minusklammer</b> dreht alle Vorzeichen in der Klammer um:','acc2.p3':'Das <b>Ausklammern</b> ist der umgekehrte Weg:','acc2.ex':'Beispiel: 2(x − 3) + 4x = 2x − 6 + 4x = 6x − 6',
+'acc3.title':'3. Lineare Gleichungen & Aequivalenzumformungen','acc3.p1':'Stell dir eine <b>Waage</b> vor: Eine Gleichung bleibt nur dann gleichwertig, wenn du auf <b>beiden Seiten dasselbe</b> tust:','acc3.p2':'<b>Probe durch Einsetzen:</b> Setze das Ergebnis in die urspruengliche Gleichung ein – beide Seiten muessen denselben Wert ergeben:',
+'acc4.title':'4. Lineare Gleichungssysteme (LGS) mit x und y','acc4.p1':'Jede lineare Gleichung mit zwei Variablen ist eine <b>Gerade</b> im Koordinatensystem. Die Loesung des Systems ist der <b>Schnittpunkt</b> der beiden Geraden:','acc4.c1':'Genau eine Loesung','acc4.c1t':'Die Geraden schneiden sich in genau einem Punkt (unterschiedliche Steigungen).','acc4.c2':'Keine Loesung','acc4.c2t':'Die Geraden sind parallel – gleiche Steigung, verschiedener y-Achsenabschnitt.','acc4.c3':'Unendlich viele Loesungen','acc4.c3t':'Beide Gleichungen beschreiben dieselbe Gerade.','acc4.m1':'<b>Gleichsetzungsverfahren:</b> Sind beide Gleichungen nach derselben Variable auf geloest (y = … und y = …), so setzt man die rechten Seiten gleich.','acc4.m2':'<b>Einsetzungsverfahren:</b> Eine Gleichung nach einer Variable aufloesen und diesen Ausdruck in die andere Gleichung einsetzen.','acc4.m3':'<b>Additionsverfahren:</b> Gleichungen so multiplizieren, dass beim Addieren eine Variable wegfällt; dann rueckwaertig einsetzen.',
+'acc5.title':'5. Typische Fehler & Tipps','acc5.t1':'Vorzeichenfehler bei Minusklammern','acc5.t1x':'−(x − 4) = −x + 4, nicht −x − 4. Das Minus vor der Klammer gilt fuer jedes Glied darin.','acc5.t2':'Term vergessen beim Ausmultiplizieren','acc5.t2x':'2(x + 3) = 2x + 6, nicht 2x + 3. Jeder Term in der Klammer wird multipliziert.','acc5.t3':'Division durch 0','acc5.t3x':'Division durch 0 ist nicht definiert. Pruefe immer, ob dein Divisor null werden kann.','acc5.note':'Merksatz: Gleichung = Waage. Was du auf einer Seite tust, musst du auf beiden tun – und am Ende lohnt sich immer die Probe.'
+});
+Object.assign(I18N.de,{
+'quiz.title':'6. Schnellcheck: Terme, Umformungen & Gleichungssysteme','quiz.lead':'Acht kurze Fragen – jede Antwort mit Erklaerung.','quiz.reset':'↺ Schnellcheck zuruecksetzen','quiz.score':'{ok} von {n} richtig','quiz.yes':'Ja','quiz.no':'Nein','quiz.right':'Richtig','quiz.wrong':'Falsch','quiz.one':'Genau eine','quiz.none':'Keine','quiz.inf':'Unendlich viele',
+'q1':'Sind 3x und 5x gleichartige Terme?','q2':'Sind 2x und 2y gleichartige Terme?','q3':'Vereinfacht: 3x + 2y − x + 4y = 2x + 6y – richtig oder falsch?','q4':'Umformung: x + 5 = 12 ⟹ x = 12 − 5. Korrekte Aequivalenzumformung?','q5':'Umformung: 2x = 10 ⟹ x = 10 · 2. Korrekte Aequivalenzumformung?','q6':'System: y = 2x + 1 und y = 2x + 5. Wie viele Loesungen hat es?','q7':'System: x + y = 5 und 2x + 2y = 10. Wie viele Loesungen hat es?','q8':'Zwei Geraden schneiden sich genau einmal. Wie viele Loesungen hat das zugehoerige Gleichungssystem?',
+'expl1':'<b class="ok">Richtig:</b> Gleiche Variable x – nur die Koeffizienten unterscheiden sich (3 und 5).','expl2':'<b class="no">Falsch:</b> x und y sind verschiedene Variablen – 2x und 2y bleiben getrennt.','expl3':'<b class="ok">Richtig:</b> (3 − 1)x + (2 + 4)y = 2x + 6y.','expl4':'<b class="ok">Korrekt:</b> Auf beiden Seiten wird 5 subtrahiert – die Waage bleibt im Gleichgewicht.','expl5':'<b class="no">Inkorrekt:</b> Richtig waere x = 10 : 2 = 5. Hier muss man durch 2 dividieren, nicht multiplizieren.','expl6':'<b class="no">Keine Loesung:</b> Beide Geraden haben dieselbe Steigung 2, aber verschiedene y-Achsenabschnitte – sie sind parallel.','expl7':'<b class="ok">Unendlich viele:</b> Die zweite Gleichung ist das 2-fache der ersten – beide beschreiben dieselbe Gerade.','expl8':'<b class="ok">Genau eine Loesung:</b> Der Schnittpunkt zweier sich schneidender Geraden ist eindeutig.',
+'train.h2':'train --algebra --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden','train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Pruefen','train.next':'Weiter →','train.uprogress':'Noch {need} Aufgaben in Folge richtig bis zum Stufenaufstieg',
+'ans.label':'Ergebnis','ans.ph':'z. B. 12 oder 3/4','mid.chk':'Zwischenschritt-Feld anzeigen & pruefen','mid.label':'Zwischenschritt',
+'btn.hint1':'💡 Tipp 1 anzeigen','btn.hint2':'💡 Tipp 2 anzeigen','btn.hint3':'💡 Tipp 3 anzeigen','hint.t1':'Tipp 1 – Strategie-Check','hint.t2':'Tipp 2 – Erster Schritt','hint.t3':'Tipp 3 – Kompletter Loesungsweg',
+'feedback.empty':'Bitte gib eine (ggf. mehrere) Zahl(en) ein – Brüche wie 3/4 und Dezimalzahlen mit Komma sind erlaubt.','feedback.right':'✓ Richtig!','feedback.wrong':'✗ Nicht ganz.','feedback.retry':'Oeffne einen Tipp oder versuch es erneut.','feedback.midwrong':'Deine x/y-Werte stimmen, aber der Zwischenschritt ist falsch. Pruefe ihn und versuche es erneut.',
+'probe':'Probe',
+'info.h2':'architektur --info','info.lead':'Algebra-Trainer: Eine einzige HTML-Datei, keine Abhaengigkeiten, komplett offline.','info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)','info.gen':'Generatoren','info.gen.t':'5 Stufen: Terme → Gleichungen → LGS','info.hint':'Tipp-System','info.hint.t':'3 Stufen: Strategie → Erster Schritt → Loesungsweg','info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung','info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten uebertragen.'
+});
+Object.assign(I18N.de,{
+'t.eval':'Berechne den Wert von <b>{expr}</b> fuer {v} = {x}.',
+'t.coef':'Fasse zusammen und gib den Koeffizienten von <b>{v}</b> an:<br><b>{expr}</b>',
+'t.eq':'Loese die Gleichung nach {v}:<br><b>{eq}</b>',
+'h.eval1':'Strategie: Setze {v} = {x} ein und rechne Schritt fuer Schritt (Punkt- vor Punkt- vor Strichrechnung).',
+'h.eval2':'Nach dem Einsetzen: <b>{expr2}</b>',
+'h.eval3':'Schritt 1: {s1}.<br>Schritt 2: {s2}.<br>Ergebnis: <b>{ans}</b>',
+'h.coef1':'Strategie: Nur gleichartige Terme duerfen addiert werden. Addiere/subtrahiere die Koeffizienten von {v} getrennt von den anderen.',
+'h.coef2':'Nach dem Zusammenfassen: <b>{expr2}</b>',
+'h.coef3':'Schritt 1: Terme mit {v} zusammenfassen: {expr2}.<br>Schritt 2: Koeffizient von {v} ist <b>{ans}</b>.',
+'h.eqsub1':'Strategie: Subtrahiere auf beiden Seiten {a}, damit {v} allein steht.',
+'h.eqadd1':'Strategie: Addiere auf beiden Seiten {a}, damit {v} allein steht.',
+'h.eqmul1':'Strategie: Dividiere beide Seiten durch {a}.',
+'h.eqstep':'Nach dem ersten Schritt: <b>{eq2}</b>',
+'h.sol':'Schritt 1: {s1}.<br>Schritt 2: {v} = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'h.two1':'Strategie: Zuerst die Konstante {b} ausgleichen, dann durch {a} dividieren.',
+'h.side1':'Strategie: Bringe alle {v}-Terme auf die linke Seite und alle Konstanten auf die rechte Seite.',
+'h.par1':'Strategie: Klammer ausmultiplizieren (Distributivgesetz): {exp}.',
+'h.rat1':'Strategie: Multipliziere beide Seiten mit {q} und dividiere dann durch {p}.',
+'h.ratnote':'Tipp: Das Ergebnis kannst du als Bruch (z. B. 3/4) oder als Dezimalzahl (z. B. 0,75) eingeben.',
+'w.half':'Eine Zahl plus ihre Haelfte ergibt {res}. Wie gross ist die Zahl?',
+'w.half.h1':'Strategie: Sei x die gesuchte Zahl. "Ihre Haelfte" ist 0,5x.',
+'w.half.h2':'Die Gleichung lautet: <b>{eq}</b>',
+'w.half.h3':'Schritt 1: {eq} ⟺ 1,5x = {res} ⟺ x = {res} : 1,5.<br>Schritt 2: x = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'w.third':'Das {f}-fache einer Zahl minus {m} ist {res}. Wie gross ist die Zahl?',
+'w.third.h1':'Strategie: Sei x die gesuchte Zahl. Stelle die Gleichung auf.',
+'w.third.h2':'Die Gleichung lautet: <b>{eq}</b>',
+'w.third.h3':'Schritt 1: {eq} ⟺ {f}x = {res} + {m}.<br>Schritt 2: x = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'w.age':'Lena ist {a} Jahre alt. Ihre Mutter ist {m} Jahre alt. Vor wie vielen Jahren war die Mutter dreimal so alt wie Lena?',
+'w.age.h1':'Strategie: Sei y die Anzahl der Jahre. Vor y Jahren waren Lena {la} und die Mutter {ma} Jahre alt.',
+'w.age.h2':'Die Gleichung lautet: <b>{eq}</b>',
+'w.age.h3':'Schritt 1: {eq} ⟺ {s1}.<br>Schritt 2: y = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'t.lgs':'Loese das Gleichungssystem nach x und y:<br>I: <b>{e1}</b><br>II: <b>{e2}</b>',
+'h.set1':'Strategie: Beide Gleichungen sind nach y aufgelöst → <b>Gleichsetzungsverfahren</b>: Die rechten Seiten sind gleich.',
+'h.set2':'Gleichsetzen: <b>{eq2}</b>',
+'h.set3':'Schritt 1: Gleichsetzen und nach x loesen → x = <b>{x}</b>.<br>Schritt 2: In I einsetzen → y = <b>{y}</b>.<br>{probe}: I: {chk1} ✓ · II: {chk2} ✓',
+'h.ins1':'Strategie: <b>Einsetzungsverfahren</b>: y aus Gleichung I in Gleichung II einsetzen.',
+'h.ins2':'Nach dem Einsetzen: <b>{eq2}</b>',
+'h.ins3':'Schritt 1: Einsetzen und nach x loesen → x = <b>{x}</b>.<br>Schritt 2: Rueckeinsetzen in I → y = <b>{y}</b>.<br>{probe}: I: {chk1} ✓ · II: {chk2} ✓',
+'h.add1':'Strategie: <b>Additionsverfahren</b>: Multipliziere I mit {k1} und II mit {k2}, damit {v} wegfällt.',
+'h.add2':'Nach dem Skalieren: I′: <b>{e1s}</b><br>II′: <b>{e2s}</b>',
+'h.add3':'Schritt 1: {elim} → x = <b>{x}</b>.<br>Schritt 2: Rueckeinsetzen in I → y = <b>{y}</b>.<br>{probe}: I: {chk1} ✓ · II: {chk2} ✓',
+'w.tick':'2 Erwachsene und 3 Kinder zahlen zusammen {c1} €. 4 Erwachsene und 1 Kind zahlen {c2} €. Was kostet ein Erwachsenenticket (x) und was ein Kinderticket (y)?',
+'w.tick.h1':'Strategie: x = Preis eines Erwachsenentickets, y = Preis eines Kindertickets. Stelle das Gleichungssystem auf.',
+'w.tick.h2':'Das Gleichungssystem lautet: <b>I: {e1}</b><br><b>II: {e2}</b>',
+'w.tick.h3':'Schritt 1: Additionsverfahren (II × 3 subtrahiert): {elim} → x = <b>{x}</b>.<br>Schritt 2: Rueckeinsetzen → y = <b>{y}</b>.<br>Antwort: Ein Erwachsenenticket kostet {x} €, ein Kinderticket {y} €.'
+});
+Object.assign(I18N.en,{
+'app.sub':'Expressions · Equations · Systems · Offline · v1.0',
+'nav.start':'🏠 Start & Progress','nav.basics':'📚 Basics & Definitions','nav.train':'🎯 Algebra Trainer','nav.info':'📐 Architecture & Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',
+'start.h2':'./start --progress','start.lead':'Progressive algebra training from expressions to systems of linear equations – with step-by-step hints, full solution paths and adaptive leveling.',
+'start.progress':'Your progress','start.levels':'Level selection (focused training)','start.progmode':'Adaptive leveling: automatically up & down','start.auto':'5 correct in a row → level up · 3 wrong in a row → level down (min. 1, max. 5).','start.manage':'Manage progress','start.weakTypes':'Most often missed types:',
+'stat.solved':'Tasks solved','stat.acc':'Accuracy','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset','confirm.reset':'Really delete all progress?',
+'level.up':'⬆ Level up! New level: {level}','level.down':'⬇ Level reduced. New level: {level}',
+'lvl.1':'Level 1 – Simplify expressions & simple equations (x + a = b, a·x = b)',
+'lvl.2':'Level 2 – Two-step equations & brackets (a·x + b = c, variable on both sides)',
+'lvl.3':'Level 3 – Fractions, decimals & word problems (answer also enterable as fraction)',
+'lvl.4':'Level 4 – Systems of equations: substitution & elimination (x and y)',
+'lvl.5':'Level 5 – Systems: addition method & word problems (x and y)',
+'weak.term-eval':'Evaluate expressions','weak.term-coef':'Combine like terms','weak.eq-einfach':'Simple equations','weak.eq-zweischritt':'Two-step equations','weak.eq-seitig':'Variable on both sides','weak.eq-klammern':'Brackets & equations','weak.rat':'Fractions & decimals','weak.text':'Word problems','weak.lgs-eq':'Systems: substitution/equating','weak.lgs-allg':'Systems: addition method','weak.lgs-text':'System word problems',
+'basics.h2':'basics --theory','basics.lead':'Algebra quick reference: expressions, brackets, equations, systems of equations – for revision before training.',
+'acc1.title':'1. Expressions, variables, coefficients & constants','acc1.p1':'A <b>variable</b> (e.g. x or y) stands for an unknown number. A <b>coefficient</b> is the number directly in front of the variable (in 3x it is 3), a <b>constant</b> is a term without a variable (in x + 5 it is 5).','acc1.p2':'Only <b>like terms</b> – terms with the same variable combination – may be added or subtracted:','acc1.ex':'Example: 5a + 3b + 2a − b = 7a + 2b',
+'acc2.title':'2. Expanding brackets & distributing','acc2.p1':'Every term inside the bracket is multiplied by the factor in front of it (<b>distributive law</b>):','acc2.p2':'A <b>minus bracket</b> flips all signs inside the bracket:','acc2.p3':'<b>Factoring out</b> is the reverse process:','acc2.ex':'Example: 2(x − 3) + 4x = 2x − 6 + 4x = 6x − 6',
+'acc3.title':'3. Linear equations & equivalent transformations','acc3.p1':'Think of a <b>balance scale</b>: an equation stays equivalent only if you do <b>the same thing to both sides</b>:','acc3.p2':'<b>Check by substitution:</b> Plug the result back into the original equation – both sides must give the same value:',
+'acc4.title':'4. Systems of linear equations (x and y)','acc4.p1':'Every linear equation with two variables is a <b>straight line</b> in the coordinate system. The solution of the system is the <b>intersection point</b> of the two lines:','acc4.c1':'Exactly one solution','acc4.c1t':'The lines intersect in exactly one point (different slopes).','acc4.c2':'No solution','acc4.c2t':'The lines are parallel – same slope, different y-intercept.','acc4.c3':'Infinitely many solutions','acc4.c3t':'Both equations describe the same line.','acc4.m1':'<b>Equating method:</b> If both equations are solved for the same variable (y = … and y = …), set the right-hand sides equal.','acc4.m2':'<b>Substitution method:</b> Solve one equation for a variable and substitute that expression into the other equation.','acc4.m3':'<b>Addition/elimination method:</b> Multiply the equations so that adding them eliminates one variable; then substitute back.',
+'acc5.title':'5. Common mistakes & tips','acc5.t1':'Sign errors with minus brackets','acc5.t1x':'−(x − 4) = −x + 4, not −x − 4. The minus sign in front of the bracket applies to every term inside.','acc5.t2':'Forgetting a term when distributing','acc5.t2x':'2(x + 3) = 2x + 6, not 2x + 3. Every term inside the bracket gets multiplied.','acc5.t3':'Division by 0','acc5.t3x':'Division by 0 is undefined. Always check whether your divisor could become zero.','acc5.note':'Rule of thumb: equation = balance scale. Whatever you do to one side, do to both – and always double-check at the end.'
+});
+Object.assign(I18N.en,{
+'quiz.title':'6. Quick check: expressions, transformations & systems','quiz.lead':'Eight short questions – every answer comes with an explanation.','quiz.reset':'↺ Reset quick check','quiz.score':'{ok} of {n} correct','quiz.yes':'Yes','quiz.no':'No','quiz.right':'Correct','quiz.wrong':'Incorrect','quiz.one':'Exactly one','quiz.none':'None','quiz.inf':'Infinitely many',
+'q1':'Are 3x and 5x like terms?','q2':'Are 2x and 2y like terms?','q3':'Simplified: 3x + 2y − x + 4y = 2x + 6y – correct or incorrect?','q4':'Transformation: x + 5 = 12 ⟹ x = 12 − 5. Correct equivalent transformation?','q5':'Transformation: 2x = 10 ⟹ x = 10 · 2. Correct equivalent transformation?','q6':'System: y = 2x + 1 and y = 2x + 5. How many solutions does it have?','q7':'System: x + y = 5 and 2x + 2y = 10. How many solutions does it have?','q8':'Two lines intersect exactly once. How many solutions does the corresponding system have?',
+'expl1':'<b class="ok">Correct:</b> Same variable x – only the coefficients differ (3 and 5).','expl2':'<b class="no">Incorrect:</b> x and y are different variables – 2x and 2y stay separate.','expl3':'<b class="ok">Correct:</b> (3 − 1)x + (2 + 4)y = 2x + 6y.','expl4':'<b class="ok">Correct:</b> 5 is subtracted from both sides – the balance stays level.','expl5':'<b class="no">Incorrect:</b> The right step is x = 10 : 2 = 5. Here you must divide by 2, not multiply.','expl6':'<b class="no">No solution:</b> Both lines have slope 2 but different y-intercepts – they are parallel.','expl7':'<b class="ok">Infinitely many:</b> The second equation is twice the first – both describe the same line.','expl8':'<b class="ok">Exactly one solution:</b> The intersection point of two crossing lines is unique.',
+'train.h2':'train --algebra --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit','train.streak':'Streak','train.acc':'Accuracy','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →','train.uprogress':'{need} more correct in a row to level up',
+'ans.label':'Result','ans.ph':'e.g. 12 or 3/4','mid.chk':'Show & check intermediate step field','mid.label':'Intermediate step',
+'btn.hint1':'💡 Show hint 1','btn.hint2':'💡 Show hint 2','btn.hint3':'💡 Show hint 3','hint.t1':'Hint 1 – Strategy check','hint.t2':'Hint 2 – First step','hint.t3':'Hint 3 – Full solution path',
+'feedback.empty':'Please enter one (or more) number(s) – fractions like 3/4 and decimals with comma/dot are accepted.','feedback.right':'✓ Correct!','feedback.wrong':'✗ Not quite.','feedback.retry':'Open a hint or try again.','feedback.midwrong':'Your x/y values are right, but the intermediate step is wrong. Check it and try again.',
+'probe':'Check',
+'info.h2':'architecture --info','info.lead':'Algebra Trainer: a single HTML file, no dependencies, fully offline.','info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)','info.gen':'Generators','info.gen.t':'5 levels: expressions → equations → systems','info.hint':'Hint system','info.hint.t':'3 stages: strategy → first step → solution path','info.prog':'Progress','info.prog.t':'localStorage + adaptive leveling','info.i18n':'i18n layer','info.i18n.t':'Built-in DE/EN + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.'
+});
+Object.assign(I18N.en,{
+'t.eval':'Calculate the value of <b>{expr}</b> for {v} = {x}.',
+'t.coef':'Combine like terms and give the coefficient of <b>{v}</b>:<br><b>{expr}</b>',
+'t.eq':'Solve the equation for {v}:<br><b>{eq}</b>',
+'h.eval1':'Strategy: Substitute {v} = {x} and work step by step (multiplication before addition).',
+'h.eval2':'After substituting: <b>{expr2}</b>',
+'h.eval3':'Step 1: {s1}.<br>Step 2: {s2}.<br>Result: <b>{ans}</b>',
+'h.coef1':'Strategy: Only like terms may be added. Add/subtract the coefficients of {v} separately from the others.',
+'h.coef2':'After combining: <b>{expr2}</b>',
+'h.coef3':'Step 1: Combine the terms with {v}: {expr2}.<br>Step 2: The coefficient of {v} is <b>{ans}</b>.',
+'h.eqsub1':'Strategy: Subtract {a} on both sides so that {v} is alone.',
+'h.eqadd1':'Strategy: Add {a} on both sides so that {v} is alone.',
+'h.eqmul1':'Strategy: Divide both sides by {a}.',
+'h.eqstep':'After the first step: <b>{eq2}</b>',
+'h.sol':'Step 1: {s1}.<br>Step 2: {v} = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'h.two1':'Strategy: First balance the constant {b}, then divide by {a}.',
+'h.side1':'Strategy: Move all {v} terms to the left side and all constants to the right side.',
+'h.par1':'Strategy: Expand the bracket (distributive law): {exp}.',
+'h.rat1':'Strategy: Multiply both sides by {q}, then divide by {p}.',
+'h.ratnote':'Tip: You can enter the result as a fraction (e.g. 3/4) or as a decimal (e.g. 0.75).',
+'w.half':'A number plus its half equals {res}. How big is the number?',
+'w.half.h1':'Strategy: Let x be the unknown number. "Its half" is 0.5x.',
+'w.half.h2':'The equation is: <b>{eq}</b>',
+'w.half.h3':'Step 1: {eq} ⟺ 1.5x = {res} ⟺ x = {res} : 1.5.<br>Step 2: x = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'w.third':'{f} times a number minus {m} is {res}. How big is the number?',
+'w.third.h1':'Strategy: Let x be the unknown number. Set up the equation.',
+'w.third.h2':'The equation is: <b>{eq}</b>',
+'w.third.h3':'Step 1: {eq} ⟺ {f}x = {res} + {m}.<br>Step 2: x = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'w.age':'Lena is {a} years old. Her mother is {m} years old. How many years ago was the mother three times as old as Lena?',
+'w.age.h1':'Strategy: Let y be the number of years. y years ago, Lena was {la} and her mother {ma} years old.',
+'w.age.h2':'The equation is: <b>{eq}</b>',
+'w.age.h3':'Step 1: {eq} ⟺ {s1}.<br>Step 2: y = <b>{ans}</b>.<br>{probe}: {chk} ✓',
+'t.lgs':'Solve the system of equations for x and y:<br>I: <b>{e1}</b><br>II: <b>{e2}</b>',
+'h.set1':'Strategy: Both equations are solved for y → <b>equating method</b>: The right-hand sides are equal.',
+'h.set2':'Equate: <b>{eq2}</b>',
+'h.set3':'Step 1: Equate and solve for x → x = <b>{x}</b>.<br>Step 2: Substitute into I → y = <b>{y}</b>.<br>{probe}: I: {chk1} ✓ · II: {chk2} ✓',
+'h.ins1':'Strategy: <b>Substitution method</b>: insert y from equation I into equation II.',
+'h.ins2':'After substituting: <b>{eq2}</b>',
+'h.ins3':'Step 1: Substitute and solve for x → x = <b>{x}</b>.<br>Step 2: Substitute back into I → y = <b>{y}</b>.<br>{probe}: I: {chk1} ✓ · II: {chk2} ✓',
+'h.add1':'Strategy: <b>Addition method</b>: multiply I by {k1} and II by {k2} so that {v} cancels out.',
+'h.add2':'After scaling: I′: <b>{e1s}</b><br>II′: <b>{e2s}</b>',
+'h.add3':'Step 1: {elim} → x = <b>{x}</b>.<br>Step 2: Substitute back into I → y = <b>{y}</b>.<br>{probe}: I: {chk1} ✓ · II: {chk2} ✓',
+'w.tick':'2 adults and 3 children pay {c1} € in total. 4 adults and 1 child pay {c2} €. What does an adult ticket (x) and a child ticket (y) cost?',
+'w.tick.h1':'Strategy: x = price of an adult ticket, y = price of a child ticket. Set up the system of equations.',
+'w.tick.h2':'The system of equations is: <b>I: {e1}</b><br><b>II: {e2}</b>',
+'w.tick.h3':'Step 1: Addition method (II × 3 subtracted): {elim} → x = <b>{x}</b>.<br>Step 2: Substitute back → y = <b>{y}</b>.<br>Answer: An adult ticket costs {x} €, a child ticket {y} €.'
+});
+/* ---------- quick check quiz ---------- */
+const QUIZ=[
+{q:'q1',opts:['quiz.yes','quiz.no'],a:0,e:'expl1'},
+{q:'q2',opts:['quiz.yes','quiz.no'],a:1,e:'expl2'},
+{q:'q3',opts:['quiz.right','quiz.wrong'],a:0,e:'expl3'},
+{q:'q4',opts:['quiz.right','quiz.wrong'],a:0,e:'expl4'},
+{q:'q5',opts:['quiz.right','quiz.wrong'],a:1,e:'expl5'},
+{q:'q6',opts:['quiz.one','quiz.none','quiz.inf'],a:1,e:'expl6'},
+{q:'q7',opts:['quiz.one','quiz.none','quiz.inf'],a:2,e:'expl7'},
+{q:'q8',opts:['quiz.one','quiz.none','quiz.inf'],a:0,e:'expl8'}];
+let quizState={};
+function renderQuiz(){const box=$('quizList');box.innerHTML='';let ok=0;QUIZ.forEach((item,i)=>{const div=document.createElement('div');div.className='quiz-item'+(quizState[i]!==undefined?' solved':'');const qt=document.createElement('div');qt.className='qt';qt.innerHTML=(i+1)+'. '+t(item.q);div.appendChild(qt);const btns=document.createElement('div');btns.className='btns';item.opts.forEach((okKey,j)=>{const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t(okKey);if(quizState[i]!==undefined){b.disabled=true;if(j===item.a)b.classList.add('right');else if(j===quizState[i])b.classList.add('wrong')}b.addEventListener('click',()=>{if(quizState[i]!==undefined)return;quizState[i]=j;renderQuiz()});btns.appendChild(b)});div.appendChild(btns);const ex=document.createElement('div');ex.className='expl';ex.innerHTML=t(item.e);div.appendChild(ex);box.appendChild(div);if(quizState[i]===item.a)ok++});$('quizScore').textContent=t('quiz.score',{ok,n:QUIZ.length})}
+/* ---------- stats & minibar ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+'%':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;$('levelSelect').value=DB.level;$('chkProg').checked=DB.prog;const weak=Object.entries(DB.tasks).filter(e=>e[1].w>0&&e[1].w>=e[1].c).sort((a,b)=>b[1].w-a[1].w).slice(0,3);$('weakTypes').innerHTML=weak.length?t('start.weakTypes')+' '+weak.map(e=>'<span class="tag">'+t('weak.'+e[0])+'</span>').join(''):''}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+'%':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;const p=$('trainProgress');if(DB.prog){p.style.width=Math.min(100,DB.win/5*100)+'%';p.parentElement.title=t('train.uprogress',{need:Math.max(0,5-DB.win)})}else{p.style.width='0%';p.parentElement.title=''}}
+/* ---------- task factory & active rendering ---------- */
+function mkTask(o){const P=k=>o[k]||o.pv||{};return{key:o.key,level:o.level,kind:o.kind||'single',answer:o.answer,tol:o.tol||0,mid:o.mid||null,prompt:()=>t(o.pk,P('pv')),hint1:()=>t(o.h1k,P('h1p'))+(o.note?'<div class="muted" style="margin-top:6px">'+t(o.note)+'</div>':''),hint2:()=>t(o.h2k,P('h2p')),hint3:()=>t(o.h3k,P('h3p'))}}
+let cur=null,unlocked=[],recorded=false,fbState=null,recordTried=false;
+function renderActive(){if(!cur)return;$('trainPrompt').innerHTML=cur.prompt();renderHints();if(fbState)setFeedback(fbState.cls,fbState.html)}
+/* ---------- generators (corrected sum supports constant terms) ---------- */
+function sum(terms){let s='';for(const p of terms){const co=p[0],v=p[1];if(!co)continue;const piece=v?tc(co,v):(co<0?'-'+Math.abs(co):String(co));if(!s)s=piece;else s+=(co<0?' - ':' + ')+(v?tc(Math.abs(co),v):String(Math.abs(co)))}return s||'0'}
+const VARS=['x','n'];
+function genL1(){
+const v=rnd(VARS),r=Math.random();
+if(r<0.4){const a=randi(2,6),b=randi(-9,9)||3,x=randi(-4,6),expr=sum([[a,v],[b,'']]),ans=a*x+b;
+return mkTask({key:'term-eval',level:1,answer:ans,pk:'t.eval',pv:{expr:expr,v:v,x:String(x)},h1k:'h.eval1',h1p:{v:v,x:String(x)},h2k:'h.eval2',h2p:{expr2:(x<0?fmt(a)+'·('+fmt(x)+')':fmt(a)+'·'+fmt(x))+ct(b)},h3k:'h.eval3',h3p:{s1:fmt(a)+'·('+fmt(x)+') = '+fmt(a*x),s2:fmt(a*x)+ct(b)+' = '+fmt(ans),ans:String(ans)}})}
+if(r<0.7){const a1=randi(2,9),a2=randi(1,6),c1=randi(2,7),expr=sum([[a1,v],[c1,'y'],[a2,v]]),ans=a1+a2;
+return mkTask({key:'term-coef',level:1,answer:ans,pk:'t.coef',pv:{v:v,expr:expr},h1k:'h.coef1',h1p:{v:v},h2k:'h.coef2',h2p:{expr2:sum([[ans,v],[c1,'y']])},h3k:'h.coef3',h3p:{expr2:sum([[ans,v],[c1,'y']]),v:v,ans:String(ans)}})}
+const a=randi(2,12),x=randi(-9,9),b=x+a,eq=sum([[1,v],[a,'']])+' = '+fmt(b),simple=a>0;
+return mkTask({key:'eq-einfach',level:1,answer:x,pk:'t.eq',pv:{v:v,eq:eq},h1k:simple?'h.eqsub1':'h.eqadd1',h1p:{a:String(a),v:v},h2k:'h.eqstep',h2p:{eq2:v+' = '+fmt(x)},h3k:'h.sol',h3p:{s1:fmt(b)+(simple?' − ':' + ')+fmt(a)+' = '+fmt(x),v:v,ans:String(x),probe:t('probe'),chk:fmt(x)+ct(a)+' = '+fmt(b)}})}
+function genL2(){
+const v=rnd(VARS),r=Math.random();
+if(r<0.35){const a=randi(2,6),x=randi(-6,7)||4,b=randi(-9,9)||5,c=a*x+b,eq=sum([[a,v],[b,'']])+' = '+fmt(c);
+return mkTask({key:'eq-zweischritt',level:2,answer:x,pk:'t.eq',pv:{v:v,eq:eq},h1k:'h.two1',h1p:{b:fmt(b),a:String(a)},h2k:'h.eqstep',h2p:{eq2:fmt(a)+v+' = '+fmt(c)+ct(-b)},h3k:'h.sol',h3p:{s1:fmt(c)+ct(-b)+' = '+fmt(a*x),v:v,ans:String(x),probe:t('probe'),chk:fmt(a)+'·('+fmt(x)+')'+ct(b)+' = '+fmt(c)}})}
+if(r<0.7){const a1=randi(3,8),a2=randi(1,a1-1),x=randi(-5,6),b1=randi(-6,6)||3,b2=randi(-6,6)||-2,c2=a1*x+b1-a2*x-b2,eq=sum([[a1,v],[b1,'']])+' = '+sum([[a2,v],[b2,'']]);
+return mkTask({key:'eq-seitig',level:2,answer:x,pk:'t.eq',pv:{v:v,eq:eq},h1k:'h.side1',h1p:{v:v},h2k:'h.eqstep',h2p:{eq2:fmt(a1-a2)+v+' = '+fmt(b2-b1)},h3k:'h.sol',h3p:{s1:fmt(a1-a2)+v+' = '+fmt(b2-b1),v:v,ans:String(x),probe:t('probe'),chk:fmt(a1)+'·('+fmt(x)+')'+ct(b1)+' = '+fmt(a1*x+b1)}})}
+const a=randi(2,5),p=randi(-6,6)||3,x=randi(-4,7),rhs=a*(x+p),minus=p<0;
+const eq=a+'('+v+ct(p)+') = '+fmt(rhs),exp=fmt(a)+v+ct(a*p);
+return mkTask({key:'eq-klammern',level:2,answer:x,pk:'t.eq',pv:{v:v,eq:eq},h1k:'h.par1',h1p:{exp:exp},h2k:'h.eqstep',h2p:{eq2:fmt(a)+v+' = '+fmt(rhs)+ct(-a*p)},h3k:'h.sol',h3p:{s1:exp,v:v,ans:String(x),probe:t('probe'),chk:fmt(a)+'·('+fmt(x+p)+') = '+fmt(rhs)}})}
+function genL3(){
+const v='x',r=Math.random();
+if(r<0.35){const p=rnd([2,3,4]),q=rnd([1,2,3]);let x=randi(1,5),res=p*x/q,guard=0;while(!Number.isInteger(res)&&guard++<10){x=randi(1,5);res=p*x/q}
+const eq='('+p+'/'+q+')'+v+' = '+fmt(res);
+return mkTask({key:'rat',level:3,answer:x,note:'h.ratnote',pk:'t.eq',pv:{v:v,eq:eq},h1k:'h.rat1',h1p:{q:String(q),p:String(p)},h2k:'h.eqstep',h2p:{eq2:p+v+' = '+fmt(q*res)},h3k:'h.sol',h3p:{s1:p+v+' = '+fmt(q*res),v:v,ans:fmt(q*res/p),probe:t('probe'),chk:fmt(p)+'·('+fmt(q*res/p)+') = '+fmt(q*res)}})}
+if(r<0.7){const res=3*randi(2,6),x=2*res/3,eq=v+' + '+fmt(0.5)+v+' = '+fmt(res);
+return mkTask({key:'text',level:3,answer:x,pk:'w.half',pv:{res:String(res)},h1k:'w.half.h1',h1p:{},h2k:'w.half.h2',h2p:{eq:eq},h3k:'w.half.h3',h3p:{eq:eq,res:String(res),ans:String(x),probe:t('probe'),chk:fmt(x)+' + '+fmt(0.5)+'·'+fmt(x)+' = '+fmt(res)}})}
+if(r<0.85){const f=randi(2,5),m=randi(2,9),x=randi(2,8),res=f*x-m,eq=fmt(f)+v+' − '+fmt(m)+' = '+fmt(res);
+return mkTask({key:'text',level:3,answer:x,pk:'w.third',pv:{f:String(f),m:String(m),res:String(res)},h1k:'w.third.h1',h1p:{},h2k:'w.third.h2',h2p:{eq:eq},h3k:'w.third.h3',h3p:{f:String(f),m:String(m),res:String(res),eq:eq,ans:String(x),probe:t('probe'),chk:fmt(f)+'·'+fmt(x)+' − '+fmt(m)+' = '+fmt(res)}})}
+const y=randi(2,5),a=randi(y+2,12),m=3*a-2*y,eq=fmt(m)+' − y = 3·('+fmt(a)+' − y)';
+return mkTask({key:'text',level:3,answer:y,pk:'w.age',pv:{a:String(a),m:String(m)},h1k:'w.age.h1',h1p:{la:String(a-y),ma:String(m-y)},h2k:'w.age.h2',h2p:{eq:eq},h3k:'w.age.h3',h3p:{eq:eq,s1:fmt(2)+'y = '+fmt(3*a-m),ans:String(y),probe:t('probe'),chk:fmt(m-y)+' = 3·'+fmt(a-y)}})}
+function eqY(m1,b1){return 'y = '+tc(m1,'x')+ct(b1)}
+function v0(){return 'x'}
+function genL4(){
+const r=Math.random(),x=randi(-4,5),y=randi(-5,6);
+if(r<0.5){const m1=randi(-3,4)||2,m2=randi(-3,4)||-1;if(m1===m2)return genL4();
+const e1=eqY(m1,0),e2=eqY(m2,y-m2*x);
+return mkTask({key:'lgs-eq',level:4,kind:'xy',answer:{x:x,y:y},pk:'t.lgs',pv:{e1:e1,e2:e2},h1k:'h.set1',h1p:{},h2k:'h.set2',h2p:{eq2:tc(m1,'x')+' = '+tc(m2,'x')+ct(y-m2*x)},h3k:'h.set3',h3p:{probe:t('probe'),x:String(x),y:String(y),chk1:fmt(y)+' = '+fmt(m1*x),chk2:fmt(y)+' = '+fmt(m2*x+(y-m2*x))}})}
+const m1=randi(-3,3)||1,b1=randi(-4,4),a2=randi(1,3),b2=randi(-3,3)||2;
+const denom=a2+b2*m1;if(denom===0)return genL4();
+const c2=a2*x+b2*(m1*x+b1),e1=eqY(m1,b1),e2=sum([[a2,'x'],[b2,'y']])+' = '+fmt(c2);
+return mkTask({key:'lgs-eq',level:4,kind:'xy',answer:{x:x,y:y},pk:'t.lgs',pv:{e1:e1,e2:e2},h1k:'h.ins1',h1p:{},h2k:'h.ins2',h2p:{eq2:fmt(denom)+v0()+' = '+fmt(c2-b2*b1)},h3k:'h.ins3',h3p:{probe:t('probe'),x:String(x),y:String(y),chk1:fmt(y)+' = '+fmt(m1*x+b1),chk2:fmt(a2*x)+' + '+fmt(b2*y)+' = '+fmt(c2)}})}
+function genL5(){
+if(Math.random()<0.6){
+const a1=randi(1,4),b1=randi(1,4),a2=randi(1,4),b2=randi(1,4);
+const k1=b2,k2=b1,d=a1*k1-a2*k2;if(d===0)return genL5();
+const x=randi(-4,5),y=randi(-5,6),c1=a1*x+b1*y,c2=a2*x+b2*y,rhs=c1*k1-c2*k2;
+const e1=sum([[a1,'x'],[b1,'y']])+' = '+fmt(c1),e2=sum([[a2,'x'],[b2,'y']])+' = '+fmt(c2);
+const e1s=sum([[a1*k1,'x'],[b1*k1,'y']])+' = '+fmt(c1*k1),e2s=sum([[a2*k2,'x'],[b2*k2,'y']])+' = '+fmt(c2*k2);
+const elim=fmt(a1*k1)+v0()+' − '+fmt(a2*k2)+v0()+' = '+fmt(rhs)+' ⟹ '+fmt(d)+v0()+' = '+fmt(rhs);
+const probeEq=fmt(a1)+'·('+fmt(x)+') + '+fmt(b1)+'·('+fmt(y)+') = '+fmt(c1);
+return mkTask({key:'lgs-allg',level:5,kind:'xy',answer:{x:x,y:y},mid:{value:rhs},pk:'t.lgs',pv:{e1:e1,e2:e2},h1k:'h.add1',h1p:{k1:String(k1),k2:String(k2),v:'y'},h2k:'h.add2',h2p:{e1s:e1s,e2s:e2s},h3k:'h.add3',h3p:{probe:t('probe'),elim:elim,x:String(x),y:String(y),chk1:probeEq,chk2:fmt(a2)+'·('+fmt(x)+') + '+fmt(b2)+'·('+fmt(y)+') = '+fmt(c2)}})}
+const x=randi(3,9),y=randi(2,6),c1=2*x+3*y,c2=4*x+y,rhs=3*c2-c1;
+const e1=sum([[2,'x'],[3,'y']])+' = '+fmt(c1),e2=sum([[4,'x'],[1,'y']])+' = '+fmt(c2);
+const elim=fmt(12)+v0()+' − '+fmt(2)+v0()+' = '+fmt(rhs)+' ⟹ '+fmt(10)+v0()+' = '+fmt(rhs);
+return mkTask({key:'lgs-text',level:5,kind:'xy',answer:{x:x,y:y},mid:{value:rhs},pk:'w.tick',pv:{c1:String(c1),c2:String(c2)},h1k:'w.tick.h1',h1p:{},h2k:'w.tick.h2',h2p:{e1:e1,e2:e2},h3k:'w.tick.h3',h3p:{elim:elim,x:String(x),y:String(y)}})}
+/* ---------- train controller ---------- */
+const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5};
+function newTask(){const t2=GEN[DB.level]();cur=t2;unlocked=[];recorded=false;recordTried=false;fbState=null;
+$('trainPrompt').innerHTML=cur.prompt();renderHints();
+$('ansSingle').style.display=cur.kind==='xy'?'none':'flex';$('ansXY').style.display=cur.kind==='xy'?'flex':'none';
+$('ansMain').value='';$('ansX').value='';$('ansY').value='';$('ansMid').value='';$('chkMid').checked=false;
+$('midBox').style.display=cur.mid?'inline-flex':'none';$('midRow').style.display='none';
+$('btnCheck').disabled=false;$('btnNext').style.display='none';setFeedback('','');
+renderMinibar();try{$('ansMain').focus()}catch(e){}}
+function renderHints(){const area=$('hintArea');if(!cur){area.innerHTML='';return}area.innerHTML='';
+unlocked.forEach(i=>{const d=document.createElement('div');d.className='hint';d.innerHTML='<b>'+t('hint.t'+i)+'</b><div style="margin-top:6px">'+cur['hint'+i]()+'</div>';area.appendChild(d)});
+const bar=document.createElement('div');bar.className='hintbar';
+for(let i=1;i<=3;i++){const b=document.createElement('button');b.type='button';b.className='ui';b.id='btnHint'+i;b.textContent=t('btn.hint'+i);b.disabled=i!==unlocked.length+1;b.addEventListener('click',()=>unlockHint(i));bar.appendChild(b)}
+area.appendChild(bar)}
+function unlockHint(i){if(!cur||unlocked.length>=3||i!==unlocked.length+1)return;unlocked.push(i);DB.hints++;saveDB();renderHints();renderMinibar();renderStats()}
+function setFeedback(cls,html){const f=$('trainFeedback');f.className='feedback'+(cls?' '+cls:'');f.innerHTML=html||'';fbState=cls||html?{cls,html}:null}
+function readAnswer(){if(cur.kind==='xy'){return{ok:parseNum($('ansX').value)!==null&&parseNum($('ansY').value)!==null,x:parseNum($('ansX').value),y:parseNum($('ansY').value)}}return{ok:parseNum($('ansMain').value)!==null,v:parseNum($('ansMain').value)}}
+function checkTask(){if(!cur||recorded)return;const r=readAnswer();
+if(!r.ok){setFeedback('no',t('feedback.empty'));return}
+let good=false;
+if(cur.kind==='xy'){good=numEq(r.x,cur.answer.x,1e-9)&&numEq(r.y,cur.answer.y,1e-9);
+if(good&&cur.mid&&$('chkMid').checked){const mv=parseNum($('ansMid').value);if(mv===null||!numEq(mv,cur.mid.value,1e-9)){setFeedback('no',t('feedback.midwrong'));return}}}
+else good=numEq(r.v,cur.answer,cur.tol||1e-9);
+if(!recordTried){recordTried=true;record(cur.key,good)}
+if(good){recorded=true;setFeedback('ok',t('feedback.right')+(cur.mid?'':''))}
+else{setFeedback('no',t('feedback.wrong')+'<br><span class="muted">'+t('feedback.retry')+'</span>');recorded=false}
+$('btnCheck').disabled=good;$('btnNext').style.display='';renderMinibar();renderStats()}
+function nextTask(){newTask()}
+/* ---------- navigation ---------- */
+let activePage='start';
+function showPage(p){activePage=p;document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id==='page-'+p));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(window.matchMedia('(max-width:760px)').matches)$('sidebar').classList.add('hidden')}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{showPage(b.dataset.page);if(b.dataset.page==='train'&&!cur)newTask();if(b.dataset.page==='start')renderStats()}));
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+if(window.matchMedia('(max-width:760px)').matches)$('sidebar').classList.add('hidden');
+/* ---------- language ---------- */
+$('btnLangDe').addEventListener('click',()=>setLang('de'));
+$('btnLangEn').addEventListener('click',()=>setLang('en'));
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+function download(name,text){const blob=new Blob([text],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('btnExportLang').addEventListener('click',()=>{const tpl={code:'xx',name:'My Language',messages:{'nav.start':'Start','nav.basics':'Basics','nav.train':'Train','nav.info':'Info','app.sub':'Expressions · Equations · Systems · Offline'}};download('algebra-language-template.json',JSON.stringify(tpl,null,2))});
+$('langFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const pack=JSON.parse(rd.result);if(!pack.code||!pack.name||!pack.messages)throw new Error('bad');EXTERNAL_LANGS[pack.code]=pack;localStorage.setItem('algebraTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS));refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(err){alert(t('lang.invalid'))}e.target.value=''};rd.readAsText(f)});
+/* ---------- train controls ---------- */
+$('btnCheck').addEventListener('click',checkTask);
+$('btnNext').addEventListener('click',nextTask);
+$('btnQuitTrain').addEventListener('click',()=>{cur=null;showPage('start')});
+['ansMain','ansX','ansY','ansMid'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')checkTask()}));
+$('chkMid').addEventListener('change',()=>{$('midRow').style.display=$('chkMid').checked?'flex':'none'});
+/* ---------- start page controls ---------- */
+$('btnStartTrain').addEventListener('click',()=>{showPage('train');newTask()});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderMinibar();cur=null});
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB();renderMinibar()});
+$('btnReset').addEventListener('click',()=>{if(!confirm(t('confirm.reset')))return;DB=defaultDB();quizState={};saveDB();cur=null;fbState=null;renderStats();renderMinibar();renderQuiz();$('ansMain').value='';$('ansX').value='';$('ansY').value='';$('ansMid').value='';$('trainPrompt').innerHTML='';$('hintArea').innerHTML='';setFeedback('','');$('btnCheck').disabled=false;$('btnNext').style.display='none'});
+$('btnExport').addEventListener('click',()=>download('algebra-trainer-progress.json',JSON.stringify({db:DB,exported:new Date().toISOString()},null,2)));
+$('btnQuizReset').addEventListener('click',()=>{quizState={};renderQuiz()});
+/* ---------- init ---------- */
+applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();
+</script>
+</body>
+</html>

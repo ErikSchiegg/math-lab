@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Potenzen- &amp; Wurzeltrainer – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:150px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:120px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head>
+<body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1>Potenzen- &amp; Wurzeltrainer</h1><div class="sub" data-i18n="app.sub">Potenzen · Wurzeln · DMK/DPK · Offline · v1.0</div>
+<div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" id="btnLangDe" data-lang="de">DE</button><button type="button" id="btnLangEn" data-lang="en">EN</button></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Potenzen- &amp; Wurzeltrainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Training von Potenzgesetzen bis zu rationalen Exponenten nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit stufenweisen Tipps, vollständigen Lösungswegen und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Potenzbegriff, Vorzeichen &amp; Zehnerpotenzen</option>
+<option value="2" data-i18n="lvl.2">2 – Potenzgesetze anwenden &amp; Terme vereinfachen</option>
+<option value="3" data-i18n="lvl.3">3 – Wurzeln, Betrag &amp; teilweises Wurzelziehen</option>
+<option value="4" data-i18n="lvl.4">4 – Rationale Exponenten &amp; Wurzel-Potenz-Umwandlung</option>
+<option value="5" data-i18n="lvl.5">5 – Nenner rational machen &amp; gemischte Terme</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section>
+<section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Potenzgesetze, Wurzeln, rationale Exponenten – mit exakten Definitionsbereichen, zum Nachschlagen vor dem Training.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Potenzbegriff &amp; Erweiterung des Exponentenbereichs</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1">Für <b>natürliche Exponenten</b> ist aⁿ das Produkt aus n Faktoren a (n ∈ ℕ* = {1, 2, 3, …}):</p>
+<span class="formula">aⁿ = a · a · … · a &nbsp;(n Faktoren),&nbsp; z. B. 2³ = 8</span>
+<p data-i18n="acc1.story"><b>Warum Potenzen?</b> Stell dir ein Blatt Papier vor, das du immer wieder mittig faltest: nach der 1. Faltung hast du 2 Lagen, nach der 2. Faltung 4, nach der 3. Faltung 8 – geschrieben als 2³ = 2 · 2 · 2. Das Gleiche passiert bei der Zellteilung: Nach jeder Teilung verdoppelt sich die Zellzahl (1 → 2 → 4 → 8), also 2ⁿ. Eine Potenz ist also einfach eine Abkürzung für „die gleiche Zahl immer wieder multiplizieren".</p>
+<p data-i18n="acc1.ladder"><b>Die Division-Leiter</b> – warum ist a⁰ = 1 und a⁻ⁿ = 1/aⁿ? Jeder Schritt tiefer im Exponenten dividiert um die Basis: 2³ = 8 → 2² = 4 → 2¹ = 2 → 2⁰ = 1 → 2⁻¹ = 1/2 → 2⁻² = 1/4. Die Leiter geht weiter: 2⁻³ = 1/8, 2⁻⁴ = 1/16, …</p>
+<p data-i18n="acc1.p2"><b>Null- und negative Exponenten</b> (für a ≠ 0):</p>
+<span class="formula">a⁰ = 1&nbsp;(a ≠ 0)&nbsp;&nbsp;·&nbsp;&nbsp;a⁻ⁿ = 1/aⁿ&nbsp;(a ≠ 0),&nbsp; z. B. 5⁻² = 1/25 = 0,04</span>
+<p class="formula trap" data-i18n="acc1.p3">Vorzeichen-Falle: −aⁿ = −(aⁿ) — das Minus gilt <b>nicht</b> mit! · (−a)ⁿ ist positiv bei geradem n, negativ bei ungeradem n.</p>
+<span class="formula trap">−3² = −(3²) = −9&nbsp;&nbsp;aber&nbsp;&nbsp;(−3)² = 9&nbsp;&nbsp;·&nbsp;&nbsp;(−2)³ = −8</span>
+<p data-i18n="acc1.shield"><b>Die Klammern als Schutzschild fürs Minuszeichen:</b> (−3)² = (−3) · (−3) = 9 – die Klammern schützen das Minus, es wird Teil der Basis. Ohne Klammer gilt: −3² = −(3 · 3) = −9 – das Minus bleibt außerhalb der Potenz. Merksatz: Klammer = Schutzschild, keine Klammer = Minus bleibt draussen.</p>
+<p data-i18n="acc1.p4"><b>Wissenschaftliche Schreibweise:</b> m · 10ᵏ mit 1 ≤ |m| &lt; 10 und k ∈ ℤ – handy für sehr grosse und sehr kleine Zahlen:</p>
+<span class="formula">300 000 = 3 · 10⁵&nbsp;&nbsp;·&nbsp;&nbsp;0,00042 = 4,2 · 10⁻⁴</span>
+<p data-i18n="acc1.everyday"><b>Zehnerpotenzen im Alltag:</b> Ein menschliches Haar ist etwa 0,07 mm = 7 · 10⁻² mm = 7 · 10⁻⁵ m dick. Licht legt etwa 300 000 km in der Sekunde zurück = 3 · 10⁵ km/s. Ein USB-Stick mit 16 GB fasst rund 16 · 10⁹ = 16 000 000 000 Bytes. Die wissenschaftliche Notation macht solche extremen Zahlen kompakt und vergleichbar.</p>
+<p data-i18n="acc1.p5"><b>SI-Präfixe</b> (Zehnerpotenzen als Vorlagen): G (Giga, 10⁹) · M (Mega, 10⁶) · k (kilo, 10³) · c (centi, 10⁻²) · m (milli, 10⁻³) · µ (mikro, 10⁻⁶) · n (nano, 10⁻⁹) · p (piko, 10⁻¹²) · T (Tera, 10¹²).</p>
+<div class="rule-example" data-i18n="acc1.ex">Beispiel: 2⁻³ = 1/2³ = 1/8 = 0,125 · 6,02 · 10²³ = 602 000 000 000 000 000 000 000</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Potenzgesetze (mit Gültigkeitsbedingungen)</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1"><b>Gleiche Basis</b> – Exponenten addieren bzw. subtrahieren (a ≠ 0):</p>
+<span class="formula">aᵐ · aⁿ = aᵐ⁺ⁿ&nbsp;&nbsp;·&nbsp;&nbsp;aᵐ : aⁿ = aᵐ⁻ⁿ&nbsp;(a ≠ 0)</span>
+<p data-i18n="acc2.p2"><b>Gleicher Exponent</b> – Basen multiplizieren bzw. dividieren (b ≠ 0):</p>
+<span class="formula">aⁿ · bⁿ = (a · b)ⁿ&nbsp;&nbsp;·&nbsp;&nbsp;aⁿ : bⁿ = (a/b)ⁿ&nbsp;(b ≠ 0)</span>
+<p data-i18n="acc2.p3"><b>Potenzieren von Potenzen</b> – Exponenten multiplizieren:</p>
+<span class="formula">(aᵐ)ⁿ = aᵐ·ⁿ&nbsp;&nbsp;·&nbsp;&nbsp;a^(mⁿ) ist etwas anderes: erst mⁿ bilden, dann potenzieren!</span>
+<p data-i18n="acc2.p4">Alle Gesetze gelten für ganze Exponenten m, n ∈ ℤ (a, b ≠ 0 wo notiert) – auch für negative Exponenten.</p>
+<div class="rule-example" data-i18n="acc2.ex">Beispiele: x⁷ · x⁻² : x³ = x² · (2⁵ · 5⁵) = 10⁵ = 100 000 · (3²)³ : 3⁴ = 3⁶⁻⁴ = 9</div>
+<p data-i18n="acc2.why1"><b>Warum gilt aᵐ · aⁿ = aᵐ⁺ⁿ?</b> Schreib die Faktoren aus: a² · a³ = (a · a) · (a · a · a) – zusammen fünf Faktoren a, also a⁵. Allgemein: m Faktoren mal n Faktoren = m + n Faktoren.</p>
+<p data-i18n="acc2.why2"><b>Warum gilt aⁿ · bⁿ = (a · b)ⁿ?</b> Umsortieren und bündeln: 2³ · 5³ = (2 · 2 · 2) · (5 · 5 · 5) = (2 · 5) · (2 · 5) · (2 · 5) = 10³. Jedes Factorpaar (2 · 5) ergibt eine 10 – es gibt genau n solche Paare.</p>
+<p data-i18n="acc2.why3"><b>Warum gilt (aᵐ)ⁿ = aᵐ·ⁿ?</b> Der Potenz Turm ist eine Potenz einer Potenz: (2²)³ = (2 · 2) · (2 · 2) · (2 · 2) – zusammen sechs Faktoren 2, also 2⁶ = 2²·³. Die Exponenten multiplizieren sich, weil die m Faktoren n-mal wiederholt werden.</p>
+<div class="rule-example" data-i18n="acc2.ex1">Einfach: x² · x⁵ = x⁷&nbsp;&nbsp;·&nbsp;&nbsp;y⁴ : y = y³&nbsp;&nbsp;·&nbsp;&nbsp;(a²)⁴ = a⁸</div>
+<div class="rule-example" data-i18n="acc2.ex2">Mit negativen Exponenten: 3⁻² · 3⁵ = 3³ = 27&nbsp;&nbsp;·&nbsp;&nbsp;2⁴ : 2⁻² = 2⁶ = 64&nbsp;&nbsp;·&nbsp;&nbsp;(2⁻¹)³ = 2⁻³ = 1/8</div>
+<div class="rule-example" data-i18n="acc2.ex3">Mit Zahlen: 2³ · 5³ = 10³ = 1000&nbsp;&nbsp;·&nbsp;&nbsp;(10²)³ : 10⁴ = 10² = 100</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc3.title">3. Wurzelbegriff &amp; n-te Wurzeln</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1"><b>Definition</b> (a ≥ 0, n ∈ ℕ \ {0, 1}): Die n-te Wurzel aus a ist die <b>nichtnegative</b> Zahl x mit xⁿ = a:</p>
+<span class="formula">x = ⁿ√a &nbsp;⟺&nbsp; xⁿ = a &nbsp;und&nbsp; x ≥ 0</span>
+<p data-i18n="acc3.sq"><b>Die Quadratwurzel als Seitenlänge:</b> Ein Quadrat hat die Fläche 25 cm². Wie lang ist eine Seite? Gesucht ist die Zahl, die mit sich selbst multipliziert 25 ergibt: 5 · 5 = 25, also √25 = 5 cm. Wurzelziehen ist die Umkehrung des Quadrierens – aus der Fläche wird die Seitenlänge.</p>
+<p data-i18n="acc3.cube"><b>Die Kubikwurzel als Kantenlänge:</b> Ein Würfel hat das Volumen 27 cm³. Wie lang ist eine Kante? Gesucht ist die Zahl, die dreimal mit sich selbst multipliziert 27 ergibt: 3 · 3 · 3 = 27, also ³√27 = 3 cm. Allgemein: Aus dem Volumen V eines Würfels wird die Kantenlänge mit ³√V.</p>
+<p data-i18n="acc3.p2"><b>Betragsregel bei geraden Wurzelexponenten</b> – wichtig, weil Wurzeln nie negativ sind:</p>
+<span class="formula trap">√(a²) = |a|&nbsp;(allgemein: ²ᵏ√(a²ᵏ) = |a|)&nbsp;&nbsp;aber&nbsp;&nbsp;(√a)² = a &nbsp;(nur für a ≥ 0)</span>
+<span class="formula">√((-6)²) = √36 = |-6| = 6&nbsp;&nbsp;·&nbsp;&nbsp;√(x²) = |x| ≠ x für negative x</span>
+<p data-i18n="acc3.whyabs"><b>Schritt für Schritt: Warum ist √((-5)²) = 5 und nicht −5?</b> Schritt 1: Zuerst im Klammerausdruck rechnen: (−5)² = 25. Schritt 2: √25 fragt „Welche <b>nichtnegative</b> Zahl ergibt beim Quadrieren 25?" – die Antwort ist 5, denn per Definition ist die Wurzel nur die nichtnegative Lösung. Schritt 3: Das ist genau der Betrag: √((-5)²) = |-5| = 5. Ein Quadrat „löscht" das Minus, die Wurzel stellt es nie wieder her.</p>
+<p data-i18n="acc3.p3"><b>Ungerade Wurzelexponenten</b> (n = 3, 5, …) sind auch für negative Radikanden definiert – das Vorzeichen bleibt erhalten:</p>
+<span class="formula">³√(-27) = -3&nbsp;&nbsp;·&nbsp;&nbsp;³√(a³) = a für alle a ∈ ℝ&nbsp;&nbsp;·&nbsp;&nbsp;²√(-4) existiert in ℝ nicht</span>
+<p data-i18n="acc3.whyeven"><b>Warum gibt es gerade Wurzeln aus negativen Zahlen in ℝ nicht?</b> Jedes Quadrat (und jede gerade Potenz) einer reellen Zahl ist ≥ 0: 3² = 9 und (−3)² = 9 – keine reelle Zahl hat als Quadrat −4. Deshalb hat √(−4) in den reellen Zahlen keine Lösung. Bei ungeraden Exponenten klappt es: (−2)³ = −8, also ³√(−8) = −2.</p>
+<p data-i18n="acc3.p4"><b>Zusammenfassung:</b> ⁿ√a ist immer nur die <b>nichtnegative</b> Lösung (a ≥ 0, n gerade) bzw. die einzige reelle Lösung (n ungerade, auch für a &lt; 0). Gerade Wurzelexponenten „essen" Vorzeichen auf – deshalb steht hinter √(a²) immer der Betrag |a|.</p>
+<div class="rule-example" data-i18n="acc3.ex">Beispiele: √144 = 12 · √0,09 = 0,3 · ⁴√81 = 3 · ⁵√32 = 2</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc4.title">4. Rationale Exponenten &amp; Wurzelgesetze</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1"><b>Die Brücke</b> zwischen Potenz- und Wurzelrechnung (a &gt; 0, m ∈ ℤ, n ∈ ℕ \ {0, 1}):</p>
+<span class="formula">a^(1/n) = ⁿ√a&nbsp;&nbsp;·&nbsp;&nbsp;a^(m/n) = ⁿ√(aᵐ) = (ⁿ√a)ᵐ&nbsp;&nbsp;·&nbsp;&nbsp;a^(-m/n) = 1/ⁿ√(aᵐ)</span>
+<p data-i18n="acc4.mnemo"><b>Merksatz „Zähler = Exponent, Nenner = Wurzelexponent":</b> Bei a^(m/n) ist der Zähler m der neue Exponent und der Nenner n der Wurzelexponent. Beispiel: 8^(2/3) – Zähler 2 wird Exponent, Nenner 3 wird Wurzelexponent: erst ³√8 = 2 bilden, dann quadrieren → 2² = 4.</p>
+<span class="formula">27^(2/3) = (³√27)² = 3² = 9&nbsp;&nbsp;·&nbsp;&nbsp;16^(-3/4) = 1/(⁴√16)³ = 1/2³ = 1/8</span>
+<p data-i18n="acc4.p2"><b>Wurzelgesetze</b> sind Spezialfälle der Potenzgesetze (a, b ≥ 0 bzw. &gt; 0):</p>
+<span class="formula">ⁿ√a · ⁿ√b = ⁿ√(a·b)&nbsp;&nbsp;·&nbsp;&nbsp;ⁿ√a : ⁿ√b = ⁿ√(a/b)&nbsp;(b ≠ 0)&nbsp;&nbsp;·&nbsp;&nbsp;ᵐ√(ⁿ√a) = ᵐⁿ√a</span>
+<p data-i18n="acc4.p3"><b>Kürzen &amp; Erweitern von Wurzelexponenten</b> (k ∈ ℕ*):</p>
+<span class="formula">^(n·k)√(a^(m·k)) = ⁿ√(aᵐ)&nbsp;&nbsp;·&nbsp;&nbsp;√72 = √(36·2) = 6√2&nbsp;(teilweises Wurzelziehen)</span>
+<p data-i18n="acc4.step"><b>Teilweises Wurzelziehen Schritt für Schritt – am Beispiel √72:</b> Schritt 1: Einen größten Quadratzahl-Faktor im Radikanden suchen. Die Quadrate 1, 4, 9, 16, 25, 36, 49 … durchprobieren: 72 = 36 · 2, und 36 = 6². Schritt 2: Aufspalten: √72 = √(36 · 2). Schritt 3: Wurzelgesetz anwenden: √(36 · 2) = √36 · √2 = 6√2. Schritt 4: Prüfen: 6√2 ≈ 6 · 1,414 = 8,48 und 8,48² ≈ 72. ✓</p>
+<p data-i18n="acc4.p4"><b>Nenner rational machen</b> – mit der 3. binomischen Formel im Fall einer Summe:</p>
+<span class="formula">1/√a = √a/a&nbsp;(a &gt; 0)&nbsp;&nbsp;·&nbsp;&nbsp;1/(√a + √b) = (√a − √b)/(a − b)&nbsp;(a, b ≥ 0, a ≠ b)</span>
+<span class="formula">12/√3 = 12√3/3 = 4√3&nbsp;&nbsp;·&nbsp;&nbsp;6/(√5 − √2) = 6(√5 + √2)/(5 − 2) = 2(√5 + √2)</span>
+<p data-i18n="acc4.whyrat"><b>Warum funktioniert das Erweitern?</b> Weil man mit 1 multipliziert: √a/√a = 1 (solange a &gt; 0, also √a ≠ 0). Der Bruch 12/√3 wird mit √a/√a = 1 erweitert: 12/√3 · √3/√3 = 12√3/3 – der Wert bleibt identisch, nur die Schreibung ändert sich. Bei √5 − √2 im Nenner hilft das konjugierte Paar (√5 + √2), weil (√5 − √2)(√5 + √2) = 5 − 2 = 3 – die Wurzeln verschwinden dank der 3. binomischen Formel.</p>
+<div class="rule-example" data-i18n="acc4.ex">Merksatz: Rationale Exponenten sind Potenzgesetze mit Bruch-Exponenten – alle Gesetze aus Abschnitt 2 gelten unverändert.</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc5.title">5. Typische DMK/DPK-Stolperfallen</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc5.t1">Summen-Falle</h3><span class="formula trap" data-i18n="acc5.t1x">√(a² + b²) ≠ a + b&nbsp;&nbsp;·&nbsp;&nbsp;(a + b)ⁿ ≠ aⁿ + bⁿ</span><p data-i18n="acc5.t1y">Gegenbeispiel: √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Im Radikanden bzw. in der Klammer darf nicht getrennt Wurzel gezogen bzw. potenziert werden.</p><p data-i18n="acc5.t1z"><b>Falsch vs. richtig:</b> √(9 + 16) = √25 = 5 ✓ aber √9 + √16 = 3 + 4 = 7 ✗ – die Ergebnisse stimmen nicht überein. Bei Potenzen: (2 + 3)² = 5² = 25 ✓ aber 2² + 3² = 4 + 9 = 13 ✗.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t2">Vorzeichen-Falle</h3><span class="formula trap" data-i18n="acc5.t2x">−3² = −9 ≠ (−3)² = 9&nbsp;&nbsp;·&nbsp;&nbsp;√((-5)²) = |-5| = 5 ≠ −5</span><p data-i18n="acc5.t2y">Das Minus vor einer Potenz gehört nicht zur Basis; gerade Wurzeln liefern immer das nichtnegative Ergebnis (Betrag!).</p><p data-i18n="acc5.t2z"><b>Falsch vs. richtig:</b> −3² = −(3 · 3) = −9 ✓ (das Minus ist nicht Teil der Basis) aber (−3)² = (−3) · (−3) = 9 ✓ – zwei verschiedene Aufgaben! Und: √16 = 4 ✓, nie −4 ✗ – gerade Wurzeln liefern nur das Nichtnegative.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t3">Definitionslücken</h3><span class="formula trap" data-i18n="acc5.t3x">0⁰ ist nicht definiert&nbsp;&nbsp;·&nbsp;&nbsp;a ≠ 0 bei a⁻ⁿ&nbsp;&nbsp;·&nbsp;&nbsp;²√a existiert nur für a ≥ 0 (in ℝ)</span><p data-i18n="acc5.t3y">Division durch 0 ist nicht definiert; negative Radikanden sind nur bei ungeraden Wurzelexponenten erlaubt. Verstecke nie a = 0 in eine Bedingung.</p><p data-i18n="acc5.t3z"><b>Falsch vs. richtig:</b> 5⁻² = 1/5² = 1/25 ✓ (Voraussetzung a ≠ 0!) aber 0⁻² = 1/0 ✗ – nicht definiert. Und: √(−9) ✗ existiert in ℝ nicht, während ³√(−8) = −2 ✓ (ungerader Wurzelexponent) funktioniert.</p></div>
+</div>
+<div class="rule-example" data-i18n="acc5.note">Merksatz: Vor dem Anwenden jedes Gesetzes zuerst den Definitionsbereich prüfen – das ist in DMK/DPK explizit Teil der Referenz.</div>
+</div>
+</details>
+<div class="card">
+<h3 data-i18n="quiz.title">6. Schnellcheck: Potenz- &amp; Wurzel-Fallen</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit DMK-Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --potenzen --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="stat.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 12 oder 3/4"></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Potenzen- &amp; Wurzeltrainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Potenzbegriff → Gesetze → Wurzeln → rationale Exponenten → gemischte Terme</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Gesetz &amp; Definitionsbereich → Umformungsschritt → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function sup(n){return String(n).split('').map(c=>SUP[c]||c).join('')}
+function pw(a,e){return a+sup(e)}
+function nth(n,x){return (n===2?'√':sup(n)+'√')+x}
+function rad(k,r){return (k===1?'':fmt(k))+'√'+r}
+function fac(n){let s=String(n);for(let i=2;i<n;i++){while(n%i===0){s+=' · '+i;n/=i}}return n>1?s+' · '+n:s}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+let LANG=localStorage.getItem('pwTrainerLang')==='en'?'en':'de';
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('pwTrainerExternalLangs')||'{}');
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});$('btnLangDe').classList.toggle('active',LANG==='de');$('btnLangEn').classList.toggle('active',LANG==='en')}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('pwTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderActive()}
+/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='pwTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+Object.assign(I18N.de,{
+'app.sub':'Potenzen · Wurzeln · DMK/DPK · Offline · v1.0',
+'nav.start':'🏠 Start & Fortschritt','nav.basics':'📚 Grundlagen & Definitionen','nav.train':'🎯 Potenzen- & Wurzeltrainer','nav.info':'📐 Architektur & Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'lang.installed':'Sprache installiert und aktiviert.','lang.invalid':'Ungültige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Potenzgesetzen bis zu rationalen Exponenten nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit stufenweisen Tipps, vollständigen Lösungswegen und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','start.levels':'Level-Auswahl (gezieltes Training)','start.progmode':'Adaptive Stufung: automatisch hoch & runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).','start.manage':'Fortschritt verwalten','start.weakTypes':'Häufig verpasste Typen:',
+'stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen','confirm.reset':'Wirklich gesamten Fortschritt löschen?',
+'level.up':'⬆ Stufe aufgestiegen! Neue Stufe: {level}','level.down':'⬇ Stufe zurückgesetzt. Neue Stufe: {level}',
+'lvl.1':'Stufe 1 – Potenzbegriff, Vorzeichen & Zehnerpotenzen','lvl.2':'Stufe 2 – Potenzgesetze anwenden & Terme vereinfachen','lvl.3':'Stufe 3 – Wurzeln, Betrag & teilweises Wurzelziehen','lvl.4':'Stufe 4 – Rationale Exponenten & Wurzel-Potenz-Umwandlung','lvl.5':'Stufe 5 – Nenner rational machen & gemischte Terme',
+'weak.pw-basis':'Potenzen mit Basis','weak.pw-minus':'Vorzeichen-Fallen','weak.pw-negexp':'Negative Exponenten','weak.sci-eval':'Wissenschaftliche Notation (Auswerten)','weak.sci-exp':'Wissenschaftliche Notation (Exponent)',
+'weak.law-exp':'Potenzgesetze: Exponent k','weak.law-eval':'Potenzgesetze: Auswerten','weak.root-eval':'Wurzeln berechnen','weak.root-abs':'Wurzeln & Betrag','weak.root-partial':'Teilweises Wurzelziehen','weak.root-add':'Gleichartige Wurzelterme',
+'weak.rat-eval':'Rationale Exponenten','weak.rat-exp':'Wurzel→Potenz (Exponent q)','weak.rat-mixed':'Gemischte Wurzel-Potenz-Terme',
+'weak.rat-denom':'Nenner rational machen','weak.rat-conj':'Konjugiert erweitern','weak.rat-negexp':'Doppelbrüche mit negativen Exponenten',
+'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Potenzgesetze, Wurzeln, rationale Exponenten – mit exakten Definitionsbereichen, zum Nachschlagen vor dem Training.',
+'acc1.title':'1. Potenzbegriff & Erweiterung des Exponentenbereichs','acc1.p1':'Für <b>natürliche Exponenten</b> ist aⁿ das Produkt aus n Faktoren a (n ∈ ℕ* = {1, 2, 3, …}):','acc1.p2':'<b>Null- und negative Exponenten</b> (für a ≠ 0):','acc1.p3':'Vorzeichen-Falle: −aⁿ = −(aⁿ) — das Minus gilt <b>nicht</b> mit! · (−a)ⁿ ist positiv bei geradem n, negativ bei ungeradem n.','acc1.p4':'<b>Wissenschaftliche Schreibweise:</b> m · 10ᵏ mit 1 ≤ |m| &lt; 10 und k ∈ ℤ – handy für sehr grosse und sehr kleine Zahlen:','acc1.p5':'<b>SI-Präfixe</b> (Zehnerpotenzen als Vorlagen): G (Giga, 10⁹) · M (Mega, 10⁶) · k (kilo, 10³) · c (centi, 10⁻²) · m (milli, 10⁻³) · µ (mikro, 10⁻⁶) · n (nano, 10⁻⁹) · p (piko, 10⁻¹²) · T (Tera, 10¹²).','acc1.ex':'Beispiel: 2⁻³ = 1/2³ = 1/8 = 0,125 · 6,02 · 10²³ = 602 000 000 000 000 000 000 000','acc1.story':'<b>Warum Potenzen?</b> Stell dir ein Blatt Papier vor, das du immer wieder mittig faltest: nach der 1. Faltung hast du 2 Lagen, nach der 2. Faltung 4, nach der 3. Faltung 8 – geschrieben als 2³ = 2 · 2 · 2. Das Gleiche passiert bei der Zellteilung: Nach jeder Teilung verdoppelt sich die Zellzahl (1 → 2 → 4 → 8), also 2ⁿ. Eine Potenz ist also einfach eine Abkürzung für „die gleiche Zahl immer wieder multiplizieren".','acc1.ladder':'<b>Die Division-Leiter</b> – warum ist a⁰ = 1 und a⁻ⁿ = 1/aⁿ? Jeder Schritt tiefer im Exponenten dividiert um die Basis: 2³ = 8 → 2² = 4 → 2¹ = 2 → 2⁰ = 1 → 2⁻¹ = 1/2 → 2⁻² = 1/4. Die Leiter geht weiter: 2⁻³ = 1/8, 2⁻⁴ = 1/16, …','acc1.shield':'<b>Die Klammern als Schutzschild fürs Minuszeichen:</b> (−3)² = (−3) · (−3) = 9 – die Klammern schützen das Minus, es wird Teil der Basis. Ohne Klammer gilt: −3² = −(3 · 3) = −9 – das Minus bleibt außerhalb der Potenz. Merksatz: Klammer = Schutzschild, keine Klammer = Minus bleibt draussen.','acc1.everyday':'<b>Zehnerpotenzen im Alltag:</b> Ein menschliches Haar ist etwa 0,07 mm = 7 · 10⁻² mm = 7 · 10⁻⁵ m dick. Licht legt etwa 300 000 km in der Sekunde zurück = 3 · 10⁵ km/s. Ein USB-Stick mit 16 GB fasst rund 16 · 10⁹ = 16 000 000 000 Bytes. Die wissenschaftliche Notation macht solche extremen Zahlen kompakt und vergleichbar.',
+'acc2.title':'2. Potenzgesetze (mit Gültigkeitsbedingungen)','acc2.p1':'<b>Gleiche Basis</b> – Exponenten addieren bzw. subtrahieren (a ≠ 0):','acc2.p2':'<b>Gleicher Exponent</b> – Basen multiplizieren bzw. dividieren (b ≠ 0):','acc2.p3':'<b>Potenzieren von Potenzen</b> – Exponenten multiplizieren:','acc2.p4':'Alle Gesetze gelten für ganze Exponenten m, n ∈ ℤ (a, b ≠ 0 wo notiert) – auch für negative Exponenten.','acc2.ex':'Beispiele: x⁷ · x⁻² : x³ = x² · (2⁵ · 5⁵) = 10⁵ = 100 000 · (3²)³ : 3⁴ = 3⁶⁻⁴ = 9','acc2.why1':'<b>Warum gilt aᵐ · aⁿ = aᵐ⁺ⁿ?</b> Schreib die Faktoren aus: a² · a³ = (a · a) · (a · a · a) – zusammen fünf Faktoren a, also a⁵. Allgemein: m Faktoren mal n Faktoren = m + n Faktoren.','acc2.why2':'<b>Warum gilt aⁿ · bⁿ = (a · b)ⁿ?</b> Umsortieren und bündeln: 2³ · 5³ = (2 · 2 · 2) · (5 · 5 · 5) = (2 · 5) · (2 · 5) · (2 · 5) = 10³. Jedes Factorpaar (2 · 5) ergibt eine 10 – es gibt genau n solche Paare.','acc2.why3':'<b>Warum gilt (aᵐ)ⁿ = aᵐ·ⁿ?</b> Der Potenz Turm ist eine Potenz einer Potenz: (2²)³ = (2 · 2) · (2 · 2) · (2 · 2) – zusammen sechs Faktoren 2, also 2⁶ = 2²·³. Die Exponenten multiplizieren sich, weil die m Faktoren n-mal wiederholt werden.','acc2.ex1':'Einfach: x² · x⁵ = x⁷&nbsp;&nbsp;·&nbsp;&nbsp;y⁴ : y = y³&nbsp;&nbsp;·&nbsp;&nbsp;(a²)⁴ = a⁸','acc2.ex2':'Mit negativen Exponenten: 3⁻² · 3⁵ = 3³ = 27&nbsp;&nbsp;·&nbsp;&nbsp;2⁴ : 2⁻² = 2⁶ = 64&nbsp;&nbsp;·&nbsp;&nbsp;(2⁻¹)³ = 2⁻³ = 1/8','acc2.ex3':'Mit Zahlen: 2³ · 5³ = 10³ = 1000&nbsp;&nbsp;·&nbsp;&nbsp;(10²)³ : 10⁴ = 10² = 100',
+'acc3.title':'3. Wurzelbegriff & n-te Wurzeln','acc3.sq':'<b>Die Quadratwurzel als Seitenlänge:</b> Ein Quadrat hat die Fläche 25 cm². Wie lang ist eine Seite? Gesucht ist die Zahl, die mit sich selbst multipliziert 25 ergibt: 5 · 5 = 25, also √25 = 5 cm. Wurzelziehen ist die Umkehrung des Quadrierens – aus der Fläche wird die Seitenlänge.','acc3.cube':'<b>Die Kubikwurzel als Kantenlänge:</b> Ein Würfel hat das Volumen 27 cm³. Wie lang ist eine Kante? Gesucht ist die Zahl, die dreimal mit sich selbst multipliziert 27 ergibt: 3 · 3 · 3 = 27, also ³√27 = 3 cm. Allgemein: Aus dem Volumen V eines Würfels wird die Kantenlänge mit ³√V.','acc3.p1':'<b>Definition</b> (a ≥ 0, n ∈ ℕ \\ {0, 1}): Die n-te Wurzel aus a ist die <b>nichtnegative</b> Zahl x mit xⁿ = a:','acc3.p2':'<b>Betragsregel bei geraden Wurzelexponenten</b> – wichtig, weil Wurzeln nie negativ sind:','acc3.whyabs':'<b>Schritt für Schritt: Warum ist √((-5)²) = 5 und nicht −5?</b> Schritt 1: Zuerst im Klammerausdruck rechnen: (−5)² = 25. Schritt 2: √25 fragt „Welche <b>nichtnegative</b> Zahl ergibt beim Quadrieren 25?" – die Antwort ist 5, denn per Definition ist die Wurzel nur die nichtnegative Lösung. Schritt 3: Das ist genau der Betrag: √((-5)²) = |-5| = 5. Ein Quadrat „löscht" das Minus, die Wurzel stellt es nie wieder her.','acc3.p3':'<b>Ungerade Wurzelexponenten</b> (n = 3, 5, …) sind auch für negative Radikanden definiert – das Vorzeichen bleibt erhalten:','acc3.whyeven':'<b>Warum gibt es gerade Wurzeln aus negativen Zahlen in ℝ nicht?</b> Jedes Quadrat (und jede gerade Potenz) einer reellen Zahl ist ≥ 0: 3² = 9 und (−3)² = 9 – keine reelle Zahl hat als Quadrat −4. Deshalb hat √(−4) in den reellen Zahlen keine Lösung. Bei ungeraden Exponenten klappt es: (−2)³ = −8, also ³√(−8) = −2.','acc3.p4':'<b>Zusammenfassung:</b> ⁿ√a ist immer nur die <b>nichtnegative</b> Lösung (a ≥ 0, n gerade) bzw. die einzige reelle Lösung (n ungerade, auch für a &lt; 0). Gerade Wurzelexponenten „essen" Vorzeichen auf – deshalb steht hinter √(a²) immer der Betrag |a|.','acc3.ex':'Beispiele: √144 = 12 · √0,09 = 0,3 · ⁴√81 = 3 · ⁵√32 = 2',
+'acc4.title':'4. Rationale Exponenten & Wurzelgesetze','acc4.mnemo':'<b>Merksatz „Zähler = Exponent, Nenner = Wurzelexponent":</b> Bei a^(m/n) ist der Zähler m der neue Exponent und der Nenner n der Wurzelexponent. Beispiel: 8^(2/3) – Zähler 2 wird Exponent, Nenner 3 wird Wurzelexponent: erst ³√8 = 2 bilden, dann quadrieren → 2² = 4.','acc4.step':'<b>Teilweises Wurzelziehen Schritt für Schritt – am Beispiel √72:</b> Schritt 1: Einen größten Quadratzahl-Faktor im Radikanden suchen. Die Quadrate 1, 4, 9, 16, 25, 36, 49 … durchprobieren: 72 = 36 · 2, und 36 = 6². Schritt 2: Aufspalten: √72 = √(36 · 2). Schritt 3: Wurzelgesetz anwenden: √(36 · 2) = √36 · √2 = 6√2. Schritt 4: Prüfen: 6√2 ≈ 6 · 1,414 = 8,48 und 8,48² ≈ 72. ✓','acc4.whyrat':'<b>Warum funktioniert das Erweitern?</b> Weil man mit 1 multipliziert: √a/√a = 1 (solange a &gt; 0, also √a ≠ 0). Der Bruch 12/√3 wird mit √3/√3 = 1 erweitert: 12/√3 · √3/√3 = 12√3/3 – der Wert bleibt identisch, nur die Schreibung ändert sich. Bei √5 − √2 im Nenner hilft das konjugierte Paar (√5 + √2), weil (√5 − √2)(√5 + √2) = 5 − 2 = 3 – die Wurzeln verschwinden dank der 3. binomischen Formel.','acc4.p1':'<b>Die Brücke</b> zwischen Potenz- und Wurzelrechnung (a &gt; 0, m ∈ ℤ, n ∈ ℕ \\ {0, 1}):','acc4.p2':'<b>Wurzelgesetze</b> sind Spezialfälle der Potenzgesetze (a, b ≥ 0 bzw. &gt; 0):','acc4.p3':'<b>Kürzen &amp; Erweitern von Wurzelexponenten</b> (k ∈ ℕ*):','acc4.p4':'<b>Nenner rational machen</b> – mit der 3. binomischen Formel im Fall einer Summe:','acc4.ex':'Merksatz: Rationale Exponenten sind Potenzgesetze mit Bruch-Exponenten – alle Gesetze aus Abschnitt 2 gelten unverändert.',
+'acc5.title':'5. Typische DMK/DPK-Stolperfallen','acc5.t1':'Summen-Falle','acc5.t1x':'√(a² + b²) ≠ a + b · (a + b)ⁿ ≠ aⁿ + bⁿ','acc5.t1y':'Gegenbeispiel: √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Im Radikanden bzw. in der Klammer darf nicht getrennt Wurzel gezogen bzw. potenziert werden.','acc5.t1z':'<b>Falsch vs. richtig:</b> √(9 + 16) = √25 = 5 ✓ aber √9 + √16 = 3 + 4 = 7 ✗ – die Ergebnisse stimmen nicht überein. Bei Potenzen: (2 + 3)² = 5² = 25 ✓ aber 2² + 3² = 4 + 9 = 13 ✗.','acc5.t2':'Vorzeichen-Falle','acc5.t2x':'−3² = −9 ≠ (−3)² = 9 · √((-5)²) = |-5| = 5 ≠ −5','acc5.t2y':'Das Minus vor einer Potenz gehört nicht zur Basis; gerade Wurzeln liefern immer das nichtnegative Ergebnis (Betrag!).','acc5.t2z':'<b>Falsch vs. richtig:</b> −3² = −(3 · 3) = −9 ✓ (das Minus ist nicht Teil der Basis) aber (−3)² = (−3) · (−3) = 9 ✓ – zwei verschiedene Aufgaben! Und: √16 = 4 ✓, nie −4 ✗ – gerade Wurzeln liefern nur das Nichtnegative.','acc5.t3':'Definitionslücken','acc5.t3x':'0⁰ ist nicht definiert · a ≠ 0 bei a⁻ⁿ · ²√a existiert nur für a ≥ 0 (in ℝ)','acc5.t3y':'Division durch 0 ist nicht definiert; negative Radikanden sind nur bei ungeraden Wurzelexponenten erlaubt. Verstecke nie a = 0 in eine Bedingung.','acc5.t3z':'<b>Falsch vs. richtig:</b> 5⁻² = 1/5² = 1/25 ✓ (Voraussetzung a ≠ 0!) aber 0⁻² = 1/0 ✗ – nicht definiert. Und: √(−9) ✗ existiert in ℝ nicht, während ³√(−8) = −2 ✓ (ungerader Wurzelexponent) funktioniert.','acc5.note':'Merksatz: Vor dem Anwenden jedes Gesetzes zuerst den Definitionsbereich prüfen – das ist in DMK/DPK explizit Teil der Referenz.',
+'quiz.title':'6. Schnellcheck: Potenz- & Wurzel-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit DMK-Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.score':'{ok} von {n} richtig','quiz.yes':'Wahr','quiz.no':'Falsch','quiz.right':'Richtig','quiz.wrong':'Falsch',
+'q1':'Gilt √(x²) = x für alle x ∈ ℝ?','q2':'Sind −2⁴ und (−2)⁴ gleich gross?','q3':'Gilt √(9 + 16) = √9 + √16 = 3 + 4 = 7?','q4':'Gilt a⁻² = −a² (für a ≠ 0)?','q5':'Gilt 2³ · 5³ = 10³?','q6':'Ist (2³)² = 2⁵?','q7':'Gilt √(a·b) = √a · √b für alle a, b ∈ ℝ?','q8':'Gilt ³√(−8) = −2?',
+'expl1':'<b class="no">Falsch:</b> √(x²) = |x| (Betrag!). Für x = −3 ist √9 = 3, aber x = −3. Gerade Wurzelexponenten liefern nur nichtnegative Ergebnisse.','expl2':'<b class="no">Falsch:</b> −2⁴ = −(2⁴) = −16, aber (−2)⁴ = 16. Ohne Klammer gilt das Minus nicht für die Basis.','expl3':'<b class="no">Falsch:</b> √(9 + 16) = √25 = 5. Im Radikanden darf nicht getrennt Wurzel gezogen werden – Wurzeln zerfallen nicht über Plus.','expl4':'<b class="no">Falsch:</b> a⁻² = 1/a². Der negative Exponent bedeutet Kehrwert-Potenz, nicht Vorzeichenwechsel.','expl5':'<b class="ok">Wahr:</b> Gleiches Exponent: aⁿ·bⁿ = (a·b)ⁿ → 2³·5³ = 10³ = 1000.','expl6':'<b class="no">Falsch:</b> (aᵐ)ⁿ = aᵐ·ⁿ → (2³)² = 2⁶ = 64, nicht 2⁵.','expl7':'<b class="no">Falsch:</b> Nur für a ≥ 0 und b ≥ 0 gilt √(a·b) = √a·√b. Gegenbeispiel: √((−2)·(−3)) = √6, aber √(−2)·√(−3) existiert in ℝ nicht.','expl8':'<b class="ok">Wahr:</b> Ungerader Wurzelexponent: (−2)³ = −8, also ³√(−8) = −2. Ungerade Wurzeln existieren auch für negative Radikanden.'
+});
+Object.assign(I18N.de,{
+'train.h2':'train --potenzen --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden','train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Prüfen','train.next':'Weiter →','train.uprogress':'Noch {need} Aufgaben in Folge richtig bis zum Stufenaufstieg',
+'ans.label':'Ergebnis','ans.ph':'z. B. 12 oder 3/4',
+'btn.hint1':'💡 Tipp 1 anzeigen','btn.hint2':'💡 Tipp 2 anzeigen','btn.hint3':'💡 Tipp 3 anzeigen','hint.t1':'Tipp 1 – Gesetz & Definitionsbereich','hint.t2':'Tipp 2 – Umformungsschritt','hint.t3':'Tipp 3 – Kompletter Lösungsweg',
+'feedback.empty':'Bitte gib eine Zahl ein – ganze Zahlen, Dezimalzahlen mit Komma oder Punkt (0,04 / 0.04) und Brüche (1/25, -5/4) werden erkannt.','feedback.right':'✓ Richtig!','feedback.wrong':'✗ Nicht ganz.','feedback.retry':'Öffne einen Tipp oder versuch es erneut.','feedback.hintauto':'Tipp 2 wurde automatisch geöffnet.',
+'note.frac':'Tipp: Bei nicht endenden Dezimalwerten das Ergebnis als Bruch eingeben (z. B. 1/9).',
+'info.h2':'architektur --info','info.lead':'Potenzen- & Wurzeltrainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.','info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)','info.gen':'Generatoren','info.gen.t':'5 Stufen: Potenzbegriff → Gesetze → Wurzeln → rationale Exponenten → gemischte Terme','info.hint':'Tipp-System','info.hint.t':'3 Stufen: Gesetz & Definitionsbereich → Umformungsschritt → Lösungsweg','info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung','info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.'
+});
+Object.assign(I18N.de,{
+'t.calc':'Berechne: <b>{expr}</b>',
+'t.expr':'Berechne den Wert von <b>{expr}</b> (Achtung: Vorzeichen und Klammer!)',
+'t.negexp':'Berechne <b>{expr}</b> und gib das Ergebnis als Bruch oder Dezimalzahl an.',
+'t.sci.eval':'Schreibe die Zahl in wissenschaftlicher Notation m · 10ᵏ (1 ≤ |m| &lt; 10). Gib den Exponenten <b>k</b> an.',
+'t.sci.exp':'Berechne den Wert von <b>{expr}</b>.',
+'h.pwb1':'Gesetz & Bereich: aⁿ ist das Produkt aus n Faktoren a (n ∈ ℕ*). Achtung beim Vorzeichen: (−a)ⁿ bei geradem n positiv, bei ungeradem n negativ.',
+'h.pwb2':'Ausgeschrieben: {exp}',
+'h.pwb3':'Schritt: {exp} = <b>{ans}</b>',
+'h.pwm1':'Gesetz & Bereich: Zuerst die Potenz berechnen, dann das Minus davor anwenden: −aⁿ = −(aⁿ). Bei (−a)ⁿ entscheidet die Parität von n über das Vorzeichen.',
+'h.pwm2':'Erste Terme: {s1}',
+'h.pwm3':'Schritt 1: {s1}.<br>Schritt 2: {s2}.<br>Ergebnis: <b>{ans}</b>',
+'h.pne1':'Gesetz & Bereich: a⁻ⁿ = 1/aⁿ für a ≠ 0. Der negative Exponent bedeutet Kehrwert-Potenz, nicht Vorzeichenwechsel!',
+'h.pne2':'Umformen: {expr2}',
+'h.pne3':'Schritt 1: {expr2}.<br>Schritt 2: {expr2} = <b>{ans}</b>',
+'h.scie1':'Gesetz & Bereich: Wissenschaftliche Notation m · 10ᵏ mit 1 ≤ |m| &lt; 10 und k ∈ ℤ. k zählt die Stellenverschiebung nach dem Komma (nach links negativ).',
+'h.scie2':'Verschub: {desc}',
+'h.scie3':'Schritt: {desc} → k = <b>{ans}</b>',
+'h.scix1':'Gesetz & Bereich: 10ᵏ mit k &gt; 0 ist eine 1 mit k Nullen; 10⁻ᵏ ist 1 durch diese Zahl (Dezimalstelle verschieben).',
+'h.scix2':'Zwischenschritt: {s1}',
+'h.scix3':'Schritt 1: {s1}.<br>Ergebnis: <b>{ans}</b>',
+'t.lawk':'Vereinfache und gib den Exponenten <b>k</b> an: <b>{expr} = {base}ᵏ</b>',
+'t.lawv':'Vereinfache mit den Potenzgesetzen und berechne den Wert: <b>{expr}</b>',
+'h.law1':'Gesetz & Bereich: aᵐ · aⁿ = aᵐ⁺ⁿ und aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0); (aᵐ)ⁿ = aᵐ·ⁿ. Gültig für alle ganzen Exponenten m, n ∈ ℤ.',
+'h.law2':'Exponenten zusammenfassen: {expr2}',
+'h.law3':'Schritt 1: {expr2}.<br>Schritt 2: {expr3}.<br>Ergebnis: <b>{ans}</b>',
+'h.lawv1':'Gesetz & Bereich: aᵐ · aⁿ = aᵐ⁺ⁿ, aᵐ : aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐ·ⁿ und aⁿ · bⁿ = (a · b)ⁿ (b ≠ 0) – alles für ganze Exponenten.',
+'h.lawv2':'Erster Schritt: {expr2}',
+'h.lawv3':'Schritt 1: {expr2}.<br>Schritt 2: {expr3}.<br>Ergebnis: <b>{ans}</b>'
+});
+Object.assign(I18N.de,{
+'t.root':'Berechne: <b>{expr}</b>',
+'t.rootabs':'Berechne den Wert von <b>{expr}</b> (Betragsregel beachten!).',
+'t.rootk':'Schreibe in der Form k·√r: <b>{expr} = k·√{r}</b>. Gib den Koeffizienten <b>k</b> an.',
+'t.rootadd':'Vereinfache und gib den Koeffizienten <b>k</b> an: <b>{expr} = k·√{r}</b>',
+'h.re1':'Gesetz & Bereich: ⁿ√a ist die nichtnegative Zahl x mit xⁿ = a (a ≥ 0, n ∈ ℕ \\ {0,1}).',
+'h.re2':'Probe: {ans}ⁿ = {rad}.',
+'h.re3':'Schritt: {ans}ⁿ = {rad} → {expr} = <b>{ans}</b>',
+'h.rea1':'Gesetz & Bereich: Bei geradem Wurzelexponent gilt √(a²) = |a| – Wurzeln sind nie negativ!',
+'h.rea2':'Zuerst im Radikanden: {s1}',
+'h.rea3':'Schritt 1: {s1}.<br>Schritt 2: √{s2} = |{v}| = <b>{ans}</b>',
+'h.rp1':'Gesetz & Bereich: Teilweises Wurzelziehen mit √(a·b) = √a · √b (a, b ≥ 0): Zerlege r in den größten Quadratfaktor und den Rest.',
+'h.rp2':'Zerlegung: {n} = {fs} · {r}  (mit grösstem Quadratfaktor {sq}²)',
+'h.rp3':'Schritt 1: {n} = {sq}² · {r}.<br>Schritt 2: √{n} = √({sq}²) · √{r} = {sq} · √{r}.<br>Koeffizient k = <b>{ans}</b>',
+'h.ra1':'Gesetz & Bereich: Nur gleichartige Wurzelterme darf man addieren – zuerst jede Wurzel in die Form k·√r zerlegen (√(m²·r) = m·√r).',
+'h.ra2':'Umgeformt: {expr2}',
+'h.ra3':'Schritt 1: {expr2}.<br>Schritt 2: Koeffizienten addieren → k = <b>{ans}</b>',
+'t.rateval':'Berechne: <b>{expr}</b> (Ergebnis ggf. als Bruch eingeben)',
+'h.rate1':'Gesetz & Bereich: a^(m/n) = (ⁿ√a)ᵐ mit a &gt; 0; bei negativem Exponenten: a^(−m/n) = 1/(ⁿ√a)ᵐ.',
+'h.rate2':'Erste Wurzel: ⁿ√{a} = {s1}',
+'h.rate3':'Schritt 1: ⁿ√{a} = {s1}.<br>Schritt 2: {s1}{sup} = <b>{ans}</b>',
+'h.rate2n':'Kehrwert-Regel: 1/(ⁿ√{a}){sp} = 1/{root}{sp}',
+'h.rate3n':'Schritt 1: ⁿ√{a} = {root}.<br>Schritt 2: 1/({root}){sp} = <b>{ans}</b>',
+'h.ratx1':'Gesetz & Bereich: ⁿ√(xᵐ) = x^(m/n) für x &gt; 0; beim Multiplizieren von Potenzen mit gleicher Basis werden die Exponenten addiert.',
+'h.ratx2':'Als Potenzen: {s1}',
+'h.ratx3':'Schritt 1: {s1}.<br>Schritt 2: {s2}.<br>Exponent q = <b>{ans}</b>',
+'t.ratmix':'Vereinfache und gib den Exponenten <b>q</b> an: <b>{expr} = x^q</b> (x &gt; 0)',
+'h.ratm1':'Gesetz & Bereich: Alle Wurzeln als Potenzen mit Bruch-Exponenten schreiben: ⁿ√(xᵐ) = x^(m/n), dann aᵐ · aⁿ = aᵐ⁺ⁿ nutzen.',
+'h.ratm2':'Als Potenzen mit Basis x: {s1}',
+'h.ratm3':'Schritt 1: {s1}.<br>Schritt 2: Exponenten addieren: {s2}.<br>q = <b>{ans}</b>'
+});
+Object.assign(I18N.de,{
+'t.denom':'Vereinfache und gib den Koeffizienten <b>k</b> an: <b>{expr} = k·√{r}</b>',
+'t.conj':'Vereinfache und gib den Koeffizienten <b>k</b> an: <b>{expr} = k·(√{a} {sgn} √{b})</b>',
+'t.negexp2':'Vereinfache <b>{expr}</b> und gib den Exponenten <b>p</b> an: <b>{expr} = {base}ᵖ</b>',
+'h.rd1':'Gesetz & Bereich: Nenner rational machen mit 1/√a = √a/a (a &gt; 0) – erweitere mit √a (erlaubte Erweiterung, da √a ≠ 0).',
+'h.rd2':'Erweitern: {expr2}',
+'h.rd3':'Schritt 1: {expr2}.<br>Schritt 2: {expr3}.<br>Koeffizient k = <b>{ans}</b>',
+'h.rc1':'Gesetz & Bereich: Erweitere mit dem konjugierten Faktor (√a + √b) bzw. (√a − √b) und nutze die 3. binomische Formel: (√a − √b)(√a + √b) = a − b.',
+'h.rc2':'Erweitert: {expr2}',
+'h.rc3':'Schritt 1: {expr2}.<br>Schritt 2: Nenner = {d}.<br>Koeffizient k = <b>{ans}</b>',
+'h.rn1':'Gesetz & Bereich: (aᵐ)ⁿ = aᵐ·ⁿ und (a·b)ⁿ = aⁿ·bⁿ; negative Exponenten kehren: a⁻ⁿ = 1/aⁿ. Zuerst den Bruch innerhalb der Klammer mit aᵐ : aⁿ = aᵐ⁻ⁿ kürzen.',
+'h.rn2':'Gekürzte Basis: {s1}',
+'h.rn3':'Schritt 1: {s1}.<br>Schritt 2: ({s1})⁻² → Exponent {s2}.<br>p = <b>{ans}</b>'
+});
+Object.assign(I18N.en,{
+'app.sub':'Powers · Roots · DMK/DPK · Offline · v1.0',
+'nav.start':'🏠 Start & Progress','nav.basics':'📚 Basics & Definitions','nav.train':'🎯 Powers & Roots Trainer','nav.info':'📐 Architecture & Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',
+'start.h2':'./start --progress','start.lead':'Progressive training from power laws to rational exponents, following the Swiss secondary-school reference (DMK/DPK “Formulas and Tables”) – with step-by-step hints, full solution paths and adaptive leveling.',
+'start.progress':'Your progress','start.levels':'Level selection (focused training)','start.progmode':'Adaptive leveling: automatically up & down','start.auto':'5 correct in a row → level up · 3 wrong in a row → level down (min. 1, max. 5).','start.manage':'Manage progress','start.weakTypes':'Most often missed types:',
+'stat.solved':'Tasks solved','stat.acc':'Accuracy','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset','confirm.reset':'Really delete all progress?',
+'level.up':'⬆ Level up! New level: {level}','level.down':'⬇ Level reduced. New level: {level}',
+'lvl.1':'Level 1 – Powers, signs & powers of ten','lvl.2':'Level 2 – Applying power laws & simplifying terms','lvl.3':'Level 3 – Roots, absolute value & partial root extraction','lvl.4':'Level 4 – Rational exponents & root–power conversion','lvl.5':'Level 5 – Rationalizing denominators & mixed terms',
+'weak.pw-basis':'Powers with base','weak.pw-minus':'Sign traps','weak.pw-negexp':'Negative exponents','weak.sci-eval':'Scientific notation (evaluate)','weak.sci-exp':'Scientific notation (exponent)',
+'weak.law-exp':'Power laws: exponent k','weak.law-eval':'Power laws: evaluate','weak.root-eval':'Computing roots','weak.root-abs':'Roots & absolute value','weak.root-partial':'Partial root extraction','weak.root-add':'Like radical terms',
+'weak.rat-eval':'Rational exponents','weak.rat-exp':'Root→power (exponent q)','weak.rat-mixed':'Mixed root-power terms',
+'weak.rat-denom':'Rationalizing denominators','weak.rat-conj':'Conjugate expansion','weak.rat-negexp':'Complex fractions with negative exponents',
+'basics.h2':'basics --theory','basics.lead':'Quick reference following DMK/DPK “Formulas and Tables”: power laws, roots, rational exponents – with exact domains, for revision before training.',
+'acc1.title':'1. The power concept & extending the exponent range','acc1.p1':'For <b>natural exponents</b>, aⁿ is the product of n factors a (n ∈ ℕ* = {1, 2, 3, …}):','acc1.p2':'<b>Zero and negative exponents</b> (for a ≠ 0):','acc1.p3':'Sign trap: −aⁿ = −(aⁿ) — the minus is <b>not</b> part of the base! · (−a)ⁿ is positive for even n, negative for odd n.','acc1.p4':'<b>Scientific notation:</b> m · 10ᵏ with 1 ≤ |m| &lt; 10 and k ∈ ℤ – handy for very large and very small numbers:','acc1.p5':'<b>SI prefixes</b> (powers of ten as prefixes): G (giga, 10⁹) · M (mega, 10⁶) · k (kilo, 10³) · c (centi, 10⁻²) · m (milli, 10⁻³) · µ (micro, 10⁻⁶) · n (nano, 10⁻⁹) · p (pico, 10⁻¹²) · T (tera, 10¹²).','acc1.ex':'Example: 2⁻³ = 1/2³ = 1/8 = 0.125 · 6.02 · 10²³ = 602 000 000 000 000 000 000 000','acc1.story':'<b>Why powers?</b> Imagine a sheet of paper that you keep folding in half: after the 1st fold you have 2 layers, after the 2nd 4, after the 3rd 8 – written as 2³ = 2 · 2 · 2. The same happens with cell division: after every division the number of cells doubles (1 → 2 → 4 → 8), that is 2ⁿ. A power is simply a shortcut for "multiplying the same number again and again".','acc1.ladder':'<b>The division ladder</b> – why are a⁰ = 1 and a⁻ⁿ = 1/aⁿ? Every step down in the exponent divides by the base: 2³ = 8 → 2² = 4 → 2¹ = 2 → 2⁰ = 1 → 2⁻¹ = 1/2 → 2⁻² = 1/4. The ladder continues: 2⁻³ = 1/8, 2⁻⁴ = 1/16, …','acc1.shield':'<b>Brackets as a protective shield for the minus sign:</b> (−3)² = (−3) · (−3) = 9 – the brackets protect the minus, so it becomes part of the base. Without brackets: −3² = −(3 · 3) = −9 – the minus stays outside the power. Rule of thumb: brackets = shield, no brackets = minus stays outside.','acc1.everyday':'<b>Powers of ten in everyday life:</b> A human hair is about 0.07 mm = 7 · 10⁻² mm = 7 · 10⁻⁵ m thick. Light travels about 300 000 km every second = 3 · 10⁵ km/s. A 16 GB USB stick holds around 16 · 10⁹ = 16 000 000 000 bytes. Scientific notation makes such extreme numbers compact and comparable.',
+'acc2.title':'2. Power laws (with validity conditions)','acc2.p1':'<b>Same base</b> – add or subtract the exponents (a ≠ 0):','acc2.p2':'<b>Same exponent</b> – multiply or divide the bases (b ≠ 0):','acc2.p3':'<b>Power of a power</b> – multiply the exponents:','acc2.p4':'All laws hold for integer exponents m, n ∈ ℤ (a, b ≠ 0 where noted) – including negative exponents.','acc2.ex':'Examples: x⁷ · x⁻² : x³ = x² · (2⁵ · 5⁵) = 10⁵ = 100 000 · (3²)³ : 3⁴ = 3⁶⁻⁴ = 9','acc2.why1':'<b>Why does aᵐ · aⁿ = aᵐ⁺ⁿ hold?</b> Write out the factors: a² · a³ = (a · a) · (a · a · a) – five factors a in total, so a⁵. In general: m factors times n factors = m + n factors.','acc2.why2':'<b>Why does aⁿ · bⁿ = (a · b)ⁿ hold?</b> Rearrange and bundle: 2³ · 5³ = (2 · 2 · 2) · (5 · 5 · 5) = (2 · 5) · (2 · 5) · (2 · 5) = 10³. Every factor pair (2 · 5) makes a 10 – there are exactly n such pairs.','acc2.why3':'<b>Why does (aᵐ)ⁿ = aᵐ·ⁿ hold?</b> The power tower is a power of a power: (2²)³ = (2 · 2) · (2 · 2) · (2 · 2) – six factors 2 in total, so 2⁶ = 2²·³. The exponents multiply because the m factors are repeated n times.','acc2.ex1':'Simple: x² · x⁵ = x⁷&nbsp;&nbsp;·&nbsp;&nbsp;y⁴ : y = y³&nbsp;&nbsp;·&nbsp;&nbsp;(a²)⁴ = a⁸','acc2.ex2':'With negative exponents: 3⁻² · 3⁵ = 3³ = 27&nbsp;&nbsp;·&nbsp;&nbsp;2⁴ : 2⁻² = 2⁶ = 64&nbsp;&nbsp;·&nbsp;&nbsp;(2⁻¹)³ = 2⁻³ = 1/8','acc2.ex3':'With numbers: 2³ · 5³ = 10³ = 1000&nbsp;&nbsp;·&nbsp;&nbsp;(10²)³ : 10⁴ = 10² = 100',
+'acc3.title':'3. The root concept & n-th roots','acc3.sq':'<b>The square root as a side length:</b> A square has an area of 25 cm². How long is one side? You are looking for the number that multiplied by itself gives 25: 5 · 5 = 25, so √25 = 5 cm. Taking a root undoes squaring – from the area you get the side length.','acc3.cube':'<b>The cube root as an edge length:</b> A cube has a volume of 27 cm³. How long is one edge? You are looking for the number that multiplied by itself three times gives 27: 3 · 3 · 3 = 27, so ³√27 = 3 cm. In general: from the volume V of a cube the edge length follows as ³√V.','acc3.p1':'<b>Definition</b> (a ≥ 0, n ∈ ℕ \\ {0, 1}): The n-th root of a is the <b>non-negative</b> number x with xⁿ = a:','acc3.p2':'<b>Absolute value rule for even root indices</b> – important because roots are never negative:','acc3.whyabs':'<b>Step by step: why is √((-5)²) = 5 and not −5?</b> Step 1: compute inside the bracket first: (−5)² = 25. Step 2: √25 asks "which <b>non-negative</b> number squared gives 25?" – the answer is 5, because by definition the root is only the non-negative solution. Step 3: that is exactly the absolute value: √((-5)²) = |-5| = 5. A square "erases" the minus, the root never brings it back.','acc3.p3':'<b>Odd root indices</b> (n = 3, 5, …) are also defined for negative radicands – the sign is preserved:','acc3.whyeven':'<b>Why do even roots of negative numbers not exist in ℝ?</b> Every square (and every even power) of a real number is ≥ 0: 3² = 9 and (−3)² = 9 – no real number has −4 as its square. Therefore √(−4) has no solution among the real numbers. With odd exponents it works: (−2)³ = −8, so ³√(−8) = −2.','acc3.p4':'<b>Summary:</b> ⁿ√a is always only the <b>non-negative</b> solution (a ≥ 0, n even) resp. the single real solution (n odd, also for a &lt; 0). Even root indices "eat" signs – that is why √(a²) always equals the absolute value |a|.','acc3.ex':'Examples: √144 = 12 · √0.09 = 0.3 · ⁴√81 = 3 · ⁵√32 = 2',
+'acc4.title':'4. Rational exponents & root laws','acc4.mnemo':'<b>Mnemonic "numerator = exponent, denominator = root index":</b> In a^(m/n) the numerator m is the new exponent and the denominator n is the root index. Example: 8^(2/3) – numerator 2 becomes the exponent, denominator 3 becomes the root index: first ³√8 = 2, then square → 2² = 4.','acc4.step':'<b>Partial root extraction step by step – example √72:</b> Step 1: look for the largest square-factor inside the radicand. Try the squares 1, 4, 9, 16, 25, 36, 49 …: 72 = 36 · 2, and 36 = 6². Step 2: split: √72 = √(36 · 2). Step 3: apply the root law: √(36 · 2) = √36 · √2 = 6√2. Step 4: check: 6√2 ≈ 6 · 1.414 = 8.48 and 8.48² ≈ 72. ✓','acc4.whyrat':'<b>Why does expanding work?</b> Because you are multiplying by 1: √a/√a = 1 (as long as a &gt; 0, so √a ≠ 0). The fraction 12/√3 is expanded by √3/√3 = 1: 12/√3 · √3/√3 = 12√3/3 – the value stays identical, only the notation changes. With √5 − √2 in the denominator the conjugate pair (√5 + √2) helps, because (√5 − √2)(√5 + √2) = 5 − 2 = 3 – the roots vanish thanks to the 3rd binomial formula.','acc4.p1':'<b>The bridge</b> between power and root calculus (a &gt; 0, m ∈ ℤ, n ∈ ℕ \\ {0, 1}):','acc4.p2':'<b>Root laws</b> are special cases of the power laws (a, b ≥ 0 or &gt; 0):','acc4.p3':'<b>Cancelling & expanding root indices</b> (k ∈ ℕ*):','acc4.p4':'<b>Rationalizing denominators</b> – using the 3rd binomial formula in the case of a sum:','acc4.ex':'Rule of thumb: rational exponents are power laws with fractional exponents – all laws from section 2 apply unchanged.',
+'acc5.title':'5. Typical DMK/DPK traps','acc5.t1':'Sum trap','acc5.t1x':'√(a² + b²) ≠ a + b · (a + b)ⁿ ≠ aⁿ + bⁿ','acc5.t1y':'Counterexample: √(9 + 16) = √25 = 5, but 3 + 4 = 7. You may not take roots or powers term by term inside a radicand or bracket.','acc5.t1z':'<b>Wrong vs. right:</b> √(9 + 16) = √25 = 5 ✓ but √9 + √16 = 3 + 4 = 7 ✗ – the results do not agree. With powers: (2 + 3)² = 5² = 25 ✓ but 2² + 3² = 4 + 9 = 13 ✗.','acc5.t2':'Sign trap','acc5.t2x':'−3² = −9 ≠ (−3)² = 9 · √((-5)²) = |-5| = 5 ≠ −5','acc5.t2y':'The minus in front of a power does not belong to the base; even roots always yield the non-negative result (absolute value!).','acc5.t2z':'<b>Wrong vs. right:</b> −3² = −(3 · 3) = −9 ✓ (the minus is not part of the base) but (−3)² = (−3) · (−3) = 9 ✓ – two different tasks! And: √16 = 4 ✓, never −4 ✗ – even roots only yield the non-negative result.','acc5.t3':'Domain gaps','acc5.t3x':'0⁰ is undefined · a ≠ 0 for a⁻ⁿ · ²√a exists only for a ≥ 0 (in ℝ)','acc5.t3y':'Division by 0 is undefined; negative radicands are only allowed with odd root indices. Never hide a = 0 inside a condition.','acc5.t3z':'<b>Wrong vs. right:</b> 5⁻² = 1/5² = 1/25 ✓ (requires a ≠ 0!) but 0⁻² = 1/0 ✗ – undefined. And: √(−9) ✗ does not exist in ℝ, while ³√(−8) = −2 ✓ (odd root index) works fine.','acc5.note':'Rule of thumb: before applying any law, check the domain first – in DMK/DPK this is explicitly part of the reference.',
+'quiz.title':'6. Quick check: power & root traps','quiz.lead':'Eight short questions – every answer comes with a DMK-based explanation.','quiz.reset':'↺ Reset quick check','quiz.score':'{ok} of {n} correct','quiz.yes':'True','quiz.no':'False','quiz.right':'Correct','quiz.wrong':'Incorrect',
+'q1':'Does √(x²) = x hold for all x ∈ ℝ?','q2':'Are −2⁴ and (−2)⁴ equal?','q3':'Does √(9 + 16) = √9 + √16 = 3 + 4 = 7 hold?','q4':'Does a⁻² = −a² hold (for a ≠ 0)?','q5':'Does 2³ · 5³ = 10³ hold?','q6':'Is (2³)² = 2⁵?','q7':'Does √(a·b) = √a · √b hold for all a, b ∈ ℝ?','q8':'Does ³√(−8) = −2 hold?',
+'expl1':'<b class="no">False:</b> √(x²) = |x| (absolute value!). For x = −3: √9 = 3, but x = −3. Even root indices only yield non-negative results.','expl2':'<b class="no">False:</b> −2⁴ = −(2⁴) = −16, but (−2)⁴ = 16. Without brackets the minus does not apply to the base.','expl3':'<b class="no">False:</b> √(9 + 16) = √25 = 5. Roots do not split over addition inside the radicand.','expl4':'<b class="no">False:</b> a⁻² = 1/a². A negative exponent means reciprocal power, not a sign change.','expl5':'<b class="ok">True:</b> Same exponent: aⁿ·bⁿ = (a·b)ⁿ → 2³·5³ = 10³ = 1000.','expl6':'<b class="no">False:</b> (aᵐ)ⁿ = aᵐ·ⁿ → (2³)² = 2⁶ = 64, not 2⁵.','expl7':'<b class="no">False:</b> √(a·b) = √a·√b only holds for a ≥ 0 and b ≥ 0. Counterexample: √((−2)·(−3)) = √6, but √(−2)·√(−3) does not exist in ℝ.','expl8':'<b class="ok">True:</b> Odd root index: (−2)³ = −8, so ³√(−8) = −2. Odd roots also exist for negative radicands.'
+});
+Object.assign(I18N.en,{
+'train.h2':'train --powers --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit','train.streak':'Streak','train.acc':'Accuracy','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →','train.uprogress':'{need} more correct in a row to level up',
+'ans.label':'Result','ans.ph':'e.g. 12 or 3/4',
+'btn.hint1':'💡 Show hint 1','btn.hint2':'💡 Show hint 2','btn.hint3':'💡 Show hint 3','hint.t1':'Hint 1 – Law & domain','hint.t2':'Hint 2 – Transformation step','hint.t3':'Hint 3 – Full solution path',
+'feedback.empty':'Please enter a number – integers, decimals with comma or dot (0,04 / 0.04) and fractions (1/25, -5/4) are accepted.','feedback.right':'✓ Correct!','feedback.wrong':'✗ Not quite.','feedback.retry':'Open a hint or try again.','feedback.hintauto':'Hint 2 was opened automatically.',
+'note.frac':'Tip: for non-terminating decimal values, enter the result as a fraction (e.g. 1/9).',
+'info.h2':'architecture --info','info.lead':'Powers & Roots Trainer: a single HTML file, no dependencies, fully offline.','info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)','info.gen':'Generators','info.gen.t':'5 levels: powers → laws → roots → rational exponents → mixed terms','info.hint':'Hint system','info.hint.t':'3 stages: law & domain → transformation step → solution path','info.prog':'Progress','info.prog.t':'localStorage + adaptive leveling','info.i18n':'i18n layer','info.i18n.t':'Built-in DE/EN + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.'
+});
+Object.assign(I18N.en,{
+'t.calc':'Compute: <b>{expr}</b>',
+'t.expr':'Compute the value of <b>{expr}</b> (watch the signs and brackets!)',
+'t.negexp':'Compute <b>{expr}</b> and give the result as a fraction or decimal.',
+'t.sci.eval':'Write the number in scientific notation m · 10ᵏ (1 ≤ |m| &lt; 10). Give the exponent <b>k</b>.',
+'t.sci.exp':'Compute the value of <b>{expr}</b>.',
+'h.pwb1':'Law & domain: aⁿ is the product of n factors a (n ∈ ℕ*). Watch the sign: (−a)ⁿ is positive for even n, negative for odd n.',
+'h.pwb2':'Written out: {exp}',
+'h.pwb3':'Step: {exp} = <b>{ans}</b>',
+'h.pwm1':'Law & domain: compute the power first, then apply the minus in front: −aⁿ = −(aⁿ). For (−a)ⁿ the parity of n decides the sign.',
+'h.pwm2':'First terms: {s1}',
+'h.pwm3':'Step 1: {s1}.<br>Step 2: {s2}.<br>Result: <b>{ans}</b>',
+'h.pne1':'Law & domain: a⁻ⁿ = 1/aⁿ for a ≠ 0. A negative exponent means reciprocal power, not a sign change!',
+'h.pne2':'Transform: {expr2}',
+'h.pne3':'Step 1: {expr2}.<br>Step 2: {expr2} = <b>{ans}</b>',
+'h.scie1':'Law & domain: scientific notation m · 10ᵏ with 1 ≤ |m| &lt; 10 and k ∈ ℤ. k counts the shift of the decimal point (to the left: negative).',
+'h.scie2':'Shift: {desc}',
+'h.scie3':'Step: {desc} → k = <b>{ans}</b>',
+'h.scix1':'Law & domain: 10ᵏ with k &gt; 0 is a 1 with k zeros; 10⁻ᵏ is 1 divided by that number (shift the decimal point).',
+'h.scix2':'Intermediate step: {s1}',
+'h.scix3':'Step 1: {s1}.<br>Result: <b>{ans}</b>',
+'t.lawk':'Simplify and give the exponent <b>k</b>: <b>{expr} = {base}ᵏ</b>',
+'t.lawv':'Simplify using the power laws and compute the value: <b>{expr}</b>',
+'h.law1':'Law & domain: aᵐ · aⁿ = aᵐ⁺ⁿ and aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0); (aᵐ)ⁿ = aᵐ·ⁿ. Valid for all integer exponents m, n ∈ ℤ.',
+'h.law2':'Combine the exponents: {expr2}',
+'h.law3':'Step 1: {expr2}.<br>Step 2: {expr3}.<br>Result: <b>{ans}</b>',
+'h.lawv1':'Law & domain: aᵐ · aⁿ = aᵐ⁺ⁿ, aᵐ : aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐ·ⁿ and aⁿ · bⁿ = (a · b)ⁿ (b ≠ 0) – all for integer exponents.',
+'h.lawv2':'First step: {expr2}',
+'h.lawv3':'Step 1: {expr2}.<br>Step 2: {expr3}.<br>Result: <b>{ans}</b>'
+});
+Object.assign(I18N.en,{
+'t.root':'Compute: <b>{expr}</b>',
+'t.rootabs':'Compute the value of <b>{expr}</b> (remember the absolute value rule!).',
+'t.rootk':'Write in the form k·√r: <b>{expr} = k·√{r}</b>. Give the coefficient <b>k</b>.',
+'t.rootadd':'Simplify and give the coefficient <b>k</b>: <b>{expr} = k·√{r}</b>',
+'h.re1':'Law & domain: ⁿ√a is the non-negative number x with xⁿ = a (a ≥ 0, n ∈ ℕ \\ {0,1}).',
+'h.re2':'Check: {ans}ⁿ = {rad}.',
+'h.re3':'Step: {ans}ⁿ = {rad} → {expr} = <b>{ans}</b>',
+'h.rea1':'Law & domain: for even root indices √(a²) = |a| – roots are never negative!',
+'h.rea2':'First inside the radicand: {s1}',
+'h.rea3':'Step 1: {s1}.<br>Step 2: √{s2} = |{v}| = <b>{ans}</b>',
+'h.rp1':'Law & domain: partial root extraction with √(a·b) = √a · √b (a, b ≥ 0): split r into the largest square factor and the rest.',
+'h.rp2':'Split: {n} = {fs} · {r}  (largest square factor {sq}²)',
+'h.rp3':'Step 1: {n} = {sq}² · {r}.<br>Step 2: √{n} = √({sq}²) · √{r} = {sq} · √{r}.<br>Coefficient k = <b>{ans}</b>',
+'h.ra1':'Law & domain: only like radicals may be added – first rewrite each root in the form k·√r (√(m²·r) = m·√r).',
+'h.ra2':'Rewritten: {expr2}',
+'h.ra3':'Step 1: {expr2}.<br>Step 2: add the coefficients → k = <b>{ans}</b>',
+'t.rateval':'Compute: <b>{expr}</b> (enter the result as a fraction if needed)',
+'h.rate1':'Law & domain: a^(m/n) = (ⁿ√a)ᵐ with a &gt; 0; negative exponent: a^(−m/n) = 1/(ⁿ√a)ᵐ.',
+'h.rate2':'First root: ⁿ√{a} = {s1}',
+'h.rate3':'Step 1: ⁿ√{a} = {s1}.<br>Step 2: {s1}{sup} = <b>{ans}</b>',
+'h.rate2n':'Reciprocal rule: 1/(ⁿ√{a}){sp} = 1/{root}{sp}',
+'h.rate3n':'Step 1: ⁿ√{a} = {root}.<br>Step 2: 1/({root}){sp} = <b>{ans}</b>',
+'h.ratx1':'Law & domain: ⁿ√(xᵐ) = x^(m/n) for x &gt; 0; when multiplying powers with the same base, add the exponents.',
+'h.ratx2':'As powers: {s1}',
+'h.ratx3':'Step 1: {s1}.<br>Step 2: {s2}.<br>Exponent q = <b>{ans}</b>',
+'t.ratmix':'Simplify and give the exponent <b>q</b>: <b>{expr} = x^q</b> (x &gt; 0)',
+'h.ratm1':'Law & domain: rewrite all roots as powers with fractional exponents: ⁿ√(xᵐ) = x^(m/n), then use aᵐ · aⁿ = aᵐ⁺ⁿ.',
+'h.ratm2':'As powers with base x: {s1}',
+'h.ratm3':'Step 1: {s1}.<br>Step 2: add the exponents: {s2}.<br>q = <b>{ans}</b>',
+'t.denom':'Simplify and give the coefficient <b>k</b>: <b>{expr} = k·√{r}</b>',
+'t.conj':'Simplify and give the coefficient <b>k</b>: <b>{expr} = k·(√{a} {sgn} √{b})</b>',
+'t.negexp2':'Simplify <b>{expr}</b> and give the exponent <b>p</b>: <b>{expr} = {base}ᵖ</b>',
+'h.rd1':'Law & domain: rationalize the denominator with 1/√a = √a/a (a &gt; 0) – multiply by √a (allowed since √a ≠ 0).',
+'h.rd2':'Expand: {expr2}',
+'h.rd3':'Step 1: {expr2}.<br>Step 2: {expr3}.<br>Coefficient k = <b>{ans}</b>',
+'h.rc1':'Law & domain: multiply by the conjugate factor (√a + √b) resp. (√a − √b) and use the 3rd binomial formula: (√a − √b)(√a + √b) = a − b.',
+'h.rc2':'Expanded: {expr2}',
+'h.rc3':'Step 1: {expr2}.<br>Step 2: denominator = {d}.<br>Coefficient k = <b>{ans}</b>',
+'h.rn1':'Law & domain: (aᵐ)ⁿ = aᵐ·ⁿ and (a·b)ⁿ = aⁿ·bⁿ; negative exponents invert: a⁻ⁿ = 1/aⁿ. First cancel the fraction inside the bracket with aᵐ : aⁿ = aᵐ⁻ⁿ.',
+'h.rn2':'Cancelled base: {s1}',
+'h.rn3':'Step 1: {s1}.<br>Step 2: ({s1})⁻² → exponent {s2}.<br>p = <b>{ans}</b>'
+});
+/* ---------- quiz data ---------- */
+const QUIZ=[
+{q:'q1',a:0,x:'expl1'},{q:'q2',a:0,x:'expl2'},{q:'q3',a:0,x:'expl3'},{q:'q4',a:0,x:'expl4'},
+{q:'q5',a:1,x:'expl5'},{q:'q6',a:0,x:'expl6'},{q:'q7',a:0,x:'expl7'},{q:'q8',a:1,x:'expl8'}
+];
+/* ---------- generators ---------- */
+function grp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function isTermin(x){return Math.abs(x*1e6-Math.round(x*1e6))<1e-4}
+function mkTask(type,pk,pv,hintDefs,ans,extra){const task=Object.assign({type,pk,pv,hintDefs,ans},extra||{});task.prompt=t(pk,pv);task.hints={h1:t(hintDefs.h1[0],hintDefs.h1[1]),h2:t(hintDefs.h2[0],hintDefs.h2[1]),h3:t(hintDefs.h3[0],hintDefs.h3[1])};return task}
+function genL1(){
+ const ty=rnd(['pw-basis','pw-basis','pw-minus','pw-negexp','sci-eval','sci-exp']);
+ if(ty==='pw-basis'){
+  const b=rnd([-3,-2,2,3,4,5]),n=randi(2,4);
+  const base=b<0?'('+b+')':String(b);
+  const exp=Array(n).fill(base).join(' · ');
+  const ans=Math.pow(b,n);
+  return mkTask('pw-basis','t.calc',{expr:pw(base,n)},{h1:["h.pwb1"],h2:["h.pwb2",{exp}],h3:["h.pwb3",{exp,ans:fmt(ans)}]},ans);
+ }
+ if(ty==='pw-minus'){
+  const a=randi(2,4),bb=randi(2,4),n=randi(2,4),m=randi(2,3);
+  let expr,s1,s2,ans;
+  if(rnd([0,1])===0){
+   expr='−'+a+sup(n)+' + ('+bb+')'+sup(m);
+   s1='−'+a+sup(n)+' = −'+Math.pow(a,n);
+   s2='('+bb+')'+sup(m)+' = '+Math.pow(bb,m);
+   ans=-Math.pow(a,n)+Math.pow(bb,m);
+  }else{
+   expr='('+a+')'+sup(m)+' − '+bb+sup(n);
+   s1='('+a+')'+sup(m)+' = '+Math.pow(a,m);
+   s2=bb+sup(n)+' = '+Math.pow(bb,n);
+   ans=Math.pow(a,m)-Math.pow(bb,n);
+  }
+  return mkTask('pw-minus','t.expr',{expr},{h1:["h.pwm1"],h2:["h.pwm2",{s1}],h3:["h.pwm3",{s1,s2,ans:fmt(ans)}]},ans);
+ }
+ if(ty==='pw-negexp'){
+  const a=rnd([2,3,4,5]),n=randi(2,3);
+  const ans=1/Math.pow(a,n);
+  const expr2='1/'+a+sup(n);
+  return mkTask('pw-negexp','t.negexp',{expr:pw(a,-n)},{h1:["h.pne1"],h2:["h.pne2",{expr2}],h3:["h.pne3",{expr2,ans:fmt(ans)}]},ans,{note:!isTermin(ans)?'note.frac':null});
+ }
+ if(ty==='sci-eval'){
+  const m=rnd([12,25,37,48,64,125,250,350,480,625,750,960]),k=randi(2,6);
+  const N=m*Math.pow(10,k);
+  const desc=LANG==='de'?grp(N)+' → '+grp(m)+' (Komma um k Stellen nach links verschieben – zähle sie!)':grp(N)+' → '+grp(m)+' (move the decimal point k places to the left – count them!)';
+  return mkTask('sci-eval','t.sci.eval',{}, {h1:["h.scie1"],h2:["h.scie2",{desc}],h3:["h.scie3",{desc,ans:k}]},k);
+ }
+ const c=rnd([1.5,2.4,3.2,4.5,6.02,7.5,8.1]),k=randi(1,4),sign=rnd([1,1,-1]);
+ const ans=sign*c*Math.pow(10,k);
+ const s1=LANG==='de'?'Zahlenwert: '+fmt(c)+' · '+grp(Math.pow(10,k)):'Value: '+fmt(c)+' · '+grp(Math.pow(10,k));
+ return mkTask('sci-exp','t.sci.exp',{expr:(sign<0?'−':'')+fmt(c)+' · 10'+sup(k)},{h1:["h.scix1"],h2:["h.scix2",{s1}],h3:["h.scix3",{s1,ans:fmt(ans)}]},ans);
+}
+function genL2(){
+ if(rnd([0,1])===0){
+  const base=rnd([2,3,5,7]);
+  const a=randi(2,9),b=randi(2,9);
+  const k=a+b;
+  const expr=pw('x',a)+' · '+pw('x',b);
+  const expr2=pw('x',a+' + '+b);
+  return mkTask('law-exp','t.lawk',{expr,base},{h1:["h.law1"],h2:["h.law2",{expr2}],h3:["h.law3",{expr2,expr3:pw('x',k),ans:k}]},k);
+ }
+ const sub=rnd(['lawv1','lawv2','lawv3']);
+ if(sub==='lawv1'){
+  const a=randi(2,6),b=randi(1,5),c=randi(1,4);
+  const k=a+b-c;
+  const expr=pw('x',a)+' · '+pw('x',b)+' : '+pw('x',c);
+  const expr2=pw('x',(a+b)+' − '+c);
+  return mkTask('law-exp','t.lawk',{expr,base:'x'},{h1:["h.law1"],h2:["h.law2",{expr2}],h3:["h.law3",{expr2,expr3:pw('x',k),ans:k}]},k);
+ }
+ if(sub==='lawv2'){
+  const m=randi(2,4),n=randi(2,3);
+  const base=rnd([2,3]);
+  const expr='('+pw(base,m)+')'+sup(n)+' : '+pw(base,m*(n-1));
+  const k=m;
+  const expr2=pw(base,m*n)+' : '+pw(base,m*(n-1));
+  return mkTask('law-exp','t.lawk',{expr,base},{h1:["h.law1"],h2:["h.law2",{expr2}],h3:["h.law3",{expr2,expr3:pw(base,k),ans:k}]},k);
+ }
+ const v=rnd(['lawv1','lawv2']);
+ if(v==='lawv1'){
+  const a=rnd([2,3]),m=randi(2,4),n=randi(2,4);
+  const expr=pw(a,m)+' · '+pw(a,n);
+  const expr2=pw(a,m+' + '+n);
+  const ans=Math.pow(a,m+n);
+  return mkTask('law-eval','t.lawv',{expr},{h1:["h.lawv1"],h2:["h.lawv2",{expr2}],h3:["h.lawv3",{expr2,expr3:grp(ans),ans:fmt(ans)}]},ans);
+ }
+ const p=randi(2,5);
+ const expr=pw(2,p)+' · '+pw(5,p);
+ const expr2=pw(10,p);
+ const ans=Math.pow(10,p);
+ return mkTask('law-eval','t.lawv',{expr},{h1:["h.lawv1"],h2:["h.lawv2",{expr2}],h3:["h.lawv3",{expr2,expr3:grp(ans),ans:fmt(ans)}]},ans);
+}
+function genL3(){
+ const ty=rnd(['root-eval','root-eval','root-abs','root-partial','root-add']);
+ if(ty==='root-eval'){
+  const n=rnd([2,3,4,5]),v=randi(2,12);
+  const rad=n===2?String(v*v):pw(String(v),n);
+  const expr=nth(n,rad);
+  return mkTask('root-eval','t.root',{expr},{h1:["h.re1"],h2:["h.re2",{ans:v,rad}],h3:["h.re3",{expr,ans:v,rad}]},v);
+ }
+ if(ty==='root-abs'){
+  const v=rnd([-7,-6,-5,-4,-3]);
+  const expr='√('+pw(String(v),2)+')';
+  const s1=pw(String(v),2)+' = '+v*v;
+  return mkTask('root-abs','t.rootabs',{expr},{h1:["h.rea1"],h2:["h.rea2",{s1}],h3:["h.rea3",{s1,s2:String(v*v),v,ans:-v}]},-v);
+ }
+ if(ty==='root-partial'){
+  const r=rnd([2,3,5,6,7,10,11]),s=randi(2,6);
+  const n=s*s*r;
+  return mkTask('root-partial','t.rootk',{expr:'√'+n,r},{h1:["h.rp1"],h2:["h.rp2",{n,fs:fac(n),r,sq:s}],h3:["h.rp3",{n,sq:s,r,ans:s}]},s);
+ }
+ const r=rnd([2,3,5,6,7]),a=randi(1,5),b=randi(2,4),c=randi(2,4);
+ const expr=rad(a,r)+' + '+rad(b,r*c*c);
+ const expr2=rad(a,r)+' + '+rad(b*c,r);
+ const ans=a+b*c;
+ return mkTask('root-add','t.rootadd',{expr,r},{h1:["h.ra1"],h2:["h.ra2",{expr2}],h3:["h.ra3",{expr2,ans}]},ans);
+}
+function genL4(){
+ const ty=rnd(['rat-eval','rat-eval','rat-exp','rat-mixed']);
+ if(ty==='rat-eval'){
+  const a=rnd([8,16,27,32,64,81]),m0=rnd([2,3]),neg=rnd([0,1])===0;
+  const n=(a===8||a===27)?3:4;
+  const root=Math.round(Math.pow(a,1/n));
+  const m=neg?-m0:m0;
+  const expr=a+'^('+m+'/'+n+')';
+  const ansVal=neg?1/Math.pow(root,m0):Math.pow(root,m0);
+  const sp=sup(m0);
+  const h2=neg?["h.rate2n",{a,root,sp}]:["h.rate2",{a,s1:root}];
+  const h3=neg?["h.rate3n",{a,root,sp,ans:fmt(ansVal)}]:["h.rate3",{a,s1:root,sup:sp,ans:fmt(ansVal)}];
+  return mkTask('rat-eval','t.rateval',{expr},{h1:["h.rate1"],h2,h3},ansVal,{note:!isTermin(ansVal)?'note.frac':null});
+ }
+ if(ty==='rat-exp'){
+  const m1=rnd([2,3,4]),n1=rnd([2,3,4]);let m2=rnd([2,3]);const n2=rnd([2,3]);
+  if(m1===m2&&n1===n2)m2+=1;
+  const q=m1/n1+m2/n2;
+  const expr=nth(n1,'(x^'+m1+')')+' · '+nth(n2,'(x^'+m2+')');
+  const s1='x^('+m1+'/'+n1+') · x^('+m2+'/'+n2+')';
+  const s2='x^('+m1+'/'+n1+' + '+m2+'/'+n2+')';
+  return mkTask('rat-exp','t.ratmix',{expr},{h1:["h.ratx1"],h2:["h.ratx2",{s1}],h3:["h.ratx3",{s1,s2,ans:fracStr(q)}]},q);
+ }
+ const m1=rnd([2,3]),n1=rnd([2,3,4]),m2=randi(1,3),n2=rnd([2,3]),m3=randi(1,2),n3=rnd([2,3,4]);
+ const q=m1/n1-m2/n2+m3/n3;
+ const expr=nth(n1,'(x^'+m1+')')+' : '+nth(n2,'(x^'+m2+')')+' · '+nth(n3,'(x^'+m3+')');
+ const s1='x^('+m1+'/'+n1+') : x^('+m2+'/'+n2+') · x^('+m3+'/'+n3+')';
+ const s2='x^('+m1+'/'+n1+' − '+m2+'/'+n2+' + '+m3+'/'+n3+')';
+ return mkTask('rat-mixed','t.ratmix',{expr},{h1:["h.ratm1"],h2:["h.ratm2",{s1}],h3:["h.ratm3",{s1,s2,ans:fracStr(q)}]},q);
+}
+function fracStr(x){const r=Math.round(x*1e6)/1e6;if(Number.isInteger(r))return String(r);let best=null;for(let d=1;d<=12;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9){best=[n,d];break}}return best?best[0]+'/'+best[1]:String(x)}
+function genL5(){
+ const ty=rnd(['rat-denom','rat-denom','rat-conj','rat-negexp']);
+ if(ty==='rat-denom'){
+  const r=rnd([2,3,5,6,7]),k=rnd([2,3,4,5,6,8,10,12]);
+  const c=k*r;
+  const expr=c+'/√'+r;
+  const expr2=c+'√'+r+' / '+r;
+  return mkTask('rat-denom','t.denom',{expr,r},{h1:["h.rd1"],h2:["h.rd2",{expr2}],h3:["h.rd3",{expr2,expr3:rad(k,r),ans:k}]},k);
+ }
+ if(ty==='rat-conj'){
+  const a=rnd([5,6,7,8,10]),b=rnd([2,3,4]);
+  const sign=rnd([0,1])===0?'+':'−';
+  const conj='√'+a+(sign==='+'?'−':'+')+'√'+b;
+  const d=a-b;
+  const c=rnd([2,3,4,6]);
+  const expr=c+'/('+('√'+a+sign+'√'+b)+')';
+  const expr2=c+conj+' / ('+a+' − '+b+')';
+  return mkTask('rat-conj','t.conj',{expr,a,b,sgn:sign},{h1:["h.rc1"],h2:["h.rc2",{expr2}],h3:["h.rc3",{expr2,d,ans:c/d}]},c/d);
+ }
+ const a=rnd([2,3,5]),m=randi(3,5),n=randi(1,m-1);
+ const expr='(('+pw(a,m)+' : '+pw(a,n)+')'+sup(-2)+')';
+ const s1=pw(a,m-n);
+ const s2='('+m+' − '+n+') · (−2)';
+ const ans=2*(n-m);
+ return mkTask('rat-negexp','t.negexp2',{expr,base:a},{h1:["h.rn1"],h2:["h.rn2",{s1}],h3:["h.rn3",{s1,s2,ans}]},ans);
+}
+/* ---------- quiz rendering ---------- */
+const QS=JSON.parse(localStorage.getItem('pwTrainerQuiz')||'{}');
+function saveQuiz(){try{localStorage.setItem('pwTrainerQuiz',JSON.stringify(QS))}catch(e){}}
+function renderQuiz(){
+ const list=$('quizList');list.innerHTML='';let ok=0;
+ QUIZ.forEach((item,i)=>{
+  const st=QS[i];
+  if(st===item.a)ok++;
+  const div=document.createElement('div');div.className='quiz-item'+(st!==undefined?' solved':'');
+  const qt=document.createElement('div');qt.className='qt';qt.innerHTML=t(item.q);
+  const btns=document.createElement('div');btns.className='btns';
+  [t('quiz.yes'),t('quiz.no')].forEach((lbl,ansIdx)=>{
+   const b=document.createElement('button');b.className='qopt';b.type='button';b.textContent=lbl;
+   if(st!==undefined){b.disabled=true;if(ansIdx===item.a)b.classList.add('right');if(st===ansIdx&&st!==item.a)b.classList.add('wrong')}
+   b.addEventListener('click',()=>{QS[i]=ansIdx;saveQuiz();renderQuiz()});
+   btns.appendChild(b);
+  });
+  const ex=document.createElement('div');ex.className='expl';ex.innerHTML=t(item.x);
+  div.appendChild(qt);div.appendChild(btns);div.appendChild(ex);list.appendChild(div);
+ });
+ $('quizScore').textContent=t('quiz.score',{ok,n:QUIZ.length});
+}
+/* ---------- stats rendering ---------- */
+function renderStats(){
+ $('stTotal').textContent=DB.total;
+ $('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';
+ $('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;
+ $('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;
+ $('chkProg').checked=DB.prog;$('levelSelect').value=DB.level;
+ const weak=Object.keys(DB.tasks).filter(k=>DB.tasks[k].w>0).sort((a,b)=>DB.tasks[b].w-DB.tasks[a].w).slice(0,3);
+ $('weakTypes').innerHTML=weak.length?t('start.weakTypes')+' '+weak.map(k=>'<span class="tag">'+t('weak.'+k)+'</span>').join(''):'';
+}
+function renderMinibar(){
+ $('mbStreak').textContent=DB.streak;
+ $('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';
+ $('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;
+ $('trainLevel').textContent=DB.level;
+ $('trainProgress').style.width=Math.min(100,DB.win/5*100)+'%';
+}
+/* ---------- task controller & hints ---------- */
+let TASK=null,unlocked=[],solved=false;
+function renderHints(){
+ const area=$('hintArea');area.innerHTML='';
+ for(let i=1;i<=3;i++){
+  if(unlocked.indexOf(i)>=0){
+   const d=document.createElement('div');d.className='hint';
+   const hd=TASK.hintDefs['h'+i];d.innerHTML='<b>'+t('hint.t'+i)+'</b><br>'+t(hd[0],hd[1]);
+   area.appendChild(d);
+  }
+ }
+ if(TASK.note)area.innerHTML+='<p class="muted" style="margin-top:8px">'+t(TASK.note)+'</p>';
+ const bar=document.createElement('div');bar.className='hintbar';
+ for(let i=1;i<=3;i++){
+  if(unlocked.indexOf(i)<0){
+   const b=document.createElement('button');b.className='ui';b.type='button';b.textContent=t('btn.hint'+i);
+   b.addEventListener('click',()=>{unlocked.push(i);DB.hints++;saveDB();renderHints();renderStats();renderMinibar()});
+   bar.appendChild(b);
+  }
+ }
+ area.appendChild(bar);
+}
+function genTask(){
+ const lv=+$('levelSelect').value;DB.level=lv;saveDB();
+ TASK=lv===1?genL1():lv===2?genL2():lv===3?genL3():lv===4?genL4():genL5();
+ unlocked=[1];solved=false;
+ $('trainPrompt').innerHTML=TASK.prompt;
+ $('ansMain').value='';$('ansMain').disabled=false;
+ $('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';
+ $('btnCheck').style.display='';$('btnNext').style.display='none';
+ renderHints();renderMinibar();
+ $('trainCount').textContent=DB.total+1;
+}
+function checkAns(){
+ if(solved||!TASK)return;
+ const raw=$('ansMain').value;
+ const v=parseNum(raw);
+ if(v===null||!isFinite(v)){$('trainFeedback').innerHTML=t('feedback.empty');$('trainFeedback').className='feedback info';return}
+ if(numEq(v,TASK.ans)){
+  solved=true;record(TASK.type,true);
+  $('trainFeedback').innerHTML=t('feedback.right');$('trainFeedback').className='feedback ok';
+  $('ansMain').disabled=true;$('btnCheck').style.display='none';$('btnNext').style.display='';
+ }else{
+  record(TASK.type,false);
+  let extra='';
+  if(unlocked.length===1){unlocked.push(2);extra=' '+t('feedback.hintauto')}
+  $('trainFeedback').innerHTML=t('feedback.wrong')+extra+'<br>'+t('feedback.retry');
+  $('trainFeedback').className='feedback no';
+  renderHints();
+ }
+}
+/* ---------- navigation ---------- */
+const PAGES=['start','basics','train','info'];
+function showPage(p){
+ PAGES.forEach(id=>{$('page-'+id).classList.toggle('active',id===p)});
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+ if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
+ if(p==='train'&&!TASK)genTask();
+ renderStats();
+}
+function renderActive(){
+ const p=PAGES.find(id=>$('page-'+id).classList.contains('active'))||'start';
+ if(p==='train'&&TASK){TASK.prompt=t(TASK.pk,TASK.pv);$('trainPrompt').innerHTML=TASK.prompt;renderHints();if(solved){$('trainFeedback').innerHTML=t('feedback.right');$('trainFeedback').className='feedback ok'}}
+ renderQuiz();renderStats();
+}
+/* ---------- wiring & init ---------- */
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('btnLangDe').addEventListener('click',()=>setLang('de'));
+$('btnLangEn').addEventListener('click',()=>setLang('en'));
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const o=JSON.parse(r.result);
+  if(!o||!o.code||!o.messages)throw 0;
+  EXTERNAL_LANGS[o.code]={name:o.name||o.code,messages:o.messages};
+  try{localStorage.setItem('pwTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}
+  setLang(o.code);alert(t('lang.installed'));
+ }catch(err){alert(t('lang.invalid'))}
+ e.target.value=''};
+ r.readAsText(f);
+});
+$('btnExportLang').addEventListener('click',()=>{
+ const tpl=JSON.stringify({code:'fr',name:'Francais',messages:Object.keys(I18N.de).reduce((o,k)=>{o[k]='…';return o},{})},null,2);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tpl],{type:'application/json'}));a.download='sprachvorlage.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('btnStartTrain').addEventListener('click',()=>showPage('train'));
+$('btnQuitTrain').addEventListener('click',()=>showPage('start'));
+$('btnCheck').addEventListener('click',checkAns);
+$('btnNext').addEventListener('click',genTask);
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();solved?genTask():checkAns()}});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats();if($('page-train').classList.contains('active'))genTask()});
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('btnReset').addEventListener('click',()=>{if(confirm(t('confirm.reset'))){DB=defaultDB();saveDB();QS&&Object.keys(QS).forEach(k=>delete QS[k]);saveQuiz();renderStats();renderMinibar();renderQuiz()}});
+$('btnExport').addEventListener('click',()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));a.download='potenzen-wurzeln-fortschritt.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('btnQuizReset').addEventListener('click',()=>{Object.keys(QS).forEach(k=>delete QS[k]);saveQuiz();renderQuiz()});
+applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();
+if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
+</script>
+</body>
+</html>

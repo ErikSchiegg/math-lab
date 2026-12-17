@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Zahlenbereiche &amp; Induktion – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:150px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:120px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head>
+<body><button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Zahlenbereiche &amp; Induktion</h1><div class="sub" data-i18n="app.sub">ℕ · ℤ · ℚ · ℝ · ℂ · Induktion · DMK/DPK · Offline · v1.0</div>
+<div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" id="btnLangDe" data-lang="de">DE</button><button type="button" id="btnLangEn" data-lang="en">EN</button></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Training der Zahlenbereiche ℕ, ℤ, ℚ, ℝ und ℂ mit vollständiger Induktion – nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit Textaufgaben, stufenweisen Tipps und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Natürliche Zahlen: Gauss-Summen &amp; Induktion</option>
+<option value="2" data-i18n="lvl.2">2 – Algebraische Eigenschaften: Inverse &amp; Gleichungen</option>
+<option value="3" data-i18n="lvl.3">3 – Rationale Zahlen: Perioden &amp; Dichte</option>
+<option value="4" data-i18n="lvl.4">4 – Reelle Zahlen: Einschachtelung &amp; Betrag</option>
+<option value="5" data-i18n="lvl.5">5 – Gemischt: Induktion, Perioden &amp; komplexe Zahlen</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section><section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Von den natürlichen Zahlen über die ganzen und rationalen bis zu den reellen – und ein Blick nach ℂ. Mit kindgerechten Bildern (Domino-Kette, Gleichungen knacken, Intervallschachtelung) zum Nachschlagen vor dem Training.</p>
+<details class="acc">
+<summary data-i18n="acc1.title">1. Die natürlichen Zahlen (ℕ) &amp; das Prinzip der vollständigen Induktion</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1"><b>Konvention nach DMK/DPK:</b> ℕ = {1, 2, 3, …} und ℕ₀ = {0, 1, 2, 3, …}. Nach dem <b>Nachfolgerprinzip</b> (Peano-Idee) hat jede natürliche Zahl n einen eindeutigen Nachfolger n + 1 – so wächst ℕ wie eine Treppe ins Unendliche.</p>
+<span class="formula">ℕ = {1, 2, 3, 4, …} · ℕ₀ = {0, 1, 2, 3, …} · Nachfolger: n → n + 1</span>
+<p data-i18n="acc1.domino"><b>Kindgerechtes Bild: die unendliche Domino-Kette.</b> Du willst beweisen, dass eine Aussage A(n) für <b>alle</b> natürlichen Zahlen n ≥ n₀ gilt. Jeden Einzelfall zu prüfen, würde unendlich lange dauern. Stattdessen stellst du dir eine unendliche Reihe Dominos auf: Du brauchst nur <b>zwei Handgriffe</b>, um sie alle umzuwerfen – den ersten Stein anstossen und dafür sorgen, dass jeder Stein seinen Nachfolger umwirft.</p>
+<p data-i18n="acc1.steps"><b>Die zwei Schritte des Induktionsbeweises:</b></p>
+<ol style="margin:8px 0 0 22px;color:var(--dim)">
+<li style="margin:6px 0" data-i18n="acc1.s1"><b>Induktionsverankerung (Induktionsanfang):</b> Man stösst den ersten Stein um – prüfe direkt, dass A(n₀) wahr ist (z. B. für n = 1).</li>
+<li style="margin:6px 0" data-i18n="acc1.s2"><b>Induktionsschritt (n → n + 1):</b> Man zeigt, dass <b>jeder</b> Stein seinen Nachfolger umwirft. <b>Induktionsvoraussetzung (IV):</b> Angenommen, A(n) gilt für ein beliebiges n. <b>Induktionsbehauptung (IB):</b> Dann gilt auch A(n + 1).</li>
+</ol>
+<p data-i18n="acc1.gauss"><b>Die Gauss-Geschichte:</b> Der junge Carl Friedrich Gauss sollte im Unterricht 1 + 2 + 3 + … + 100 addieren – und fand blitzschnell die Antwort: Er paarte die Zahlen! 1 + 100 = 101, 2 + 99 = 101, 3 + 98 = 101 … Es gibt genau 50 solche Paare, also ist die Summe 50 · 101 = <b>5050</b>. Verallgemeinert: 1 + 2 + … + n = n(n + 1)/2.</p>
+<p data-i18n="acc1.proof"><b>Kompletter Induktionsbeweis der Gaussschen Summenformel:</b> Behauptung A(n): 1 + 2 + … + n = n(n + 1)/2 für alle n ∈ ℕ.</p>
+<p data-i18n="acc1.proof2"><b>1. Induktionsverankerung:</b> Für n = 1 ist linke Seite = 1 und rechte Seite = 1 · 2/2 = 1. ✓ · <b>2. Induktionsschritt:</b> IV: Es gelte 1 + 2 + … + n = n(n + 1)/2. Dann ist 1 + 2 + … + n + (n + 1) = n(n + 1)/2 + (n + 1) = (n² + n)/2 + (2n + 2)/2 = (n² + 3n + 2)/2 = (n + 1)(n + 2)/2 = (n + 1)((n + 1) + 1)/2. ✓ · <b>Schluss:</b> Die Formel gilt für alle n ∈ ℕ – der erste Stein ist verankert, und jeder Stein wirft seinen Nachfolger um.</p>
+<p data-i18n="acc1.merk"><b>Merke:</b> Induktion ersetzt unendlich viele Einzelprüfungen durch genau zwei Schritte – Verankerung + Schritt n → n + 1.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Warum wir Zahlenbereiche erweitern: Algebraische Eigenschaften von ℕ, ℤ und ℚ</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1"><b>Kindgerechtes Bild: „Gleichungen knacken, die vorher unlösbar waren.“</b> Jede Erweiterung entsteht, weil eine Umkehroperation sonst aus der Menge hinausführt – das Stichwort heisst <b>Abgeschlossenheit</b>: In ℕ sind + und · abgeschlossen (3 + 5 = 8 ∈ ℕ), aber die Gleichung x + 5 = 2 hat in ℕ keine Lösung.</p>
+<p data-i18n="acc2.z"><b>Erweiterung zu den ganzen Zahlen ℤ = {…, −2, −1, 0, 1, 2, …}:</b> Jetzt existiert zu jedem Element a das <b>additive Inverse</b> −a mit a + (−a) = 0, und x + 5 = 2 ist lösbar (x = −3). Das Tripel (ℤ, +, ·) bildet einen <b>kommutativen Ring</b>: + und · sind assoziativ und kommutativ, · distribuiert über +, und es gibt keine Nullteiler.</p>
+<p data-i18n="acc2.q"><b>Erweiterung zu den rationalen Zahlen ℚ = {p/q | p ∈ ℤ, q ∈ ℕ*}:</b> In ℤ ist 3 · x = 2 unlösbar. In ℚ hat jedes a ≠ 0 ein <b>multiplikatives Inverse</b> a⁻¹ = 1/a, und 3 · x = 2 ist lösbar: x = 2/3. (ℚ, +, ·) bildet einen <b>angeordneten Körper</b>: alle Ringgesetze plus kommutative Multiplikation und Inverse für alle a ≠ 0.</p>
+<div data-i18n="acc2.table"></div>
+<p data-i18n="acc2.dichte"><b>Zwei wichtige Eigenschaften von ℚ:</b> Rationale Zahlen liegen <b>dicht</b> auf der Zahlengeraden: Zwischen zwei verschiedenen rationalen Zahlen a und b liegt immer ihr Mittelwert (a + b)/2 – und damit auch unendlich viele weitere. Und jede rationale Zahl hat eine <b>abbrechende oder periodische</b> Dezimaldarstellung: 3/8 = 0,375, 1/3 = 0,3̅ – und Zurückrechnung: 0,27̅ = 27/99 = 3/11.</p>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc3.title">3. Die reellen Zahlen (ℝ) – Lücken auf der Zahlengeraden schliessen</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1"><b>Die Entdeckung der Lücken:</b> Ein Quadrat mit Seitenlänge 1 hat nach dem Satz des Pythagoras die Diagonale d = √2. Kann man √2 als Bruch p/q schreiben? Die Antwort ist nein – und das war eine echte Sensation der antiken Mathematik!</p>
+<p data-i18n="acc3.sqrt2"><b>Warum √2 irrational ist (Widerspruchsbeweis):</b> Angenommen, √2 = p/q im gekürzten Zustand (p und q sind teilerfremd). Dann ist p² = 2q² – p² ist gerade, also auch p (denn das Quadrat einer ungeraden Zahl ist ungerade). Schreibe p = 2k: dann 4k² = 2q², also q² = 2k² – auch q² ist gerade, also auch q. Aber dann sind p und q beide durch 2 teilbar: im Widerspruch zum Gekürztsein! Also ist √2 ∉ ℚ.</p>
+<p data-i18n="acc3.irr"><b>Irrationale Zahlen (ℝ \ ℚ):</b> Unendliche, <b>nicht-periodische</b> Dezimalbrüche. Beispiele: √2 ≈ 1,4142135…, π ≈ 3,1415926… (Kreisumfang geteilt durch Durchmesser), e ≈ 2,7182818… (Eulersche Zahl, Wachstum). Zusammen mit ℚ ergeben sie alle reellen Zahlen ℝ.</p>
+<p data-i18n="acc3.voll"><b>Vollständigkeit – kindgerecht über die Intervallschachtelung:</b> Man zwickt √2 von links und rechts immer enger ein: [1; 2] → [1,4; 1,5] → [1,41; 1,42] → [1,414; 1,415] → … Die Zahlengerade hat <b>keine Lücken</b>: Diese Schachtelung trifft am Ende genau <b>einen</b> Punkt – und dieser eine Punkt ist √2.</p>
+<div data-i18n="acc3.interv"></div>
+<p data-i18n="acc3.betrag"><b>Betrag &amp; Dreiecksungleichung:</b> |x| ist der Abstand von x zum Nullpunkt: |x| = x für x ≥ 0 und |x| = −x für x &lt; 0. Es gilt die Dreiecksungleichung |a + b| ≤ |a| + |b| – der direkte Weg ist nie länger als der Umweg.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc4.title">4. Ausblick: Die komplexen Zahlen (ℂ) – wenn Quadrate negativ werden dürfen</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1"><b>Warum selbst ℝ noch nicht für jede Gleichung reicht:</b> Für jedes reelle Quadrat gilt x² ≥ 0. Deshalb hat x² + 1 = 0 (bzw. x² = −1) <b>keine reelle Lösung</b> – die Zahlengerade ist an dieser Stelle immer noch „zu klein“.</p>
+<p data-i18n="acc4.i"><b>Die geniale Idee:</b> Man definiert die <b>imaginäre Einheit i</b> mit der Eigenschaft <b>i² = −1</b>. So erhält man alle Zahlen der Form z = a + b·i (a, b ∈ ℝ; a heisst Realteil, b Imaginärteil). Sie lassen sich als Punkte in der <b>Gaussschen Zahlenebene</b> darstellen: waagerecht der Realteil, senkrecht der Imaginärteil. Damit hat <b>jede</b> algebraische Gleichung Lösungen – das ist der Fundamentalsatz der Algebra.</p>
+<p data-i18n="acc4.apps"><b>Wo komplexe Zahlen in der echten Welt unverzichtbar sind:</b></p>
+<ol style="margin:8px 0 0 22px;color:var(--dim)">
+<li style="margin:5px 0" data-i18n="acc4.a1"><b>Elektrotechnik &amp; Wechselstrom:</b> Spannungen, Ströme und Phasenverschiebungen (Impedanz) lassen sich mit komplexen Zahlen wie einfache Widerstände berechnen.</li>
+<li style="margin:5px 0" data-i18n="acc4.a2"><b>Signalverarbeitung, Audio &amp; WLAN/5G:</b> Die Fourier-Transformation zerlegt Musik, Bilder oder Funkwellen mithilfe komplexer Schwingungen in ihre Frequenzen.</li>
+<li style="margin:5px 0" data-i18n="acc4.a3"><b>Quantenphysik &amp; Schwingungslehre:</b> Wellenfunktionen in der Quantenmechanik und gedämpfte Schwingungen in der Mechanik.</li>
+<li style="margin:5px 0" data-i18n="acc4.a4"><b>Computergrafik &amp; Fraktale:</b> 2D-Drehungen und die berühmte Mandelbrot-Menge.</li>
+</ol>
+<p data-i18n="acc4.ausblick"><b>Hinweis:</b> Die komplexen Zahlen erhalten später ein eigenes vertieftes Lernmodul!</p>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc5.title">5. Typische DMK/DPK-Stolperfallen</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc5.t1">Induktions-Falle</h3><span class="formula trap" data-i18n="acc5.t1x">Nur die Verankerung prüfen – oder den Schritt ohne Verankerung</span><p data-i18n="acc5.t1y">Für n = 1, 2, 3 stimmt eine Formel manchmal – aber der Schritt n → n + 1 kann trotzdem scheitern! Umgekehrt gibt es „behauptete“ Formeln ohne Verankerung, die für alle n falsch sind, z. B. 1 + 2 + … + n = n(n + 1)/2 + 5: Der Induktionsschritt funktioniert tückischerweise (das +5 wird einfach mitgenommen), aber die Verankerung scheitert bei n = 1 (1 ≠ 1 · 2/2 + 5 = 6). Immer beide Schritte prüfen!</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t2">Periodische Dezimalzahlen &amp; ℚ</h3><span class="formula trap" data-i18n="acc5.t2x">0,9̅ = 1 · und 0,1010010001… ist irrational</span><p data-i18n="acc5.t2y">0,9̅ = 1: Es gibt keine Zahl zwischen 0,999… und 1! Beweis: x = 0,9̅ → 10x = 9,9̅ → 9x = 9 → x = 1. Die Dezimaldarstellung ist nicht eindeutig, der Wert aber genau 1. Achtung auch: 0,1010010001… (mit immer mehr Nullen dazwischen) ist <b>nicht</b> periodisch, also irrational (∉ ℚ) – obwohl nur die Ziffern 0 und 1 vorkommen.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t3">Wurzel- &amp; Quadrat-Falle in ℝ</h3><span class="formula trap" data-i18n="acc5.t3x">√4 = 2 (eindeutig!) · x² = 4 hat zwei Lösungen</span><p data-i18n="acc5.t3y">Das Wurzelzeichen √ steht nach DMK nur für die <b>nichtnegative</b> Wurzel: √4 = 2, niemals −2. Die Gleichung x² = 4 hat dagegen <b>zwei</b> Lösungen: x₁ = 2 und x₂ = −2. Merke auch: √(x²) = |x| und nicht einfach x!</p></div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="quiz.title">6. Interaktiver Schnellcheck: Zahlenbereiche &amp; Induktion</summary>
+<div class="acc-body">
+<p data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit DMK-Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</details>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --zahlenbereiche --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="stat.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 12 oder 3,2 oder 16/5"></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Zahlenbereiche- &amp; Induktions-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: ℕ &amp; Induktion → Algebra ℕ/ℤ/ℚ → Rationale Zahlen → Reelle Zahlen → Gemischt mit ℂ</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Zahlenbereich &amp; Prinzip → Einsetzen → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main><script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function fr(num,den){if(den<0){num=-num;den=-den}const g=gcd(num,den);num/=g;den/=g;return[num,den]}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+let LANG=localStorage.getItem('zbiTrainerLang')==='en'?'en':'de';
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('zbiTrainerExternalLangs')||'{}');
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});$('btnLangDe').classList.toggle('active',LANG==='de');$('btnLangEn').classList.toggle('active',LANG==='en')}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('zbiTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderActive()}
+/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='zbiTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}Object.assign(I18N.de,{
+'app.title':'Zahlenbereiche & Induktion','app.sub':'ℕ · ℤ · ℚ · ℝ · ℂ · Induktion · DMK/DPK · Offline · v1.0',
+'nav.start':'🏠 Start & Fortschritt','nav.basics':'📚 Grundlagen & Definitionen','nav.train':'🎯 Trainer','nav.info':'📐 Architektur & Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'lang.installed':'Sprache installiert und aktiviert.','lang.invalid':'Ungültige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Training der Zahlenbereiche ℕ, ℤ, ℚ, ℝ und ℂ mit vollständiger Induktion – nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit Textaufgaben, stufenweisen Tipps und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','start.levels':'Level-Auswahl (gezieltes Training)','start.progmode':'Adaptive Stufung: automatisch hoch & runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).','start.manage':'Fortschritt verwalten','start.weakTypes':'Häufig verpasste Typen:',
+'stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen','confirm.reset':'Wirklich gesamten Fortschritt löschen?',
+'level.up':'⬆ Stufe aufgestiegen! Neue Stufe: {level}','level.down':'⬇ Stufe zurückgesetzt. Neue Stufe: {level}',
+'lvl.1':'1 – Natürliche Zahlen: Gauss-Summen & Induktion','lvl.2':'2 – Algebraische Eigenschaften: Inverse & Gleichungen','lvl.3':'3 – Rationale Zahlen: Perioden & Dichte','lvl.4':'4 – Reelle Zahlen: Einschachtelung & Betrag','lvl.5':'5 – Gemischt: Induktion, Perioden & komplexe Zahlen',
+'weak.g1-gauss':'Gauss-Summe','weak.g1-odd':'Summe ungerader Zahlen','weak.g1-step':'Induktionsschritt',
+'weak.g2-addinv':'Additives Inverses','weak.g2-mulinv':'Multiplikatives Inverses','weak.g2-dist':'Distributivgesetz','weak.g2-solvable':'Gleichung lösen?',
+'weak.g3-period':'Periode → Bruch','weak.g3-mid':'Mitte zweier Brüche',
+'weak.g4-sqrt':'Wurzel-Einschachtelung','weak.g4-dist':'Abstand','weak.g4-abs':'Betragsgleichung','weak.g4-len':'Intervalllänge',
+'weak.g5-diff':'Induktions-Differenz','weak.g5-mperiod':'Gemischte Periode','weak.g5-impow':'i-Potenzen',
+'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Von den natürlichen Zahlen über die ganzen und rationalen bis zu den reellen – und ein Blick nach ℂ. Mit kindgerechten Bildern (Domino-Kette, Gleichungen knacken, Intervallschachtelung) zum Nachschlagen vor dem Training.'
+});Object.assign(I18N.de,{
+'acc1.title':'1. Die natürlichen Zahlen (ℕ) & das Prinzip der vollständigen Induktion','acc1.p1':'<b>Konvention nach DMK/DPK:</b> ℕ = {1, 2, 3, …} und ℕ₀ = {0, 1, 2, 3, …}. Nach dem <b>Nachfolgerprinzip</b> (Peano-Idee) hat jede natürliche Zahl n einen eindeutigen Nachfolger n + 1 – so wächst ℕ wie eine Treppe ins Unendliche.','acc1.domino':'<b>Kindgerechtes Bild: die unendliche Domino-Kette.</b> Du willst beweisen, dass eine Aussage A(n) für <b>alle</b> natürlichen Zahlen n ≥ n₀ gilt. Jeden Einzelfall zu prüfen, würde unendlich lange dauern. Stattdessen stellst du dir eine unendliche Reihe Dominos auf: Du brauchst nur <b>zwei Handgriffe</b>, um sie alle umzuwerfen – den ersten Stein anstossen und dafür sorgen, dass jeder Stein seinen Nachfolger umwirft.','acc1.steps':'<b>Die zwei Schritte des Induktionsbeweises:</b>','acc1.s1':'<b>Induktionsverankerung (Induktionsanfang):</b> Man stösst den ersten Stein um – prüfe direkt, dass A(n₀) wahr ist (z. B. für n = 1).','acc1.s2':'<b>Induktionsschritt (n → n + 1):</b> Man zeigt, dass <b>jeder</b> Stein seinen Nachfolger umwirft. <b>Induktionsvoraussetzung (IV):</b> Angenommen, A(n) gilt für ein beliebiges n. <b>Induktionsbehauptung (IB):</b> Dann gilt auch A(n + 1).','acc1.gauss':'<b>Die Gauss-Geschichte:</b> Der junge Carl Friedrich Gauss sollte im Unterricht 1 + 2 + 3 + … + 100 addieren – und fand blitzschnell die Antwort: Er paarte die Zahlen! 1 + 100 = 101, 2 + 99 = 101, 3 + 98 = 101 … Es gibt genau 50 solche Paare, also ist die Summe 50 · 101 = <b>5050</b>. Verallgemeinert: 1 + 2 + … + n = n(n + 1)/2.','acc1.proof':'<b>Kompletter Induktionsbeweis der Gaussschen Summenformel:</b> Behauptung A(n): 1 + 2 + … + n = n(n + 1)/2 für alle n ∈ ℕ.','acc1.proof2':'<b>1. Induktionsverankerung:</b> Für n = 1 ist linke Seite = 1 und rechte Seite = 1 · 2/2 = 1. ✓ · <b>2. Induktionsschritt:</b> IV: Es gelte 1 + 2 + … + n = n(n + 1)/2. Dann ist 1 + 2 + … + n + (n + 1) = n(n + 1)/2 + (n + 1) = (n² + n)/2 + (2n + 2)/2 = (n² + 3n + 2)/2 = (n + 1)(n + 2)/2 = (n + 1)((n + 1) + 1)/2. ✓ · <b>Schluss:</b> Die Formel gilt für alle n ∈ ℕ – der erste Stein ist verankert, und jeder Stein wirft seinen Nachfolger um.','acc1.merk':'<b>Merke:</b> Induktion ersetzt unendlich viele Einzelprüfungen durch genau zwei Schritte – Verankerung + Schritt n → n + 1.',
+'acc2.title':'2. Warum wir Zahlenbereiche erweitern: Algebraische Eigenschaften von ℕ, ℤ und ℚ','acc2.p1':'<b>Kindgerechtes Bild: „Gleichungen knacken, die vorher unlösbar waren.“</b> Jede Erweiterung entsteht, weil eine Umkehroperation sonst aus der Menge hinausführt – das Stichwort heisst <b>Abgeschlossenheit</b>: In ℕ sind + und · abgeschlossen (3 + 5 = 8 ∈ ℕ), aber die Gleichung x + 5 = 2 hat in ℕ keine Lösung.','acc2.z':'<b>Erweiterung zu den ganzen Zahlen ℤ = {…, −2, −1, 0, 1, 2, …}:</b> Jetzt existiert zu jedem Element a das <b>additive Inverse</b> −a mit a + (−a) = 0, und x + 5 = 2 ist lösbar (x = −3). Das Tripel (ℤ, +, ·) bildet einen <b>kommutativen Ring</b>: + und · sind assoziativ und kommutativ, · distribuiert über +, und es gibt keine Nullteiler.','acc2.q':'<b>Erweiterung zu den rationalen Zahlen ℚ = {p/q | p ∈ ℤ, q ∈ ℕ*}:</b> In ℤ ist 3 · x = 2 unlösbar. In ℚ hat jedes a ≠ 0 ein <b>multiplikatives Inverse</b> a⁻¹ = 1/a, und 3 · x = 2 ist lösbar: x = 2/3. (ℚ, +, ·) bildet einen <b>angeordneten Körper</b>: alle Ringgesetze plus kommutative Multiplikation und Inverse für alle a ≠ 0.','acc2.table':'<b>Übersicht der algebraischen Gesetze:</b><table class="cmp-table"><tr><th>Gesetz</th><th>ℕ₀</th><th>ℤ</th><th>ℚ</th><th>ℝ</th></tr><tr><td>Kommutativgesetz (+, ·)</td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td></tr><tr><td>Assoziativgesetz (+, ·)</td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td></tr><tr><td>Distributivgesetz a(b + c) = ab + ac</td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td></tr><tr><td>Neutrales Element (+ bzw. ·)</td><td>0 / 1</td><td>0 / 1</td><td>0 / 1</td><td>0 / 1</td></tr><tr><td>Additives Inverses −a</td><td>nein</td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td></tr><tr><td>Multiplikatives Inverses a⁻¹ (für a ≠ 0)</td><td>nein</td><td>nein</td><td><b>ja</b></td><td><b>ja</b></td></tr><tr><td>Nullteilerfreiheit (a·b = 0 ⟹ a = 0 oder b = 0)</td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td><td><b>ja</b></td></tr></table>','acc2.dichte':'<b>Zwei wichtige Eigenschaften von ℚ:</b> Rationale Zahlen liegen <b>dicht</b> auf der Zahlengeraden: Zwischen zwei verschiedenen rationalen Zahlen a und b liegt immer ihr Mittelwert (a + b)/2 – und damit auch unendlich viele weitere. Und jede rationale Zahl hat eine <b>abbrechende oder periodische</b> Dezimaldarstellung: 3/8 = 0,375, 1/3 = 0,3̅ – und Zurückrechnung: 0,27̅ = 27/99 = 3/11.'
+});Object.assign(I18N.de,{
+'acc3.title':'3. Die reellen Zahlen (ℝ) – Lücken auf der Zahlengeraden schliessen','acc3.p1':'<b>Die Entdeckung der Lücken:</b> Ein Quadrat mit Seitenlänge 1 hat nach dem Satz des Pythagoras die Diagonale d = √2. Kann man √2 als Bruch p/q schreiben? Die Antwort ist nein – und das war eine echte Sensation der antiken Mathematik!','acc3.sqrt2':'<b>Warum √2 irrational ist (Widerspruchsbeweis):</b> Angenommen, √2 = p/q im gekürzten Zustand (p und q sind teilerfremd). Dann ist p² = 2q² – p² ist gerade, also auch p (denn das Quadrat einer ungeraden Zahl ist ungerade). Schreibe p = 2k: dann 4k² = 2q², also q² = 2k² – auch q² ist gerade, also auch q. Aber dann sind p und q beide durch 2 teilbar: im Widerspruch zum Gekürztsein! Also ist √2 ∉ ℚ.','acc3.irr':'<b>Irrationale Zahlen (ℝ \\ ℚ):</b> Unendliche, <b>nicht-periodische</b> Dezimalbrüche. Beispiele: √2 ≈ 1,4142135…, π ≈ 3,1415926… (Kreisumfang geteilt durch Durchmesser), e ≈ 2,7182818… (Eulersche Zahl, Wachstum). Zusammen mit ℚ ergeben sie alle reellen Zahlen ℝ.','acc3.voll':'<b>Vollständigkeit – kindgerecht über die Intervallschachtelung:</b> Man zwickt √2 von links und rechts immer enger ein: [1; 2] → [1,4; 1,5] → [1,41; 1,42] → [1,414; 1,415] → … Die Zahlengerade hat <b>keine Lücken</b>: Diese Schachtelung trifft am Ende genau <b>einen</b> Punkt – und dieser eine Punkt ist √2.','acc3.interv':'<b>Intervallschreibweise nach DMK/DPK:</b><table class="cmp-table"><tr><th>Intervall</th><th>Notation</th><th>Bedeutung</th></tr><tr><td>Abgeschlossen</td><td><b>[a, b]</b></td><td>a ≤ x ≤ b (beide Enden gehören dazu)</td></tr><tr><td>Offen</td><td><b>]a, b[</b> bzw. (a, b)</td><td>a &lt; x &lt; b (beide Enden fehlen)</td></tr><tr><td>Halboffen</td><td><b>[a, b[</b> und <b>]a, b]</b></td><td>ein Ende fehlt, das andere gehört dazu</td></tr><tr><td>Unbeschränkt</td><td><b>[a, ∞[</b> bzw. ]−∞, b]</td><td>eine Seite ins Unendliche</td></tr></table>','acc3.betrag':'<b>Betrag & Dreiecksungleichung:</b> |x| ist der Abstand von x zum Nullpunkt: |x| = x für x ≥ 0 und |x| = −x für x &lt; 0. Es gilt die Dreiecksungleichung |a + b| ≤ |a| + |b| – der direkte Weg ist nie länger als der Umweg.',
+'acc4.title':'4. Ausblick: Die komplexen Zahlen (ℂ) – wenn Quadrate negativ werden dürfen','acc4.p1':'<b>Warum selbst ℝ noch nicht für jede Gleichung reicht:</b> Für jedes reelle Quadrat gilt x² ≥ 0. Deshalb hat x² + 1 = 0 (bzw. x² = −1) <b>keine reelle Lösung</b> – die Zahlengerade ist an dieser Stelle immer noch „zu klein“.','acc4.i':'<b>Die geniale Idee:</b> Man definiert die <b>imaginäre Einheit i</b> mit der Eigenschaft <b>i² = −1</b>. So erhält man alle Zahlen der Form z = a + b·i (a, b ∈ ℝ; a heisst Realteil, b Imaginärteil). Sie lassen sich als Punkte in der <b>Gaussschen Zahlenebene</b> darstellen: waagerecht der Realteil, senkrecht der Imaginärteil. Damit hat <b>jede</b> algebraische Gleichung Lösungen – das ist der Fundamentalsatz der Algebra.','acc4.apps':'<b>Wo komplexe Zahlen in der echten Welt unverzichtbar sind:</b>','acc4.a1':'<b>Elektrotechnik & Wechselstrom:</b> Spannungen, Ströme und Phasenverschiebungen (Impedanz) lassen sich mit komplexen Zahlen wie einfache Widerstände berechnen.','acc4.a2':'<b>Signalverarbeitung, Audio & WLAN/5G:</b> Die Fourier-Transformation zerlegt Musik, Bilder oder Funkwellen mithilfe komplexer Schwingungen in ihre Frequenzen.','acc4.a3':'<b>Quantenphysik & Schwingungslehre:</b> Wellenfunktionen in der Quantenmechanik und gedämpfte Schwingungen in der Mechanik.','acc4.a4':'<b>Computergrafik & Fraktale:</b> 2D-Drehungen und die berühmte Mandelbrot-Menge.','acc4.ausblick':'<b>Hinweis:</b> Die komplexen Zahlen erhalten später ein eigenes vertieftes Lernmodul!'
+});Object.assign(I18N.de,{
+'quiz.title':'6. Interaktiver Schnellcheck: Zahlenbereiche & Induktion','quiz.lead':'Acht kurze Fragen – jede Antwort mit DMK-Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.score':'{ok} von {n} richtig','quiz.yes':'Wahr','quiz.no':'Falsch',
+'q1':'Nach der DMK/DPK-Konvention gehört die 0 zu den natürlichen Zahlen ℕ?','q2':'Jede rationale Zahl hat eine endliche oder periodische Dezimaldarstellung?','q3':'Zwischen zwei verschiedenen rationalen Zahlen gibt es nur endlich viele rationale Zahlen?','q4':'Die Zahl √2 ist irrational (∉ ℚ)?','q5':'Für einen vollständigen Induktionsbeweis genügt es, die Induktionsverankerung A(1) zu prüfen?','q6':'In (ℚ, +, ·) hat jedes Element a ≠ 0 ein multiplikatives Inverses?','q7':'Die Dezimalzahl 0,1010010001… (mit immer mehr Nullen dazwischen) ist rational?','q8':'√(x²) ist für alle reellen Zahlen x einfach gleich x?',
+'expl1':'<b class="no">Falsch:</b> Nach DMK/DPK gilt ℕ = {1, 2, 3, …} – die 0 gehört zu ℕ₀ = {0, 1, 2, 3, …}. (In manchen Büchern startet ℕ bei 0 – die DMK-Konvention startet bei 1.)','expl2':'<b class="ok">Wahr:</b> Genau das unterscheidet ℚ von den irrationalen Zahlen: 3/8 = 0,375 (abbrechend), 1/3 = 0,3̅ (periodisch). Irrationale Zahlen wie √2 oder π haben unendliche, nicht-periodische Dezimaldarstellungen.','expl3':'<b class="no">Falsch:</b> ℚ ist dicht auf der Zahlengeraden: Zwischen a und b liegt immer schon der Mittelwert (a + b)/2 – und wieder einer dazwischen, und noch einer … Also gibt es dort unendlich viele rationale Zahlen.','expl4':'<b class="ok">Wahr:</b> Widerspruchsbeweis: Wäre √2 = p/q (gekürzt), so p² = 2q² – also ist p gerade, p = 2k, dann q² = 2k² – also auch q gerade. Widerspruch zum Gekürztsein. Deshalb √2 ∉ ℚ.','expl5':'<b class="no">Falsch:</b> Es braucht beide Schritte: Verankerung A(n₀) UND den Schritt n → n + 1 (IV → IB). Nur die Verankerung zeigt nichts über die anderen Zahlen – wie bei der Falle „n(n + 1)/2 + 5“: Der Schritt geht, aber n = 1 ist falsch.','expl6':'<b class="ok">Wahr:</b> (ℚ, +, ·) ist ein angeordneter Körper: zu jedem a ≠ 0 gibt es a⁻¹ = 1/a mit a · a⁻¹ = 1. In ℤ fehlt das – dort ist z. B. 3 · x = 2 unlösbar.','expl7':'<b class="no">Falsch:</b> Die Ziffern folgen keinem festen Periodenmuster (die Lücke zwischen den 1en wird immer grösser), also ist die Zahl nicht periodisch – und damit irrational (∉ ℚ), obwohl nur 0 und 1 vorkommen. Periodisch heisst: ein endlicher Block wiederholt sich für immer.','expl8':'<b class="no">Falsch:</b> √(x²) = |x|, also für x &lt; 0 das Gegenteil: √((−3)²) = √9 = 3 = |−3|, nicht −3. Das Wurzelzeichen steht nach DMK nur für die nichtnegative Wurzel.'
+});Object.assign(I18N.de,{
+'train.h2':'train --zahlenbereiche --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden','train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Prüfen','train.next':'Weiter →',
+'ans.label':'Ergebnis','ans.ph':'z. B. 12 oder 3,2 oder 16/5',
+'btn.hint1':'💡 Tipp 1 anzeigen','btn.hint2':'💡 Tipp 2 anzeigen','btn.hint3':'💡 Tipp 3 anzeigen','hint.t1':'Tipp 1 – Zahlenbereich & Prinzip','hint.t2':'Tipp 2 – Ansatz & Einsetzen','hint.t3':'Tipp 3 – Kompletter Lösungsweg',
+'feedback.empty':'Bitte gib eine Zahl ein – ganze Zahlen, Dezimalzahlen mit Komma oder Punkt (3,2 / 3.2) und Brüche (16/5, -5/2) werden erkannt.',
+'feedback.right':'✓ Richtig!','feedback.wrong':'✗ Nicht ganz.','feedback.retry':'Öffne einen Tipp oder versuch es erneut.','feedback.hintauto':'Der nächste Tipp wurde automatisch geöffnet.',
+'info.h2':'architektur --info','info.lead':'Zahlenbereiche- & Induktions-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.','info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)','info.gen':'Generatoren','info.gen.t':'5 Stufen: ℕ & Induktion → Algebra ℕ/ℤ/ℚ → Rationale Zahlen → Reelle Zahlen → Gemischt mit ℂ','info.hint':'Tipp-System','info.hint.t':'3 Stufen: Zahlenbereich & Prinzip → Einsetzen → Lösungsweg','info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung','info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.',
+'t.g1gauss':'Berechne die Gauss-Summe: 1 + 2 + 3 + … + {n}.',
+'h.g1gauss1':'Zahlenbereich ℕ – Prinzip: Gausssche Paarbildung. Erste + letzte Zahl ergeben n + 1, und es gibt n/2 solche Paare. Formel: 1 + 2 + … + n = n · (n + 1)/2.',
+'h.g1gauss2':'Einsetzen: Summe = {n} · {n1} / 2 = {num} / 2',
+'h.g1gauss3':'Schritt 1: n · (n + 1) = {n} · {n1} = {num}.<br>Schritt 2: {num} / 2 = <b>{ans}</b>.<br>Antwort: Die Summe ist {ans}.',
+'t.g1odd':'Berechne die Summe der ersten {n} ungeraden Zahlen: 1 + 3 + 5 + … + {last}.',
+'h.g1odd1':'Zahlenbereich ℕ – Prinzip: Die Summe der ersten n ungeraden Zahlen ist immer ein Quadrat: 1 + 3 + … + (2n − 1) = n². (Anschaulich: Man legt Schichten um ein wachsendes Quadrat aus Murmeln.)',
+'h.g1odd2':'Einsetzen: Summe = {n}² (die {n}. ungerade Zahl ist 2 · {n} − 1 = {last})',
+'h.g1odd3':'Schritt 1: Es sind genau {n} ungerade Zahlen; die letzte ist 2 · {n} − 1 = {last}.<br>Schritt 2: Summe = {n}² = <b>{ans}</b>.',
+'t.g1step':'Die Summe 1 + 2 + … + {n} ergibt {sum}. Beim Induktionsschritt n → n + 1 wird auf der linken Seite eine weitere Zahl addiert. Welche Zahl wird addiert?',
+'h.g1step1':'Zahlenbereich ℕ – Prinzip: Induktionsschritt. Von der Aussage für n springt man zur Aussage für n + 1: Auf der linken Seite kommt einfach die nächste Zahl (n + 1) dazu.',
+'h.g1step2':'Einsetzen: Addiert wird die Zahl n + 1 = {n} + 1.',
+'h.g1step3':'Schritt 1: Für n wird bis {n} summiert.<br>Schritt 2: Für n + 1 wird bis {n1} summiert.<br>Schritt 3: Addiert wird {n1} (= n + 1).<br>Antwort: Es wird die Zahl {n1} addiert.'
+});Object.assign(I18N.de,{
+'t.g2addinv':'Wie gross ist das additive Inverse von {a}? (also die Zahl x mit {a} + x = 0)',
+'h.g2addinv1':'Zahlenbereich ℤ – Prinzip: additives Inverses Element. Zu jeder Zahl a gibt es in ℤ das inverse Element −a mit a + (−a) = 0. Deshalb ist (ℤ, +, ·) ein kommutativer Ring.',
+'h.g2addinv2':'Einsetzen: Das additive Inverse von {a} ist −{a}.',
+'h.g2addinv3':'Schritt 1: Gesucht ist x mit {a} + x = 0.<br>Schritt 2: x = −{a}.<br>Kontrolle: {a} + (−{a}) = 0. ✓<br>Antwort: {ans}.',
+'t.g2mulinv':'Wie gross ist das multiplikative Inverse von {a}? (also die Zahl x mit {a} · x = 1) Antworte als gekürzter Bruch, z. B. 3/4.',
+'h.g2mulinv1':'Zahlenbereich ℚ – Prinzip: multiplikatives Inverses Element. Zu jedem a ≠ 0 gibt es in ℚ das inverse Element a⁻¹ = 1/a mit a · a⁻¹ = 1. Deshalb ist (ℚ, +, ·) ein angeordneter Körper.',
+'h.g2mulinv2':'Einsetzen: a⁻¹ = 1/{a} = {inv}',
+'h.g2mulinv3':'Schritt 1: Gesucht ist x mit {a} · x = 1.<br>Schritt 2: x = 1/{a} = {inv}.<br>Kontrolle: {a} · {inv} = 1. ✓<br>Antwort: {inv}.',
+'t.g2dist':'Kopfrechnen mit dem Distributivgesetz: {a} · {b} = {a} · ({b1} − {d}) = {a} · {b1} − {a} · {d}. Rechne aus!',
+'h.g2dist1':'Zahlenbereich ℕ₀ – Prinzip: Distributivgesetz a · (b − c) = a · b − a · c. Man zerlegt eine nahe Zahl in eine „runde“ Zahl plus Rest und rechnet geschickt.',
+'h.g2dist2':'Einsetzen: {a} · {b1} − {a} · {d} = {p1} − {p2}',
+'h.g2dist3':'Schritt 1: {a} · {b1} = {p1}.<br>Schritt 2: {a} · {d} = {p2}.<br>Schritt 3: {p1} − {p2} = <b>{ans}</b>.<br>Kontrolle: {a} · {b} = {ans}. ✓',
+'t.g2solv':'Gilt die Gleichung {a} + x = {b} in ℕ? (Antwort: 1 = ja, 0 = nein) In welchem Zahlenbereich ist sie lösbar?',
+'h.g2solv1':'Zahlenbereich: In ℕ sind + und · abgeschlossen, aber es gibt keine additiven Inversen. Die Gleichung a + x = b ist in ℕ nur lösbar, wenn b ≥ a (dann x = b − a ∈ ℕ).',
+'h.g2solv2':'Vergleich: {a} + x = {b} ⟹ x = {b} − {a} = {d}.',
+'h.g2solv3':'Schritt 1: Umstellen: x = {b} − {a}.<br>Schritt 2: {d} ist {neg} eine natürliche Zahl.<br>Antwort: Die Gleichung ist {sol}. In ℤ (bzw. ℚ, ℝ) ist sie immer lösbar.',
+'t.g3per':'Schreibe die rein periodische Dezimalzahl 0,{d}̅ als gekürzten Bruch p/q. (Eingabe z. B. als 3/11)',
+'h.g3per1':'Zahlenbereich ℚ – Prinzip: Perioden-Trick mit 10^k. Sei x = 0,p̅ (Periode p, k Ziffern). Dann 10^k·x − x = p, also x = p/(10^k − 1). Danach kürzen.',
+'h.g3per2':'Einsetzen: x = {p} / {den} (Periode {p}, {k} Ziffer → 10^{k} − 1 = {den})',
+'h.g3per3':'Schritt 1: x = 0,{p}̅ → 10^{k}·x = {p},{p}̅.<br>Schritt 2: Differenz: (10^{k} − 1)·x = {p} → x = {p}/{den}.<br>Schritt 3: Gekürzt: <b>{ans}</b>.',
+'t.g3mid':'Bestimme die genaue Mitte zwischen den Brüchen {f1} und {f2}. (Eingabe als gekürzter Bruch, z. B. 3/8)',
+'h.g3mid1':'Zahlenbereich ℚ – Prinzip: Dichte der rationalen Zahlen. Zwischen zwei verschiedenen rationalen Zahlen liegt immer ihre Mitte (a + b)/2 – und wieder neue Brüche dazwischen.',
+'h.g3mid2':'Einsetzen: Mitte = ({f1} + {f2}) / 2 – zuerst auf den gemeinsamen Nenner {q} bringen.',
+'h.g3mid3':'Schritt 1: {f1} = {a1}/{q} und {f2} = {a2}/{q}.<br>Schritt 2: Summe = {sum}/{q}; Mitte = {sum} / (2·{q}) = {sum}/{q2}.<br>Schritt 3: Gekürzt: <b>{ans}</b>.'
+});Object.assign(I18N.de,{
+'t.g4sqrt':'Zwischen welchen zwei aufeinanderfolgenden ganzen Zahlen liegt √{s}? Gib die <b>kleinere</b> Zahl an.',
+'h.g4sqrt1':'Zahlenbereich ℝ – Prinzip: Intervallschachtelung / Vollständigkeit. Gesucht ist k mit k² ≤ {s} &lt; (k + 1)² – also die Quadratzahl, die {s} von links einschliesst.',
+'h.g4sqrt2':'Einsetzen: {k}² = {sq} und ({k1})² = {sq1} → {sq} ≤ {s} &lt; {sq1}',
+'h.g4sqrt3':'Schritt 1: {k}² = {sq} ≤ {s}.<br>Schritt 2: ({k1})² = {sq1} &gt; {s}.<br>Also liegt √{s} zwischen {k} und {k1}.<br>Antwort: Die kleinere Zahl ist <b>{k}</b>.',
+'t.g4dist':'Wie gross ist der Abstand auf der Zahlengeraden zwischen {a} und {b}?',
+'h.g4dist1':'Zahlenbereich ℝ – Prinzip: Der Betrag |x − y| ist der Abstand zweier Punkte auf der Zahlengeraden (der Abstand zum Nullpunkt ist |x|).',
+'h.g4dist2':'Einsetzen: Abstand = |{b} − ({a})|',
+'h.g4dist3':'Schritt 1: Differenz = {b} − ({a}) = {d}.<br>Schritt 2: Abstand = |{d}| = <b>{ans}</b>.',
+'t.g4abs':'Löse |x − {c}| = {r}. Gib die <b>grössere</b> Lösung an.',
+'h.g4abs1':'Zahlenbereich ℝ – Prinzip: |x − c| = r bedeutet „der Abstand von x zu c ist r“. Also liegt x um r nach links oder rechts von c.',
+'h.g4abs2':'Einsetzen: x − {c} = {r} oder x − {c} = −{r} → x = {c} + {r} oder x = {c} − {r}',
+'h.g4abs3':'Schritt 1: x − {c} = {r} → x = {c} + {r} = {x1}.<br>Schritt 2: x − {c} = −{r} → x = {c} − {r} = {x2}.<br>Schritt 3: Die grössere Lösung ist <b>{x1}</b>.',
+'t.g4len':'Wie gross ist die Länge des Intervalls [{a}; {b}]?',
+'h.g4len1':'Zahlenbereich ℝ – Prinzip: Die Länge eines abgeschlossenen Intervalls [a, b] ist b − a (DMK-Intervallschreibweise: [a, b] enthält alle x mit a ≤ x ≤ b).',
+'h.g4len2':'Einsetzen: Länge = {b} − {a}',
+'h.g4len3':'Schritt 1: Länge = {b} − {a} = <b>{ans}</b>.<br>Das Intervall [{a}; {b}] hat also die Länge {ans}.',
+'t.g5diff':'Gegeben sei T(n) = n² + n. Berechne im Induktionsschritt die Differenz T({n} + 1) − T({n}).',
+'h.g5diff1':'Zahlenbereich ℕ – Prinzip: Induktionsschritt. Man vergleicht die Aussage für n + 1 mit der für n: Die Differenz T(n + 1) − T(n) ist genau die „Zahllast“, die im Schritt dazukommt.',
+'h.g5diff2':'Einsetzen: T({n1}) − T({n}) = ({n1}² + {n1}) − ({n}² + {n}) = {tn1} − {tn}',
+'h.g5diff3':'Schritt 1: T({n}) = {n}² + {n} = {tn}.<br>Schritt 2: T({n1}) = {n1}² + {n1} = {tn1}.<br>Schritt 3: Differenz = {tn1} − {tn} = <b>{ans}</b>.',
+'t.g5mper':'Schreibe die gemischt periodische Dezimalzahl 0,{pre}{d}̅ als gekürzten Bruch p/q. (Eingabe z. B. als 1/6)',
+'h.g5mper1':'Zahlenbereich ℚ – Prinzip: Gemischte Perioden zerlegen: x = nicht-periodischer Teil + rein periodischer Teil. Für den periodischen Teil gilt der 10^k-Trick, danach addieren und kürzen.',
+'h.g5mper2':'Einsetzen: x = ({val} − {part}) / ({den}) mit {den} = (10^{k} − 1) · 10^{m}',
+'h.g5mper3':'Schritt 1: Alle Ziffern ohne Komma: {val}.<br>Schritt 2: Zahlen vor der Periode: {part}.<br>Schritt 3: x = ({val} − {part}) / ((10^{k} − 1) · 10^{m}) = {num}/{den} → gekürzt: <b>{ans}</b>.',
+'t.g5impow':'Berechne den reellen Wert von i² + 3 · i⁴. (i ist die imaginäre Einheit mit i² = −1)',
+'h.g5impow1':'Zahlenbereich ℂ – Prinzip: Imaginäre Einheit mit i² = −1. Aus i² = −1 folgen alle höheren Potenzen: i³ = −i und i⁴ = (i²)² = (−1)² = 1.',
+'h.g5impow2':'Einsetzen: i² + 3 · i⁴ = (−1) + 3 · 1',
+'h.g5impow3':'Schritt 1: i² = −1.<br>Schritt 2: i⁴ = (i²)² = (−1)² = 1.<br>Schritt 3: −1 + 3 · 1 = <b>{ans}</b>.<br>Antwort: Der reelle Wert ist {ans}.'
+});Object.assign(I18N.de,{
+'acc5.title':'5. Typische DMK/DPK-Stolperfallen',
+'acc5.t1':'Induktions-Falle','acc5.t1x':'Nur die Verankerung prüfen – oder den Schritt ohne Verankerung','acc5.t1y':'Für n = 1, 2, 3 stimmt eine Formel manchmal – aber der Schritt n → n + 1 kann trotzdem scheitern! Umgekehrt gibt es „behauptete“ Formeln ohne Verankerung, die für alle n falsch sind, z. B. 1 + 2 + … + n = n(n + 1)/2 + 5: Der Induktionsschritt funktioniert tückischerweise (das +5 wird einfach mitgenommen), aber die Verankerung scheitert bei n = 1 (1 ≠ 1 · 2/2 + 5 = 6). Immer beide Schritte prüfen!',
+'acc5.t2':'Periodische Dezimalzahlen & ℚ','acc5.t2x':'0,9̅ = 1 · und 0,1010010001… ist irrational','acc5.t2y':'0,9̅ = 1: Es gibt keine Zahl zwischen 0,999… und 1! Beweis: x = 0,9̅ → 10x = 9,9̅ → 9x = 9 → x = 1. Die Dezimaldarstellung ist nicht eindeutig, der Wert aber genau 1. Achtung auch: 0,1010010001… (mit immer mehr Nullen dazwischen) ist <b>nicht</b> periodisch, also irrational (∉ ℚ) – obwohl nur die Ziffern 0 und 1 vorkommen.',
+'acc5.t3':'Wurzel- & Quadrat-Falle in ℝ','acc5.t3x':'√4 = 2 (eindeutig!) · x² = 4 hat zwei Lösungen','acc5.t3y':'Das Wurzelzeichen √ steht nach DMK nur für die <b>nichtnegative</b> Wurzel: √4 = 2, niemals −2. Die Gleichung x² = 4 hat dagegen <b>zwei</b> Lösungen: x₁ = 2 und x₂ = −2. Merke auch: √(x²) = |x| und nicht einfach x!'
+});Object.assign(I18N.en,{
+'app.title':'Number Sets & Induction','app.sub':'ℕ · ℤ · ℚ · ℝ · ℂ · Induction · DMK/DPK · Offline · v1.0',
+'nav.start':'🏠 Start & Progress','nav.basics':'📚 Basics & Definitions','nav.train':'🎯 Trainer','nav.info':'📐 Architecture & Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',
+'start.h2':'./start --progress','start.lead':'Progressive training of the number sets ℕ, ℤ, ℚ, ℝ and ℂ with complete induction – following the Swiss secondary-school reference (DMK/DPK “Formulas and Tables”) – with word problems, staged hints and adaptive leveling.',
+'start.progress':'Your progress','start.levels':'Level selection (targeted training)','start.progmode':'Adaptive leveling: auto up & down','start.auto':'5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).','start.manage':'Manage progress','start.weakTypes':'Frequently missed types:',
+'stat.solved':'Tasks solved','stat.acc':'Accuracy','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset','confirm.reset':'Really delete all progress?',
+'level.up':'⬆ Level up! New level: {level}','level.down':'⬇ Level lowered. New level: {level}',
+'lvl.1':'1 – Natural numbers: Gauss sums & induction','lvl.2':'2 – Algebraic properties: inverses & equations','lvl.3':'3 – Rational numbers: periods & density','lvl.4':'4 – Real numbers: nesting & absolute value','lvl.5':'5 – Mixed: induction, periods & complex numbers',
+'weak.g1-gauss':'Gauss sum','weak.g1-odd':'Sum of odd numbers','weak.g1-step':'Induction step',
+'weak.g2-addinv':'Additive inverse','weak.g2-mulinv':'Multiplicative inverse','weak.g2-dist':'Distributive law','weak.g2-solvable':'Solve the equation?',
+'weak.g3-period':'Period → fraction','weak.g3-mid':'Midpoint of two fractions',
+'weak.g4-sqrt':'Root nesting','weak.g4-dist':'Distance','weak.g4-abs':'Absolute value equation','weak.g4-len':'Interval length',
+'weak.g5-diff':'Induction difference','weak.g5-mperiod':'Mixed period','weak.g5-impow':'Powers of i',
+'basics.h2':'basics --theory','basics.lead':'Quick reference following the DMK/DPK “Formulas and Tables”: from natural numbers over integers and rationals to the reals – with a glimpse at ℂ. With child-friendly pictures (domino chain, cracking equations, interval nesting) for revision before training.'
+});Object.assign(I18N.en,{
+'acc1.title':'1. The natural numbers (ℕ) & the principle of complete induction','acc1.p1':'<b>Convention per DMK/DPK:</b> ℕ = {1, 2, 3, …} and ℕ₀ = {0, 1, 2, 3, …}. By the <b>successor principle</b> (Peano idea) every natural number n has a unique successor n + 1 – that is how ℕ grows like a staircase into infinity.','acc1.domino':'<b>Child-friendly picture: the infinite domino chain.</b> You want to prove that a statement A(n) holds for <b>all</b> natural numbers n ≥ n₀. Checking every single case would take infinitely long. Instead imagine an infinite row of dominoes: you only need <b>two moves</b> to knock them all over – tip over the first stone and make sure every stone knocks over its successor.','acc1.steps':'<b>The two steps of an induction proof:</b>','acc1.s1':'<b>Induction anchor (base case):</b> Tip over the first stone – check directly that A(n₀) is true (e.g. for n = 1).','acc1.s2':'<b>Induction step (n → n + 1):</b> Show that <b>every</b> stone knocks over its successor. <b>Induction hypothesis (IV):</b> Assume A(n) holds for an arbitrary n. <b>Induction goal (IB):</b> Then A(n + 1) also holds.','acc1.gauss':'<b>The Gauss story:</b> The young Carl Friedrich Gauss was asked in class to add 1 + 2 + 3 + … + 100 – and found the answer in a flash: he paired the numbers! 1 + 100 = 101, 2 + 99 = 101, 3 + 98 = 101 … There are exactly 50 such pairs, so the sum is 50 · 101 = <b>5050</b>. Generalised: 1 + 2 + … + n = n(n + 1)/2.','acc1.proof':'<b>Complete induction proof of the Gauss sum formula:</b> Claim A(n): 1 + 2 + … + n = n(n + 1)/2 for all n ∈ ℕ.','acc1.proof2':'<b>1. Induction anchor:</b> For n = 1 the left side = 1 and the right side = 1 · 2/2 = 1. ✓ · <b>2. Induction step:</b> IV: Assume 1 + 2 + … + n = n(n + 1)/2. Then 1 + 2 + … + n + (n + 1) = n(n + 1)/2 + (n + 1) = (n² + n)/2 + (2n + 2)/2 = (n² + 3n + 2)/2 = (n + 1)(n + 2)/2 = (n + 1)((n + 1) + 1)/2. ✓ · <b>Conclusion:</b> The formula holds for all n ∈ ℕ – the first stone is anchored, and every stone knocks over its successor.','acc1.merk':'<b>Note:</b> Induction replaces infinitely many individual checks with exactly two steps – anchor + step n → n + 1.',
+'acc2.title':'2. Why we extend number sets: algebraic properties of ℕ, ℤ and ℚ','acc2.p1':'<b>Child-friendly picture: “Cracking equations that were unsolvable before.”</b> Every extension arises because an inverse operation would otherwise lead out of the set – the key word is <b>closure</b>: In ℕ, + and · are closed (3 + 5 = 8 ∈ ℕ), but the equation x + 5 = 2 has no solution in ℕ.','acc2.z':'<b>Extension to the integers ℤ = {…, −2, −1, 0, 1, 2, …}:</b> Now every element a has an <b>additive inverse</b> −a with a + (−a) = 0, and x + 5 = 2 is solvable (x = −3). The triple (ℤ, +, ·) forms a <b>commutative ring</b>: + and · are associative and commutative, · distributes over +, and there are no zero divisors.','acc2.q':'<b>Extension to the rational numbers ℚ = {p/q | p ∈ ℤ, q ∈ ℕ*}:</b> In ℤ, 3 · x = 2 is unsolvable. In ℚ every a ≠ 0 has a <b>multiplicative inverse</b> a⁻¹ = 1/a, and 3 · x = 2 is solvable: x = 2/3. (ℚ, +, ·) forms an <b>ordered field</b>: all ring laws plus commutative multiplication and inverses for all a ≠ 0.','acc2.table':'<b>Overview of the algebraic laws:</b><table class="cmp-table"><tr><th>Law</th><th>ℕ₀</th><th>ℤ</th><th>ℚ</th><th>ℝ</th></tr><tr><td>Commutative law (+, ·)</td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td></tr><tr><td>Associative law (+, ·)</td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td></tr><tr><td>Distributive law a(b + c) = ab + ac</td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td></tr><tr><td>Neutral element (+ resp. ·)</td><td>0 / 1</td><td>0 / 1</td><td>0 / 1</td><td>0 / 1</td></tr><tr><td>Additive inverse −a</td><td>no</td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td></tr><tr><td>Multiplicative inverse a⁻¹ (for a ≠ 0)</td><td>no</td><td>no</td><td><b>yes</b></td><td><b>yes</b></td></tr><tr><td>No zero divisors (a·b = 0 ⟹ a = 0 or b = 0)</td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td></tr></table>','acc2.dichte':'<b>Two important properties of ℚ:</b> Rational numbers are <b>dense</b> on the number line: between two different rational numbers a and b lies always their midpoint (a + b)/2 – and infinitely many more. And every rational number has a <b>terminating or repeating</b> decimal representation: 3/8 = 0.375, 1/3 = 0.3̅ – and backwards: 0.27̅ = 27/99 = 3/11.'
+});Object.assign(I18N.en,{
+'acc3.title':'3. The real numbers (ℝ) – closing the gaps on the number line','acc3.p1':'<b>The discovery of the gaps:</b> A square with side length 1 has, by the Pythagorean theorem, the diagonal d = √2. Can √2 be written as a fraction p/q? The answer is no – and that was a genuine sensation of ancient mathematics!','acc3.sqrt2':'<b>Why √2 is irrational (proof by contradiction):</b> Assume √2 = p/q in lowest terms (p and q are coprime). Then p² = 2q² – p² is even, so p is even too (because the square of an odd number is odd). Write p = 2k: then 4k² = 2q², so q² = 2k² – q² is even too, so q is even too. But then p and q are both divisible by 2: contradiction to being in lowest terms! Therefore √2 ∉ ℚ.','acc3.irr':'<b>Irrational numbers (ℝ \\ ℚ):</b> Infinite, <b>non-repeating</b> decimal fractions. Examples: √2 ≈ 1.4142135…, π ≈ 3.1415926… (circumference divided by diameter), e ≈ 2.7182818… (Euler’s number, growth). Together with ℚ they form all real numbers ℝ.','acc3.voll':'<b>Completeness – child-friendly via interval nesting:</b> You squeeze √2 from the left and the right ever more tightly: [1; 2] → [1.4; 1.5] → [1.41; 1.42] → [1.414; 1.415] → … The number line has <b>no gaps</b>: this nesting ends in exactly <b>one</b> point – and that one point is √2.','acc3.interv':'<b>Interval notation per DMK/DPK:</b><table class="cmp-table"><tr><th>Interval</th><th>Notation</th><th>Meaning</th></tr><tr><td>Closed</td><td><b>[a, b]</b></td><td>a ≤ x ≤ b (both ends included)</td></tr><tr><td>Open</td><td><b>]a, b[</b> resp. (a, b)</td><td>a &lt; x &lt; b (both ends excluded)</td></tr><tr><td>Half-open</td><td><b>[a, b[</b> and <b>]a, b]</b></td><td>one end excluded, the other included</td></tr><tr><td>Unbounded</td><td><b>[a, ∞[</b> resp. ]−∞, b]</td><td>one side goes to infinity</td></tr></table>','acc3.betrag':'<b>Absolute value & triangle inequality:</b> |x| is the distance from x to the origin: |x| = x for x ≥ 0 and |x| = −x for x &lt; 0. The triangle inequality |a + b| ≤ |a| + |b| holds – the direct way is never longer than the detour.',
+'acc4.title':'4. Outlook: the complex numbers (ℂ) – when squares may become negative','acc4.p1':'<b>Why even ℝ is not enough for every equation:</b> For every real square x² ≥ 0 holds. Therefore x² + 1 = 0 (i.e. x² = −1) has <b>no real solution</b> – at this point the number line is still “too small”.','acc4.i':'<b>The brilliant idea:</b> One defines the <b>imaginary unit i</b> with the property <b>i² = −1</b>. This yields all numbers of the form z = a + b·i (a, b ∈ ℝ; a is the real part, b the imaginary part). They can be drawn as points in the <b>complex (Argand) plane</b>: real part horizontally, imaginary part vertically. Then <b>every</b> algebraic equation has solutions – that is the fundamental theorem of algebra.','acc4.apps':'<b>Where complex numbers are indispensable in the real world:</b>','acc4.a1':'<b>Electrical engineering & AC circuits:</b> Voltages, currents and phase shifts (impedance) can be computed with complex numbers as easily as ordinary resistors.','acc4.a2':'<b>Signal processing, audio & WLAN/5G:</b> The Fourier transform decomposes music, images or radio waves into their frequencies using complex oscillations.','acc4.a3':'<b>Quantum physics & oscillation theory:</b> Wave functions in quantum mechanics and damped oscillations in mechanics.','acc4.a4':'<b>Computer graphics & fractals:</b> 2D rotations and the famous Mandelbrot set.','acc4.ausblick':'<b>Note:</b> The complex numbers will get their own advanced learning module later!'
+});Object.assign(I18N.en,{
+'acc5.title':'5. Typical DMK/DPK traps','acc5.t1':'Induction trap','acc5.t1x':'Checking only the anchor – or the step without the anchor','acc5.t1y':'For n = 1, 2, 3 a formula sometimes holds – but the step n → n + 1 can still fail! Conversely there are “claimed” formulas without an anchor that are false for all n, e.g. 1 + 2 + … + n = n(n + 1)/2 + 5: the induction step works deceptively well (the +5 just gets carried along), but the anchor fails at n = 1 (1 ≠ 1 · 2/2 + 5 = 6). Always check both steps!','acc5.t2':'Repeating decimals & ℚ','acc5.t2x':'0.9̅ = 1 · and 0.1010010001… is irrational','acc5.t2y':'0.9̅ = 1: there is no number between 0.999… and 1! Proof: x = 0.9̅ → 10x = 9.9̅ → 9x = 9 → x = 1. The decimal representation is not unique, but the value is exactly 1. Also note: 0.1010010001… (with ever more zeros in between) is <b>not</b> repeating, hence irrational (∉ ℚ) – even though only the digits 0 and 1 occur.','acc5.t3':'Root & square trap in ℝ','acc5.t3x':'√4 = 2 (unique!) · x² = 4 has two solutions','acc5.t3y':'The root symbol √ stands, per DMK, only for the <b>non-negative</b> root: √4 = 2, never −2. The equation x² = 4, however, has <b>two</b> solutions: x₁ = 2 and x₂ = −2. Also remember: √(x²) = |x|, not simply x!',
+'quiz.title':'6. Interactive quick check: number sets & induction','quiz.lead':'Eight short questions – each answer with DMK reasoning.','quiz.reset':'↺ Reset quick check','quiz.score':'{ok} of {n} correct','quiz.yes':'True','quiz.no':'False','quiz.right':'Correct','quiz.wrong':'Wrong',
+'q1':'Per the DMK/DPK convention, the number 0 belongs to the natural numbers ℕ?','q2':'Every rational number has a terminating or repeating decimal representation?','q3':'Between two different rational numbers there are only finitely many rational numbers?','q4':'The number √2 is irrational (∉ ℚ)?','q5':'For a complete induction proof it suffices to check the induction anchor A(1)?','q6':'In (ℚ, +, ·) every element a ≠ 0 has a multiplicative inverse?','q7':'The decimal 0.1010010001… (with ever more zeros in between) is rational?','q8':'√(x²) is simply equal to x for all real numbers x?',
+'expl1':'<b class="no">False:</b> Per DMK/DPK, ℕ = {1, 2, 3, …} – the 0 belongs to ℕ₀ = {0, 1, 2, 3, …}. (In some books ℕ starts at 0 – the DMK convention starts at 1.)','expl2':'<b class="ok">True:</b> That is exactly what distinguishes ℚ from the irrational numbers: 3/8 = 0.375 (terminating), 1/3 = 0.3̅ (repeating). Irrational numbers like √2 or π have infinite, non-repeating decimal representations.','expl3':'<b class="no">False:</b> ℚ is dense on the number line: between a and b lies always already the midpoint (a + b)/2 – and again one in between, and another … So there are infinitely many rational numbers there.','expl4':'<b class="ok">True:</b> Proof by contradiction: if √2 = p/q (lowest terms), then p² = 2q² – so p is even, p = 2k, then q² = 2k² – so q is even too. Contradiction to lowest terms. Hence √2 ∉ ℚ.','expl5':'<b class="no">False:</b> Both steps are needed: the anchor A(n₀) AND the step n → n + 1 (IV → IB). Checking only the anchor says nothing about the other numbers – as in the trap “n(n + 1)/2 + 5”: the step works, but n = 1 is false.','expl6':'<b class="ok">True:</b> (ℚ, +, ·) is an ordered field: for every a ≠ 0 there is a⁻¹ = 1/a with a · a⁻¹ = 1. In ℤ this is missing – there, e.g., 3 · x = 2 is unsolvable.','expl7':'<b class="no">False:</b> The digits follow no fixed repeating pattern (the gap between the 1s keeps growing), so the number is not repeating – and hence irrational (∉ ℚ), even though only 0 and 1 occur. Repeating means: a finite block repeats forever.','expl8':'<b class="no">False:</b> √(x²) = |x|, so for x &lt; 0 the opposite: √((−3)²) = √9 = 3 = |−3|, not −3. The root symbol stands, per DMK, only for the non-negative root.'
+});Object.assign(I18N.en,{
+'train.h2':'train --number-sets --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit','train.streak':'Streak','train.acc':'Accuracy','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →',
+'ans.label':'Result','ans.ph':'e.g. 12 or 3.2 or 16/5',
+'btn.hint1':'💡 Show hint 1','btn.hint2':'💡 Show hint 2','btn.hint3':'💡 Show hint 3','hint.t1':'Hint 1 – number set & principle','hint.t2':'Hint 2 – approach & substitution','hint.t3':'Hint 3 – full solution path',
+'feedback.empty':'Please enter a number – integers, decimals with comma or dot (3.2 / 3,2) and fractions (16/5, -5/2) are recognized.',
+'feedback.right':'✓ Correct!','feedback.wrong':'✗ Not quite.','feedback.retry':'Open a hint or try again.','feedback.hintauto':'The next hint was opened automatically.',
+'info.h2':'architecture --info','info.lead':'Number sets & induction trainer: a single HTML file, no dependencies, fully offline.','info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)','info.gen':'Generators','info.gen.t':'5 levels: ℕ & induction → algebra ℕ/ℤ/ℚ → rational numbers → real numbers → mixed with ℂ','info.hint':'Hint system','info.hint.t':'3 stages: number set & principle → substitution → solution path','info.prog':'Progress','info.prog.t':'localStorage + adaptive leveling','info.i18n':'i18n layer','info.i18n.t':'Built-in DE/EN + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.',
+'t.g1gauss':'Calculate the Gauss sum: 1 + 2 + 3 + … + {n}.',
+'h.g1gauss1':'Number set ℕ – principle: Gauss pairing. First + last number give n + 1, and there are n/2 such pairs. Formula: 1 + 2 + … + n = n · (n + 1)/2.',
+'h.g1gauss2':'Substitute: sum = {n} · {n1} / 2 = {num} / 2',
+'h.g1gauss3':'Step 1: n · (n + 1) = {n} · {n1} = {num}.<br>Step 2: {num} / 2 = <b>{ans}</b>.<br>Answer: The sum is {ans}.',
+'t.g1odd':'Calculate the sum of the first {n} odd numbers: 1 + 3 + 5 + … + {last}.',
+'h.g1odd1':'Number set ℕ – principle: The sum of the first n odd numbers is always a square: 1 + 3 + … + (2n − 1) = n². (Visually: you lay layers of marbles around a growing square.)',
+'h.g1odd2':'Substitute: sum = {n}² (the {n}-th odd number is 2 · {n} − 1 = {last})',
+'h.g1odd3':'Step 1: There are exactly {n} odd numbers; the last one is 2 · {n} − 1 = {last}.<br>Step 2: Sum = {n}² = <b>{ans}</b>.',
+'t.g1step':'The sum 1 + 2 + … + {n} equals {sum}. In the induction step n → n + 1 one more number is added on the left-hand side. Which number is added?',
+'h.g1step1':'Number set ℕ – principle: induction step. You jump from the statement for n to the statement for n + 1: on the left-hand side simply the next number (n + 1) comes along.',
+'h.g1step2':'Substitute: the number added is n + 1 = {n} + 1.',
+'h.g1step3':'Step 1: For n we sum up to {n}.<br>Step 2: For n + 1 we sum up to {n1}.<br>Step 3: The number added is {n1} (= n + 1).<br>Answer: The number {n1} is added.'
+});Object.assign(I18N.en,{
+'t.g2addinv':'How large is the additive inverse of {a}? (i.e. the number x with {a} + x = 0)',
+'h.g2addinv1':'Number set ℤ – principle: additive inverse element. To every number a there is an inverse element −a in ℤ with a + (−a) = 0. That is why (ℤ, +, ·) is a commutative ring.',
+'h.g2addinv2':'Substitute: the additive inverse of {a} is −{a}.',
+'h.g2addinv3':'Step 1: We look for x with {a} + x = 0.<br>Step 2: x = −{a}.<br>Check: {a} + (−{a}) = 0. ✓<br>Answer: {ans}.',
+'t.g2mulinv':'How large is the multiplicative inverse of {a}? (i.e. the number x with {a} · x = 1) Answer as a reduced fraction, e.g. 3/4.',
+'h.g2mulinv1':'Number set ℚ – principle: multiplicative inverse element. To every a ≠ 0 there is an inverse element a⁻¹ = 1/a in ℚ with a · a⁻¹ = 1. That is why (ℚ, +, ·) is an ordered field.',
+'h.g2mulinv2':'Substitute: a⁻¹ = 1/{a} = {inv}',
+'h.g2mulinv3':'Step 1: We look for x with {a} · x = 1.<br>Step 2: x = 1/{a} = {inv}.<br>Check: {a} · {inv} = 1. ✓<br>Answer: {inv}.',
+'t.g2dist':'Mental math with the distributive law: {a} · {b} = {a} · ({b1} − {d}) = {a} · {b1} − {a} · {d}. Calculate!',
+'h.g2dist1':'Number set ℕ₀ – principle: distributive law a · (b − c) = a · b − a · c. You split a near number into a “round” number plus a remainder and compute cleverly.',
+'h.g2dist2':'Substitute: {a} · {b1} − {a} · {d} = {p1} − {p2}',
+'h.g2dist3':'Step 1: {a} · {b1} = {p1}.<br>Step 2: {a} · {d} = {p2}.<br>Step 3: {p1} − {p2} = <b>{ans}</b>.<br>Check: {a} · {b} = {ans}. ✓',
+'t.g2solv':'Does the equation {a} + x = {b} hold in ℕ? (Answer: 1 = yes, 0 = no) In which number set is it solvable?',
+'h.g2solv1':'Number set: In ℕ, + and · are closed, but there are no additive inverses. The equation a + x = b is solvable in ℕ only if b ≥ a (then x = b − a ∈ ℕ).',
+'h.g2solv2':'Compare: {a} + x = {b} ⟹ x = {b} − {a} = {d}.',
+'h.g2solv3':'Step 1: Rearrange: x = {b} − {a}.<br>Step 2: {d} is {neg} a natural number.<br>Answer: The equation is {sol}. In ℤ (or ℚ, ℝ) it is always solvable.',
+'t.g3per':'Write the purely repeating decimal 0.{d}̅ as a reduced fraction p/q. (Enter e.g. as 3/11)',
+'h.g3per1':'Number set ℚ – principle: period trick with 10^k. Let x = 0.p̅ (period p, k digits). Then 10^k·x − x = p, so x = p/(10^k − 1). Then reduce.',
+'h.g3per2':'Substitute: x = {p} / {den} (period {p}, {k} digit → 10^{k} − 1 = {den})',
+'h.g3per3':'Step 1: x = 0.{p}̅ → 10^{k}·x = {p}.{p}̅.<br>Step 2: Difference: (10^{k} − 1)·x = {p} → x = {p}/{den}.<br>Step 3: Reduced: <b>{ans}</b>.',
+'t.g3mid':'Determine the exact midpoint between the fractions {f1} and {f2}. (Enter as a reduced fraction, e.g. 3/8)',
+'h.g3mid1':'Number set ℚ – principle: density of the rational numbers. Between two different rational numbers lies always their midpoint (a + b)/2 – and again new fractions in between.',
+'h.g3mid2':'Substitute: midpoint = ({f1} + {f2}) / 2 – first put them over the common denominator {q}.',
+'h.g3mid3':'Step 1: {f1} = {a1}/{q} and {f2} = {a2}/{q}.<br>Step 2: Sum = {sum}/{q}; midpoint = {sum} / (2·{q}) = {sum}/{q2}.<br>Step 3: Reduced: <b>{ans}</b>.'
+});Object.assign(I18N.en,{
+'t.g4sqrt':'Between which two consecutive integers does √{s} lie? Give the <b>smaller</b> number.',
+'h.g4sqrt1':'Number set ℝ – principle: interval nesting / completeness. We look for k with k² ≤ {s} &lt; (k + 1)² – i.e. the square number that encloses {s} from the left.',
+'h.g4sqrt2':'Substitute: {k}² = {sq} and ({k1})² = {sq1} → {sq} ≤ {s} &lt; {sq1}',
+'h.g4sqrt3':'Step 1: {k}² = {sq} ≤ {s}.<br>Step 2: ({k1})² = {sq1} &gt; {s}.<br>So √{s} lies between {k} and {k1}.<br>Answer: The smaller number is <b>{k}</b>.',
+'t.g4dist':'How large is the distance on the number line between {a} and {b}?',
+'h.g4dist1':'Number set ℝ – principle: The absolute value |x − y| is the distance between two points on the number line (the distance to the origin is |x|).',
+'h.g4dist2':'Substitute: distance = |{b} − ({a})|',
+'h.g4dist3':'Step 1: Difference = {b} − ({a}) = {d}.<br>Step 2: Distance = |{d}| = <b>{ans}</b>.',
+'t.g4abs':'Solve |x − {c}| = {r}. Give the <b>larger</b> solution.',
+'h.g4abs1':'Number set ℝ – principle: |x − c| = r means “the distance from x to c is r”. So x lies r to the left or r to the right of c.',
+'h.g4abs2':'Substitute: x − {c} = {r} or x − {c} = −{r} → x = {c} + {r} or x = {c} − {r}',
+'h.g4abs3':'Step 1: x − {c} = {r} → x = {c} + {r} = {x1}.<br>Step 2: x − {c} = −{r} → x = {c} − {r} = {x2}.<br>Step 3: The larger solution is <b>{x1}</b>.',
+'t.g4len':'How large is the length of the interval [{a}; {b}]?',
+'h.g4len1':'Number set ℝ – principle: The length of a closed interval [a, b] is b − a (DMK interval notation: [a, b] contains all x with a ≤ x ≤ b).',
+'h.g4len2':'Substitute: length = {b} − {a}',
+'h.g4len3':'Step 1: Length = {b} − {a} = <b>{ans}</b>.<br>The interval [{a}; {b}] therefore has length {ans}.',
+'t.g5diff':'Let T(n) = n² + n. In the induction step, calculate the difference T({n} + 1) − T({n}).',
+'h.g5diff1':'Number set ℕ – principle: induction step. You compare the statement for n + 1 with the one for n: the difference T(n + 1) − T(n) is exactly the “extra load” that comes along in the step.',
+'h.g5diff2':'Substitute: T({n1}) − T({n}) = ({n1}² + {n1}) − ({n}² + {n}) = {tn1} − {tn}',
+'h.g5diff3':'Step 1: T({n}) = {n}² + {n} = {tn}.<br>Step 2: T({n1}) = {n1}² + {n1} = {tn1}.<br>Step 3: Difference = {tn1} − {tn} = <b>{ans}</b>.',
+'t.g5mper':'Write the mixed repeating decimal 0.{pre}{d}̅ as a reduced fraction p/q. (Enter e.g. as 1/6)',
+'h.g5mper1':'Number set ℚ – principle: split mixed periods: x = non-repeating part + purely repeating part. For the repeating part use the 10^k trick, then add and reduce.',
+'h.g5mper2':'Substitute: x = ({val} − {part}) / ({den}) with {den} = (10^{k} − 1) · 10^{m}',
+'h.g5mper3':'Step 1: All digits without the point: {val}.<br>Step 2: The digits before the period: {part}.<br>Step 3: x = ({val} − {part}) / ((10^{k} − 1) · 10^{m}) = {num}/{den} → reduced: <b>{ans}</b>.',
+'t.g5impow':'Calculate the real value of i² + 3 · i⁴. (i is the imaginary unit with i² = −1)',
+'h.g5impow1':'Number set ℂ – principle: imaginary unit with i² = −1. From i² = −1 follow all higher powers: i³ = −i and i⁴ = (i²)² = (−1)² = 1.',
+'h.g5impow2':'Substitute: i² + 3 · i⁴ = (−1) + 3 · 1',
+'h.g5impow3':'Step 1: i² = −1.<br>Step 2: i⁴ = (i²)² = (−1)² = 1.<br>Step 3: −1 + 3 · 1 = <b>{ans}</b>.<br>Answer: The real value is {ans}.'
+});/* ---------- quiz ---------- */
+const QUIZ=[{q:'q1',a:false,e:'expl1'},{q:'q2',a:true,e:'expl2'},{q:'q3',a:false,e:'expl3'},{q:'q4',a:true,e:'expl4'},{q:'q5',a:false,e:'expl5'},{q:'q6',a:true,e:'expl6'},{q:'q7',a:false,e:'expl7'},{q:'q8',a:false,e:'expl8'}];
+function quizState(){if(!DB.quiz)DB.quiz={};return DB.quiz}
+function renderQuiz(){const list=$('quizList');list.innerHTML='';QUIZ.forEach((item,i)=>{const n=i+1,answered=quizState()[n]!==undefined;const div=document.createElement('div');div.className='quiz-item'+(answered?' solved':'');div.id='qi'+n;div.innerHTML='<div class="qt">'+n+'. '+t(item.q)+'</div><div class="btns"><button class="qopt" data-q="'+n+'" data-a="1">'+t('quiz.yes')+'</button><button class="qopt" data-q="'+n+'" data-a="0">'+t('quiz.no')+'</button></div><div class="expl">'+t(item.e)+'</div>';list.appendChild(div)});updateQuizScore();restoreQuizMarks()}
+function restoreQuizMarks(){QUIZ.forEach((item,i)=>{const n=i+1,ch=quizState()[n];if(ch===undefined)return;const itemEl=$('qi'+n);const btns=itemEl.querySelectorAll('.qopt');btns.forEach(b=>{b.disabled=true;const chosen=+b.dataset.a===ch,correct=+b.dataset.a===(item.a?1:0);if(correct)b.classList.add('right');else if(chosen)b.classList.add('wrong')})})}
+function updateQuizScore(){const st=quizState();let ok=0,n=0;QUIZ.forEach((item,i)=>{const n2=i+1;if(st[n2]!==undefined){n++;if(st[n2]===(item.a?1:0))ok++}});const el=$('quizScore');if(n)el.textContent=t('quiz.score',{ok:ok,n:n});else el.textContent=''}
+function answerQuiz(qn,chosen){const st=quizState();if(st[qn]!==undefined)return;const item=QUIZ[qn-1];st[qn]=chosen;saveDB();const itemEl=$('qi'+qn);itemEl.classList.add('solved');itemEl.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;const isChosen=+b.dataset.a===chosen,isCorrect=+b.dataset.a===(item.a?1:0);if(isCorrect)b.classList.add('right');else if(isChosen)b.classList.add('wrong')});updateQuizScore()}
+/* ---------- stats ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+'%':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const top=Object.keys(DB.tasks).filter(k=>DB.tasks[k].w>0).sort((a,b)=>DB.tasks[b].w-DB.tasks[a].w).slice(0,3);$('weakTypes').textContent=top.length?t('start.weakTypes')+' '+top.map(k=>t('weak.'+k)).join(' · '):''}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+'%':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level;$('trainCount').textContent=SESS.n;$('trainProgress').style.width=Math.min(100,DB.win*20)+'%'}
+function renderActive(){renderStats();renderMinibar();if(TASK)renderTrain();renderQuiz()}/* ---------- training render ---------- */
+let TASK=null,SESS={n:0};
+function newTask(){TASK=genTask();SESS.n++;TASK.hintShown=[false,false,false];$('ansMain').value='';$('ansMain').disabled=false;$('trainFeedback').className='feedback';$('trainFeedback').textContent='';$('btnCheck').style.display='';$('btnNext').style.display='none';renderTrain()}
+function renderTrain(){$('trainPrompt').innerHTML=TASK?t(TASK.promptKey,TASK.promptVars):'';const bar=document.createElement('div');bar.className='hintbar';bar.id='hintBar';const list=document.createElement('div');list.id='hintList';const area=$('hintArea');area.innerHTML='';area.appendChild(bar);area.appendChild(list);for(let i=0;i<3;i++){const b=document.createElement('button');b.className='ui';b.id='btnHint'+(i+1);b.textContent=t('btn.hint'+(i+1));if(TASK&&TASK.hintShown[i])b.disabled=true;b.addEventListener('click',()=>showHint(i));bar.appendChild(b)}if(TASK)TASK.hintShown.forEach((s,i)=>{if(s)appendHint(i,false)})}
+function appendHint(i,count){if(count!==false){DB.hints++;saveDB();renderMinibar();renderStats()}const div=document.createElement('div');div.className='hint';div.innerHTML='<b>'+t('hint.t'+(i+1))+'</b><br>'+t(TASK.hints[i].k,TASK.hints[i].v);$('hintList').appendChild(div);const btn=$('btnHint'+(i+1));if(btn)btn.disabled=true}
+function showHint(i){if(!TASK||TASK.hintShown[i])return;TASK.hintShown[i]=true;appendHint(i,true)}
+function checkAnswer(){if(!TASK)return;const v=parseNum($('ansMain').value);const fb=$('trainFeedback');if(v===null){fb.className='feedback info';fb.textContent=t('feedback.empty');return}const ok=numEq(v,TASK.ans,TASK.tol);record(TASK.type,ok);if(ok){fb.className='feedback ok';fb.textContent=t('feedback.right');$('ansMain').disabled=true;$('btnCheck').style.display='none';$('btnNext').style.display='';for(let i=0;i<3;i++){const b=$('btnHint'+(i+1));if(b)b.disabled=true}}else{fb.className='feedback no';fb.textContent=t('feedback.wrong')+' '+t('feedback.retry');const nx=!TASK.hintShown[0]?0:!TASK.hintShown[1]?1:-1;if(nx>=0){showHint(nx);fb.textContent+=' '+t('feedback.hintauto')}}}
+/* ---------- pages & wiring ---------- */
+function showPage(p){document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='train'&&!TASK)newTask();window.scrollTo(0,0);if(window.innerWidth<=760)$('sidebar').classList.add('hidden')}
+function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
+function langStatus(msg,kind){let p=$('langStatus');if(!p){p=document.createElement('p');p.id='langStatus';p.className='muted';p.style.marginTop='8px';document.querySelector('.lang-panel').appendChild(p)}p.textContent=msg;p.style.color=kind==='err'?'var(--red)':'var(--green2)';setTimeout(()=>{if(p.textContent===msg)p.textContent=''},5000)}function wire(){
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('btnLangDe').addEventListener('click',()=>setLang('de'));
+$('btnLangEn').addEventListener('click',()=>setLang('en'));
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('zbiTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();setLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',()=>downloadJSON({code:LANG==='de'?'sprache':'language',name:LANG==='de'?'Neue Sprache':'New language',messages:I18N[LANG]},'sprach-vorlage.json'));
+$('btnStartTrain').addEventListener('click',()=>{TASK=null;showPage('train')});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;saveDB();renderStats();renderMinibar()});
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('btnExport').addEventListener('click',()=>downloadJSON(DB,'zahlenbereiche-fortschritt.json'));
+$('btnReset').addEventListener('click',()=>{if(!confirm(t('confirm.reset')))return;DB=defaultDB();saveDB();TASK=null;SESS.n=0;$('levelSelect').value=DB.level;$('chkProg').checked=DB.prog;$('trainPrompt').innerHTML='';$('hintArea').innerHTML='';$('trainFeedback').textContent='';$('trainFeedback').className='feedback';$('btnCheck').style.display='none';$('btnNext').style.display='none';renderActive()});
+$('btnCheck').addEventListener('click',checkAnswer);
+$('btnNext').addEventListener('click',newTask);
+$('btnQuitTrain').addEventListener('click',()=>{TASK=null;showPage('start')});
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('btnCheck').style.display!=='none')checkAnswer()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(!$('page-train').classList.contains('active'))return;if($('btnNext').style.display!=='none')newTask()});
+$('quizList').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(!b||b.disabled)return;answerQuiz(+b.dataset.q,+b.dataset.a)});
+$('btnQuizReset').addEventListener('click',()=>{DB.quiz={};saveDB();renderQuiz()})}
+function init(){if(!DB.quiz)DB.quiz={};$('levelSelect').value=DB.level;$('chkProg').checked=DB.prog;applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();wire();if(window.innerWidth<=760)$('sidebar').classList.add('hidden')}
+function genG1Gauss(){const n=randi(5,30);return{type:'g1-gauss',ans:n*(n+1)/2,tol:1e-9,promptKey:'t.g1gauss',promptVars:{n:n},hints:[{k:'h.g1gauss1',v:{}},{k:'h.g1gauss2',v:{n:n,n1:n+1,num:n*(n+1)}},{k:'h.g1gauss3',v:{n:n,n1:n+1,num:n*(n+1),ans:n*(n+1)/2}}]}}
+function genG1Odd(){const n=randi(5,15);return{type:'g1-odd',ans:n*n,tol:1e-9,promptKey:'t.g1odd',promptVars:{n:n,last:2*n-1},hints:[{k:'h.g1odd1',v:{}},{k:'h.g1odd2',v:{n:n,last:2*n-1}},{k:'h.g1odd3',v:{n:n,last:2*n-1,ans:n*n}}]}}
+function genG1Step(){const n=randi(5,20);return{type:'g1-step',ans:n+1,tol:1e-9,promptKey:'t.g1step',promptVars:{n:n,n1:n+1,sum:n*(n+1)/2},hints:[{k:'h.g1step1',v:{}},{k:'h.g1step2',v:{n:n}},{k:'h.g1step3',v:{n:n,n1:n+1}}]}}
+function genG2AddInv(){const a=randi(1,99);return{type:'g2-addinv',ans:-a,tol:1e-9,promptKey:'t.g2addinv',promptVars:{a:a},hints:[{k:'h.g2addinv1',v:{}},{k:'h.g2addinv2',v:{a:a}},{k:'h.g2addinv3',v:{a:a,ans:-a}}]}}
+function genG2MulInv(){const pool=[[3,4],[2,5],[5,6],[4,7],[7,8],[2,9],[5,9],[8,9],[3,8],[6,7],[3,10],[2,7]];const p=rnd(pool);const f=fr(p[0],p[1]);return{type:'g2-mulinv',ans:f[1]/f[0],tol:1e-9,promptKey:'t.g2mulinv',promptVars:{a:f[0]+'/'+f[1],inv:f[1]+'/'+f[0]},hints:[{k:'h.g2mulinv1',v:{}},{k:'h.g2mulinv2',v:{a:f[0]+'/'+f[1],inv:f[1]+'/'+f[0]}},{k:'h.g2mulinv3',v:{a:f[0]+'/'+f[1],inv:f[1]+'/'+f[0]}}]}}
+function genG2Dist(){const a=randi(3,12),d=rnd([1,2,3]);const b1=rnd([20,30,40,50,100]);const bb=b1-d;return{type:'g2-dist',ans:a*bb,tol:1e-9,promptKey:'t.g2dist',promptVars:{a:a,b:bb,b1:b1,d:d,p1:a*b1,p2:a*d},hints:[{k:'h.g2dist1',v:{}},{k:'h.g2dist2',v:{a:a,b1:b1,d:d,p1:a*b1,p2:a*d}},{k:'h.g2dist3',v:{a:a,b:bb,b1:b1,d:d,p1:a*b1,p2:a*d,ans:a*bb}}]}}
+
+function genG2Solv(){const a=randi(2,15),x=randi(1,20);let b=a+x;if(Math.random()<0.5)b=randi(1,a-1);const solvable=b>=a;return{type:'g2-solvable',ans:solvable?1:0,tol:1e-9,promptKey:'t.g2solv',promptVars:{a:a,b:b},hints:[{k:'h.g2solv1',v:{}},{k:'h.g2solv2',v:{a:a,b:b,d:b-a}},{k:'h.g2solv3',v:{a:a,b:b,d:b-a,neg:solvable?'':'keine ',sol:solvable?'lösbar':'nicht lösbar'}}]}}
+function genG3Per(){const pool=[[3,9],[6,9],[1,9],[2,9],[4,9],[5,9],[7,9],[8,9],[27,99],[45,99],[18,99],[63,99],[12,99]];const p=rnd(pool);const f=fr(p[0],p[1]);return{type:'g3-period',ans:f[0]/f[1],tol:1e-9,promptKey:'t.g3per',promptVars:{d:'0,'+p[0],p:p[0],den:p[1],k:String(p[1]).length},hints:[{k:'h.g3per1',v:{}},{k:'h.g3per2',v:{p:p[0],den:p[1],k:String(p[1]).length}},{k:'h.g3per3',v:{p:p[0],den:p[1],k:String(p[1]).length,ans:f[0]+'/'+f[1]}}]}}
+function genG3Mid(){const pool=[[4,3,2],[3,1,2],[5,2,3],[8,3,4],[5,1,2],[7,5,6],[6,5,1],[9,4,5]];const p=rnd(pool);const q=p[0],a1=p[1],a2=p[2];const sum=a1+a2;const mid=fr(sum,2*q);return{type:'g3-mid',ans:sum/(2*q),tol:1e-9,promptKey:'t.g3mid',promptVars:{f1:a1+'/'+q,f2:a2+'/'+q},hints:[{k:'h.g3mid1',v:{}},{k:'h.g3mid2',v:{f1:a1+'/'+q,f2:a2+'/'+q,q:q}},{k:'h.g3mid3',v:{f1:a1+'/'+q,f2:a2+'/'+q,a1:a1,a2:a2,q:q,sum:sum,q2:2*q,ans:mid[0]+'/'+mid[1]}}]}}
+function genG4Sqrt(){const k=randi(5,29);const s=k*k+randi(1,2*k);return{type:'g4-sqrt',ans:k,tol:1e-9,promptKey:'t.g4sqrt',promptVars:{s:s},hints:[{k:'h.g4sqrt1',v:{s:s}},{k:'h.g4sqrt2',v:{k:k,k1:k+1,sq:k*k,sq1:(k+1)*(k+1),s:s}},{k:'h.g4sqrt3',v:{k:k,k1:k+1,sq:k*k,sq1:(k+1)*(k+1),s:s}}]}}
+function genG4Dist(){const vals=[-8.5,-5.5,-3.5,-2,-1.5,1.5,2.5,4.2,6.7];let a=rnd(vals),b;do{b=rnd(vals)}while(b===a);return{type:'g4-dist',ans:Math.abs(b-a),tol:0.011,promptKey:'t.g4dist',promptVars:{a:fmt(a),b:fmt(b)},hints:[{k:'h.g4dist1',v:{}},{k:'h.g4dist2',v:{a:fmt(a),b:fmt(b)}},{k:'h.g4dist3',v:{a:fmt(a),b:fmt(b),d:fmt(b-a),ans:fmt(Math.abs(b-a))}}]}}
+function genG4Abs(){const c=randi(2,9),r=randi(2,9);return{type:'g4-abs',ans:c+r,tol:1e-9,promptKey:'t.g4abs',promptVars:{c:c,r:r},hints:[{k:'h.g4abs1',v:{c:c,r:r}},{k:'h.g4abs2',v:{c:c,r:r}},{k:'h.g4abs3',v:{c:c,r:r,x1:c+r,x2:c-r,ans:c+r}}]}}
+function genG4Len(){const a=randi(1,20),len=randi(3,15);return{type:'g4-len',ans:len,tol:1e-9,promptKey:'t.g4len',promptVars:{a:a,b:a+len},hints:[{k:'h.g4len1',v:{a:a,b:a+len}},{k:'h.g4len2',v:{a:a,b:a+len}},{k:'h.g4len3',v:{a:a,b:a+len,ans:len}}]}}
+function genG5Diff(){const n=randi(3,12);return{type:'g5-diff',ans:2*n+2,tol:1e-9,promptKey:'t.g5diff',promptVars:{n:n,n1:n+1,tn:n*n+n,tn1:(n+1)*(n+1)+(n+1)},hints:[{k:'h.g5diff1',v:{}},{k:'h.g5diff2',v:{n:n,n1:n+1,tn:n*n+n,tn1:(n+1)*(n+1)+(n+1)}},{k:'h.g5diff3',v:{n:n,n1:n+1,tn:n*n+n,tn1:(n+1)*(n+1)+(n+1),ans:2*n+2}}]}}
+function genG5MPer(){const pool=[['1','6'],['1','3'],['2','3'],['5','6'],['1','9'],['4','3'],['8','3']];const p=rnd(pool);const pre=p[0],dstr=p[1],m=pre.length;const all=(pre+dstr).replace(/\D/g,'');const val=+all;const part=+pre;const den=(Math.pow(10,dstr.length)-1)*Math.pow(10,m);const f=fr(val-part,den);return{type:'g5-mperiod',ans:f[0]/f[1],tol:1e-9,promptKey:'t.g5mper',promptVars:{pre:pre,d:dstr},hints:[{k:'h.g5mper1',v:{}},{k:'h.g5mper2',v:{val:val,part:part,den:den,k:dstr.length,m:m,valstr:val,partstr:pre||'0'}},{k:'h.g5mper3',v:{val:val,part:part,num:val-part,den:den,k:dstr.length,m:m,ans:f[0]+'/'+f[1]}}]}}
+function genG5Impow(){return{type:'g5-impow',ans:2,tol:1e-9,promptKey:'t.g5impow',promptVars:{},hints:[{k:'h.g5impow1',v:{}},{k:'h.g5impow2',v:{}},{k:'h.g5impow3',v:{ans:2}}]}}
+const GEN_BY_LEVEL={1:[genG1Gauss,genG1Gauss,genG1Odd,genG1Step],2:[genG2AddInv,genG2MulInv,genG2Dist,genG2Solv,genG2Solv],3:[genG3Per,genG3Per,genG3Mid],4:[genG4Sqrt,genG4Sqrt,genG4Dist,genG4Abs,genG4Len],5:[genG5Diff,genG5MPer,genG5Impow,genG1Step,genG3Per,genG4Abs,genG2Dist,genG4Sqrt]};
+function genTask(level){return rnd(GEN_BY_LEVEL[level||DB.level]||GEN_BY_LEVEL[1])()}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Dreisatz-Trainer – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.opt,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.ui,select.ui,input.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:8px}button.ui{cursor:pointer;transition:all .15s}button.ui:hover:not(:disabled){border-color:var(--pa,var(--accent));color:var(--pa,var(--accent));transform:translateY(-1px)}button.ui:disabled{opacity:.35;cursor:not-allowed}button.ui.primary{background:linear-gradient(135deg,#1d4a2a,#153323);border-color:var(--green);color:var(--green2)}button.ui.big{font-size:16px;padding:13px 22px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:15px;color:var(--dim);margin-bottom:14px}.prompt b{color:var(--fg)}
+.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:150px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}label.ck input[type="checkbox"]{accent-color:var(--blue);width:16px;height:16px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
+.ds-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.ds-table th,.ds-table td{border:1px solid var(--border);padding:8px 10px;text-align:center}.ds-table th{background:var(--bg3);color:var(--accent2);font-size:12px}.ds-table td.op{color:var(--teal);font-weight:bold;white-space:nowrap}
+.arrow-vis{font-size:34px;letter-spacing:16px;text-align:center;margin:10px 0;font-weight:bold}.arrow-vis .up{color:var(--green2)}.arrow-vis .down{color:var(--orange)}.arrow-vis .lbl{display:block;font-size:12px;letter-spacing:0;color:var(--dim);font-weight:normal}
+.step3{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:stretch;margin:12px 0}.step3 .s{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;text-align:center;min-width:160px;flex:1;max-width:250px}.step3 .s b{color:var(--blue);display:block;margin-bottom:4px}.step3 .arr{align-self:center;color:var(--teal);font-size:22px}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}
+.help-box{background:#080c14;border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:12px;text-align:left}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.step3 .arr{transform:rotate(90deg)}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}.answer-row input{width:120px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head>
+<body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1>Dreisatz-Trainer</h1><div class="sub" data-i18n="app.sub">Proportional · Antiproportional · Offline · v1.0</div>
+<div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" id="btnLangDe" data-lang="de">DE</button><button type="button" id="btnLangEn" data-lang="en">EN</button></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Dreisatz-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Dreisatz-Training mit stufenweisen Tipps, fünf Leveln und verständlichen Lösungen.</p>
+<div class="banner" id="levelBanner"></div>
+<div class="card"><h3 data-i18n="start.progress">Dein Fortschritt</h3><div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Freigeschaltete Tipps</div></div>
+</div><p class="muted" style="margin-top:14px"><span data-i18n="start.weakTypes">Häufig verpasste Typen:</span> <span id="stWeak">–</span></p></div>
+<div class="card"><h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<div class="row"><select id="levelSelect" class="ui">
+<option value="1" data-i18n="lvl.1">Level 1 – Einstieg: glatte proportionale Zahlen</option>
+<option value="2" data-i18n="lvl.2">Level 2 – Antiproportionaler Einstieg</option>
+<option value="3" data-i18n="lvl.3">Level 3 – Gemischt: Dezimalzahlen, Geld &amp; Maße</option>
+<option value="4" data-i18n="lvl.4">Level 4 – Zwischenschritte: ggT &amp; Brüche</option>
+<option value="5" data-i18n="lvl.5">Level 5 – Zusammengesetzt &amp; Störgrößen</option>
+</select><button class="ui primary big" id="btnStartTrain" data-i18n="btn.start">▶ Trainer starten</button></div>
+<div class="row" style="margin-top:12px"><label class="ck"><input type="checkbox" id="chkProg" checked><span data-i18n="start.progmode">Progressiver Modus: Aufstieg bei Erfolg</span></label></div>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">Progressiver Modus: 5 Aufgaben in Folge ohne Fehler → ein Levelaufstieg (maximal Level 5).</p></div>
+<div class="card"><h3 data-i18n="start.manage">Fortschritt verwalten</h3><div class="row"><button class="ui" id="btnExport" data-i18n="btn.export">⇩ Als JSON exportieren</button><button class="ui" id="btnReset" data-i18n="btn.reset">🗑 Fortschritt zurücksetzen</button></div></div>
+</section>
+<section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">Grundlagen &amp; Definitionen</h2>
+<p class="lead" data-i18n="basics.lead">Alles, was du vor dem Üben wissen solltest: Was der Dreisatz ist, wann er funktioniert und wie du proportionale von antiproportionalen Aufgaben unterscheidest.</p>
+<div class="card"><h3 data-i18n="def.title">1. Was ist der Dreisatz?</h3>
+<p data-i18n="def.text">Der Dreisatz verknüpft zwei Größen, die in einem festen Verhältnis zueinander stehen. Die Idee ist immer dieselbe: Zuerst rechnest du auf die <b>Einheit 1</b> zurück, dann auf die gesuchte Größe. Anwendbar ist der Dreisatz, wenn eine Beziehung <b>konstant</b> bleibt – entweder der Quotient oder das Produkt der beiden Größen.</p>
+<div class="rule-grid" style="margin-top:12px">
+<div class="rule-card"><h3 data-i18n="def.quot.title">Quotientengleichheit (proportional)</h3><p data-i18n="def.quot.text">Bleibt der Quotient b : a = k konstant, ist der Zusammenhang <b>proportional</b>. Verdoppelt sich die eine Größe, verdoppelt sich auch die andere.</p><div class="rule-example" data-i18n="def.quot.ex">Beispiel: 4 Äpfel kosten 6 € → 6 : 4 = 1,50 € pro Apfel (bleibt immer gleich).</div></div>
+<div class="rule-card"><h3 data-i18n="def.prod.title">Produktgleichheit (antiproportional)</h3><p data-i18n="def.prod.text">Bleibt das Produkt a × b = k konstant, ist der Zusammenhang <b>antiproportional</b>. Verdoppelt sich die eine Größe, halbiert sich die andere.</p><div class="rule-example" data-i18n="def.prod.ex">Beispiel: 4 Handwerker × 6 Tage = 24 Arbeitstage (bleibt immer gleich).</div></div>
+</div></div>
+<div class="card"><h3 data-i18n="prop.title">2. Proportionaler Dreisatz (direktes Verhältnis)</h3>
+<p data-i18n="prop.mehr">„Je mehr, desto mehr" · „Je weniger, desto weniger"</p>
+<div class="arrow-vis"><span class="up">↑</span><span class="up">↑</span><span class="lbl" data-i18n="prop.arrowlbl">Größe 1 wächst → Größe 2 wächst</span></div>
+<p data-i18n="prop.steps">Die 3-Schritte-Formel:</p>
+<div class="step3"><div class="s"><b data-i18n="s1.b">Schritt 1 – Ausgangssatz</b><span data-i18n="s1.t">Die beiden bekannten Werte werden einander zugeordnet (a ↔ b).</span></div><div class="arr">→</div><div class="s"><b data-i18n="s2.b">Schritt 2 – Einheit 1</b><span data-i18n="s2.t">Dividiere durch a, um den Wert für genau 1 zu erhalten (b : a = k).</span></div><div class="arr">→</div><div class="s"><b data-i18n="s3.b">Schritt 3 – Gesuchte Mehrheit</b><span data-i18n="s3.t">Multipliziere den Einheitswert mit der gesuchten Anzahl (k × c).</span></div></div>
+<div class="rule-example" data-i18n="prop.example">Beispiel: 4 Hefte kosten 6 € → 1 Heft: 6 € : 4 = 1,50 € → 10 Hefte: 1,50 € × 10 = 15 €.</div></div>
+<div class="card"><h3 data-i18n="inv.title">3. Antiproportionaler Dreisatz (indirektes/umgekehrtes Verhältnis)</h3>
+<p data-i18n="inv.mehr">„Je mehr, desto weniger" · „Je weniger, desto mehr"</p>
+<div class="arrow-vis"><span class="up">↑</span><span class="down">↓</span><span class="lbl" data-i18n="inv.arrowlbl">Größe 1 wächst → Größe 2 schrumpft</span></div>
+<p data-i18n="inv.steps">Schritt-für-Schritt-Herleitung:</p>
+<ol class="hint steps" style="margin-left:22px">
+<li><b data-i18n="i1.b">Schritt 1 – Ausgangssatz</b> – <span data-i18n="i1.t">Die bekannten Werte zuordnen (a ↔ b), z. B. Handwerker ↔ Tage.</span></li>
+<li><b data-i18n="i2.b">Schritt 2 – Produkt bilden</b> – <span data-i18n="i2.t">Multipliziere a × b = k. Das ist der Wert für die Einheit 1 (z. B. Tage für 1 Handwerker).</span></li>
+<li><b data-i18n="i3.b">Schritt 3 – Dividieren</b> – <span data-i18n="i3.t">Dividiere k durch die neue Größe c, um das Ergebnis zu erhalten (k : c).</span></li></ol>
+<div class="rule-example" data-i18n="inv.example">Beispiel: 4 Handwerker brauchen 6 Tage → 1 Handwerker: 4 × 6 = 24 Tage → 8 Handwerker: 24 : 8 = 3 Tage.</div></div>
+<div class="card"><h3 data-i18n="comp.title">4. Zusammengesetzter Dreisatz (Ausblick)</h3><p data-i18n="comp.text">Wenn <b>drei</b> Größen zusammenhängen (z. B. Maschinen, Stunden und Stückzahl), löst du die Abhängigkeiten <b>nacheinander</b> auf: Erst zurück auf 1 Einheit der ersten Größe, dann der zweiten, am Schluss auf die gesuchte Anzahl. Jeder Schritt hält eine Abhängigkeit fest, während die andere wechselt.</p><div class="rule-example" data-i18n="comp.example">Beispiel: 4 Maschinen drucken in 6 Stunden 2400 Teile. → 1 Maschine: 2400 : 4 = 600 Teile → in 8 Stunden: 600 : 6 × 8 = 800 Teile → 6 Maschinen: 800 × 6 = 4800 Teile.</div></div>
+<div class="card"><h3 data-i18n="trap.title">5. Typische Stolperfallen</h3><p data-i18n="trap.lead">Die häufigste Fehlerquelle: ein antiproportionales Verhältnis für proportional halten (oder umgekehrt). Teste immer: Bleibt der Quotient gleich – oder das Produkt?</p>
+<div class="rule-grid" style="margin-top:12px">
+<div class="rule-card"><h3 data-i18n="trap1.title">↑↑ Verwechslungsgefahr</h3><p data-i18n="trap1.text">„Schneller fahren → kürzere Fahrzeit" fühlt sich proportional an (mehr – weniger!), ist aber antiproportional: Tempo × Zeit = Strecke (konstant).</p></div>
+<div class="rule-card"><h3 data-i18n="trap2.title">Scheinfällige Proportionalität</h3><p data-i18n="trap2.text">Nicht alles, was „mehr" heißt, ist proportionale Rechnung: „Mehr Personen am Tisch → weniger Minuten pro Person" ist antiproportional.</p></div>
+<div class="rule-card"><h3 data-i18n="trap3.title">Einheitswert vergessen</h3><p data-i18n="trap3.text">Beim antiproportionalen Dreisatz wird zuerst <b>multipliziert</b> (für die Einheit 1), dann dividiert – genau umgekehrt zum proportionalen Fall.</p></div></div>
+<p class="muted" style="margin-top:10px" data-i18n="trap.note">Merksatz: Gleicher Quotient → proportional (↑↑). Gleiches Produkt → antiproportional (↑↓).</p></div>
+<div class="card"><h3 data-i18n="quiz.title">6. Schnell-Entscheidungsübung: Proportional oder antiproportional?</h3><p class="muted" data-i18n="quiz.lead">Ordne jedes Alltagsbeispiel zu. Sofortiges Feedback!</p>
+<div id="quizList" style="margin-top:12px"></div>
+<div class="row" style="justify-content:space-between;margin-top:8px"><span class="chip" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Quiz zurücksetzen</button></div></div>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --dreisatz --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Level</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="stat.level">Level</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<label class="ck"><input type="checkbox" id="chkTbl"><span data-i18n="tbl.mode">Zwischentabelle anzeigen (Anfänger-Modus)</span></label>
+<div id="tblInputs" style="display:none"><div class="answer-row"><label for="tblUnit" data-i18n="tbl.row2">Zusatzfrage: Wert für die Einheit 1</label><input id="tblUnit" class="ui" inputmode="decimal"></div></div>
+<div class="answer-row"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="decimal" placeholder="12,5"></div>
+<div id="hintArea"></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="ui" id="btnHint" data-i18n="btn.hint">💡 Tipp anzeigen</button></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">tree ./architecture</h2><p class="lead" data-i18n="info.lead">Interne Architektur – vollständig offline, keine externen Abhängigkeiten.</p>
+<div class="card"><h3 data-i18n="info.module">Modul-Diagramm</h3><div class="diagram">
+<div class="dnode"><b>UI-Schicht</b> (Sidebar · DE/EN-Umschalter · Seiten · Eingaben)</div><div class="darrow">▼ ▲</div>
+<div class="drow"><div class="dnode small"><b>Aufgaben-Generator</b><br>5 Level · proportional / antiproportional / zusammengesetzt</div><div class="dnode small"><b>Tipp-Engine</b><br>3 Stufen · progressiv</div><div class="dnode small"><b>Quiz-Modul</b><br>Schnell-Entscheidung</div><div class="dnode small"><b>Adaptive Progression</b><br>Serie · Levelaufstieg</div></div>
+<div class="darrow">▼ ▲</div>
+<div class="dnode"><b>Persistenz</b> – localStorage-Schlüssel <code>dreisatzTrainerV1</code> · Fortschritt als JSON</div></div></div>
+</section>
+</main>
+<script>
+"use strict";
+/* ============ I18N ============ */
+const I18N={de:{},en:{}};
+let LANG=localStorage.getItem('dreisatzTrainerLang')==='en'?'en':'de';
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('dreisatzTrainerExternalLangs')||'{}');
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)Object.entries(vars).forEach(([k,v])=>s=s.split('{'+k+'}').join(v));return s}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function applyI18n(){document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.documentElement.lang=LANG}
+Object.assign(I18N.de,{
+'app.sub':'Proportional · Antiproportional · Offline · v1.0',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage','lang.installed':'Sprache installiert und aktiviert.','lang.invalid':'Ungueltige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.',
+'nav.start':'🏠 Start & Fortschritt','nav.basics':'📚 Grundlagen & Definitionen','nav.train':'🎯 Dreisatz-Trainer','nav.info':'📐 Architektur & Info',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Dreisatz-Training mit stufenweisen Tipps, fünf Leveln und verständlichen Lösungen.','start.progress':'Dein Fortschritt','start.levels':'Level-Auswahl (gezieltes Training)','start.progmode':'Progressiver Modus: Aufstieg bei Erfolg','start.auto':'Progressiver Modus: 5 Aufgaben in Folge ohne Fehler → ein Levelaufstieg (maximal Level 5).','start.manage':'Fortschritt verwalten','start.weakTypes':'Häufig verpasste Typen:',
+'stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Freigeschaltete Tipps',
+'btn.start':'▶ Trainer starten','btn.hint':'💡 Tipp anzeigen','btn.export':'⇩ Als JSON exportieren','btn.reset':'🗑 Fortschritt zurücksetzen','confirm.reset':'Wirklich den gesamten Fortschritt zurücksetzen?','level.up':'🎉 <b>Level {level} freigeschaltet!</b> (5 Aufgaben in Folge ohne Fehler)',
+'lvl.1':'Level 1 – Einstieg: glatte proportionale Zahlen','lvl.2':'Level 2 – Antiproportionaler Einstieg','lvl.3':'Level 3 – Gemischt: Dezimalzahlen, Geld & Maße','lvl.4':'Level 4 – Zwischenschritte: ggT & Brüche','lvl.5':'Level 5 – Zusammengesetzt & Störgrößen',
+'weak.dir-einfach':'Proportional (einfach)','weak.inv-einfach':'Antiproportional (einfach)','weak.gemischt':'Gemischt','weak.zwischenschritte':'Zwischenschritte','weak.zusammengesetzt':'Zusammengesetzt',
+'basics.h2':'Grundlagen & Definitionen','basics.lead':'Alles, was du vor dem Üben wissen solltest: Was der Dreisatz ist, wann er funktioniert und wie du proportionale von antiproportionalen Aufgaben unterscheidest.',
+'def.title':'1. Was ist der Dreisatz?','def.text':'Der Dreisatz verknüpft zwei Größen, die in einem festen Verhältnis zueinander stehen. Die Idee ist immer dieselbe: Zuerst rechnest du auf die <b>Einheit 1</b> zurück, dann auf die gesuchte Größe. Anwendbar ist der Dreisatz, wenn eine Beziehung <b>konstant</b> bleibt – entweder der Quotient oder das Produkt der beiden Größen.',
+'def.quot.title':'Quotientengleichheit (proportional)','def.quot.text':'Bleibt der Quotient b : a = k konstant, ist der Zusammenhang <b>proportional</b>. Verdoppelt sich die eine Größe, verdoppelt sich auch die andere.','def.quot.ex':'Beispiel: 4 Äpfel kosten 6 € → 6 : 4 = 1,50 € pro Apfel (bleibt immer gleich).',
+'def.prod.title':'Produktgleichheit (antiproportional)','def.prod.text':'Bleibt das Produkt a × b = k konstant, ist der Zusammenhang <b>antiproportional</b>. Verdoppelt sich die eine Größe, halbiert sich die andere.','def.prod.ex':'Beispiel: 4 Handwerker × 6 Tage = 24 Arbeitstage (bleibt immer gleich).',
+'prop.title':'2. Proportionaler Dreisatz (direktes Verhältnis)','prop.mehr':'„Je mehr, desto mehr" · „Je weniger, desto weniger"','prop.arrowlbl':'Größe 1 wächst → Größe 2 wächst','prop.steps':'Die 3-Schritte-Formel:',
+'s1.b':'Schritt 1 – Ausgangssatz','s1.t':'Die beiden bekannten Werte werden einander zugeordnet (a ↔ b).','s2.b':'Schritt 2 – Einheit 1','s2.t':'Dividiere durch a, um den Wert für genau 1 zu erhalten (b : a = k).','s3.b':'Schritt 3 – Gesuchte Mehrheit','s3.t':'Multipliziere den Einheitswert mit der gesuchten Anzahl (k × c).',
+'prop.example':'Beispiel: 4 Hefte kosten 6 € → 1 Heft: 6 € : 4 = 1,50 € → 10 Hefte: 1,50 € × 10 = 15 €.',
+'inv.title':'3. Antiproportionaler Dreisatz (indirektes/umgekehrtes Verhältnis)','inv.mehr':'„Je mehr, desto weniger" · „Je weniger, desto mehr"','inv.arrowlbl':'Größe 1 wächst → Größe 2 schrumpft','inv.steps':'Schritt-für-Schritt-Herleitung:',
+'i1.b':'Schritt 1 – Ausgangssatz','i1.t':'Die bekannten Werte zuordnen (a ↔ b), z. B. Handwerker ↔ Tage.','i2.b':'Schritt 2 – Produkt bilden','i2.t':'Multipliziere a × b = k. Das ist der Wert für die Einheit 1 (z. B. Tage für 1 Handwerker).','i3.b':'Schritt 3 – Dividieren','i3.t':'Dividiere k durch die neue Größe c, um das Ergebnis zu erhalten (k : c).',
+'inv.example':'Beispiel: 4 Handwerker brauchen 6 Tage → 1 Handwerker: 4 × 6 = 24 Tage → 8 Handwerker: 24 : 8 = 3 Tage.',
+'comp.title':'4. Zusammengesetzter Dreisatz (Ausblick)','comp.text':'Wenn <b>drei</b> Größen zusammenhängen (z. B. Maschinen, Stunden und Stückzahl), löst du die Abhängigkeiten <b>nacheinander</b> auf: Erst zurück auf 1 Einheit der ersten Größe, dann der zweiten, am Schluss auf die gesuchte Anzahl. Jeder Schritt hält eine Abhängigkeit fest, während die andere wechselt.','comp.example':'Beispiel: 4 Maschinen drucken in 6 Stunden 2400 Teile. → 1 Maschine: 2400 : 4 = 600 Teile → in 8 Stunden: 600 : 6 × 8 = 800 Teile → 6 Maschinen: 800 × 6 = 4800 Teile.',
+'trap.title':'5. Typische Stolperfallen','trap.lead':'Die häufigste Fehlerquelle: ein antiproportionales Verhältnis für proportional halten (oder umgekehrt). Teste immer: Bleibt der Quotient gleich – oder das Produkt?',
+'trap1.title':'↑↑ Verwechslungsgefahr','trap1.text':'„Schneller fahren → kürzere Fahrzeit" fühlt sich proportional an (mehr – weniger!), ist aber antiproportional: Tempo × Zeit = Strecke (konstant).',
+'trap2.title':'Scheinfällige Proportionalität','trap2.text':'Nicht alles, was „mehr" heißt, ist proportionale Rechnung: „Mehr Personen am Tisch → weniger Minuten pro Person" ist antiproportional.',
+'trap3.title':'Einheitswert vergessen','trap3.text':'Beim antiproportionalen Dreisatz wird zuerst <b>multipliziert</b> (für die Einheit 1), dann dividiert – genau umgekehrt zum proportionalen Fall.',
+'trap.note':'Merksatz: Gleicher Quotient → proportional (↑↑). Gleiches Produkt → antiproportional (↑↓).',
+'quiz.title':'6. Schnell-Entscheidungsübung: Proportional oder antiproportional?','quiz.lead':'Ordne jedes Alltagsbeispiel zu. Sofortiges Feedback!','quiz.dir':'↑↑ Proportional','quiz.inv':'↑↓ Antiproportional','quiz.score':'Richtig: {ok} von {n}','quiz.reset':'↺ Quiz zurücksetzen',
+'th.a':'Größe 1','th.op':'Rechnung','th.b':'Wert','tbl.mode':'Zwischentabelle anzeigen (Anfänger-Modus)','tbl.row2':'Zusatzfrage: Wert für die Einheit 1','ans.label':'Ergebnis','ans.ph':'Deine Antwort (z. B. 12,5 oder 12.5)',
+'train.h2':'train --dreisatz --adaptiv','train.level':'Level','train.task':'Aufgabe','train.quit':'✖ Beenden','train.check':'✓ Prüfen','train.next':'Weiter →','train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.uprogress':'Noch {need} Fehlerfrei-Aufgaben bis zum Aufstieg',
+'hint.t1':'Tipp 1 · Beziehungs-Check','hint.t2':'Tipp 2 · 1er-Zwischenschritt (Tabelle)','hint.t3':'Tipp 3 · Konkreter Rechenweg','hint.unlocked':'💡 Tipp {n} freigeschaltet!',
+'feedback.right':'✓ Richtig!','feedback.wrong':'✗ Nicht ganz.','feedback.retry':'Du darfst es erneut versuchen – der nächste Tipp wurde für dich freigeschaltet.','feedback.empty':'Bitte gib eine Zahl ein (Komma oder Punkt beide möglich).',
+'info.h2':'tree ./architecture','info.lead':'Interne Architektur – vollständig offline, keine externen Abhängigkeiten.','info.module':'Modul-Diagramm'});
+Object.assign(I18N.en,{
+'app.sub':'Direct · Inverse · Offline · v1.0',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template','lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',
+'nav.start':'🏠 Start & Progress','nav.basics':'📚 Basics & Definitions','nav.train':'🎯 Rule-of-Three Trainer','nav.info':'📐 Architecture & Info',
+'start.h2':'./start --progress','start.lead':'Progressive rule-of-three training with staged hints, five levels and clear solutions.','start.progress':'Your progress','start.levels':'Level selection (targeted training)','start.progmode':'Progressive mode: level up on success','start.auto':'Progressive mode: 5 tasks in a row without a mistake → one level up (max level 5).','start.manage':'Manage progress','start.weakTypes':'Most missed types:',
+'stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints unlocked',
+'btn.start':'▶ Start trainer','btn.hint':'💡 Show hint','btn.export':'⇩ Export as JSON','btn.reset':'🗑 Reset progress','confirm.reset':'Really reset all progress?','level.up':'🎉 <b>Level {level} unlocked!</b> (5 tasks in a row without a mistake)',
+'lvl.1':'Level 1 – Intro: clean direct-proportion numbers','lvl.2':'Level 2 – Intro to inverse proportion','lvl.3':'Level 3 – Mixed: decimals, money & measures','lvl.4':'Level 4 – Intermediate steps: GCD & fractions','lvl.5':'Level 5 – Compound & distractors',
+'weak.dir-einfach':'Direct (simple)','weak.inv-einfach':'Inverse (simple)','weak.gemischt':'Mixed','weak.zwischenschritte':'Intermediate steps','weak.zusammengesetzt':'Compound',
+'basics.h2':'Basics & Definitions','basics.lead':'Everything you should know before you start practicing: what the rule of three is, when it works, and how to tell direct from inverse proportion.',
+'def.title':'1. What is the rule of three?','def.text':'The rule of three links two quantities that stand in a fixed ratio to each other. The idea is always the same: first reduce to the <b>unit 1</b>, then scale to the quantity you are looking for. It applies when one relationship stays <b>constant</b> – either the quotient or the product of the two quantities.',
+'def.quot.title':'Constant quotient (direct proportion)','def.quot.text':'If the quotient b : a = k stays constant, the relationship is <b>direct</b>. If one quantity doubles, the other doubles too.','def.quot.ex':'Example: 4 apples cost €6 → 6 : 4 = €1.50 per apple (always the same).',
+'def.prod.title':'Constant product (inverse proportion)','def.prod.text':'If the product a × b = k stays constant, the relationship is <b>inverse</b>. If one quantity doubles, the other is halved.','def.prod.ex':'Example: 4 workers × 6 days = 24 workdays (always the same).',
+'prop.title':'2. Direct rule of three (direct proportion)','prop.mehr':'"The more, the more" · "The less, the less"','prop.arrowlbl':'Quantity 1 grows → quantity 2 grows','prop.steps':'The 3-step formula:',
+'s1.b':'Step 1 – Setup','s1.t':'Pair the two known values (a ↔ b).','s2.b':'Step 2 – Unit 1','s2.t':'Divide by a to get the value for exactly 1 (b : a = k).','s3.b':'Step 3 – Scale up','s3.t':'Multiply the unit value by the target quantity (k × c).',
+'prop.example':'Example: 4 notebooks cost €6 → 1 notebook: 6 : 4 = €1.50 → 10 notebooks: 1.50 × 10 = €15.',
+'inv.title':'3. Inverse rule of three (indirect/inverted proportion)','inv.mehr':'"The more, the less" · "The less, the more"','inv.arrowlbl':'Quantity 1 grows → quantity 2 shrinks','inv.steps':'Step-by-step derivation:',
+'i1.b':'Step 1 – Setup','i1.t':'Pair the known values (a ↔ b), e.g. workers ↔ days.','i2.b':'Step 2 – Form the product','i2.t':'Multiply a × b = k. This is the value for the unit 1 (e.g. days for 1 worker).','i3.b':'Step 3 – Divide','i3.t':'Divide k by the new quantity c to get the result (k : c).',
+'inv.example':'Example: 4 workers need 6 days → 1 worker: 4 × 6 = 24 days → 8 workers: 24 : 8 = 3 days.',
+'comp.title':'4. Compound rule of three (outlook)','comp.text':'When <b>three</b> quantities are linked (e.g. machines, hours and number of parts), you resolve the dependencies <b>one after another</b>: first reduce to 1 unit of the first quantity, then of the second, and finally scale to the target. Each step keeps one dependency fixed while the other changes.','comp.example':'Example: 4 machines print 2400 parts in 6 hours. → 1 machine: 2400 : 4 = 600 parts → in 8 hours: 600 : 6 × 8 = 800 parts → 6 machines: 800 × 6 = 4800 parts.',
+'trap.title':'5. Typical pitfalls','trap.lead':'The most common mistake: treating an inverse relationship as direct (or the other way round). Always test: does the quotient stay the same – or the product?',
+'trap1.title':'↑↑ Confusion risk','trap1.text':'"Driving faster → shorter travel time" feels direct (more – less!), but it is inverse: speed × time = distance (constant).',
+'trap2.title':'Fake-looking proportion','trap2.text':'Not everything that sounds like "more" is a direct calculation: "More people at the table → fewer minutes per person" is inverse.',
+'trap3.title':'Forgetting the unit value','trap3.text':'In the inverse rule of three you <b>multiply</b> first (for the unit 1), then divide – exactly the reverse of the direct case.',
+'trap.note':'Rule of thumb: same quotient → direct (↑↑). Same product → inverse (↑↓).',
+'quiz.title':'6. Quick-decision drill: direct or inverse?','quiz.lead':'Sort each everyday example. Instant feedback!','quiz.dir':'↑↑ Direct','quiz.inv':'↑↓ Inverse','quiz.score':'Correct: {ok} of {n}','quiz.reset':'↺ Reset quiz',
+'th.a':'Quantity 1','th.op':'Calculation','th.b':'Value','tbl.mode':'Show intermediate table (beginner mode)','tbl.row2':'Extra question: value for the unit 1','ans.label':'Answer','ans.ph':'Your answer (e.g. 12.5 or 12,5)',
+'train.h2':'train --rule-of-three --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit','train.check':'✓ Check','train.next':'Next →','train.streak':'Streak','train.acc':'Hit rate','train.hints':'Hints','train.uprogress':'{need} more mistake-free tasks until the next level',
+'hint.t1':'Hint 1 · Relation check','hint.t2':'Hint 2 · Unit-1 step (table)','hint.t3':'Hint 3 · Concrete calculation path','hint.unlocked':'💡 Hint {n} unlocked!',
+'feedback.right':'✓ Correct!','feedback.wrong':'✗ Not quite.','feedback.retry':'You may try again – the next hint has been unlocked for you.','feedback.empty':'Please enter a number (comma or period both work).',
+'info.h2':'tree ./architecture','info.lead':'Internal architecture – fully offline, no external dependencies.','info.module':'Module diagram'});
+/* ============ Helpers ============ */
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[randi(0,a.length-1)];
+function fmtN(x,dec){dec=dec===undefined?2:dec;let r=Math.round(x*10**dec)/10**dec;if(Object.is(r,-0))r=0;const neg=r<0;r=Math.abs(r);let s=Number.isInteger(r)?String(r):r.toFixed(dec);const parts=s.split('.');const ip=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='de'?'.':',');return(neg?'-':'')+ip+(parts[1]?(LANG==='de'?',':'.')+parts[1]:'')}
+function fmtSmart(x){let r=Math.round(x*10000)/10000;if(Object.is(r,-0))r=0;let s=r.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');if(s===''||s==='-')s='0';const parts=s.split('.');const ip=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='de'?'.':',');return ip+(parts[1]?(LANG==='de'?',':'.')+parts[1]:'')}
+function money(x,cur){const s=fmtN(x,2);return cur==='CHF'?(LANG==='de'?s+' CHF':'CHF '+s):(LANG==='de'?s+' €':'€'+s)}
+function parseNum(s){s=String(s).trim().replace(/[^\d.,\-/]/g,'');if(!s)return null;const fm=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(fm){const d=parseFloat(fm[2].replace(',','.'));return d?parseFloat(fm[1].replace(',','.'))/d:null}const li=s.lastIndexOf('.'),ci=s.lastIndexOf(',');if(li>-1&&ci>-1){if(li>ci)s=s.replace(/,/g,'');else s=s.replace(/\./g,'').replace(',','.')}else if(ci>-1)s=s.replace(',','.');const v=parseFloat(s);return Number.isFinite(v)?v:null}
+function numEq(u,ans,tol){if(u===null||!Number.isFinite(u))return false;return Math.abs(u-ans)<=((tol||0)+1e-9)}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const r=a%b;a=b;b=r}return a||1}
+function tableHTML(rows){let h='<table class="ds-table"><tr><th>'+t('th.a')+'</th><th>'+t('th.op')+'</th><th>'+t('th.b')+'</th></tr>';rows.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td class="op">'+r[1]+'</td><td>'+r[2]+'</td></tr>'});return h+'</table>'}
+function S(x){return typeof x==='function'?x():x}
+/* ============ Persistence ============ */
+const LS='dreisatzTrainerV1';
+let DB={level:1,total:0,ok:0,streak:0,best:0,win:0,recent:[],hints:0,prog:true,tasks:{}};
+try{const saved=JSON.parse(localStorage.getItem(LS));if(saved&&typeof saved==='object')DB=Object.assign(DB,saved)}catch(e){}
+function saveDB(){localStorage.setItem(LS,JSON.stringify(DB))}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++}else{s.w++;DB.streak=0;DB.win=0}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevelUp()}
+function checkLevelUp(){if(!DB.prog)return;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;saveDB();const b=document.getElementById('levelBanner');b.innerHTML=t('level.up',{level:DB.level});b.classList.add('show');setTimeout(()=>b.classList.remove('show'),12000);document.getElementById('levelSelect').value=DB.level}renderMinibar()}
+/* ============ Quiz (proportional vs antiproportional) ============ */
+const QUIZ=[
+{de:'Mehr Benzin getankt → höherer Gesamtpreis',en:'More fuel pumped → higher total price',a:'dir'},
+{de:'Mehr Handwerker → kürzere Bauzeit',en:'More workers → shorter construction time',a:'inv'},
+{de:'Mehr Personen → mehr Reis für das Rezept',en:'More people → more rice needed for the recipe',a:'dir'},
+{de:'Schneller fahren → kürzere Fahrzeit',en:'Driving faster → shorter travel time',a:'inv'},
+{de:'Mehr Kilometer → mehr Benzinverbrauch',en:'More kilometers → more fuel consumed',a:'dir'},
+{de:'Mehr Pumpen → kürzere Füllzeit',en:'More pumps → shorter filling time',a:'inv'},
+{de:'Mehr Stoff → höherer Materialpreis',en:'More fabric → higher material price',a:'dir'},
+{de:'Mehr Personen vom Vorrat → Vorrat hält kürzer',en:'More people from the supply → supply lasts fewer days',a:'inv'}];
+let quizDone={};
+function quizScoreText(){const ok=Object.values(quizDone).filter(v=>v).length;return t('quiz.score',{ok:ok,n:QUIZ.length})}
+function renderQuiz(){const el=document.getElementById('quizList');if(!el)return;el.innerHTML=QUIZ.map((q,i)=>'<div class="quiz-item'+(quizDone[i]!==undefined?' solved':'')+'" id="quiz-'+i+'"><div class="qt">'+(LANG==='en'?q.en:q.de)+'</div><div class="btns"><button type="button" class="qopt" data-q="'+i+'" data-a="dir">'+t('quiz.dir')+'</button><button type="button" class="qopt" data-q="'+i+'" data-a="inv">'+t('quiz.inv')+'</button></div></div>').join('');document.getElementById('quizScore').textContent=quizScoreText()}
+/* ============ Task factories ============ */
+function taskDir(p){return{key:p.key,level:p.level,kind:'dir',unitVal:p.unitVal,answer:p.answer,tol:p.tol||0,
+prompt:()=>S(p.prompt),hint1:()=>S(p.h1),
+hint2:()=>p.h2?p.h2():tableHTML([[S(p.r1a),'—',S(p.r1b)],['1 '+S(p.sg),'÷ '+p.a1,S(p.uStr)],[S(p.r3a),'× '+p.a2,'?']]),
+hint3:()=>S(p.h3),solution:()=>S(p.sol)}}
+function taskInv(p){return{key:p.key,level:p.level,kind:'inv',unitVal:p.unitVal,answer:p.answer,tol:p.tol||0,
+prompt:()=>S(p.prompt),hint1:()=>S(p.h1),
+hint2:()=>p.h2?p.h2():tableHTML([[S(p.r1a),'—',S(p.r1b)],['1 '+S(p.sg),'× '+p.a1,S(p.uStr)],[S(p.r3a),'÷ '+p.a2,'?']]),
+hint3:()=>S(p.h3),solution:()=>S(p.sol)}}
+/* ============ Level 1: direct, clean numbers ============ */
+const ITEMS1=[{sg:{de:'Heft',en:'notebook'},pl:{de:'Hefte',en:'notebooks'}},{sg:{de:'Brötchen',en:'roll'},pl:{de:'Brötchen',en:'rolls'}},{sg:{de:'Bleistift',en:'pencil'},pl:{de:'Bleistifte',en:'pencils'}},{sg:{de:'Kugelschreiber',en:'pen'},pl:{de:'Kugelschreiber',en:'pens'}},{sg:{de:'Apfel',en:'apple'},pl:{de:'Äpfel',en:'apples'}}];
+function genL1(){const it=pick(ITEMS1),a1=pick([4,5,6,8,10]),u=pick([1,2,3,4,5]),b1=a1*u,a2=a1*pick([2,3]),ans=u*a2,cur=Math.random()<.25?'CHF':'EUR';
+return taskDir({key:'dir-einfach',level:1,a1:a1,a2:a2,unitVal:u,answer:ans,tol:0,
+sg:()=>it.sg[LANG],r1a:()=>a1+' '+it.pl[LANG],r1b:()=>money(b1,cur),r3a:()=>a2+' '+it.pl[LANG],uStr:()=>money(u,cur),
+prompt:()=>LANG==='de'?a1+' '+it.pl[LANG]+' kosten '+money(b1,cur)+'. Wie viel kosten '+a2+' '+it.pl[LANG]+'?':a1+' '+it.pl[LANG]+' cost '+money(b1,cur)+'. How much do '+a2+' '+it.pl[LANG]+' cost?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr '+it.pl[LANG]+' → mehr Preis (↑↑). „Je mehr, desto mehr" → <b>proportionaler</b> Dreisatz.':'Relation check: More '+it.pl[LANG]+' → higher price (↑↑). "The more, the more" → <b>direct</b> proportion.',
+h3:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (Preis für 1 '+it.sg[LANG]+').<br>Schritt 2: '+money(u,cur)+' × '+a2+' = <b>?</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (price for 1 '+it.sg[LANG]+').<br>Step 2: '+money(u,cur)+' × '+a2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (Preis für 1 '+it.sg[LANG]+').<br>Schritt 2: '+money(u,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Antwort: '+a2+' '+it.pl[LANG]+' kosten '+money(ans,cur)+'.</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (price for 1 '+it.sg[LANG]+').<br>Step 2: '+money(u,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Answer: '+a2+' '+it.pl[LANG]+' cost '+money(ans,cur)+'.</b>'})}
+/* ============ Level 2: inverse, clean numbers ============ */
+const TPL2=[
+{sg:{de:'Handwerker',en:'worker'},pl:{de:'Handwerker',en:'workers'},bsg:{de:'Tag',en:'day'},bpl:{de:'Tage',en:'days'},ctx:{de:'um ein Haus zu streichen',en:'to paint a house'}},
+{sg:{de:'Pumpe',en:'pump'},pl:{de:'Pumpen',en:'pumps'},bsg:{de:'Stunde',en:'hour'},bpl:{de:'Stunden',en:'hours'},ctx:{de:'um ein Becken zu füllen',en:'to fill a tank'}},
+{sg:{de:'Person',en:'person'},pl:{de:'Personen',en:'people'},bsg:{de:'Tag',en:'day'},bpl:{de:'Tage',en:'days'},ctx:{de:'den Vorrat aufzubrauchen',en:'to use up the supply'}}];
+function genL2(){const tp=pick(TPL2),n1=pick([3,4,5,6]),d1=pick([6,8,9,10,12]),P=n1*d1,cands=[];for(let x=2;x<=9;x++)if(x!==n1&&P%x===0)cands.push(x);const n2=pick(cands),ans=P/n2;
+return taskInv({key:'inv-einfach',level:2,a1:n1,a2:n2,unitVal:P,answer:ans,tol:0,
+sg:()=>tp.sg[LANG],r1a:()=>n1+' '+tp.pl[LANG],r1b:()=>d1+' '+tp.bpl[LANG],r3a:()=>n2+' '+tp.pl[LANG],uStr:()=>fmtN(P)+' '+tp.bpl[LANG],
+prompt:()=>LANG==='de'?n1+' '+tp.pl[LANG]+' brauchen '+d1+' '+tp.bpl[LANG]+', '+tp.ctx[LANG]+'. Wie lange brauchen '+n2+' '+tp.pl[LANG]+'?':n1+' '+tp.pl[LANG]+' need '+d1+' '+tp.bpl[LANG]+' '+tp.ctx[LANG]+'. How long would '+n2+' '+tp.pl[LANG]+' need?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr '+tp.pl[LANG]+' → weniger '+tp.bpl[LANG]+' (↑↓). „Je mehr, desto weniger" → <b>antiproportionaler</b> Dreisatz. Bilde zuerst das Produkt a × b.':'Relation check: More '+tp.pl[LANG]+' → fewer '+tp.bpl[LANG]+' (↑↓). "The more, the fewer" → <b>inverse</b> proportion. First form the product a × b.',
+h3:()=>LANG==='de'?'Schritt 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' für 1 '+tp.sg[LANG]+').<br>Schritt 2: '+P+' ÷ '+n2+' = <b>?</b>':'Step 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' for 1 '+tp.sg[LANG]+').<br>Step 2: '+P+' ÷ '+n2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' für 1 '+tp.sg[LANG]+').<br>Schritt 2: '+P+' ÷ '+n2+' = <b>'+ans+' '+tp.bpl[LANG]+'</b>.<br><b>Antwort: '+n2+' '+tp.pl[LANG]+' brauchen '+ans+' '+tp.bpl[LANG]+'.</b>':'Step 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' for 1 '+tp.sg[LANG]+').<br>Step 2: '+P+' ÷ '+n2+' = <b>'+ans+' '+tp.bpl[LANG]+'</b>.<br><b>Answer: '+n2+' '+tp.pl[LANG]+' need '+ans+' '+tp.bpl[LANG]+'.</b>'})}
+/* ============ Level 3: mixed (decimals, money, measures) ============ */
+function genL3(){const r=Math.random();
+if(r<.25){const a1=pick([2,3,4]),p=pick([1.25,1.5,2.25,2.5,3.75]),b1=+(a1*p).toFixed(2),a2=randi(5,9),ans=+(p*a2).toFixed(2),cur=Math.random()<.25?'CHF':'EUR';
+return taskDir({key:'gemischt',level:3,a1:a1,a2:a2,unitVal:p,answer:ans,tol:0,
+sg:()=>'kg',r1a:()=>a1+' kg Erdbeeren',r1b:()=>money(b1,cur),r3a:()=>a2+' kg Erdbeeren',uStr:()=>money(p,cur),
+prompt:()=>LANG==='de'?a1+' kg Erdbeeren kosten '+money(b1,cur)+'. Wie viel kosten '+a2+' kg Erdbeeren?':a1+' kg of strawberries cost '+money(b1,cur)+'. How much do '+a2+' kg cost?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr kg → mehr Preis (↑↑) → <b>proportional</b>.':'Relation check: More kg → higher price (↑↑) → <b>direct</b> proportion.',
+h3:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' (Preis pro kg).<br>Schritt 2: '+money(p,cur)+' × '+a2+' = <b>?</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' (price per kg).<br>Step 2: '+money(p,cur)+' × '+a2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' pro kg.<br>Schritt 2: '+money(p,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Antwort: '+a2+' kg kosten '+money(ans,cur)+'.</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' per kg.<br>Step 2: '+money(p,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Answer: '+a2+' kg cost '+money(ans,cur)+'.</b>'})}
+if(r<.45){const l1=pick([5,6,7.5]),km1=pick([50,60]),km2=pick([100,150,240]),ans=l1/km1*km2,tol=Number.isInteger(ans)?0:.02;
+return taskDir({key:'gemischt',level:3,a1:km1,a2:km2,unitVal:l1/km1,answer:+ans.toFixed(4),tol:tol,
+sg:()=>'km',r1a:()=>km1+' km',r1b:()=>fmtSmart(l1)+' l',r3a:()=>km2+' km',uStr:()=>fmtSmart(l1/km1)+' l',
+prompt:()=>LANG==='de'?'Ein Auto verbraucht '+fmtSmart(l1)+' Liter auf '+km1+' km. Wie viele Liter braucht es für '+km2+' km?':'A car uses '+fmtSmart(l1)+' litres on '+km1+' km. How many litres does it need for '+km2+' km?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr km → mehr Liter (↑↑) → <b>proportional</b>.':'Relation check: More km → more litres (↑↑) → <b>direct</b> proportion.',
+h3:()=>LANG==='de'?'Schritt 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l pro km.<br>Schritt 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>?</b>':'Step 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l per km.<br>Step 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l pro km.<br>Schritt 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>'+fmtSmart(ans)+' l</b>.<br><b>Antwort: Für '+km2+' km werden '+fmtSmart(ans)+' Liter gebraucht.</b>':'Step 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l per km.<br>Step 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>'+fmtSmart(ans)+' l</b>.<br><b>Answer: '+km2+' km need '+fmtSmart(ans)+' litres.</b>'})}
+if(r<.6){const p1=pick([2,4]),g=pick([300,400,500]),p2=pick([3,5,6,8]),ans=g/p1*p2;
+return taskDir({key:'gemischt',level:3,a1:p1,a2:p2,unitVal:g/p1,answer:ans,tol:0,
+sg:()=>'Person',r1a:()=>p1+' Personen',r1b:()=>fmtN(g)+' g',r3a:()=>p2+' Personen',uStr:()=>fmtN(g/p1)+' g',
+prompt:()=>LANG==='de'?'Ein Rezept für '+p1+' Personen braucht '+fmtN(g)+' g Reis. Wie viel g Reis braucht ein Rezept für '+p2+' Personen?':'A recipe for '+p1+' people needs '+fmtN(g)+' g of rice. How much rice does a recipe for '+p2+' people need?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Personen → mehr Reis (↑↑) → <b>proportional</b>.':'Relation check: More people → more rice (↑↑) → <b>direct</b> proportion.',
+h3:()=>LANG==='de'?'Schritt 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g pro Person.<br>Schritt 2: '+fmtN(g/p1)+' g × '+p2+' = <b>?</b>':'Step 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g per person.<br>Step 2: '+fmtN(g/p1)+' g × '+p2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g pro Person.<br>Schritt 2: '+fmtN(g/p1)+' g × '+p2+' = <b>'+fmtN(ans)+' g</b>.<br><b>Antwort: Das Rezept für '+p2+' Personen braucht '+fmtN(ans)+' g Reis.</b>':'Step 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g per person.<br>Step 2: '+fmtN(g/p1)+' g × '+p2+' = <b>'+fmtN(ans)+' g</b>.<br><b>Answer: The recipe for '+p2+' people needs '+fmtN(ans)+' g of rice.</b>'})}
+if(r<.8){const p1=pick([3,4,6]),h1=pick([6,8,9]),P=p1*h1;let p2,clean=Math.random()<.5;if(clean){const cands=[];for(let x=2;x<=9;x++)if(x!==p1&&P%x===0)cands.push(x);p2=pick(cands)}else p2=randi(2,9);const ans=P/p2,tol=Number.isInteger(ans)?0:.02;
+return taskInv({key:'gemischt',level:3,a1:p1,a2:p2,unitVal:P,answer:+ans.toFixed(4),tol:tol,
+sg:()=>'Rohr',r1a:()=>p1+' Rohre',r1b:()=>h1+' h',r3a:()=>p2+' Rohre',uStr:()=>fmtN(P)+' h',
+prompt:()=>LANG==='de'?p1+' Rohre leeren ein Becken in '+h1+' Stunden. Wie lange brauchen '+p2+' Rohre?':p1+' pipes empty a tank in '+h1+' hours. How long do '+p2+' pipes need?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Rohre → weniger Stunden (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt.':'Relation check: More pipes → fewer hours (↑↓) → <b>inverse</b> proportion. First form the product.',
+h3:()=>LANG==='de'?'Schritt 1: '+h1+' × '+p1+' = '+P+' h (für 1 Rohr).<br>Schritt 2: '+P+' ÷ '+p2+' = <b>?</b>':'Step 1: '+h1+' × '+p1+' = '+P+' h (for 1 pipe).<br>Step 2: '+P+' ÷ '+p2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+h1+' × '+p1+' = '+P+' h (für 1 Rohr).<br>Schritt 2: '+P+' ÷ '+p2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Antwort: '+p2+' Rohre brauchen '+fmtSmart(ans)+' Stunden.</b>':'Step 1: '+h1+' × '+p1+' = '+P+' h (for 1 pipe).<br>Step 2: '+P+' ÷ '+p2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Answer: '+p2+' pipes need '+fmtSmart(ans)+' hours.</b>'})}
+const v1=pick([50,60]),t1=pick([2,3]),v2=pick([40,75,80,90]),ans=v1*t1/v2,tol=Number.isInteger(ans)?0:.02;
+return taskInv({key:'gemischt',level:3,a1:v1,a2:v2,unitVal:v1*t1,answer:+ans.toFixed(4),tol:tol,
+sg:()=>'km/h',r1a:()=>v1+' km/h',r1b:()=>t1+' h',r3a:()=>v2+' km/h',uStr:()=>fmtN(v1*t1)+' km',
+prompt:()=>LANG==='de'?'Bei '+v1+' km/h dauert eine Fahrt '+t1+' Stunden. Wie lange dauert die gleiche Fahrt bei '+v2+' km/h?':'At '+v1+' km/h a trip takes '+t1+' hours. How long does the same trip take at '+v2+' km/h?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Schneller → kürzere Zeit (↑↓) → <b>antiproportional</b>: Tempo × Zeit = Strecke (konstant).':'Relation check: Faster → shorter time (↑↓) → <b>inverse</b>: speed × time = distance (constant).',
+h3:()=>LANG==='de'?'Schritt 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (Strecke).<br>Schritt 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>?</b>':'Step 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (distance).<br>Step 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (Strecke).<br>Schritt 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Antwort: Bei '+v2+' km/h dauert die Fahrt '+fmtSmart(ans)+' Stunden.</b>':'Step 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (distance).<br>Step 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Answer: At '+v2+' km/h the trip takes '+fmtSmart(ans)+' hours.</b>'})}
+/* ============ Level 4: intermediate steps (GCD & fractions) ============ */
+function genL4(){const v=randi(0,2);
+if(v===0){const a1=12,b1=18,a2=pick([3,4,6]),ans=1.5*a2,g=gcd(12,a2);
+return taskDir({key:'zwischenschritte',level:4,a1:a1,a2:a2,unitVal:1.5,answer:ans,tol:0,
+sg:()=>'m',r1a:()=>'12 m Stoff',r1b:()=>money(b1,'EUR'),r3a:()=>a2+' m Stoff',uStr:()=>money(1.5,'EUR'),
+prompt:()=>LANG==='de'?'12 m Stoff kosten '+money(b1,'EUR')+'. Wie viel kosten '+a2+' m Stoff?':'12 m of fabric cost '+money(b1,'EUR')+'. How much do '+a2+' m cost?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Meter → mehr Preis (↑↑) → <b>proportional</b>. Trick: 12 und '+a2+' haben den ggT '+g+' – kürze, wenn dir das leichter fällt.':'Relation check: More meters → higher price (↑↑) → <b>direct</b> proportion. Trick: 12 and '+a2+' share the GCD '+g+' – reduce if that is easier for you.',
+h3:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' (Preis pro m).<br>Schritt 2: '+money(1.5,'EUR')+' × '+a2+' = <b>?</b>':'Step 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' (price per m).<br>Step 2: '+money(1.5,'EUR')+' × '+a2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' pro m.<br>Schritt 2: '+money(1.5,'EUR')+' × '+a2+' = <b>'+money(ans,'EUR')+'</b>.<br><span class="muted">Alternativ mit ggT('+a1+','+a2+')='+g+': '+a1+' m ÷ '+g+' = '+(a1/g)+' → '+money(b1,'EUR')+' ÷ '+(a1/g)+' × '+(a2/g)+' = '+money(ans,'EUR')+'.</span><br><b>Antwort: '+a2+' m Stoff kosten '+money(ans,'EUR')+'.</b>':'Step 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' per m.<br>Step 2: '+money(1.5,'EUR')+' × '+a2+' = <b>'+money(ans,'EUR')+'</b>.<br><b>Answer: '+a2+' m of fabric cost '+money(ans,'EUR')+'.</b>'})}
+if(v===1){const a1=7,b1=10,a2=5,ans=b1/a1*a2,tol=.02;
+return taskDir({key:'zwischenschritte',level:4,a1:a1,a2:a2,unitVal:b1/a1,answer:+ans.toFixed(4),tol:tol,
+sg:()=>'Kugelschreiber',r1a:()=>a1+' Kugelschreiber',r1b:()=>money(b1,'EUR'),r3a:()=>a2+' Kugelschreiber',uStr:()=>money(b1/a1,'EUR'),
+prompt:()=>LANG==='de'?'7 Kugelschreiber kosten '+money(b1,'EUR')+'. Wie viel kosten 5 Kugelschreiber?':'7 pens cost '+money(b1,'EUR')+'. How much do 5 pens cost?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Stifte → mehr Preis (↑↑) → <b>proportional</b>. Achtung: der Einheitswert ist kein ganzer Betrag.':'Relation check: More pens → higher price (↑↑) → <b>direct</b> proportion. Note: the unit value is not a whole amount.',
+h3:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' pro Stift.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 5 = <b>?</b>':'Step 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' per pen.<br>Step 2: '+money(b1/a1,'EUR')+' × 5 = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' pro Stift.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 5 = <b>'+money(ans,'EUR')+'</b> (gerundet).<br><b>Antwort: 5 Kugelschreiber kosten etwa '+money(ans,'EUR')+'.</b>':'Step 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' per pen.<br>Step 2: '+money(b1/a1,'EUR')+' × 5 = <b>'+money(ans,'EUR')+'</b> (rounded).<br><b>Answer: 5 pens cost about '+money(ans,'EUR')+'.</b>'})}
+const a1=15,b1=20,a2=6,ans=b1/a1*a2,tol=.02;
+return taskDir({key:'zwischenschritte',level:4,a1:a1,a2:a2,unitVal:b1/a1,answer:ans,tol:tol,
+sg:()=>'Apfel',r1a:()=>a1+' Äpfel',r1b:()=>money(b1,'EUR'),r3a:()=>a2+' Äpfel',uStr:()=>money(b1/a1,'EUR'),
+prompt:()=>LANG==='de'?'15 Äpfel kosten '+money(b1,'EUR')+'. Wie viel kosten 6 Äpfel?':'15 apples cost '+money(b1,'EUR')+'. How much do 6 apples cost?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Äpfel → mehr Preis (↑↑) → <b>proportional</b>. Trick: ggT(15, 6) = 3.':'Relation check: More apples → higher price (↑↑) → <b>direct</b> proportion. Trick: GCD(15, 6) = 3.',
+h3:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' pro Apfel.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 6 = <b>?</b>':'Step 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' per apple.<br>Step 2: '+money(b1/a1,'EUR')+' × 6 = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' pro Apfel.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 6 = <b>'+money(ans,'EUR')+'</b>.<br><b>Antwort: 6 Äpfel kosten '+money(ans,'EUR')+'.</b>':'Step 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' per apple.<br>Step 2: '+money(b1/a1,'EUR')+' × 6 = <b>'+money(ans,'EUR')+'</b>.<br><b>Answer: 6 apples cost '+money(ans,'EUR')+'.</b>'})}
+/* ============ Level 5: compound (bridge quantity, 2-step) ============ */
+function genL5(){const v=randi(0,2);
+if(v===0){const h1=pick([3,4,6]),p1=pick([2,3,4]),km=pick([60,120,180]),ans=km/h1/p1,tol=Number.isInteger(ans)?0:.05;
+return taskDir({key:'zusammengesetzt',level:5,a1:h1,a2:ans,unitVal:km/h1/p1,answer:+ans.toFixed(4),tol:tol,
+sg:()=>'Auto',r1a:()=>h1+' Autos',r1b:()=>km+' km',r3a:()=>'1 Auto',uStr:()=>'?',h2:()=>tableHTML([[h1+' '+(LANG==='de'?'Autos':'cars'),'—',km+' km'],['1 '+(LANG==='de'?'Auto':'car'),'÷ '+h1,fmtSmart(km/h1)+' km'],['1 h','÷ '+h1,'?']]),
+prompt:()=>LANG==='de'?h1+' Autos fahren '+km+' km in '+h1+' Stunden. Wie viele Kilometer fährt 1 Auto in 1 Stunde?':h1+' cars drive '+km+' km in '+h1+' hours. How many km does 1 car drive in 1 hour?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Auf zwei Größen umrechnen – zuerst die Autos (↑↓ antiproportional für 1 Auto), dann die Zeit (↑↓ auf 1 Stunde).':'Relation check: Convert on two quantities – first the cars (÷ for 1 car), then the time (÷ for 1 hour).',
+h3:()=>LANG==='de'?'Schritt 1: '+km+' km ÷ '+h1+' Autos = '+fmtSmart(km/h1)+' km pro Auto.<br>Schritt 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>?</b>':'Step 1: '+km+' km ÷ '+h1+' cars = '+fmtSmart(km/h1)+' km per car.<br>Step 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+km+' km ÷ '+h1+' Autos = '+fmtSmart(km/h1)+' km pro Auto.<br>Schritt 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>'+fmtSmart(ans)+' km/h</b>.<br><b>Antwort: 1 Auto fährt '+fmtSmart(ans)+' km/h.</b>':'Step 1: '+km+' km ÷ '+h1+' cars = '+fmtSmart(km/h1)+' km per car.<br>Step 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>'+fmtSmart(ans)+' km/h</b>.<br><b>Answer: 1 car drives '+fmtSmart(ans)+' km/h.</b>'})}
+if(v===1){const a1=3,b1=4,a2=6,b2=8,ans=a2*b2/a1;
+return taskDir({key:'zusammengesetzt',level:5,a1:a1,a2:a2,unitVal:b1/a1,answer:ans,tol:0,
+sg:()=>'Brot',r1a:()=>a1+' '+((LANG==='de')?'Bäcker':'bakers'),r1b:()=>b1+' '+((LANG==='de')?'Brote':'loaves'),r3a:()=>a2+' '+((LANG==='de')?'Bäcker':'bakers'),uStr:()=>'?',
+prompt:()=>LANG==='de'?a1+' Bäcker backen in '+b1+' Tagen '+b1+' Brote. Wie viele Brote backen '+a2+' Bäcker in '+b2+' Tagen?':a1+' bakers bake '+b1+' loaves in '+b1+' days. How many loaves do '+a2+' bakers bake in '+b2+' days?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Zwei Änderungen – erst Bäcker (↑↑), dann Tage (↑↑). Rechne schrittweise auf 1 Bäcker und 1 Tag um.':'Relation check: Two changes – first bakers (↑↑), then days (↑↑). Reduce step by step to 1 baker and 1 day.',
+h3:()=>LANG==='de'?'Schritt 1: '+b1+' Brote ÷ '+a1+' Bäcker = '+fmtSmart(b1/a1)+' Brote pro Bäcker (an '+b1+' Tagen).<br>Schritt 2: '+fmtSmart(b1/a1)+' × '+a2+' = <b>?</b>':'Step 1: '+b1+' loaves ÷ '+a1+' bakers = '+fmtSmart(b1/a1)+' loaves per baker (in '+b1+' days).<br>Step 2: '+fmtSmart(b1/a1)+' × '+a2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+b1+' Brote ÷ '+a1+' Bäcker = '+fmtSmart(b1/a1)+' Brote pro Bäcker.<br>Schritt 2: '+fmtSmart(b1/a1)+' × '+a2+' Bäcker = '+fmtSmart(b1/a1*a2)+' Brote.<br>Schritt 3: '+fmtSmart(b1/a1*a2)+' ÷ '+b1+' Tage × '+b2+' Tage = <b>'+ans+' Brote</b>.<br><b>Antwort: '+a2+' Bäcker backen '+ans+' Brote in '+b2+' Tagen.</b>':'Step 1: '+b1+' loaves ÷ '+a1+' bakers = '+fmtSmart(b1/a1)+' loaves per baker.<br>Step 2: '+fmtSmart(b1/a1)+' × '+a2+' bakers = '+fmtSmart(b1/a1*a2)+' loaves.<br>Step 3: '+fmtSmart(b1/a1*a2)+' ÷ '+b1+' days × '+b2+' days = <b>'+ans+' loaves</b>.<br><b>Answer: '+a2+' bakers bake '+ans+' loaves in '+b2+' days.</b>'})}
+const p1=pick([4,5,6]),h1=pick([2,3,4]),p2=pick([8,10,12]);const ans=h1*p2/p1;
+return taskDir({key:'zusammengesetzt',level:5,a1:p1,a2:p2,unitVal:h1/p1,answer:ans,tol:0,
+sg:()=>'Maurer',r1a:()=>p1+' Maurer',r1b:()=>h1+' h',r3a:()=>p2+' Maurer',uStr:()=>'?',h2:()=>tableHTML([[p1+' '+(LANG==='de'?'Maurer':'masons'),'—',h1+' h'],['1 '+(LANG==='de'?'Maurer':'mason'),'× '+p1,(p1*h1)+' '+(LANG==='de'?'Maurer-h':'mason-h')],['1 h','÷ '+p2,'?']]),
+prompt:()=>LANG==='de'?p1+' Maurer brauchen '+h1+' Stunden für eine Mauer. Wie viele Stunden brauchen '+p2+' Maurer für dieselbe Mauer?':p1+' masons need '+h1+' hours for a wall. How many hours do '+p2+' masons need for the same wall?',
+h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Maurer → weniger Stunden (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt.':'Relation check: More masons → fewer hours (↑↓) → <b>inverse</b> proportion. First form the product.',
+h3:()=>LANG==='de'?'Schritt 1: '+p1+' × '+h1+' = '+(p1*h1)+' Maurer-Stunden (für 1 Maurer... umgekehrt!).<br>Schritt 2: '+(p1*h1)+' ÷ '+p2+' = <b>?</b>':'Step 1: '+p1+' × '+h1+' = '+(p1*h1)+' mason-hours (total work).<br>Step 2: '+(p1*h1)+' ÷ '+p2+' = <b>?</b>',
+sol:()=>LANG==='de'?'Schritt 1: '+p1+' Maurer × '+h1+' h = '+(p1*h1)+' Maurer-Stunden (Gesamtarbeit).<br>Schritt 2: '+(p1*h1)+' ÷ '+p2+' = <b>'+ans+' h</b>.<br><b>Antwort: '+p2+' Maurer brauchen '+ans+' Stunden.</b>':'Step 1: '+p1+' masons × '+h1+' h = '+(p1*h1)+' mason-hours (total work).<br>Step 2: '+(p1*h1)+' ÷ '+p2+' = <b>'+ans+' h</b>.<br><b>Answer: '+p2+' masons need '+ans+' hours.</b>'})}
+/* ============ Training controller ============ */
+const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5};
+const $=id=>document.getElementById(id);
+let cur=null,taskIdx=0,unlocked=[],recorded=false,fbState=null;
+function accText(){return DB.total?Math.round(DB.ok/DB.total*100)+'%':'–'}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=accText();$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level;const bar=$('trainProgress');bar.style.width=DB.prog?Math.min(100,DB.win/5*100)+'%':'0%';bar.title=DB.prog?t('train.uprogress',{need:Math.max(0,5-DB.win)}):''}
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=accText();$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const weak=Object.entries(DB.tasks).filter(e=>e[1].w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,2);$('stWeak').textContent=weak.length?weak.map(e=>t('weak.'+e[0])+' ('+e[1].w+'×)').join(', '):'–'}
+function renderHints(){if(!cur)return;$('hintArea').innerHTML=unlocked.map(n=>'<div class="hint"><b>'+t('hint.t'+n)+'</b><br>'+(n===1?cur.hint1():n===2?cur.hint2():cur.hint3())+'</div>').join('')}
+function setFeedback(type,html){fbState={type,html};const f=$('trainFeedback');f.className='feedback '+type;f.innerHTML=html}
+function newTask(){cur=GEN[DB.level]();taskIdx++;unlocked=[];recorded=false;fbState=null;$('trainPrompt').innerHTML=cur.prompt();$('ansMain').value='';$('tblUnit').value='';$('hintArea').innerHTML='';const f=$('trainFeedback');f.className='feedback';f.innerHTML='';$('btnCheck').style.display='';$('btnNext').style.display='none';$('ansMain').disabled=false;$('tblUnit').disabled=false;$('trainCount').textContent=taskIdx;$('btnHint').style.display='';$('btnHint').disabled=false;renderMinibar()}
+function unlockHint(n){if(unlocked.indexOf(n)>-1)return;unlocked.push(n);DB.hints++;saveDB();renderHints();renderMinibar()}
+function checkAnswer(){if(!cur)return;const u=parseNum($('ansMain').value);if(u===null){setFeedback('info',t('feedback.empty'));return}
+if($('chkTbl').checked){const ut=parseNum($('tblUnit').value);const tol=Math.max(cur.tol||0,Math.abs(cur.unitVal||0)*.005);if(ut===null||Math.abs(ut-cur.unitVal)>tol+1e-9){setFeedback('no',t('feedback.wrong')+' '+t('feedback.retry'));if(!recorded){record(cur.key,false);recorded=true}unlockHint(2);return}}
+if(numEq(u,cur.answer,cur.tol)){if(!recorded){record(cur.key,true);recorded=true}setFeedback('ok',t('feedback.right')+'<br>'+cur.solution());$('ansMain').disabled=true;$('tblUnit').disabled=true;$('btnCheck').style.display='none';$('btnNext').style.display='';$('btnHint').style.display='none'}
+else{setFeedback('no',t('feedback.wrong')+' '+t('feedback.retry'));if(!recorded){record(cur.key,false);recorded=true}unlockHint(unlocked.length<3?unlocked.length+1:3)}}
+function renderActive(){if(!cur)return;$('trainPrompt').innerHTML=cur.prompt();renderHints();if(fbState){const f=$('trainFeedback');f.className='feedback '+fbState.type;f.innerHTML=fbState.html}}
+/* ============ Wiring & init ============ */
+function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{switchPage(b.dataset.page);if(b.dataset.page==='start')renderStats();if(b.dataset.page==='basics')renderQuiz();if(b.dataset.page==='train'&&!cur)newTask()}));
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+function setLang(l){LANG=l;try{localStorage.setItem('dreisatzTrainerLang',l)}catch(e){}$('btnLangDe').classList.toggle('active',l==='de');$('btnLangEn').classList.toggle('active',l==='en');refreshLangOptions();applyI18n();$('ansMain').placeholder=t('ans.ph');renderStats();renderMinibar();renderQuiz();renderActive()}
+$('btnLangDe').addEventListener('click',()=>setLang('de'));
+$('btnLangEn').addEventListener('click',()=>setLang('en'));
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+function download(name,text){const blob=new Blob([text],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('btnExportLang').addEventListener('click',()=>{const tpl={code:'xx',name:'My Language',messages:{'app.sub':'Direct · Inverse · Offline · v1.0','nav.start':'🏠 Start','nav.basics':'📚 Basics','nav.train':'🎯 Trainer','nav.info':'📐 Info','start.h2':'./start','start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Accuracy','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints unlocked','btn.start':'▶ Start trainer','btn.hint':'💡 Show hint','btn.export':'⇩ Export as JSON','btn.reset':'🗑 Reset progress','confirm.reset':'Really reset all progress?','level.up':'🎉 <b>Level {level} unlocked!</b>','train.level':'Level','train.task':'Task','train.check':'✓ Check','train.next':'Next →','train.quit':'✖ Quit','ans.label':'Answer','ans.ph':'Your answer (e.g. 12.5)','tbl.mode':'Show intermediate table (beginner mode)','tbl.row2':'Extra question: value for the unit 1','quiz.dir':'↑↑ Direct','quiz.inv':'↑↓ Inverse','quiz.reset':'↺ Reset quiz','quiz.score':'Correct: {ok} of {n}','th.a':'Quantity 1','th.op':'Calculation','th.b':'Value','feedback.right':'✓ Correct!','feedback.wrong':'✗ Not quite.','feedback.retry':'You may try again.','feedback.empty':'Please enter a number.'}};download('dreisatz-language-template.json',JSON.stringify(tpl,null,2))});
+$('langFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const pack=JSON.parse(rd.result);if(!pack.code||!pack.name||!pack.messages)throw new Error('bad');EXTERNAL_LANGS[pack.code]=pack;localStorage.setItem('dreisatzTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS));setLang(pack.code);alert(t('lang.installed'))}catch(err){alert(t('lang.invalid'))}e.target.value=''};rd.readAsText(f)});
+$('btnStartTrain').addEventListener('click',()=>{switchPage('train');newTask()});
+$('btnQuitTrain').addEventListener('click',()=>{switchPage('start');renderStats()});
+$('btnCheck').addEventListener('click',checkAnswer);
+$('btnNext').addEventListener('click',newTask);
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')checkAnswer();else newTask()}});
+$('chkTbl').addEventListener('change',()=>{$('tblInputs').style.display=$('chkTbl').checked?'':'none'});
+$('chkProg').addEventListener('change',()=>{DB.prog=$('chkProg').checked;saveDB();renderMinibar()});
+$('btnQuizReset').addEventListener('click',()=>{quizDone={};renderQuiz()});
+$('quizList').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(!b)return;const i=+b.dataset.q;if(quizDone[i]!==undefined)return;const q=QUIZ[i];quizDone[i]=b.dataset.a===q.a;const item=$('quiz-'+i);item.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(x.dataset.a===q.a)x.classList.add('right')});if(!quizDone[i])b.classList.add('wrong');item.classList.add('solved');$('quizScore').textContent=quizScoreText()});
+$('btnExport').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dreisatz-fortschritt.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)});
+$('btnReset').addEventListener('click',()=>{if(!confirm(t('confirm.reset')))return;DB={level:1,total:0,ok:0,streak:0,best:0,win:0,recent:[],hints:0,prog:true,tasks:{}};quizDone={};cur=null;saveDB();$('levelSelect').value=1;$('chkProg').checked=true;renderStats();renderMinibar();renderQuiz()});
+$('levelSelect').addEventListener('change',()=>{DB.level=+$('levelSelect').value;DB.win=0;saveDB();renderMinibar();});
+$('btnHint').addEventListener('click',()=>{if(!cur||unlocked.length>=3)return;unlockHint(unlocked.length+1);if(unlocked.length>=3)$('btnHint').disabled=true;});
+$('levelSelect').value=DB.level;
+$('chkProg').checked=DB.prog;
+setLang(LANG);
+</script>
+</body>
+</html>

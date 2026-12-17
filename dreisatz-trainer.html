@@ -148,7 +148,7 @@ const PRESET_LANGS=[
 {code:'en',name:'English',builtin:true},
 {code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
 {code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
-{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`,comingSoon:true},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
 {code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
 ];
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}

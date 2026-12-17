@@ -13,7 +13,7 @@
   --green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;
   --orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;
   --teal:#39d2c0;--gold:#e3b341;
-  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -47,9 +47,9 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
 #sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
 
-.lang-toggle{display:flex;gap:6px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
 .lang-toggle button{
-  flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--dim);
+  flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);
   font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;
   border-radius:8px;cursor:pointer;transition:all .15s
 }
@@ -59,6 +59,8 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   background:linear-gradient(135deg,#16283f,#151d2c);
   box-shadow:0 0 0 1px rgba(88,166,255,.35)
 }
+.lang-toggle button.soon{opacity:.5}
+.lang-toggle button.soon:hover{opacity:.85}
 
 .lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}
@@ -151,10 +153,7 @@ h2::before{content:"$ ";color:var(--dim)}
 <nav id="sidebar">
   <h1>Math Lab</h1>
   <div class="sub" data-i18n="app.sub">DMK/DPK · DE/EN · Offline · v1.0</div>
-  <div class="lang-toggle" role="group" aria-label="Sprache / Language">
-    <button type="button" id="btnLangDe" class="active">DE</button>
-    <button type="button" id="btnLangEn">EN</button>
-  </div>
+  <div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
   <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
   <a class="nav-link home" href="./index.html" data-i18n="nav.home">🏠 Übersicht</a>
   <a class="nav-link" style="--na:var(--pink)" href="./grundlagen-trainer.html" data-i18n="nav.grundlagen">🔢 Grundlagen</a>
@@ -295,6 +294,17 @@ const I18N={
   }
 };
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('mathLabExternalLangs')||'{}');
+const LANG_PREFIX='index';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`,comingSoon:true},
+{code:'uk',name:'Українська',file:`./lang/${LANG_PREFIX}-uk.json`,comingSoon:true}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){applyLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('mathLabExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();applyLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
 let LANG=localStorage.getItem('mathLabLang');
 if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
 function t(key){return (I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key}
@@ -307,14 +317,11 @@ function applyLang(l){
     const s=(I18N[LANG]&&I18N[LANG][k])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[k]);
     if(s)el.innerHTML=s;
   });
-  $('btnLangDe').classList.toggle('active',LANG==='de');
-  $('btnLangEn').classList.toggle('active',LANG==='en');
+  renderLangButtons();
 }
 function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
 function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
 function langStatus(msg,kind){let p=$('langStatus');if(!p){p=document.createElement('p');p.id='langStatus';p.style.marginTop='8px';p.style.fontSize='12px';document.querySelector('.lang-panel').appendChild(p)}p.textContent=msg;p.style.color=kind==='err'?'var(--red)':'var(--green2)';setTimeout(()=>{if(p.textContent===msg)p.textContent=''},5000)}
-$('btnLangDe').addEventListener('click',()=>applyLang('de'));
-$('btnLangEn').addEventListener('click',()=>applyLang('en'));
 $('langSelect').addEventListener('change',e=>applyLang(e.target.value));
 $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('mathLabExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();applyLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});

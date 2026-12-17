@@ -7,11 +7,11 @@
 <meta name="color-scheme" content="dark">
 <title>Zahlenbereiche &amp; Induktion – Offline</title>
 <style>
-:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
 #page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
 #sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
-.lang-toggle{display:flex;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
 .lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
 .nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
 #hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
@@ -34,7 +34,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <body><button id="hamburger" title="Menü umschalten">☰</button>
 <nav id="sidebar">
 <h1 data-i18n="app.title">Zahlenbereiche &amp; Induktion</h1><div class="sub" data-i18n="app.sub">ℕ · ℤ · ℚ · ℝ · ℂ · Induktion · DMK/DPK · Offline · v1.0</div>
-<div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" id="btnLangDe" data-lang="de">DE</button><button type="button" id="btnLangEn" data-lang="en">EN</button></div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
 <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
 <a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
 <button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
@@ -199,10 +199,22 @@ function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1
 function fr(num,den){if(den<0){num=-num;den=-den}const g=gcd(num,den);num/=g;den/=g;return[num,den]}
 /* ---------- i18n ---------- */
 const I18N={de:{},en:{}};
-let LANG=localStorage.getItem('zbiTrainerLang')==='en'?'en':'de';
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('zbiTrainerExternalLangs')||'{}');
+let LANG=localStorage.getItem('zbiTrainerLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='zahlenbereiche-induktion';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`,comingSoon:true},
+{code:'uk',name:'Українська',file:`./lang/${LANG_PREFIX}-uk.json`,comingSoon:true}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('zbiTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
-function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});$('btnLangDe').classList.toggle('active',LANG==='de');$('btnLangEn').classList.toggle('active',LANG==='en')}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons()}
 function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
 function setLang(code){LANG=code;try{localStorage.setItem('zbiTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderActive()}
 /* ---------- persistence & adaptive levels ---------- */
@@ -442,8 +454,6 @@ function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)]
 function langStatus(msg,kind){let p=$('langStatus');if(!p){p=document.createElement('p');p.id='langStatus';p.className='muted';p.style.marginTop='8px';document.querySelector('.lang-panel').appendChild(p)}p.textContent=msg;p.style.color=kind==='err'?'var(--red)':'var(--green2)';setTimeout(()=>{if(p.textContent===msg)p.textContent=''},5000)}function wire(){
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
 document.querySelectorAll('button.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-$('btnLangDe').addEventListener('click',()=>setLang('de'));
-$('btnLangEn').addEventListener('click',()=>setLang('en'));
 $('langSelect').addEventListener('change',e=>setLang(e.target.value));
 $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('zbiTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();setLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});

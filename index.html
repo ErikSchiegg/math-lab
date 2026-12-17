@@ -60,6 +60,14 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   box-shadow:0 0 0 1px rgba(88,166,255,.35)
 }
 
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}
+.lang-panel select{width:100%;margin-bottom:8px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:7px 8px;border-radius:8px}
+.lang-panel .row{display:flex;gap:6px;flex-wrap:nowrap}
+.lang-panel button{flex:1;padding:7px 6px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:12px;border-radius:8px;cursor:pointer;transition:all .15s}
+.lang-panel button:hover{border-color:var(--blue);color:var(--blue)}
+.lang-panel input{display:none}
+
 .nav-link{
   display:block;width:100%;text-align:left;
   background:none;border:1px solid transparent;border-left:3px solid transparent;
@@ -147,7 +155,9 @@ h2::before{content:"$ ";color:var(--dim)}
     <button type="button" id="btnLangDe" class="active">DE</button>
     <button type="button" id="btnLangEn">EN</button>
   </div>
+  <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
   <a class="nav-link home" href="./index.html" data-i18n="nav.home">🏠 Übersicht</a>
+  <a class="nav-link" style="--na:var(--pink)" href="./grundlagen-trainer.html" data-i18n="nav.grundlagen">🔢 Grundlagen</a>
   <a class="nav-link" style="--na:var(--green2)" href="./bruch-trainer.html" data-i18n="nav.bruch">🍕 Bruchrechnen</a>
   <a class="nav-link" style="--na:var(--teal)" href="./dreisatz-trainer.html" data-i18n="nav.dreisatz">⚖️ Dreisatz</a>
   <a class="nav-link" style="--na:var(--blue)" href="./algebra-trainer.html" data-i18n="nav.algebra">𝑥 Algebra</a>
@@ -166,50 +176,58 @@ h2::before{content:"$ ";color:var(--dim)}
   </p>
 
   <div class="grid">
+    <a class="tcard" style="--ca:var(--pink)" href="./grundlagen-trainer.html">
+      <div class="icon">🔢</div>
+      <h3 data-i18n="c1.title">Grundlagen</h3>
+      <p data-i18n="c1.desc">Stellenwert, Plus, Minus, Mal und Geteilt – mit Stellenwerttafel, Rechenstrich, Punktfeld und Gummibärchen-Verteiler.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.hints">3-Stufen-Tipps</span></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
+
     <a class="tcard" style="--ca:var(--green2)" href="./bruch-trainer.html">
       <div class="icon">🍕</div>
-      <h3 data-i18n="c1.title">Bruchrechnen</h3>
-      <p data-i18n="c1.desc">Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen – Schritt für Schritt erklärt.</p>
+      <h3 data-i18n="c2.title">Bruchrechnen</h3>
+      <p data-i18n="c2.desc">Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen – Schritt für Schritt erklärt.</p>
       <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.hints">3-Stufen-Tipps</span></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
     <a class="tcard" style="--ca:var(--teal)" href="./dreisatz-trainer.html">
       <div class="icon">⚖️</div>
-      <h3 data-i18n="c2.title">Dreisatz</h3>
-      <p data-i18n="c2.desc">Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.</p>
+      <h3 data-i18n="c3.title">Dreisatz</h3>
+      <p data-i18n="c3.desc">Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.</p>
       <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.adaptive">Adaptiv</span></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
     <a class="tcard" style="--ca:var(--blue)" href="./algebra-trainer.html">
       <div class="icon">𝑥</div>
-      <h3 data-i18n="c3.title">Algebra</h3>
-      <p data-i18n="c3.desc">Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren und Gleichungen lösen.</p>
+      <h3 data-i18n="c4.title">Algebra</h3>
+      <p data-i18n="c4.desc">Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren und Gleichungen lösen.</p>
       <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.adaptive">Adaptiv</span></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
     <a class="tcard" style="--ca:var(--orange)" href="./potenzen-wurzeln-trainer.html">
       <div class="icon">√</div>
-      <h3 data-i18n="c4.title">Potenzen &amp; Wurzeln</h3>
-      <p data-i18n="c4.desc">Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten und Nenner rational machen.</p>
+      <h3 data-i18n="c5.title">Potenzen &amp; Wurzeln</h3>
+      <p data-i18n="c5.desc">Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten und Nenner rational machen.</p>
       <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
     <a class="tcard" style="--ca:var(--gold)" href="./mittelwerte-trainer.html">
       <div class="icon">📊</div>
-      <h3 data-i18n="c5.title">Mittelwerte</h3>
-      <p data-i18n="c5.desc">Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.</p>
+      <h3 data-i18n="c6.title">Mittelwerte</h3>
+      <p data-i18n="c6.desc">Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.</p>
       <div class="tags"><span class="tag">DE / EN</span><span class="tag">H · G · A · Q</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
     <a class="tcard" style="--ca:var(--purple)" href="./zahlenbereiche-induktion-trainer.html">
       <div class="icon">ℕ</div>
-      <h3 data-i18n="c6.title">Zahlenbereiche &amp; Induktion</h3>
-      <p data-i18n="c6.desc">Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.</p>
+      <h3 data-i18n="c7.title">Zahlenbereiche &amp; Induktion</h3>
+      <p data-i18n="c7.desc">Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.</p>
       <div class="tags"><span class="tag">DE / EN</span><span class="tag">ℕ · ℤ · ℚ · ℝ · ℂ</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
@@ -231,60 +249,78 @@ const $=id=>document.getElementById(id);
 const I18N={
   de:{
     'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
-    'nav.home':'🏠 Übersicht','nav.bruch':'🍕 Bruchrechnen','nav.dreisatz':'⚖️ Dreisatz',
+    'nav.home':'🏠 Übersicht','nav.grundlagen':'🔢 Grundlagen','nav.bruch':'🍕 Bruchrechnen','nav.dreisatz':'⚖️ Dreisatz',
     'nav.algebra':'𝑥 Algebra','nav.potenzen':'√ Potenzen & Wurzeln',
     'nav.mittelwerte':'📊 Mittelwerte','nav.zahlen':'ℕ Zahlenbereiche & Induktion',
     'main.h2':'./math-lab --übersicht',
     'main.lead':'Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.',
-    'c1.title':'Bruchrechnen','c1.desc':'Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen – Schritt für Schritt erklärt.',
-    'c2.title':'Dreisatz','c2.desc':'Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.',
-    'c3.title':'Algebra','c3.desc':'Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren und Gleichungen lösen.',
-    'c4.title':'Potenzen & Wurzeln','c4.desc':'Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten und Nenner rational machen.',
-    'c5.title':'Mittelwerte','c5.desc':'Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.',
-    'c6.title':'Zahlenbereiche & Induktion','c6.desc':'Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.',
+    'c1.title':'Grundlagen','c1.desc':'Stellenwert, Plus, Minus, Mal und Geteilt – mit Stellenwerttafel, Rechenstrich, Punktfeld und Gummibärchen-Verteiler.',
+    'c2.title':'Bruchrechnen','c2.desc':'Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen – Schritt für Schritt erklärt.',
+    'c3.title':'Dreisatz','c3.desc':'Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.',
+    'c4.title':'Algebra','c4.desc':'Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren und Gleichungen lösen.',
+    'c5.title':'Potenzen & Wurzeln','c5.desc':'Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten und Nenner rational machen.',
+    'c6.title':'Mittelwerte','c6.desc':'Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.',
+    'c7.title':'Zahlenbereiche & Induktion','c7.desc':'Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.',
     'tag.offline':'Offline','tag.hints':'3-Stufen-Tipps','tag.adaptive':'Adaptiv','tag.levels':'5 Stufen',
     'btn.open':'Trainer öffnen →',
     'info.title':'Datenschutz & Nutzung',
     'info.l1':'Alle Trainer laufen komplett im Browser und ohne externe Tracker oder Cookies.',
     'info.l2':'Der Lernfortschritt wird ausschliesslich lokal im eigenen Browser (localStorage) gespeichert.',
-    'info.l3':'Jedes Modul unterstützt Deutsch, Englisch sowie eigene JSON-Sprachpakete.'
+    'info.l3':'Jedes Modul unterstützt Deutsch, Englisch sowie eigene JSON-Sprachpakete.',
+    'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+    'lang.installed':'Sprachpaket erfolgreich installiert.','lang.invalid':'Das Sprachpaket ist ungültig.'
   },
   en:{
     'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
-    'nav.home':'🏠 Overview','nav.bruch':'🍕 Fractions','nav.dreisatz':'⚖️ Rule of Three',
+    'nav.home':'🏠 Overview','nav.grundlagen':'🔢 Basics','nav.bruch':'🍕 Fractions','nav.dreisatz':'⚖️ Rule of Three',
     'nav.algebra':'𝑥 Algebra','nav.potenzen':'√ Powers & Roots',
     'nav.mittelwerte':'📊 Means','nav.zahlen':'ℕ Number Sets & Induction',
     'main.h2':'./math-lab --overview',
     'main.lead':'Interactive, free offline math trainers inspired by the Swiss secondary-school reference (DMK/DPK “Formulas and Tables”) – with clear basics, quick-check quizzes, 3-stage hints and adaptive leveling.',
-    'c1.title':'Fractions','c1.desc':'Reducing, expanding, adding, subtracting, multiplying and dividing fractions – explained step by step.',
-    'c2.title':'Rule of Three','c2.desc':'Recognize direct and inverse proportions and solve practical everyday word problems.',
-    'c3.title':'Algebra','c3.desc':'Simplifying expressions, expanding brackets, binomial formulas, factoring and solving equations.',
-    'c4.title':'Powers & Roots','c4.desc':'Power laws, sign traps, powers of ten, partial root extraction, rational exponents and rationalizing denominators.',
-    'c5.title':'Means','c5.desc':'Arithmetic, geometric, harmonic and quadratic means (H ≤ G ≤ A ≤ Q) with vivid word problems.',
-    'c6.title':'Number Sets & Induction','c6.desc':'Mathematical induction (domino principle), algebraic properties of ℕ, ℤ, ℚ, ℝ and an outlook on complex numbers ℂ.',
+    'c1.title':'Basics','c1.desc':'Place value, addition, subtraction, multiplication and division – with place-value chart, number line, dot array and gummy-bear sharing.',
+    'c2.title':'Fractions','c2.desc':'Reducing, expanding, adding, subtracting, multiplying and dividing fractions – explained step by step.',
+    'c3.title':'Rule of Three','c3.desc':'Recognize direct and inverse proportions and solve practical everyday word problems.',
+    'c4.title':'Algebra','c4.desc':'Simplifying expressions, expanding brackets, binomial formulas, factoring and solving equations.',
+    'c5.title':'Powers & Roots','c5.desc':'Power laws, sign traps, powers of ten, partial root extraction, rational exponents and rationalizing denominators.',
+    'c6.title':'Means','c6.desc':'Arithmetic, geometric, harmonic and quadratic means (H ≤ G ≤ A ≤ Q) with vivid word problems.',
+    'c7.title':'Number Sets & Induction','c7.desc':'Mathematical induction (domino principle), algebraic properties of ℕ, ℤ, ℚ, ℝ and an outlook on complex numbers ℂ.',
     'tag.offline':'Offline','tag.hints':'3-stage hints','tag.adaptive':'Adaptive','tag.levels':'5 levels',
     'btn.open':'Open trainer →',
     'info.title':'Privacy & Usage',
     'info.l1':'All trainers run completely in your browser with no external trackers or cookies.',
     'info.l2':'Learning progress is stored exclusively locally in your browser (localStorage).',
-    'info.l3':'Each module supports German, English and custom JSON language packs.'
+    'info.l3':'Each module supports German, English and custom JSON language packs.',
+    'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+    'lang.installed':'Language package installed successfully.','lang.invalid':'The language package is invalid.'
   }
 };
-let LANG=localStorage.getItem('mathLabLang')==='en'?'en':'de';
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('mathLabExternalLangs')||'{}');
+let LANG=localStorage.getItem('mathLabLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+function t(key){return (I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key}
 function applyLang(l){
-  LANG=l==='en'?'en':'de';
+  LANG=(l==='de'||l==='en'||EXTERNAL_LANGS[l])?l:'de';
   try{localStorage.setItem('mathLabLang',LANG)}catch(e){}
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k=el.dataset.i18n;
-    if(I18N[LANG][k])el.innerHTML=I18N[LANG][k];
+    const s=(I18N[LANG]&&I18N[LANG][k])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[k]);
+    if(s)el.innerHTML=s;
   });
   $('btnLangDe').classList.toggle('active',LANG==='de');
   $('btnLangEn').classList.toggle('active',LANG==='en');
 }
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
+function langStatus(msg,kind){let p=$('langStatus');if(!p){p=document.createElement('p');p.id='langStatus';p.style.marginTop='8px';p.style.fontSize='12px';document.querySelector('.lang-panel').appendChild(p)}p.textContent=msg;p.style.color=kind==='err'?'var(--red)':'var(--green2)';setTimeout(()=>{if(p.textContent===msg)p.textContent=''},5000)}
 $('btnLangDe').addEventListener('click',()=>applyLang('de'));
 $('btnLangEn').addEventListener('click',()=>applyLang('en'));
+$('langSelect').addEventListener('change',e=>applyLang(e.target.value));
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('mathLabExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();applyLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',()=>downloadJSON({code:LANG==='de'?'sprache':'language',name:LANG==='de'?'Neue Sprache':'New language',messages:I18N[LANG]},'sprach-vorlage.json'));
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+refreshLangOptions();
 applyLang(LANG);
 if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 </script>

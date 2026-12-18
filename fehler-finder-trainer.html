@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Fehler-Finder-Trainer – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--pink);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}
+.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:16px;color:var(--fg);margin-bottom:14px;line-height:1.8;text-align:left}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:170px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}.quiz-item .qt{font-size:14px;margin-bottom:8px}.quiz-item .btns{display:flex;gap:8px;flex-wrap:wrap}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.85}.quiz-item .expl{margin-top:8px;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
+.steps{margin:10px 0 4px 22px}.steps li{margin:8px 0}.steps b{color:var(--teal)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:130px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head><body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Fehler-Finder-Trainer</h1><div class="sub" data-i18n="app.sub">Fehler finden · Brüche · Prozent · Terme · Potenzen · Offline · v1.0</div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🐛 Fehler-Finder-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fehler-finden</h2>
+<p class="lead" data-i18n="start.lead">Debugging für den Kopf: Finde typische Schülerfehler in fertigen Musterrechnungen – von Punkt-vor-Strich über Bruch- und Prozentfallen bis zu Vorzeichen, Potenzen und Gleichungen. Mit 4-Schritte-Prüfliste, Schnellcheck-Quiz, 3-stufigem Tipp-System und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Grundlagen &amp; Brüche: Punkt vor Strich, Zehnerübergang, Brüche addieren</option>
+<option value="2" data-i18n="lvl.2">2 – Dreisatz, Prozent &amp; Einheiten: Proportionalität, ±p %, Einheitenfaktoren</option>
+<option value="3" data-i18n="lvl.3">3 – Terme, Klammern &amp; Vorzeichen: Minus vor der Klammer, −x², Ausmultiplizieren</option>
+<option value="4" data-i18n="lvl.4">4 – Potenzen, Wurzeln &amp; Geometrie: Exponenten, binomische Formeln, Kreis</option>
+<option value="5" data-i18n="lvl.5">5 – Gemischt: Prüfungs-Debugger aus allen Stufen</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section><section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --fehler-finden</h2>
+<p class="lead" data-i18n="basics.lead">Warum das Aufspüren von Fehlern in fremden Rechnungen dich besser macht, die häufigsten Rechen-, Bruch-, Prozent- und Algebra-Fallen – und der Gegenbeispiel-Trick, der jede falsche Regel in 5 Sekunden entlarvt. Plus interaktiver Schnellcheck am Ende.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Warum Fehler finden dich besser macht (Debugging für den Kopf)</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1"><b>Beim Programmieren ist das Aufspüren eines „Bugs“ in fremdem Code eine der besten Übungen.</b> Genauso ist es mit Mathe: Wenn du in einer fertigen, falschen Musterrechnung den Fehler eines anderen findest, trainierst du genau die Wahrnehmung, die dir in der Prüfung hilft – du lernst, deine eigenen Flüchtigkeits- und Denkfehler zu erkennen, bevor sie dich kosten.</p>
+<p data-i18n="acc1.p2"><b>Die 4-Schritte-Prüfliste</b> – gehe sie vor jeder Abgabe einmal durch:</p>
+<ol class="steps">
+<li data-i18n="acc1.s1"><b>Überschlag / Grössenordnung:</b> Ist das Ergebnis plausibel? 19 · 21 ≈ 20 · 20 = 400 – wenn dort 40 oder 4000 steht, ist sofort etwas faul.</li>
+<li data-i18n="acc1.s2"><b>Vorzeichen &amp; Klammern checken:</b> Wurde ein Minus übersehen oder eine Klammer falsch gezogen? −(a − b) = −a + b, nie −a − b.</li>
+<li data-i18n="acc1.s3"><b>Einheiten kontrollieren:</b> m, m² oder m³? Beim Flächen-Umrechnen zählt der Faktor <b>zweimal</b>: 1 m² = 100 cm · 100 cm = 10'000 cm².</li>
+<li data-i18n="acc1.s4"><b>Probe / Rückwärtsrechnen:</b> Das Ergebnis wieder in die Aufgabe einsetzen – erfüllt es die Gleichung? Oder den Rechenweg rückwärts gehen.</li>
+</ol>
+<div class="rule-example" data-i18n="acc1.note"><b>Merke:</b> Ein Fehler, den du in einer fremden Rechnung erkennst, wird deutlich seltener zum eigenen – dein Gehirn lernt Warnsignale kennen und warnt beim nächsten Mal von selbst.</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Rechen- &amp; Bruch-Fallen (Grundlagen &amp; Sek I)</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc2.t1">Punkt vor Strich</h3><span class="formula trap">2 + 3 · 4 = 20 ✗</span><span class="formula">2 + 12 = 14 ✓</span><p data-i18n="acc2.t1y">Wer von links rechnet, addiert zuerst 2 + 3 und multipliziert dann mit 4 – falsch! Erst die Multiplikation, dann die Addition: 3 · 4 = 12, dann 2 + 12 = <b>14</b>.</p></div>
+<div class="rule-card"><h3 data-i18n="acc2.t2">Zähler &amp; Nenner addieren</h3><span class="formula trap">1/2 + 1/3 = 2/5 ✗</span><span class="formula">3/6 + 2/6 = 5/6 ✓</span><p data-i18n="acc2.t2y">Beim Addieren von Brüchen werden <b>nicht</b> Zähler und Nenner getrennt addiert. Erst auf den Hauptnenner bringen (hier 6), dann addieren: 3/6 + 2/6 = <b>5/6</b>.</p></div>
+<div class="rule-card"><h3 data-i18n="acc2.t3">Stellenwert-Falle</h3><span class="formula trap">305 wird zu 35 ✗</span><span class="formula">305 bleibt 305 ✓</span><p data-i18n="acc2.t3y">Beim Abgeschrieben-Werden verschwindet die Null in der Mitte: aus <b>305</b> wird schnell <b>35</b>. Solche Abschreibfehler kosten Punkte, obwohl die Rechnung stimmt. Lies jede Zahl vor dem Weiterrechnen laut mit.</p></div>
+</div>
+<div class="rule-example" data-i18n="acc2.note"><b>Merksatz:</b> Die meisten „Fehler“ sind gar keine Rechenfehler, sondern <b>Abschreib-, Vorzeichen- oder Reihenfolge-Fehler</b>. Lies dir jede Zeile einmal anders vor – das deckt die meisten Bugs auf.</div>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc3.title">3. Prozent- &amp; Einheiten-Fallen</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc3.t1">Rückwärtsrechnen-Falle</h3><span class="formula trap">+20 % und dann −20 % ≠ 100 %</span><span class="formula">100 → 120 → 96 ✓</span><p data-i18n="acc3.t1y">Nach +20 % und −20 % landet man <b>nicht</b> wieder beim Ausgangswert: Der Rückgang rechnet auf 120, nicht auf 100 – die 20 % sind jetzt kleiner. Endwert: 120 · 0,8 = <b>96 %</b>, nicht 100 %!</p></div>
+<div class="rule-card"><h3 data-i18n="acc3.t2">Flächen-Einheiten</h3><span class="formula trap">1 m² ≠ 100 cm²</span><span class="formula">1 m² = 10'000 cm² ✓</span><p data-i18n="acc3.t2y">Beim Flächen-Umrechnen zählt der Faktor 10 <b>zweimal</b>: 1 m = 100 cm, also 1 m² = 100 cm · 100 cm = <b>10'000 cm²</b>. Wer nur mit 100 multipliziert, rechnet Länge statt Fläche.</p></div>
+<div class="rule-card"><h3 data-i18n="acc3.t3">Umfang vs. Fläche · Radius vs. Durchmesser</h3><span class="formula trap">A = πd²? ✗</span><span class="formula">A = πr², r = d/2 ✓</span><p data-i18n="acc3.t3y">Der Zaun um eine Figur ist der <b>Umfang</b>, der Rasen darin die <b>Fläche</b> – nie verwechseln! Und im Kreis gilt A = πr² mit dem <b>Radius</b>: bei d = 10 cm rechnet man mit r = 5 cm, nicht mit 10.</p></div>
+</div>
+<div class="rule-example" data-i18n="acc3.note"><b>Merksatz:</b> Frage immer zuerst – <b>was</b> ist gesucht (Umfang oder Fläche?) und <b>von was</b> sind die Prozent gemeint (der Grundwert ist oft nicht der angegebene Wert)?</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc4.title">4. Algebra-, Potenz- &amp; Wurzel-Fallen (DMK/DPK-Klassiker)</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc4.t1">Vorzeichen-Falle</h3><span class="formula trap">−3² = 9 ✗</span><span class="formula">−(3²) = −9 ✓</span><p data-i18n="acc4.t1y">Ohne Klammern gilt: erst das Quadrat, dann das Minus – also −3² = −(3²) = <b>−9</b>. Erst (−3)² = 9. Das Minus vor der Zahl gehört <b>nicht</b> zur Basis des Quadrats.</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.t2">Binomische Falle („Freshman's Dream“)</h3><span class="formula trap">(a + b)² = a² + b² ✗</span><span class="formula">a² + 2ab + b² ✓</span><p data-i18n="acc4.t2y">Beim Quadrieren einer Summe fehlt der Mixterm <b>2ab</b>! Test mit a = 1, b = 2: links (1+2)² = 9, rechts 1 + 4 = 5 – die „Regel“ ist falsch. Richtig: (a + b)² = a² + <b>2ab</b> + b².</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.t3">Wurzel-Falle</h3><span class="formula trap">√(a² + b²) = a + b ✗</span><span class="formula">√(9 + 16) = 5 ≠ 7 ✓</span><p data-i18n="acc4.t3y">Wurzeln darf man <b>nicht</b> einzeln aus den Summanden ziehen. Gegenbeispiel in 5 Sekunden: √(9 + 16) = √25 = <b>5</b>, aber 3 + 4 = 7. Falsch bewiesen – Regel verworfen.</p></div>
+</div>
+<div class="rule-example" data-i18n="acc4.note"><b>Merksatz:</b> Potenzgesetze gelten für Produkte und Quotienten – <b>nicht</b> für Summen: (a · b)² = a² · b² ist richtig, (a + b)² ≠ a² + b² ist ein Klassiker.</div>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc5.title">5. Der „Gegenbeispiel-Trick“: falsche Regeln in 5 Sekunden entlarvt</summary>
+<div class="acc-body">
+<p data-i18n="acc5.p1"><b>Eine einzige Gegenbeispiel-Nummer genügt, um eine falsche „Regel“ zu beweisen.</b> Setze einfache Zahlen ein – <b>0, 1, 2, 3, 4</b> – und rechne beide Seiten. Stimmen die nicht überein, ist die Regel falsch, egal wie überzeugend sie aussieht.</p>
+<table class="cmp-table">
+<tr><th data-i18n="acc5.th1">Verdächtige Regel</th><th data-i18n="acc5.th2">Test mit a = 1, b = 2</th><th data-i18n="acc5.th3">Urteil</th></tr>
+<tr><td>(a + b)² = a² + b²</td><td>(1+2)² = 9, aber 1² + 2² = 5</td><td><b data-i18n="acc5.v1">falsch ✗</b></td></tr>
+<tr><td>√(a² + b²) = a + b</td><td>√(1 + 4) ≈ 2,24, aber 1 + 2 = 3</td><td><b data-i18n="acc5.v2">falsch ✗</b></td></tr>
+<tr><td>(a · b)² = a² · b²</td><td>(1 · 2)² = 4, und 1² · 2² = 4</td><td><b data-i18n="acc5.v3">stimmt ✓</b></td></tr>
+<tr><td>a − b − c = a − (b + c)</td><td>10 − 3 − 2 = 5, und 10 − (3 + 2) = 5</td><td><b data-i18n="acc5.v4">stimmt ✓</b></td></tr>
+</table>
+<p data-i18n="acc5.p2"><b>Warum 0, 1, 2, 3, 4?</b> Diese Zahlen sind einfach genug für den Kopf und decken die typischen Sonderfälle ab: <b>0</b> entlarvt Regeln, die bei Null kollabieren (z. B. „durch x teilen“ bei x = 0), <b>1</b> zeigt Neutral-Elemente-Fallen, und kleine Zahlen wie 2 und 3 machen typische Kopfrechen-Fehler sichtbar (z. B. 2 + 3 · 4).</p>
+<div class="rule-example" data-i18n="acc5.note"><b>Anwendung im Training:</b> Wenn du eine Musterrechnung siehst, frage dich sofort: „Welche Regel könnte hier falsch angewendet worden sein?“ – und teste sie mit einem kleinen Beispiel. Findest du einen Widerspruch, hast du den Fehler.</div>
+</div>
+</details>
+<div class="card">
+<h3 data-i18n="quiz.title">6. Interaktiver Schnellcheck: Stimmt dieser Schritt?</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht vorgelegte Rechenbehauptungen – jede Antwort mit klarer Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</section><section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --fehler-finden --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="stat.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row"><label for="ansMain" data-i18n="ans.label">Richtiges Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 14 oder 5/6"></div>
+<div class="hintbar">
+<button class="ui" id="hintBtn1" title="Tipp 1">💡 <span data-i18n="hint.btn1">Tipp 1</span></button>
+<button class="ui" id="hintBtn2" title="Tipp 2">💡 <span data-i18n="hint.btn2">Tipp 2</span></button>
+<button class="ui" id="hintBtn3" title="Tipp 3">💡 <span data-i18n="hint.btn3">Tipp 3</span></button>
+</div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Fehler-Finder-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Grundlagen &amp; Brüche → Dreisatz, Prozent &amp; Einheiten → Terme → Potenzen &amp; Wurzeln → gemischter Prüfungs-Debugger</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Wo steckt der Fehler? → Welche Regel gilt? → Korrigierter Rechenweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main><script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/[%€$]/g,'').replace(/CHF/ig,'');s=s.replace(',','.');let m;if((m=s.match(/^([-+]?\d*\.?\d+)\/([-+]?\d*\.?\d+)$/))&&+m[2]!==0)return (+m[1]||0)/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);m=s.match(/^([-+]?\d*\.?\d+)([a-zA-Zµ²³°/'].*)$/);if(m)return parseFloat(m[1]);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('fehlerFinderTrainerExternalLangs')||'{}');
+let LANG=localStorage.getItem('fehlerFinderTrainerLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='fehler-finder';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('fehlerFinderTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons()}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('fehlerFinderTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();if(PAGE==='train'&&CUR)newQuestion()}
+/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='fehlerFinderTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}/* ---------- training engine ---------- */
+let CUR=null,HINTS=0,PAGE='start';
+function newQuestion(){CUR=GENS[DB.level]();HINTS=0;$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnNext').style.display='none';renderPrompt();renderMinibar()}
+function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
+function openHint(n){if(!CUR||n<1||n>3||HINTS>=n)return;const txt=n===1?CUR.h1:n===2?CUR.h2:CUR.h3;const lab=n===1?t('hint.label1'):n===2?t('hint.label2'):t('hint.label3');const d=document.createElement('div');d.className='hint';d.innerHTML=(n===3?'🧭 ':'💡 ')+'<b>'+lab+':</b> '+txt;$('hintArea').appendChild(d);HINTS=n;DB.hints++;saveDB();renderMinibar()}
+function check(reveal){if(!CUR)return;const inp=$('ansMain'),u=parseNum(inp.value),fb=$('trainFeedback');if(u===null){fb.className='feedback info';fb.innerHTML='⚠ '+t('fb.nan');return}const ok=!!reveal||numEq(u,CUR.ans,CUR.tol);inp.disabled=true;$('btnCheck').style.display='none';$('btnNext').style.display='';fb.className='feedback '+(ok?'ok':'no');const suf=CUR.unit?' '+CUR.unit:'';fb.innerHTML=(ok?'✅ '+t('fb.ok'):'❌ '+t('fb.no'))+'<br><b>'+t('fb.ans')+'</b> '+fmt(CUR.ans)+suf;if(!ok){for(let n=HINTS+1;n<=3;n++)openHint(n)}record(CUR.key,ok)}/* ---------- stats ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;$('levelSelect').value=DB.level;$('chkProg').checked=DB.prog;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
+/* ---------- quick check quiz ---------- */
+const QUIZ=[{q:'quiz.q1',a:true,e:'quiz.e1'},{q:'quiz.q2',a:true,e:'quiz.e2'},{q:'quiz.q3',a:false,e:'quiz.e3'},{q:'quiz.q4',a:true,e:'quiz.e4'},{q:'quiz.q5',a:false,e:'quiz.e5'},{q:'quiz.q6',a:true,e:'quiz.e6'},{q:'quiz.q7',a:false,e:'quiz.e7'},{q:'quiz.q8',a:false,e:'quiz.e8'}];
+function quizState(){if(!DB.quiz)DB.quiz={};return DB.quiz}
+function renderQuiz(){const box=$('quizList');box.innerHTML='';let ok=0;QUIZ.forEach((item,i)=>{const div=document.createElement('div');div.className='quiz-item'+(quizState()[i]!==undefined?' solved':'');const qt=document.createElement('div');qt.className='qt';qt.innerHTML=(i+1)+'. '+t(item.q);div.appendChild(qt);const btns=document.createElement('div');btns.className='btns';['quiz.true','quiz.false'].forEach((lab,j)=>{const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t(lab);if(quizState()[i]!==undefined){b.disabled=true;const chosen=j===0?1:0,correct=item.a?1:0;if(chosen===correct)b.classList.add('right');else if(chosen===quizState()[i])b.classList.add('wrong')}b.addEventListener('click',()=>{const st=quizState();if(st[i]!==undefined)return;st[i]=j;saveDB();renderQuiz()});btns.appendChild(b)});div.appendChild(btns);const ex=document.createElement('div');ex.className='expl';ex.innerHTML=t(item.e);div.appendChild(ex);box.appendChild(div);if(quizState()[i]!==undefined&&quizState()[i]===(item.a?1:0))ok++});$('quizScore').textContent=Object.keys(quizState()).length?t('quiz.score',{n:ok,done:Object.keys(quizState()).length,total:QUIZ.length}):''}
+/* ---------- navigation & init ---------- */
+function showPage(p){document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('button.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='train'&&!CUR)newQuestion();if(p==='start')renderStats();PAGE=p;window.scrollTo(0,0);if(window.innerWidth<=760)$('sidebar').classList.add('hidden')}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function langStatus(msg,cls){let el=$('langStatus');if(!el){el=document.createElement('div');el.id='langStatus';document.querySelector('.lang-panel').appendChild(el)}el.className='muted '+(cls||'');el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}/* ---------- generators ---------- */
+const GENS=[];
+GENS[1]=function(){const k=rnd(['l1a','l1b','l1c','l1d']);if(k==='l1a'){const a=randi(2,9),b=randi(2,9),c=randi(2,9),prod=b*c,ans=a+prod;return{key:'l1a',prompt:t('q.l1a',{a:a,b:b,c:c,bad:(a+b)*c})+'<br><b>'+a+' + '+b+' · '+c+' = '+((a+b)*c)+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l1a1'),h2:t('h.l1a2',{a:a,b:b,c:c,prod:prod}),h3:t('h.l1a3',{a:a,b:b,c:c,prod:prod,ans:ans})}}
+if(k==='l1b'){const a=randi(3,8)*10+randi(2,8),b=randi(a%10+1,9),step1=a%10,round=a-step1,rest=b-step1,ans=a-b;return{key:'l1b',prompt:t('q.l1b',{a:a,b:b,bad:ans+10})+'<br><b>'+a+' − '+b+' = '+(ans+10)+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l1b1',{a:a,b:b}),h2:t('h.l1b2',{a:a,b:b,step1:step1,round:round,rest:rest}),h3:t('h.l1b3',{a:a,b:b,round:round,rest:rest,ans:ans})}}
+if(k==='l1c'){const b=rnd([2,3,4,5,6]),d=rnd([2,3,4,5,6]),a=randi(1,b-1),c=randi(1,d-1);const g=(x,y)=>y?g(y,x%y):x;const gg=g(b,d),bd=b/gg*d,a2=a*d,c2=c*b,num=a*d+c*b,sr=num/bd,gg2=g(num,bd),sden=bd/gg2,snum=num/gg2;const ansStr=sden===1?String(snum):snum+'/'+sden;return{key:'l1c',prompt:t('q.l1c',{a:a,b:b,c:c,d:d})+'<br><b>'+a+'/'+b+' + '+c+'/'+d+' = '+(a+c)+'/'+(b+d)+' ✗</b><br>'+t('q.correctF'),ans:sr,tol:0.005,unit:'',ansStr:ansStr,h1:t('h.l1c1',{b:b,d:d}),h2:t('h.l1c2',{a:a,b:b,c:c,d:d,bd:bd,a2:a2,c2:c2}),h3:t('h.l1c3',{a:a,b:b,c:c,d:d,ansStr:ansStr,dec:fmt(sr)})}}
+const a=randi(3,19),b=randi(2,9);return{key:'l1d',prompt:t('q.l1d',{a:a,b:b,bad:a+b})+'<br><b>'+a+' + '+b+' · 0 = '+(a+b)+' ✗</b><br>'+t('q.correct'),ans:a,unit:'',h1:t('h.l1d1',{a:a,b:b}),h2:t('h.l1d2',{a:a,b:b}),h3:t('h.l1d3',{a:a,b:b,ans:a})}};GENS[2]=function(){const k=rnd(['l2a','l2b','l2c']);if(k==='l2a'){const n1=rnd([2,3,4]),d=randi(4,9)*2,n2=n1*2,prod=n1*d,ans=d/2;return{key:'l2a',prompt:t('q.l2a',{n1:n1,d:d,n2:n2,bad:d*2})+'<br><b>'+t('ansDir',{n1:n1,d:d,n2:n2,v:d*2})+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l2a1'),h2:t('h.l2a2',{n1:n1,d:d,n2:n2,prod:prod}),h3:t('h.l2a3',{prod:prod,n2:n2,ans:ans})}}
+if(k==='l2b'){const p=rnd([10,20,25,50]),v0=100,mid=v0*(1+p/100),ans=mid*(1-p/100);return{key:'l2b',prompt:t('q.l2b',{v:v0,p:p})+'<br><b>'+t('ansUp',{p:p,v:v0})+' = '+v0+' ✗</b><br>'+t('q.correct'),ans:ans,tol:0.01,unit:'%',h1:t('h.l2b1',{p:p}),h2:t('h.l2b2',{v:v0,p:p,mid:fmt(mid)}),h3:t('h.l2b3',{v:v0,p:p,ans:fmt(ans)})}}
+const v=randi(2,9);return{key:'l2c',prompt:t('q.l2c',{v:v})+'<br><b>'+v+' m² = '+(v*100)+' cm² ✗</b><br>'+t('q.correct'),ans:v*10000,unit:'cm²',h1:t('h.l2c1'),h2:t('h.l2c2',{v:v}),h3:t('h.l2c3',{v:v,ans:v*10000})}};
+GENS[3]=function(){const k=rnd(['l3a','l3b','l3c']);if(k==='l3a'){const a=randi(5,15),b=randi(a+1,a+12),inner=a-b,ans=b-a;return{key:'l3a',prompt:t('q.l3a',{a:a,b:b,bad:inner})+'<br><b>−('+a+' − '+b+') = '+inner+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l3a1'),h2:t('h.l3a2',{a:a,b:b,inner:inner}),h3:t('h.l3a3',{a:a,b:b,inner:inner,ans:ans})}}
+if(k==='l3b'){const x=randi(2,9),sq=x*x;return{key:'l3b',prompt:t('q.l3b',{x:x,bad:sq})+'<br><b>−'+x+'² = '+sq+' ✗</b><br>'+t('q.correct'),ans:-sq,unit:'',h1:t('h.l3b1'),h2:t('h.l3b2',{x:x,sq:sq}),h3:t('h.l3b3',{x:x,sq:sq,ans:-sq})}}
+const c=randi(2,6),x=randi(2,9),k2=randi(2,9),ck=c*k2,ans=c*(x+k2);return{key:'l3c',prompt:t('q.l3c',{c:c,x:x,k:k2,bad:c*x+k2})+'<br><b>'+c+'·('+x+' + '+k2+') = '+c+'·'+x+' + '+k2+' = '+(c*x+k2)+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l3c1'),h2:t('h.l3c2',{c:c,x:x,k:k2,ck:ck}),h3:t('h.l3c3',{c:c,x:x,k:k2,ans:ans})}};GENS[4]=function(){const k=rnd(['l4a','l4b','l4c','l4d']);if(k==='l4a'){const a=randi(2,5),p5=Math.pow(a,5);return{key:'l4a',prompt:t('q.l4a',{a:a,bad:Math.pow(a,6)})+'<br><b>'+a+'² · '+a+'³ = '+a+'⁶ = '+Math.pow(a,6)+' ✗</b><br>'+t('q.correct'),ans:p5,unit:'',h1:t('h.l4a1'),h2:t('h.l4a2',{a:a,bad:Math.pow(a,6)}),h3:t('h.l4a3',{a:a,ans:p5})}}
+if(k==='l4b'){const a=randi(1,6),b=randi(1,6),sq1=a*a,mix=2*a*b,sq2=b*b,sum=a+b,ans=sq1+mix+sq2;return{key:'l4b',prompt:t('q.l4b',{a:a,b:b,bad:sq1+sq2})+'<br><b>('+a+' + '+b+')² = '+a+'² + '+b+'² = '+(sq1+sq2)+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l4b1'),h2:t('h.l4b2',{a:a,b:b,sq1:sq1,mix:mix,sq2:sq2}),h3:t('h.l4b3',{a:a,b:b,sum:sum,ans:ans})}}
+if(k==='l4c'){const tri=rnd([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25]]);const a=tri[0],b=tri[1],sq1=a*a,sq2=b*b,sum2=sq1+sq2;return{key:'l4c',prompt:t('q.l4c',{a:a,b:b,bad:a+b})+'<br><b>√('+a+'² + '+b+'²) = '+a+' + '+b+' = '+(a+b)+' ✗</b><br>'+t('q.correct'),ans:tri[2],unit:'',h1:t('h.l4c1',{a:a,b:b}),h2:t('h.l4c2',{a:a,b:b,sq1:sq1,sq2:sq2,sum2:sum2}),h3:t('h.l4c3',{a:a,b:b,sum2:sum2,ans:tri[2]})}}
+const d=randi(2,10)*2,r=d/2,ans=Math.PI*d;return{key:'l4d',prompt:t('q.l4d',{d:d,bad:2*Math.PI*d})+'<br><b>u = 2π·'+d+' ≈ '+fmt(2*Math.PI*d)+' ✗</b><br>'+t('q.correct'),ans:ans,tol:0.05,unit:'cm',h1:t('h.l4d1'),h2:t('h.l4d2',{d:d,r:r}),h3:t('h.l4d3',{d:d,ans:fmt(ans)})}};
+GENS[5]=function(){const k=rnd(['l5a','l5b','l5c','l5d','l2b','l3b','l4c']);if(k==='l5a'){const s=randi(2,9);return{key:'l5a',prompt:t('q.l5a',{s:s,bad:s})+'<br><b>x² = '+s+'·x → x = '+s+' ✗</b><br>'+t('q.correct'),ans:0,unit:'',h1:t('h.l5a1'),h2:t('h.l5a2',{s:s}),h3:t('h.l5a3',{s:s})}}
+if(k==='l5b'){const p=rnd([20,25,50]),W=p===25?150:p===50?90:120,f=1+p/100,ans=W/f;return{key:'l5b',prompt:t('q.l5b',{p:p,W:W})+'<br><b>'+t('ansNaive',{p:p,W:W,v:W*(1-p/100)})+' ✗</b><br>'+t('q.correct'),ans:ans,tol:0.01,unit:'CHF',h1:t('h.l5b1',{p:p}),h2:t('h.l5b2',{W:W,p:p,f:fmt(f)}),h3:t('h.l5b3',{W:W,f:fmt(f),ans:fmt(ans)})}}
+if(k==='l5c'){const a=randi(10,20),b=randi(2,5),c=randi(2,4),sq=c*c,prod=b*sq,ans=a-prod,bad=(a-b)*sq;return{key:'l5c',prompt:t('q.l5c',{a:a,b:b,c:c,bad:bad})+'<br><b>'+a+' − '+b+' · '+c+'² = ('+a+' − '+b+') · '+c+'² = '+bad+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l5c1'),h2:t('h.l5c2',{a:a,b:b,c:c,sq:sq,prod:prod}),h3:t('h.l5c3',{a:a,b:b,c:c,prod:prod,ans:ans})}}
+if(k==='l5d'){const c=randi(2,5),k2=randi(2,6),x=randi(2,9),R=c*(x+k2),rhs=R/c,ans=x;return{key:'l5d',prompt:t('q.l5d',{c:c,k:k2,R:R,bad:(R-k2)/c})+'<br><b>'+c+'·(x + '+k2+') = '+R+' → x = '+fmt((R-k2)/c)+' ✗</b><br>'+t('q.correct'),ans:ans,unit:'',h1:t('h.l5d1',{c:c}),h2:t('h.l5d2',{c:c,k:k2,R:R,rhs:rhs,ck:c*k2}),h3:t('h.l5d3',{k:k2,rhs:rhs,ans:ans})}}
+if(k==='l2b'){const p=rnd([10,20,25]),v0=200,mid=v0*(1+p/100),ans=mid*(1-p/100);return{key:'l2b',prompt:t('q.l2b',{v:v0,p:p})+'<br><b>'+t('ansUp',{p:p,v:v0})+' = '+v0+' ✗</b><br>'+t('q.correct'),ans:ans,tol:0.01,unit:'%',h1:t('h.l2b1',{p:p}),h2:t('h.l2b2',{v:v0,p:p,mid:fmt(mid)}),h3:t('h.l2b3',{v:v0,p:p,ans:fmt(ans)})}}
+if(k==='l3b'){const x=randi(2,9),sq=x*x;return{key:'l3b',prompt:t('q.l3b',{x:x,bad:sq})+'<br><b>−'+x+'² = '+sq+' ✗</b><br>'+t('q.correct'),ans:-sq,unit:'',h1:t('h.l3b1'),h2:t('h.l3b2',{x:x,sq:sq}),h3:t('h.l3b3',{x:x,sq:sq,ans:-sq})}}
+const tri=rnd([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);const sq1=tri[0]*tri[0],sq2=tri[1]*tri[1];return{key:'l4c',prompt:t('q.l4c',{a:tri[0],b:tri[1],bad:tri[0]+tri[1]})+'<br><b>√('+tri[0]+'² + '+tri[1]+'²) = '+(tri[0]+tri[1])+' ✗</b><br>'+t('q.correct'),ans:tri[2],unit:'',h1:t('h.l4c1',{a:tri[0],b:tri[1]}),h2:t('h.l4c2',{a:tri[0],b:tri[1],sq1:sq1,sq2:sq2,sum2:sq1+sq2}),h3:t('h.l4c3',{a:tri[0],b:tri[1],sum2:sq1+sq2,ans:tri[2]})}};/* ---------- I18N: Deutsch ---------- */
+Object.assign(I18N.de,{
+'app.title':'Fehler-Finder-Trainer','app.sub':'Fehler finden · Debugging · Brüche · Prozent · Algebra · DMK/DPK · Offline · v1.0',
+'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Fehler-Finder-Trainer','nav.info':'📐 Architektur &amp; Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'start.h2':'./start --fehler-finden',
+'start.lead':'Training, in dem du Fehler in fertigen Musterrechnungen findest und das richtige Ergebnis eingibst – von Rechen- und Bruch-Fallen bis zu Algebra-, Potenz- und Wurzel-Fallen, mit 3-stufigem Tippsystem und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'start.levels':'Level-Auswahl (gezieltes Training)',
+'lvl.1':'1 – Grundlagen &amp; Brüche: Punkt vor Strich, Zehnerübergang, Brüche addieren',
+'lvl.2':'2 – Dreisatz, Prozent &amp; Einheiten: Proportionalität, ±p %, m² → cm²',
+'lvl.3':'3 – Terme, Klammern &amp; Vorzeichen: Minus vor Klammer, −x², Ausmultiplizieren',
+'lvl.4':'4 – Potenzen, Wurzeln &amp; Geometrie: Potenzgesetze, binomische Formeln, Kreis',
+'lvl.5':'5 – Gemischt: Prüfungs-Debugger mit Gleichungslösungs-Fehlern',
+'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
+'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
+'fb.ok':'Richtig! Die Antwort ist: ','fb.no':'Leider falsch. ','fb.ans':'Richtig wäre: ','fb.nan':'Bitte eine Zahl eingeben (z. B. 14, 3,2, 5/6 oder 10 cm²).',
+'hint.btn1':'Tipp 1: Wo ist der Fehler?','hint.btn2':'Tipp 2: Welche Regel?','hint.btn3':'Tipp 3: Korrigierter Weg',
+'hint.label1':'Wo steckt der Fehler?','hint.label2':'Welche Regel gilt stattdessen?','hint.label3':'Korrigierter Rechenweg',
+'ans.label':'Dein Ergebnis','ans.ph':'z. B. 14 oder 5/6 oder 3,2',
+'level.up':'⬆ Stufe aufgestiegen! Willkommen auf Stufe {level}.','level.down':'⬇ Stufe zurückgegangen. Kein Problem – übe die Stufe {level} weiter, bis sie sich wieder sicher anfühlt.',
+'reset.confirm':'Wirklich allen Fortschritt zurücksetzen?',
+'lang.installed':'Sprache installiert ✓','lang.invalid':'Ungültiges Sprachpaket (erwartet {code, name, messages}).',
+'stats.weak':'Schwerpunkte zum Üben: {types}',
+'basics.h2':'grundlagen --fehler-finden',
+'basics.lead':'Warum das Aufspüren von Fehlern in fremden Rechnungen dich besser macht, die häufigsten Rechen-, Bruch-, Prozent- und Algebra-Fallen – und der Gegenbeispiel-Trick, der jede falsche Regel in 5 Sekunden entlarvt. Plus interaktiver Schnellcheck am Ende.',
+'train.h2':'train --fehler-finden --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden',
+'train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Prüfen','train.next':'Weiter →',
+'info.h2':'architektur --info','info.lead':'Fehler-Finder-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.',
+'info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)',
+'info.gen':'Generatoren','info.gen.t':'5 Stufen: Grundlagen &amp; Brüche → Dreisatz, Prozent &amp; Einheiten → Terme → Potenzen &amp; Wurzeln → gemischter Prüfungs-Debugger',
+'info.hint':'Tipp-System','info.hint.t':'3 Stufen: Wo steckt der Fehler? → Welche Regel gilt? → Korrigierter Rechenweg',
+'info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung',
+'info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.',
+'task.l1a':'Punkt vor Strich','task.l1b':'Zehnerübergang','task.l1c':'Brüche addieren','task.l1d':'Mal-0-Falle',
+'task.l2a':'Direkte/indirekte Proportionalität','task.l2b':'±p % Rückwärtsrechnen','task.l2c':'m² in cm²',
+'task.l3a':'Minus vor Klammer','task.l3b':'−x² vs. (−x)²','task.l3c':'Ausmultiplizieren',
+'task.l4a':'Potenzgesetze','task.l4b':'Binomische Formel','task.l4c':'Wurzel-Falle','task.l4d':'Kreis: Radius vs. Durchmesser',
+'task.l5a':'Gleichung: geteilte Lösung','task.l5b':'Rückwärts: ±p %','task.l5c':'Gemischte Reihenfolge','task.l5d':'Gleichung: falsches Ausmultiplizieren'
+});Object.assign(I18N.de,{
+'acc1.title':'1. Warum Fehler finden dich besser macht (Debugging für den Kopf)',
+'acc1.p1':'<b>Beim Programmieren ist das Aufspüren eines „Bugs“ in fremdem Code eine der besten Übungen.</b> Genauso ist es mit Mathe: Wenn du in einer fertigen, falschen Musterrechnung den Fehler eines anderen findest, trainierst du genau die Wahrnehmung, die dir in der Prüfung hilft – du lernst, deine eigenen Flüchtigkeits- und Denkfehler zu erkennen, bevor sie dich kosten.',
+'acc1.p2':'<b>Die 4-Schritte-Prüfliste</b> – gehe sie vor jeder Abgabe einmal durch:',
+'acc1.s1':'<b>Überschlag / Grössenordnung:</b> Ist das Ergebnis plausibel? 19 · 21 ≈ 20 · 20 = 400 – wenn dort 40 oder 4000 steht, ist sofort etwas faul.',
+'acc1.s2':'<b>Vorzeichen &amp; Klammern checken:</b> Wurde ein Minus übersehen oder eine Klammer falsch gezogen? −(a − b) = −a + b, nie −a − b.',
+'acc1.s3':'<b>Einheiten kontrollieren:</b> m, m² oder m³? Beim Flächen-Umrechnen zählt der Faktor <b>zweimal</b>: 1 m² = 100 cm · 100 cm = 10\'000 cm².',
+'acc1.s4':'<b>Probe / Rückwärtsrechnen:</b> Das Ergebnis wieder in die Aufgabe einsetzen – erfüllt es die Gleichung? Oder den Rechenweg rückwärts gehen.',
+'acc1.note':'<b>Merke:</b> Ein Fehler, den du in einer fremden Rechnung erkennst, wird deutlich seltener zum eigenen – dein Gehirn lernt Warnsignale kennen und warnt beim nächsten Mal von selbst.',
+'acc2.title':'2. Rechen- &amp; Bruch-Fallen (Grundlagen &amp; Sek I)',
+'acc2.t1':'Punkt vor Strich','acc2.t1y':'Wer von links rechnet, addiert zuerst 2 + 3 und multipliziert dann mit 4 – falsch! Erst die Multiplikation, dann die Addition: 3 · 4 = 12, dann 2 + 12 = <b>14</b>.',
+'acc2.t2':'Zähler &amp; Nenner addieren','acc2.t2y':'Beim Addieren von Brüchen werden <b>nicht</b> Zähler und Nenner getrennt addiert. Erst auf den Hauptnenner bringen (hier 6), dann addieren: 3/6 + 2/6 = <b>5/6</b>.',
+'acc2.t3':'Stellenwert-Falle','acc2.t3y':'Beim Abschreiben verschwindet die Null in der Mitte: aus <b>305</b> wird schnell <b>35</b>. Solche Abschreibfehler kosten Punkte, obwohl die Rechnung stimmt. Lies jede Zahl vor dem Weiterrechnen laut mit.',
+'acc2.note':'<b>Merksatz:</b> Die meisten „Fehler“ sind gar keine Rechenfehler, sondern <b>Abschreib-, Vorzeichen- oder Reihenfolge-Fehler</b>. Lies dir jede Zeile einmal anders vor – das deckt die meisten Bugs auf.',
+'acc3.title':'3. Prozent- &amp; Einheiten-Fallen',
+'acc3.t1':'Rückwärtsrechnen-Falle','acc3.t1y':'Nach +20 % und −20 % landet man <b>nicht</b> wieder beim Ausgangswert: Der Rückgang rechnet auf 120, nicht auf 100 – die 20 % sind jetzt kleiner. Endwert: 120 · 0,8 = <b>96 %</b>, nicht 100 %!',
+'acc3.t2':'Flächen-Einheiten','acc3.t2y':'Beim Flächen-Umrechnen zählt der Faktor 10 <b>zweimal</b>: 1 m = 100 cm, also 1 m² = 100 cm · 100 cm = <b>10\'000 cm²</b>. Wer nur mit 100 multipliziert, rechnet Länge statt Fläche.',
+'acc3.t3':'Umfang vs. Fläche · Radius vs. Durchmesser','acc3.t3y':'Der Zaun um eine Figur ist der <b>Umfang</b>, der Rasen darin die <b>Fläche</b> – nie verwechseln! Und im Kreis gilt A = πr² mit dem <b>Radius</b>: bei d = 10 cm rechnet man mit r = 5 cm, nicht mit 10.',
+'acc3.note':'<b>Merksatz:</b> Frage immer zuerst – <b>was</b> ist gesucht (Umfang oder Fläche?) und <b>von was</b> sind die Prozent gemeint (der Grundwert ist oft nicht der angegebene Wert)?'
+});Object.assign(I18N.de,{
+'acc4.title':'4. Algebra-, Potenz- &amp; Wurzel-Fallen (DMK/DPK-Klassiker)',
+'acc4.t1':'Vorzeichen-Falle','acc4.t1y':'Ohne Klammern gilt: erst das Quadrat, dann das Minus – also −3² = −(3²) = <b>−9</b>. Erst (−3)² = 9. Das Minus vor der Zahl gehört <b>nicht</b> zur Basis des Quadrats.',
+'acc4.t2':'Binomische Falle („Freshman\'s Dream“)','acc4.t2y':'Beim Quadrieren einer Summe fehlt der Mixterm <b>2ab</b>! Test mit a = 1, b = 2: links (1+2)² = 9, rechts 1 + 4 = 5 – die „Regel“ ist falsch. Richtig: (a + b)² = a² + <b>2ab</b> + b².',
+'acc4.t3':'Wurzel-Falle','acc4.t3y':'Wurzeln darf man <b>nicht</b> einzeln aus den Summanden ziehen. Gegenbeispiel in 5 Sekunden: √(9 + 16) = √25 = <b>5</b>, aber 3 + 4 = 7. Falsch bewiesen – Regel verworfen.',
+'acc4.note':'<b>Merksatz:</b> Potenzgesetze gelten für Produkte und Quotienten – <b>nicht</b> für Summen: (a · b)² = a² · b² ist richtig, (a + b)² ≠ a² + b² ist ein Klassiker.',
+'acc5.title':'5. Der „Gegenbeispiel-Trick“: falsche Regeln in 5 Sekunden entlarvt',
+'acc5.p1':'<b>Eine einzige Gegenbeispiel-Nummer genügt, um eine falsche „Regel“ zu beweisen.</b> Setze einfache Zahlen ein – <b>0, 1, 2, 3, 4</b> – und rechne beide Seiten. Stimmen die nicht überein, ist die Regel falsch, egal wie überzeugend sie aussieht.',
+'acc5.th1':'Verdächtige Regel','acc5.th2':'Test mit a = 1, b = 2','acc5.th3':'Urteil',
+'acc5.v1':'falsch ✗','acc5.v2':'falsch ✗','acc5.v3':'stimmt ✓','acc5.v4':'stimmt ✓',
+'acc5.p2':'<b>Warum 0, 1, 2, 3, 4?</b> Diese Zahlen sind einfach genug für den Kopf und decken die typischen Sonderfälle ab: <b>0</b> entlarvt Regeln, die bei Null kollabieren (z. B. „durch x teilen“ bei x = 0), <b>1</b> zeigt Neutral-Elemente-Fallen, und kleine Zahlen wie 2 und 3 machen typische Kopfrechen-Fehler sichtbar (z. B. 2 + 3 · 4).',
+'acc5.note':'<b>Anwendung im Training:</b> Wenn du eine Musterrechnung siehst, frage dich sofort: „Welche Regel könnte hier falsch angewendet worden sein?“ – und teste sie mit einem kleinen Beispiel. Findest du einen Widerspruch, hast du den Fehler.',
+'quiz.title':'6. Interaktiver Schnellcheck: Stimmt dieser Schritt?','quiz.lead':'Acht vorgelegte Rechenbehauptungen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
+'quiz.q1':'2 + 3 · 4 = 14.','quiz.q2':'1/2 + 1/3 = 5/6.','quiz.q3':'Ein Preis steigt um 20 % und sinkt danach um 20 % – er ist beim Ausgangswert.',
+'quiz.q4':'1 m² = 10\'000 cm².','quiz.q5':'−3² = 9.','quiz.q6':'(a + b)² = a² + 2ab + b².',
+'quiz.q7':'√(a² + b²) = a + b.','quiz.q8':'2(x + 3) = 2x + 3.',
+'quiz.e1':'<b>Wahr</b> – Punkt vor Strich: zuerst 3 · 4 = 12, dann 2 + 12 = 14. (Die Variante „2 + 3 · 4 = 20“ addiert falsch von links.)',
+'quiz.e2':'<b>Wahr</b> – Hauptnenner 6: 3/6 + 2/6 = 5/6. Nicht 2/5 – Zähler und Nenner werden nie getrennt addiert.',
+'quiz.e3':'<b>Falsch</b> – nach +20 %: 120. Nach −20 % rechnet man auf 120: 120 · 0,8 = 96. Endwert 96 %, nicht 100 %.',
+'quiz.e4':'<b>Wahr</b> – 1 m = 100 cm, also 1 m² = 100 cm · 100 cm = 10\'000 cm². Der Faktor zählt zweimal.',
+'quiz.e5':'<b>Falsch</b> – ohne Klammern gilt Punkt vor Strich: erst 3² = 9, dann das Minus: −3² = −9. Erst (−3)² = 9.',
+'quiz.e6':'<b>Wahr</b> – die erste binomische Formel. Test: a = 1, b = 2 → (1+2)² = 9 = 1 + 4 + 4. ✓',
+'quiz.e7':'<b>Falsch</b> – Gegenbeispiel: √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Wurzeln darf man nicht einzeln ziehen.',
+'quiz.e8':'<b>Falsch</b> – korrekt ausmultipliziert: 2x + 6. Der Faktor 2 muss <b>jeden</b> Term in der Klammer treffen.'
+});Object.assign(I18N.de,{
+'q.correct':'Wie lautet das <b>richtige</b> Ergebnis?','q.correctF':'Gib das Ergebnis als Bruch (z. B. 5/6) oder Dezimalzahl an.',
+'ansDir':'{n1} Maler brauchen {d} Tage – {n2} Maler brauchen …?','ansUp':'{p} % auf {v}, danach {p} % minus auf den neuen Wert – zurück beim Ausgangswert: ','ansNaive':'Naive Rechnung: {W} − {p} % = {v} CHF',
+'q.l1a':'Tim rechnet von links: „{a} + {b} · {c} = ({a} + {b}) · {c} = {bad}“. Was ist das <b>richtige</b> Ergebnis von {a} + {b} · {c}?',
+'q.l1b':'Lena rechnet „{a} − {b} = {bad}“ und vergisst beim Zehnerübergang das Leihe-Zehn. Wie ist {a} − {b} <b>richtig</b>?',
+'q.l1c':'Nia addiert Brüche falsch: „{a}/{b} + {c}/{d} = ({a}+{c})/({b}+{d})“. Wie ist {a}/{b} + {c}/{d} <b>richtig</b>?',
+'q.l1d':'Tim rechnet „{a} + {b} · 0 = {bad}“ und multipliziert die Null mit {a} statt mit {b}. Wie ist {a} + {b} · 0 <b>richtig</b>?',
+'q.l2a':'{n1} Maler brauchen {d} Tage für einen Zaun. Wie viele Tage brauchen {n2} Maler (gleicher Einsatz, indirekt proportional)?',
+'q.l2b':'Ein Preis von {v} CHF steigt um {p} % und sinkt danach wieder um {p} %. Wie viel Prozent des ursprünglichen Preises sind am Ende übrig?',
+'q.l2c':'Umrechnung: {v} m² = … cm²? (Tipp: 1 m = 100 cm)',
+'q.l3a':'Tim rechnet „−({a} − {b}) = {bad}“ und verteilt das Minus falsch. Wie ist −({a} − {b}) <b>richtig</b>?',
+'q.l3b':'Tim rechnet „−{x}² = {bad}“ und behandelt das Minus als Teil der Basis. Wie ist −{x}² <b>richtig</b>? (Ohne Klammern gilt: erst quadrieren, dann das Minus.)',
+'q.l3c':'Tim multipliziert falsch aus: „{c}·(x + {k}) = {c}·x + {k} = {bad}“. Wie ist {c}·(x + {k}) für x = {x} <b>richtig</b>?',
+'q.l4a':'Tim rechnet „{a}² · {a}³ = {a}⁶ = {bad}“ und handhabt die Exponenten falsch. Wie ist {a}² · {a}³ <b>richtig</b>?',
+'q.l4b':'Tim rechnet „({a} + {b})² = {a}² + {b}² = {bad}“ und lässt den mittleren Term weg. Wie ist ({a} + {b})² <b>richtig</b>?',
+'q.l4c':'Tim rechnet „√({a}² + {b}²) = {a} + {b} = {bad}“ und zieht die Wurzel gliedweise falsch. Wie ist √({a}² + {b}²) <b>richtig</b>?',
+'q.l4d':'Tim berechnet den Umfang mit „u = 2π·{d} ≈ {bad}“ und verwechselt Durchmesser und Radius. Wie ist u = π·{d} <b>richtig</b>? (π ≈ 3,14159, auf 2 Nachkommastellen)',
+'q.l5a':'Tim dividiert „x² = {s}·x“ durch x und findet nur x = {s}. Welche <b>zweite</b> Lösung geht dabei verloren?',
+'q.l5b':'Ein Wert steigt um {p} % und beträgt am Ende {W} CHF. Wie hoch war der <b>ursprüngliche</b> Wert?',
+'q.l5c':'Tim rechnet „{a} − {b} · {c}² = ({a} − {b}) · {c}² = {bad}“ und kombiniert falsch. Wie ist {a} − {b} · {c}² <b>richtig</b>?',
+'q.l5d':'Tim löst „{c}·(x + {k}) = {R}“ falsch und erhält x = {bad}. Wie ist x <b>richtig</b>?',
+'h.l1a1':'Punkt vor Strich: Was muss zuerst gerechnet werden – die Addition oder die Multiplikation?',
+'h.l1a2':'Erst {b} · {c} = {prod}, dann die Addition zu {a}. Tims Klammern sind überflüssig bis falsch.',
+'h.l1a3':'{a} + {b} · {c} = {a} + {prod} = {ans}',
+'h.l1b1':'Überschlag: {a} − {b} muss <b>kleiner</b> als {a} sein. Tims Ergebnis ist grösser – ein klares Warnsignal!',
+'h.l1b2':'Zehnerübergang: {a} − {step1} = {round}, dann {round} − {rest} = ? (Erst bis zur nächsten Zehnergruppe, dann weiter.)',
+'h.l1b3':'{a} − {b} = {round} − {rest} = {ans}',
+'h.l1c1':'Brüche mit verschiedenen Nennern darf man <b>nicht</b> getrennt addieren. Was ist der gemeinsame Nenner von {b} und {d}?',
+'h.l1c2':'Auf den Hauptnenner {bd} bringen: {a}/{b} = {a2}/{bd} und {c}/{d} = {c2}/{bd}. Dann nur die Zähler addieren: {a2} + {c2} = ?',
+'h.l1c3':'{a}/{b} + {c}/{d} = {ansStr} ≈ {dec}',
+'h.l1d1':'Punkt vor Strich: Was wird zuerst multipliziert – {a} · 0 oder {b} · 0?',
+'h.l1d2':'Erst {b} · 0 = 0, dann {a} + 0. Tims Fehler: Er hat die Null mit {a} multipliziert.',
+'h.l1d3':'{a} + {b} · 0 = {a} + 0 = {ans}',
+'h.l2a1':'Mehr Maler = weniger Tage. Das ist <b>indirekte</b> Proportionalität: nicht multiplizieren, sondern dividieren.',
+'h.l2a2':'Die Gesamtarbeit ist konstant: {n1} · {d} = {prod} Maler-Tage. Für {n2} Maler gilt: {prod} : {n2} = ?',
+'h.l2a3':'{prod} Maler-Tage : {n2} Maler = {ans} Tage',
+'h.l2b1':'Der zweite Prozentsatz bezieht sich auf den <b>neuen</b> Wert – nicht auf den alten. Die −{p} % sind dadurch kleiner.',
+'h.l2b2':'Schritt 1: {v} + {p} % = {mid} CHF. Schritt 2: von {mid} noch mal {p} % abziehen = ?',
+'h.l2b3':'{v} · (1 + {p}%) · (1 − {p}%) = {ans} % – nach +{p} % und −{p} % bleiben {ans} % übrig.',
+'h.l2c1':'Wie viele cm hat 1 m? Und wie viele cm² hat 1 m²? Der Faktor zählt für <b>beide</b> Richtungen.',
+'h.l2c2':'1 m² = 100 cm · 100 cm = 10\'000 cm². Also: {v} m² = {v} · 10\'000 = ?',
+'h.l2c3':'{v} m² = {ans} cm²',
+'h.l3a1':'Ein Minus vor einer Klammer dreht <b>alle</b> Vorzeichen darin um. Oder: Was steht zuerst in der Klammer?',
+'h.l3a2':'Erst in der Klammer: {a} − {b} = {inner} (negativ!). Dann das Minus davor: −({inner}) = ? (Minus mal Minus = Plus.)',
+'h.l3a3':'−({a} − {b}) = −({inner}) = {ans}',
+'h.l3b1':'Ohne Klammern gilt Punkt vor Strich: Die Potenz bindet stärker als das Minus. Das Minus ist <b>nicht</b> Teil der Basis.',
+'h.l3b2':'Erst {x}² = {sq}, dann das Minus davor → −{sq}. (Erst (−{x})² wäre +{sq} – aber hier stehen keine Klammern!)',
+'h.l3b3':'−{x}² = −({x}²) = −{sq} = {ans}',
+'h.l3c1':'Beim Ausmultiplizieren muss der Faktor <b>jeden</b> Term in der Klammer treffen – auch den konstanten.',
+'h.l3c2':'{c}·(x + {k}) = {c}·x + {c}·{k} = {c}·x + {ck}. Dann x = {x} einsetzen: {c}·{x} + {ck} = ?',
+'h.l3c3':'{c}·({x} + {k}) = {ans}'
+});Object.assign(I18N.de,{
+'h.l4a1':'Potenzen mit gleicher Basis werden <b>multipliziert</b>: Was passiert mit den Exponenten – addieren oder multiplizieren?',
+'h.l4a2':'{a}² · {a}³ = {a}^(2+3) = {a}⁵. Tims Fehler: {a}⁶ = {bad} wäre das Produkt mit {a}³ · {a}³ oder {a}² · {a}⁴.',
+'h.l4a3':'{a}² · {a}³ = {a}⁵ = {ans}',
+'h.l4b1':'Die erste binomische Formel hat <b>drei</b> Terme. Welcher fehlt in Tims Rechnung?',
+'h.l4b2':'({a} + {b})² = {a}² + 2·{a}·{b} + {b}² = {sq1} + {mix} + {sq2} = ? Teste es mit den Zahlen!',
+'h.l4b3':'({a} + {b})² = ({sum})² = {ans}',
+'h.l4c1':'√(a² + b²) ist <b>nicht</b> a + b. Denk an Pythagoras: Wie heisst die Seite, die zu den Katheten {a} und {b} gehört?',
+'h.l4c2':'Erst quadrieren: {a}² + {b}² = {sq1} + {sq2} = {sum2}. Dann die Wurzel ziehen: √{sum2} = ?',
+'h.l4c3':'√({a}² + {b}²) = √{sum2} = {ans} – ({a}, {b}, {ans}) ist ein bekanntes pythagoreisches Tripel.',
+'h.l4d1':'Die Umfangsformel u = π·d braucht den <b>Durchmesser</b>; u = 2π·r braucht den Radius. Tims Formel hat den Durchmesser als Radius verwendet.',
+'h.l4d2':'Richtig ist u = π·{d} (oder r = {d} : 2 = {r}, dann u = 2π·{r}). Rechne mit π ≈ 3,14159 und runde auf 2 Nachkommastellen.',
+'h.l4d3':'u = π·{d} ≈ {ans} cm',
+'h.l5a1':'Durch x zu teilen ist nur erlaubt, wenn x ≠ 0. Welche Lösung geht bei x = 0 sofort verloren?',
+'h.l5a2':'Schreibe alles auf eine Seite: {s}·x − x² = 0. Faktorisiere: x·({s} − x) = 0. Zwei Lösungen – eine ist x = {s}, die andere ist …?',
+'h.l5a3':'x·({s} − x) = 0 → x = 0 oder x = {s}. Die gesuchte zweite Lösung ist 0.',
+'h.l5b1':'Beim Rückwärtsrechnen darf man <b>nicht</b> einfach {p} % subtrahieren. Der Anstieg war eine Multiplikation mit (1 + {p} %) – jetzt durch denselben Faktor dividieren.',
+'h.l5b2':'{W} CHF sind das Ergebnis von ×{f} (also +{p} %). Also: {W} : {f} = ?',
+'h.l5b3':'{W} : {f} = {ans} CHF',
+'h.l5c1':'Punkt vor Strich: Was wird zuerst gerechnet – die Subtraktion links, oder das Quadrat mit der Multiplikation?',
+'h.l5c2':'Erst {c}² = {sq}, dann {b} · {sq} = {prod}. Dann erst {a} − {prod} = ? (Nicht von links addieren/subtrahieren!)',
+'h.l5c3':'{a} − {b} · {c}² = {a} − {prod} = {ans}',
+'h.l5d1':'Beim Ausmultiplizieren muss {c} <b>jeden</b> Term in der Klammer treffen. Oder: Teile zuerst beide Seiten durch {c}.',
+'h.l5d2':'Weg A: x + {k} = {R} : {c} = {rhs}, also x = {rhs} − {k}. Weg B: korrekt ausmultipliziert: {c}·x + {ck} = {R}.',
+'h.l5d3':'x + {k} = {rhs} → x = {rhs} − {k} = {ans}'
+});Object.assign(I18N.en,{
+'app.title':'Error-Spotting Trainer','app.sub':'Spot the error · Debugging · Fractions · Percent · Algebra · Exam prep · Offline · v1.0',
+'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Error-Spotting Trainer','nav.info':'📐 Architecture &amp; Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'start.h2':'./start --spot-the-error',
+'start.lead':'Training where you find the mistake in worked example calculations and enter the correct result – from arithmetic and fraction traps to algebra, power and root traps, with a 3-level hint system and adaptive levels.',
+'start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'start.levels':'Level selection (targeted training)',
+'lvl.1':'1 – Basics &amp; fractions: order of operations, borrowing, adding fractions',
+'lvl.2':'2 – Proportion, percent &amp; units: direct/indirect, ±p %, m² → cm²',
+'lvl.3':'3 – Expressions, brackets &amp; signs: minus before bracket, −x², expanding',
+'lvl.4':'4 – Powers, roots &amp; geometry: power laws, binomials, circle',
+'lvl.5':'5 – Mixed: exam debugger with equation-solving errors',
+'start.progmode':'Adaptive levels: automatically up &amp; down','start.auto':'5 correct in a row → level up · 3 wrong in a row → level down (min. 1, max. 5).',
+'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
+'fb.ok':'Correct! The answer is: ','fb.no':'Sorry, wrong. ','fb.ans':'The correct answer is: ','fb.nan':'Please enter a number (e.g. 14, 3.2, 5/6 or 10 cm²).',
+'hint.btn1':'Hint 1: Where is the error?','hint.btn2':'Hint 2: Which rule?','hint.btn3':'Hint 3: Corrected path',
+'hint.label1':'Where is the error?','hint.label2':'Which rule applies instead?','hint.label3':'Corrected calculation',
+'ans.label':'Your result','ans.ph':'e.g. 14 or 5/6 or 3.2',
+'level.up':'⬆ Level up! Welcome to level {level}.','level.down':'⬇ Level down. No problem – keep practising level {level} until it feels safe again.',
+'reset.confirm':'Really reset all progress?',
+'lang.installed':'Language installed ✓','lang.invalid':'Invalid language pack (expected {code, name, messages}).',
+'stats.weak':'Focus areas to practise: {types}',
+'basics.h2':'basics --spot-the-error',
+'basics.lead':'Why hunting for mistakes in other people\'s calculations makes you better, the most common arithmetic, fraction, percent and algebra traps – and the counterexample trick that exposes any false rule in 5 seconds. Plus an interactive quick check at the end.',
+'train.h2':'train --spot-the-error --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit',
+'train.streak':'Streak','train.acc':'Hit rate','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →',
+'info.h2':'architecture --info','info.lead':'Error-Spotting Trainer: a single HTML file, no dependencies, fully offline.',
+'info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)',
+'info.gen':'Generators','info.gen.t':'5 levels: basics &amp; fractions → proportion, percent &amp; units → expressions → powers &amp; roots → mixed exam debugger',
+'info.hint':'Hint system','info.hint.t':'3 levels: Where is the error? → Which rule applies? → Corrected calculation',
+'info.prog':'Progress','info.prog.t':'localStorage + adaptive levels',
+'info.i18n':'i18n layer','info.i18n.t':'DE/EN built in + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.',
+'task.l1a':'Order of operations','task.l1b':'Borrowing across tens','task.l1c':'Adding fractions','task.l1d':'Times-zero trap',
+'task.l2a':'Direct/indirect proportion','task.l2b':'±p % back-calculation','task.l2c':'m² to cm²',
+'task.l3a':'Minus before bracket','task.l3b':'−x² vs. (−x)²','task.l3c':'Expanding brackets',
+'task.l4a':'Power laws','task.l4b':'Binomial formula','task.l4c':'Root trap','task.l4d':'Circle: radius vs. diameter',
+'task.l5a':'Equation: divided-away solution','task.l5b':'Backward: ±p %','task.l5c':'Mixed order of operations','task.l5d':'Equation: wrong expansion'
+});Object.assign(I18N.en,{
+'acc1.title':'1. Why spotting errors makes you better (debugging for your brain)',
+'acc1.p1':'<b>In programming, hunting a "bug" in someone else\'s code is one of the best exercises.</b> The same is true for math: when you find the mistake in a finished, wrong worked example, you train exactly the perception that helps in the exam – you learn to recognise your own slips and thinking errors before they cost you points.',
+'acc1.p2':'<b>The 4-step check list</b> – run through it before every submission:',
+'acc1.s1':'<b>Estimate / order of magnitude:</b> Is the result plausible? 19 · 21 ≈ 20 · 20 = 400 – if it says 40 or 4000, something is wrong immediately.',
+'acc1.s2':'<b>Check signs &amp; brackets:</b> Was a minus overlooked or a bracket misplaced? −(a − b) = −a + b, never −a − b.',
+'acc1.s3':'<b>Check units:</b> m, m² or m³? When converting areas the factor counts <b>twice</b>: 1 m² = 100 cm · 100 cm = 10,000 cm².',
+'acc1.s4':'<b>Plug it back in / work backwards:</b> Substitute the result into the original problem – does it satisfy the equation? Or retrace the calculation backwards.',
+'acc1.note':'<b>Remember:</b> An error you can spot in someone else\'s calculation becomes your own error far less often – your brain learns the warning signs and warns you by itself next time.',
+'acc2.title':'2. Arithmetic &amp; fraction traps (basics)',
+'acc2.t1':'Order of operations','acc2.t1y':'Working left to right, one adds 2 + 3 first and then multiplies by 4 – wrong! Multiplication first, then addition: 3 · 4 = 12, then 2 + 12 = <b>14</b>.',
+'acc2.t2':'Adding numerators &amp; denominators','acc2.t2y':'When adding fractions, numerators and denominators are <b>not</b> added separately. Find a common denominator first (here 6), then add: 3/6 + 2/6 = <b>5/6</b>.',
+'acc2.t3':'Place-value trap','acc2.t3y':'When copying numbers, the zero in the middle disappears: <b>305</b> quickly becomes <b>35</b>. Such copying errors cost points even though the calculation is right. Read every number out loud before continuing.',
+'acc2.note':'<b>Takeaway:</b> Most "errors" are not calculation errors at all but <b>copying, sign or order-of-operations errors</b>. Read each line once in a different way – that catches most bugs.',
+'acc3.title':'3. Percent &amp; unit traps',
+'acc3.t1':'Back-calculation trap','acc3.t1y':'After +20 % and −20 % you are <b>not</b> back at the starting value: the decrease is calculated on 120, not on 100 – the 20 % are now smaller. Final value: 120 · 0.8 = <b>96 %</b>, not 100 %!',
+'acc3.t2':'Area units','acc3.t2y':'When converting areas the factor 10 counts <b>twice</b>: 1 m = 100 cm, so 1 m² = 100 cm · 100 cm = <b>10,000 cm²</b>. Anyone multiplying by only 100 is calculating length, not area.',
+'acc3.t3':'Perimeter vs. area · radius vs. diameter','acc3.t3y':'The fence around a shape is the <b>perimeter</b>, the lawn inside is the <b>area</b> – never mix them up! And in a circle A = πr² uses the <b>radius</b>: with d = 10 cm you calculate with r = 5 cm, not 10.',
+'acc3.note':'<b>Takeaway:</b> Always ask first – <b>what</b> is being sought (perimeter or area?) and <b>of what</b> are the percents taken (the base value is often not the given value)?'
+});Object.assign(I18N.en,{
+'acc4.title':'4. Algebra, power &amp; root traps (classics)',
+'acc4.t1':'Sign trap','acc4.t1y':'Without brackets the square comes first, then the minus – so −3² = −(3²) = <b>−9</b>. Only (−3)² = 9. The minus in front of the number is <b>not</b> part of the base.',
+'acc4.t2':'Binomial trap ("Freshman\'s Dream")','acc4.t2y':'Squaring a sum misses the cross term <b>2ab</b>! Test with a = 1, b = 2: left (1+2)² = 9, right 1 + 4 = 5 – the "rule" is false. Correct: (a + b)² = a² + <b>2ab</b> + b².',
+'acc4.t3':'Root trap','acc4.t3y':'Roots may <b>not</b> be taken separately from the addends. Counterexample in 5 seconds: √(9 + 16) = √25 = <b>5</b>, but 3 + 4 = 7. False proof – rule discarded.',
+'acc4.note':'<b>Takeaway:</b> Power laws apply to products and quotients – <b>not</b> to sums: (a · b)² = a² · b² is right, (a + b)² ≠ a² + b² is a classic.',
+'acc5.title':'5. The "counterexample trick": expose false rules in 5 seconds',
+'acc5.p1':'<b>One single counterexample number is enough to prove a false "rule" wrong.</b> Plug in simple numbers – <b>0, 1, 2, 3, 4</b> – and compute both sides. If they disagree, the rule is false, no matter how convincing it looks.',
+'acc5.th1':'Suspected rule','acc5.th2':'Test with a = 1, b = 2','acc5.th3':'Verdict',
+'acc5.v1':'false ✗','acc5.v2':'false ✗','acc5.v3':'true ✓','acc5.v4':'true ✓',
+'acc5.p2':'<b>Why 0, 1, 2, 3, 4?</b> These numbers are simple enough for mental math and cover the typical special cases: <b>0</b> exposes rules that collapse at zero (e.g. "divide by x" with x = 0), <b>1</b> shows neutral-element traps, and small numbers like 2 and 3 expose typical mental-math slips (e.g. 2 + 3 · 4).',
+'acc5.note':'<b>Use in training:</b> When you see a worked example, ask yourself immediately: "Which rule might have been applied wrongly here?" – and test it with a small example. If you find a contradiction, you found the error.',
+'quiz.title':'6. Interactive quick check: Is this step correct?','quiz.lead':'Eight calculation claims – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
+'quiz.q1':'2 + 3 · 4 = 14.','quiz.q2':'1/2 + 1/3 = 5/6.','quiz.q3':'A price rises by 20 % and then falls by 20 % – it is back at the starting value.',
+'quiz.q4':'1 m² = 10,000 cm².','quiz.q5':'−3² = 9.','quiz.q6':'(a + b)² = a² + 2ab + b².',
+'quiz.q7':'√(a² + b²) = a + b.','quiz.q8':'2(x + 3) = 2x + 3.',
+'quiz.e1':'<b>True</b> – order of operations: first 3 · 4 = 12, then 2 + 12 = 14. (The variant "2 + 3 · 4 = 20" wrongly adds from the left.)',
+'quiz.e2':'<b>True</b> – common denominator 6: 3/6 + 2/6 = 5/6. Not 2/5 – numerators and denominators are never added separately.',
+'quiz.e3':'<b>False</b> – after +20 %: 120. The −20 % is calculated on 120: 120 · 0.8 = 96. Final value 96 %, not 100 %.',
+'quiz.e4':'<b>True</b> – 1 m = 100 cm, so 1 m² = 100 cm · 100 cm = 10,000 cm². The factor counts twice.',
+'quiz.e5':'<b>False</b> – without brackets, the square comes first: 3² = 9, then the minus: −3² = −9. Only (−3)² = 9.',
+'quiz.e6':'<b>True</b> – the first binomial formula. Test: a = 1, b = 2 → (1+2)² = 9 = 1 + 4 + 4. ✓',
+'quiz.e7':'<b>False</b> – counterexample: √(9 + 16) = √25 = 5, but 3 + 4 = 7. Roots cannot be taken separately.',
+'quiz.e8':'<b>False</b> – expanded correctly: 2x + 6. The factor 2 must multiply <b>every</b> term in the bracket.'
+});Object.assign(I18N.en,{
+'q.correct':'What is the <b>correct</b> result?','q.correctF':'Enter the result as a fraction (e.g. 5/6) or a decimal.',
+'ansDir':'{n1} painters need {d} days – how many days do {n2} painters need?','ansUp':'{p} % on {v}, then {p} % off the new value – back to the start: ','ansNaive':'Naive calculation: {W} − {p} % = {v} CHF',
+'q.l1a':'Tim calculates left to right: "{a} + {b} · {c} = ({a} + {b}) · {c} = {bad}". What is the <b>correct</b> result of {a} + {b} · {c}?',
+'q.l1b':'Lena calculates "{a} − {b} = {bad}" and forgets to borrow across the tens. What is {a} − {b} <b>correctly</b>?',
+'q.l1c':'Nia adds fractions wrongly: "{a}/{b} + {c}/{d} = ({a}+{c})/({b}+{d})". What is {a}/{b} + {c}/{d} <b>correctly</b>?',
+'q.l1d':'Tim calculates "{a} + {b} · 0 = {bad}" and multiplies the zero by {a} instead of {b}. What is {a} + {b} · 0 <b>correctly</b>?',
+'q.l2a':'{n1} painters need {d} days to build a fence. How many days do {n2} painters need (same workload, indirect proportion)?',
+'q.l2b':'A price of {v} CHF rises by {p} % and then falls by {p} %. What percent of the original price is left?',
+'q.l2c':'Convert: {v} m² = … cm²? (Hint: 1 m = 100 cm)',
+'q.l3a':'Tim calculates "−({a} − {b}) = {bad}" and distributes the minus wrongly. What is −({a} − {b}) <b>correctly</b>?',
+'q.l3b':'Tim calculates "−{x}² = {bad}" and treats the minus as part of the base. What is −{x}² <b>correctly</b>? (Without brackets: square first, then the minus.)',
+'q.l3c':'Tim expands wrongly: "{c}·(x + {k}) = {c}·x + {k} = {bad}". What is {c}·(x + {k}) for x = {x} <b>correctly</b>?',
+'q.l4a':'Tim calculates \"{a}² · {a}³ = {a}⁶ = {bad}\" and mishandles the exponents. What is {a}² · {a}³ <b>correctly</b>?',
+'q.l4b':'Tim calculates \"({a} + {b})² = {a}² + {b}² = {bad}\" and drops the middle term. What is ({a} + {b})² <b>correctly</b>?',
+'q.l4c':'Tim calculates \"√({a}² + {b}²) = {a} + {b} = {bad}\" by splitting the root term by term. What is √({a}² + {b}²) <b>correctly</b>?',
+'q.l4d':'Tim computes the circumference as \"u = 2π·{d} ≈ {bad}\", mixing up diameter and radius. What is u = π·{d} <b>correctly</b>? (π ≈ 3.14159, rounded to 2 decimals)',
+'q.l5a':'Tim divides \"x² = {s}·x\" by x and only finds x = {s}. Which <b>second</b> solution is lost this way?',
+'q.l5b':'A value rises by {p} % and ends up at {W} CHF. What was the <b>original</b> value?',
+'q.l5c':'Tim calculates \"{a} − {b} · {c}² = ({a} − {b}) · {c}² = {bad}\" and combines wrongly. What is {a} − {b} · {c}² <b>correctly</b>?',
+'q.l5d':'Tim solves \"{c}·(x + {k}) = {R}\" wrongly and gets x = {bad}. What is x <b>correctly</b>?',
+'h.l1a1':'Order of operations: which comes first – the addition or the multiplication?',
+'h.l1a2':'First {b} · {c} = {prod}, then add {a}. Tim\'s brackets are unnecessary or wrong.',
+'h.l1a3':'{a} + {b} · {c} = {a} + {prod} = {ans}',
+'h.l1b1':'Estimate: {a} − {b} must be <b>smaller</b> than {a}. Tim\'s result is bigger – a clear warning sign!',
+'h.l1b2':'Borrowing across the tens: {a} − {step1} = {round}, then {round} − {rest} = ? (First to the next ten, then continue.)',
+'h.l1b3':'{a} − {b} = {round} − {rest} = {ans}',
+'h.l1c1':'Fractions with different denominators may <b>not</b> be added separately. What is a common denominator of {b} and {d}?',
+'h.l1c2':'Convert to the common denominator {bd}: {a}/{b} = {a2}/{bd} and {c}/{d} = {c2}/{bd}. Then add only the numerators: {a2} + {c2} = ?',
+'h.l1c3':'{a}/{b} + {c}/{d} = {ansStr} ≈ {dec}',
+'h.l1d1':'Order of operations: what is multiplied first – {a} · 0 or {b} · 0?',
+'h.l1d2':'First {b} · 0 = 0, then {a} + 0. Tim\'s error: he multiplied the zero by {a}.',
+'h.l1d3':'{a} + {b} · 0 = {a} + 0 = {ans}',
+'h.l2a1':'More painters = fewer days. This is <b>indirect</b> proportion: divide, do not multiply.',
+'h.l2a2':'The total work is constant: {n1} · {d} = {prod} painter-days. For {n2} painters: {prod} : {n2} = ?',
+'h.l2a3':'{prod} painter-days : {n2} painters = {ans} days',
+'h.l2b1':'The second percent is taken on the <b>new</b> value – not the old one. The −{p} % are now smaller.',
+'h.l2b2':'Step 1: {v} + {p} % = {mid} CHF. Step 2: subtract {p} % from {mid} = ?',
+'h.l2b3':'{v} · (1 + {p}%) · (1 − {p}%) = {ans} % – after +{p} % and −{p} %, {ans} % remain.',
+'h.l2c1':'How many cm is 1 m? And how many cm² is 1 m²? The factor counts for <b>both</b> dimensions.',
+'h.l2c2':'1 m² = 100 cm · 100 cm = 10,000 cm². So: {v} m² = {v} · 10,000 = ?',
+'h.l2c3':'{v} m² = {ans} cm²',
+'h.l3a1':'A minus in front of a bracket flips <b>all</b> signs inside. Or: what is inside the bracket first?',
+'h.l3a2':'First inside the bracket: {a} − {b} = {inner} (negative!). Then the minus in front: −({inner}) = ? (Minus times minus = plus.)',
+'h.l3a3':'−({a} − {b}) = −({inner}) = {ans}',
+'h.l3b1':'Without brackets, the power binds stronger than the minus. The minus is <b>not</b> part of the base.',
+'h.l3b2':'First {x}² = {sq}, then the minus in front → −{sq}. ((−{x})² would be +{sq} – but there are no brackets here!)',
+'h.l3b3':'−{x}² = −({x}²) = −{sq} = {ans}',
+'h.l3c1':'When expanding, the factor must multiply <b>every</b> term in the bracket – including the constant.',
+'h.l3c2':'{c}·(x + {k}) = {c}·x + {c}·{k} = {c}·x + {ck}. Then plug in x = {x}: {c}·{x} + {ck} = ?',
+'h.l3c3':'{c}·({x} + {k}) = {ans}'
+});Object.assign(I18N.en,{
+'h.l4a1':'Powers with the same base are <b>multiplied</b>: what happens to the exponents – add or multiply them?',
+'h.l4a2':'{a}² · {a}³ = {a}^(2+3) = {a}⁵. Tim\'s error: {a}⁶ = {bad} would be {a}³ · {a}³ or {a}² · {a}⁴.',
+'h.l4a3':'{a}² · {a}³ = {a}⁵ = {ans}',
+'h.l4b1':'The first binomial formula has <b>three</b> terms. Which one is missing in Tim\'s calculation?',
+'h.l4b2':'({a} + {b})² = {a}² + 2·{a}·{b} + {b}² = {sq1} + {mix} + {sq2} = ? Test it with the numbers!',
+'h.l4b3':'({a} + {b})² = ({sum})² = {ans}',
+'h.l4c1':'√(a² + b²) is <b>not</b> a + b. Think Pythagoras: what is the side called that belongs to the legs {a} and {b}?',
+'h.l4c2':'Square first: {a}² + {b}² = {sq1} + {sq2} = {sum2}. Then take the root: √{sum2} = ?',
+'h.l4c3':'√({a}² + {b}²) = √{sum2} = {ans} – ({a}, {b}, {ans}) is a well-known Pythagorean triple.',
+'h.l4d1':'The perimeter formula u = π·d uses the <b>diameter</b>; u = 2π·r uses the radius. Tim\'s formula used the diameter as if it were the radius.',
+'h.l4d2':'Correct is u = π·{d} (or r = {d} : 2 = {r}, then u = 2π·{r}). Calculate with π ≈ 3.14159 and round to 2 decimals.',
+'h.l4d3':'u = π·{d} ≈ {ans} cm',
+'h.l5a1':'Dividing by x is only allowed if x ≠ 0. Which solution is lost immediately at x = 0?',
+'h.l5a2':'Move everything to one side: {s}·x − x² = 0. Factorise: x·({s} − x) = 0. Two solutions – one is x = {s}, the other is …?',
+'h.l5a3':'x·({s} − x) = 0 → x = 0 or x = {s}. The second solution we are looking for is 0.',
+'h.l5b1':'When calculating backwards you may <b>not</b> simply subtract {p} %. The rise was a multiplication by (1 + {p} %) – now divide by the same factor.',
+'h.l5b2':'{W} CHF is the result of ×{f} (i.e. +{p} %). So: {W} : {f} = ?',
+'h.l5b3':'{W} : {f} = {ans} CHF',
+'h.l5c1':'Order of operations: what is calculated first – the subtraction on the left, or the square with the multiplication?',
+'h.l5c2':'First {c}² = {sq}, then {b} · {sq} = {prod}. Only then {a} − {prod} = ? (Do not add/subtract from the left!)',
+'h.l5c3':'{a} − {b} · {c}² = {a} − {prod} = {ans}',
+'h.l5d1':'When expanding, {c} must multiply <b>every</b> term in the bracket. Or: divide both sides by {c} first.',
+'h.l5d2':'Path A: x + {k} = {R} : {c} = {rhs}, so x = {rhs} − {k}. Path B: expanded correctly: {c}·x + {ck} = {R}.',
+'h.l5d3':'x + {k} = {rhs} → x = {rhs} − {k} = {ans}'
+});/* ---------- wiring ---------- */
+document.querySelectorAll('button.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats()});
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('btnStartTrain').addEventListener('click',()=>showPage('train'));
+$('btnQuitTrain').addEventListener('click',()=>{CUR=null;showPage('start')});
+$('btnCheck').addEventListener('click',()=>check(false));
+$('btnNext').addEventListener('click',()=>newQuestion());
+$('hintBtn1').addEventListener('click',()=>openHint(1));
+$('hintBtn2').addEventListener('click',()=>openHint(2));
+$('hintBtn3').addEventListener('click',()=>openHint(3));
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
+$('btnQuizReset').addEventListener('click',()=>{DB.quiz={};saveDB();renderQuiz()});
+$('btnExport').addEventListener('click',()=>download('fehler-finder-fortschritt.json',JSON.stringify(DB,null,2)));
+$('btnReset').addEventListener('click',()=>{if(confirm(t('reset.confirm'))){DB=defaultDB();saveDB();CUR=null;renderStats();renderMinibar();renderQuiz();$('bannerUp').classList.remove('show');$('bannerDown').classList.remove('show')}});
+$('langSelect').addEventListener('change',e=>pickLang(e.target.value));
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const pack=JSON.parse(r.result);if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('fehlerFinderTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}e.target.value=''};r.readAsText(f)});
+$('btnExportLang').addEventListener('click',()=>{const tpl={code:'xx',name:'Sprachpaket',messages:{'app.title':'…','nav.home':'…','quiz.q1':'…'}};download('fehler-finder-sprachpaket-vorlage.json',JSON.stringify(tpl,null,2))});
+/* ---------- boot ---------- */
+refreshLangOptions();
+applyI18n();
+renderStats();
+renderMinibar();
+renderQuiz();
+</script>
+</body>
+</html>

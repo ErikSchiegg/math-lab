@@ -159,6 +159,7 @@ h2::before{content:"$ ";color:var(--dim)}
   <a class="nav-link" style="--na:var(--pink)" href="./grundlagen-trainer.html" data-i18n="nav.grundlagen">🔢 Grundlagen</a>
   <a class="nav-link" style="--na:var(--green2)" href="./bruch-trainer.html" data-i18n="nav.bruch">🍕 Bruchrechnen</a>
   <a class="nav-link" style="--na:var(--teal)" href="./dreisatz-trainer.html" data-i18n="nav.dreisatz">⚖️ Dreisatz</a>
+  <a class="nav-link" style="--na:var(--red)" href="./prozent-trainer.html" data-i18n="nav.prozent">% Prozent</a>
   <a class="nav-link" style="--na:var(--blue)" href="./algebra-trainer.html" data-i18n="nav.algebra">𝑥 Algebra</a>
   <a class="nav-link" style="--na:var(--orange)" href="./potenzen-wurzeln-trainer.html" data-i18n="nav.potenzen">√ Potenzen &amp; Wurzeln</a>
   <a class="nav-link" style="--na:var(--gold)" href="./mittelwerte-trainer.html" data-i18n="nav.mittelwerte">📊 Mittelwerte</a>
@@ -196,6 +197,14 @@ h2::before{content:"$ ";color:var(--dim)}
       <h3 data-i18n="c3.title">Dreisatz</h3>
       <p data-i18n="c3.desc">Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.</p>
       <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.adaptive">Adaptiv</span></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
+
+    <a class="tcard" style="--ca:var(--red)" href="./prozent-trainer.html">
+      <div class="icon">%</div>
+      <h3 data-i18n="c8.title">Prozent</h3>
+      <p data-i18n="c8.desc">Grundwert, Prozentwert &amp; Prozentsatz, Rabatt, Aufschlag, MWST und Zinsrechnung – mit Prozent-Balken und Alltagsaufgaben.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
@@ -249,6 +258,7 @@ const I18N={
   de:{
     'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
     'nav.home':'🏠 Übersicht','nav.grundlagen':'🔢 Grundlagen','nav.bruch':'🍕 Bruchrechnen','nav.dreisatz':'⚖️ Dreisatz',
+    'nav.prozent':'% Prozent',
     'nav.algebra':'𝑥 Algebra','nav.potenzen':'√ Potenzen & Wurzeln',
     'nav.mittelwerte':'📊 Mittelwerte','nav.zahlen':'ℕ Zahlenbereiche & Induktion',
     'main.h2':'./math-lab --übersicht',
@@ -256,6 +266,7 @@ const I18N={
     'c1.title':'Grundlagen','c1.desc':'Stellenwert, Plus, Minus, Mal und Geteilt – mit Stellenwerttafel, Rechenstrich, Punktfeld und Gummibärchen-Verteiler.',
     'c2.title':'Bruchrechnen','c2.desc':'Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen – Schritt für Schritt erklärt.',
     'c3.title':'Dreisatz','c3.desc':'Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.',
+    'c8.title':'Prozent','c8.desc':'Grundwert, Prozentwert & Prozentsatz, Rabatt, Aufschlag, MWST und Zinsrechnung – mit Prozent-Balken und Alltagsaufgaben.',
     'c4.title':'Algebra','c4.desc':'Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren und Gleichungen lösen.',
     'c5.title':'Potenzen & Wurzeln','c5.desc':'Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten und Nenner rational machen.',
     'c6.title':'Mittelwerte','c6.desc':'Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.',
@@ -272,6 +283,7 @@ const I18N={
   en:{
     'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
     'nav.home':'🏠 Overview','nav.grundlagen':'🔢 Basics','nav.bruch':'🍕 Fractions','nav.dreisatz':'⚖️ Rule of Three',
+    'nav.prozent':'% Percents',
     'nav.algebra':'𝑥 Algebra','nav.potenzen':'√ Powers & Roots',
     'nav.mittelwerte':'📊 Means','nav.zahlen':'ℕ Number Sets & Induction',
     'main.h2':'./math-lab --overview',
@@ -279,6 +291,7 @@ const I18N={
     'c1.title':'Basics','c1.desc':'Place value, addition, subtraction, multiplication and division – with place-value chart, number line, dot array and gummy-bear sharing.',
     'c2.title':'Fractions','c2.desc':'Reducing, expanding, adding, subtracting, multiplying and dividing fractions – explained step by step.',
     'c3.title':'Rule of Three','c3.desc':'Recognize direct and inverse proportions and solve practical everyday word problems.',
+    'c8.title':'Percents','c8.desc':'Base value, percentage value & rate, discount, markup, VAT and interest – with a percent bar and everyday problems.',
     'c4.title':'Algebra','c4.desc':'Simplifying expressions, expanding brackets, binomial formulas, factoring and solving equations.',
     'c5.title':'Powers & Roots','c5.desc':'Power laws, sign traps, powers of ten, partial root extraction, rational exponents and rationalizing denominators.',
     'c6.title':'Means','c6.desc':'Arithmetic, geometric, harmonic and quadratic means (H ≤ G ≤ A ≤ Q) with vivid word problems.',

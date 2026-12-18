@@ -9,10 +9,10 @@
 <style>
 :root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
-#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-blitz{--pa:var(--teal)}#page-info{--pa:var(--purple)}
 #sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
 .lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
-.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="blitz"]{--na:var(--teal)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
 #hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
 main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}.ui:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.ui:disabled{opacity:.45;cursor:not-allowed}.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}.ui.primary:hover{border-color:var(--green2)}.ui.big{font-size:15px;padding:12px 18px}select.ui{appearance:none}
@@ -61,6 +61,19 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 .sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
 .sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
 .sidebar-logo img:hover{opacity:1}
+/* ---------- Einmaleins-Blitz ---------- */
+.bchip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:13px;padding:8px 13px;border-radius:20px;cursor:pointer;transition:all .15s}
+.bchip:hover:not(:disabled){border-color:var(--teal);color:var(--fg)}
+.bchip.on{border-color:var(--teal);color:var(--teal);background:linear-gradient(135deg,#122a28,#101f1e)}
+.bchip:disabled{opacity:.45;cursor:not-allowed}
+#blitzTask{font-size:44px;letter-spacing:2px;padding:18px 0 6px}
+#blitzInput{width:200px;font-size:28px;text-align:center;padding:12px}
+#blitzQBox{transition:background .12s;border-radius:12px}
+#blitzQBox.fok{background:rgba(63,185,80,.16)}
+#blitzQBox.fno{background:rgba(248,81,73,.16)}
+.br-err{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:8px;padding:6px 12px;margin:6px 0;font-size:14px}
+.br-err b{color:var(--red)}
+@media(max-width:760px){#blitzTask{font-size:32px}#blitzInput{width:160px;font-size:22px}}
 </style>
 </head><body>
 <button id="hamburger" title="Menü umschalten">☰</button>
@@ -72,6 +85,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
 <button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
 <button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Grundlagen-Trainer</button>
+<button class="nav-btn" data-page="blitz" data-i18n="nav.blitz">⚡ Einmaleins-Blitz</button>
 <button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
 <div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
 </nav>
@@ -236,6 +250,62 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <div class="feedback" id="feedback"></div>
 </div>
 </div>
+</section><section class="page" id="page-blitz">
+<h2 data-i18n="blitz.h2">./blitz --einmaleins</h2>
+<p class="lead" data-i18n="blitz.lead">Wähle deine Reihen, den Modus und den Aufgabentyp – dann geht es im Sprint. Sofort-Feedback, Live-Statistik und eine persönliche Bestenliste warten.</p>
+<div class="card" id="blitzSetup">
+<h3 data-i18n="blitz.rows">1. Reihen wählen</h3>
+<div class="row" id="blitzRowChips" style="margin-bottom:6px"></div>
+<h3 data-i18n="blitz.mode">2. Modus</h3>
+<div class="row" id="blitzModeChips" style="margin-bottom:6px"></div>
+<h3 data-i18n="blitz.typ">3. Aufgabentyp</h3>
+<div class="row" id="blitzTypeChips" style="margin-bottom:14px"></div>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer;margin-bottom:14px"><input type="checkbox" id="blitzAuto" style="accent-color:var(--teal);width:16px;height:16px"><span data-i18n="blitz.auto">Automatisch prüfen, wenn die Antwort die richtige Stellenanzahl hat (Standard: Enter)</span></label>
+<div class="row">
+<button class="ui primary big" id="btnBlitzStart" data-i18n="blitz.start">⚡ Start!</button>
+<span class="muted" id="blitzSetupWarn"></span>
+</div>
+</div>
+<div class="card" id="blitzPlay" style="display:none">
+<div class="minibar">
+<span class="chip"><span data-i18n="blitz.time">Zeit</span> <b id="blitzTime">60</b></span>
+<span class="chip"><span data-i18n="blitz.ok">Richtig</span> <b id="blitzOk">0</b></span>
+<span class="chip"><span data-i18n="blitz.no">Falsch</span> <b id="blitzNo">0</b></span>
+<span class="chip"><span data-i18n="blitz.streak">Serie</span> <b id="blitzStreak">0</b></span>
+</div>
+<div class="qbox" id="blitzQBox">
+<div class="prompt" id="blitzTask">7 · 8 = ?</div>
+<div class="answer-row">
+<input class="ui" id="blitzInput" type="text" inputmode="numeric" autocomplete="off" data-i18n-ph="blitz.ph" placeholder="Deine Antwort">
+</div>
+<div class="feedback" id="blitzFb" style="text-align:center;min-height:24px;margin-top:8px"></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="ui" id="btnBlitzStop" data-i18n="blitz.stop">✋ Runde beenden</button></div>
+</div>
+<div class="card" id="blitzResult" style="display:none">
+<h3 data-i18n="blitz.result">🏁 Auswertung</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="brOk">0</div><div class="l" data-i18n="blitz.ok">Richtig</div></div>
+<div class="stat"><div class="v" id="brNo">0</div><div class="l" data-i18n="blitz.no">Falsch</div></div>
+<div class="stat"><div class="v" id="brAcc">–</div><div class="l" data-i18n="blitz.acc">Genauigkeit</div></div>
+<div class="stat"><div class="v" id="brTime">–</div><div class="l" data-i18n="blitz.usedtime">Zeit</div></div>
+</div>
+<p class="muted" id="brBest" style="margin-top:12px"></p>
+<h3 data-i18n="blitz.errTitle" style="margin-top:16px">🔍 Diese Aufgaben noch mal anschauen:</h3>
+<div id="brErrors"></div>
+<div class="row" style="margin-top:16px">
+<button class="ui primary" id="btnBlitzAgain" data-i18n="blitz.again">↻ Nochmal spielen</button>
+<button class="ui" id="btnBlitzSetup" data-i18n="blitz.backsetup">⚙ Einstellungen</button>
+</div>
+</div>
+<div class="card">
+<h3 data-i18n="blitz.bestTitle">🏆 Persönliche Bestenliste</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="blBestSprint">–</div><div class="l" data-i18n="blitz.bestSprint">60s-Sprint: beste Anzahl</div></div>
+<div class="stat"><div class="v" id="blBest20">–</div><div class="l" data-i18n="blitz.best20">20er-Runde: beste Zeit</div></div>
+</div>
+<p class="muted" id="blBestNote" style="margin-top:10px"></p>
+</div>
 </section><section class="page" id="page-info">
 <h2 data-i18n="info.h2">./info --architektur</h2>
 <p class="lead" data-i18n="info.lead">Dieser Trainer ist eine eigenständige, komplett offline lauffähige HTML-Datei. So ist er gebaut:</p>
@@ -284,7 +354,7 @@ de:{
 'app.title':'Grundlagen-Trainer',
 'app.sub':'Plus · Minus · Mal · Geteilt · Stellenwert · Offline · v1.0',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
-'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Grundlagen-Trainer','nav.info':'📐 Architektur &amp; Info',
+'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Grundlagen-Trainer','nav.blitz':'⚡ Einmaleins-Blitz','nav.info':'📐 Architektur &amp; Info',
 'start.h2':'./start --fortschritt',
 'start.lead':'Kindgerechtes Training der vier Grundrechenarten, des Stellenwerts und des kleinen Einmaleins – mit Alltagsbildern, interaktiven Visualisierungen, stufenweisen Tipps und adaptiver Stufung.',
 'start.progress':'Dein Fortschritt',
@@ -403,12 +473,29 @@ de:{
 'h1.pps':'Punkt vor Strich: Was muss zuerst gerechnet werden?','h2.pps':'Erst {op1}: {x} · {y} = {prod}, dann {op2} {prod}.','h3.pps':'{lhs} = <b>{ans}</b>. Merksatz: Punkt (·) vor Strich (+).',
 'quiz.q1':'305 hat in der Zehner-Spalte eine 0.','quiz.e1':'<b class="ok">Wahr!</b> Ohne Zehner bleibt die 0 als „leere Kiste“ stehen: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, weil 7 − 2 = 5.','quiz.e2':'<b class="no">Falsch!</b> Subtrahieren macht die Zahl kleiner: 52 − 7 = 45. Kontrolle: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">Falsch!</b> Punkt vor Strich: erst 3 · 4 = 12, dann 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">Falsch!</b> Division durch 0 ist nicht erlaubt – es gibt kein Ergebnis.','quiz.q5':'14 : 4 = 3 Rest 2.','quiz.e5':'<b class="ok">Wahr!</b> 3 · 4 = 12 und 14 − 12 = 2, der Rest ist kleiner als 4.','quiz.q6':'3 · 8 und 8 · 3 ergeben dasselbe.','quiz.e6':'<b class="ok">Wahr!</b> Tausch-Regel: a · b = b · a – beide sind 24.','quiz.q7':'In 48 steht die 8 für 80.','quiz.e7':'<b class="no">Falsch!</b> Die 8 sitzt auf der Einer-Stelle und ist <b>8</b> wert; die 4 ist es für 40.','quiz.q8':'5 · 6 ist die Hälfte von 10 · 6.','quiz.e8':'<b class="ok">Wahr!</b> 10 · 6 = 60, die Hälfte ist <b>30</b> – genau 5 · 6.',
 'lang.ok':'✓ Sprachpaket „{name}“ installiert!','lang.err':'✗ Ungültiges JSON – bitte Format prüfen (Keys wie in der Vorlage).','lang.installed':'Installierte Pakete','lang.del':'Entfernen',
-'confirm.reset':'Wirklich alles zurücksetzen? Fortschritt, Abzeichen und Schnellcheck gehen verloren.','confirm.del':'Paket „{name}“ entfernen?','export.done':'✓ Fortschritt exportiert.'
+'confirm.reset':'Wirklich alles zurücksetzen? Fortschritt, Abzeichen und Schnellcheck gehen verloren.','confirm.del':'Paket „{name}“ entfernen?','export.done':'✓ Fortschritt exportiert.',
+'blitz.h2':'./blitz --einmaleins',
+'blitz.lead':'Wähle deine Reihen, den Modus und den Aufgabentyp – dann geht es im Sprint. Sofort-Feedback, Live-Statistik und eine persönliche Bestenliste warten.',
+'blitz.rows':'1. Reihen wählen','blitz.mode':'2. Modus','blitz.typ':'3. Aufgabentyp',
+'blitz.row':'{n}er','blitz.all':'Alle (2–10)','blitz.easy':'Leichte (2, 5, 10)','blitz.hard':'Schwere (6, 7, 8, 9)',
+'blitz.m60':'⏱ 60-Sekunden-Sprint','blitz.m20':'🎯 20er-Runde',
+'blitz.tMul':'Mal (a · b)','blitz.tDiv':'Geteilt (c : a)','blitz.tMix':'Gemischt',
+'blitz.auto':'Automatisch prüfen, wenn die Antwort die richtige Stellenanzahl hat (Standard: Enter)',
+'blitz.start':'⚡ Start!','blitz.warn':'Bitte mindestens eine Reihe wählen!',
+'blitz.ph':'Deine Antwort','blitz.stop':'✋ Runde beenden',
+'blitz.time':'Zeit','blitz.ok':'Richtig','blitz.no':'Falsch','blitz.streak':'Serie',
+'blitz.result':'🏁 Auswertung','blitz.acc':'Genauigkeit','blitz.usedtime':'Benötigte Zeit',
+'blitz.errTitle':'🔍 Diese Aufgaben noch mal anschauen:','blitz.noErr':'Keine Fehler – perfekt! 🌟','blitz.given':'deine Antwort',
+'blitz.again':'↻ Nochmal spielen','blitz.backsetup':'⚙ Einstellungen',
+'blitz.bestTitle':'🏆 Persönliche Bestenliste','blitz.bestSprint':'60s-Sprint: beste Anzahl','blitz.best20':'20er-Runde: beste Zeit',
+'blitz.noRecords':'Noch kein Rekord – starte deine erste Runde!',
+'blitz.newRecord':'🎉 Neuer Rekord!','blitz.bestNow':'Aktueller Rekord: {n}',
+'blitz.fbOk':'✓ Richtig','blitz.fbNo':'✗ Richtig wäre:',
 },en:{
 'app.title':'Basics Trainer',
 'app.sub':'Add · Subtract · Multiply · Divide · Place Value · Offline · v1.0',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
-'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Basics Trainer','nav.info':'📐 Architecture &amp; Info',
+'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Basics Trainer','nav.blitz':'⚡ Times Table Blitz','nav.info':'📐 Architecture &amp; Info',
 'start.h2':'./start --progress',
 'start.lead':'Kid-friendly training of the four arithmetic operations, place value and the times tables – with everyday pictures, interactive visualisations, step-by-step hints and adaptive levels.',
 'start.progress':'Your progress',
@@ -527,7 +614,24 @@ de:{
 'h1.pps':'Order of operations: what must be computed first?','h2.pps':'First {op1}: {x} · {y} = {prod}, then {op2} {prod}.','h3.pps':'{lhs} = <b>{ans}</b>. Chant: dot before plus.',
 'quiz.q1':'305 has a 0 in the tens column.','quiz.e1':'<b class="ok">True!</b> Without tens, the 0 stays as an “empty box”: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, because 7 − 2 = 5.','quiz.e2':'<b class="no">False!</b> Subtracting makes the number smaller: 52 − 7 = 45. Check: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">False!</b> Multiply first: 3 · 4 = 12, then 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">False!</b> Dividing by 0 is not allowed – there is no result.','quiz.q5':'14 : 4 = 3 remainder 2.','quiz.e5':'<b class="ok">True!</b> 3 · 4 = 12 and 14 − 12 = 2; the remainder is smaller than 4.','quiz.q6':'3 · 8 and 8 · 3 give the same result.','quiz.e6':'<b class="ok">True!</b> Swap rule: a · b = b · a – both are 24.','quiz.q7':'In 48 the 8 stands for 80.','quiz.e7':'<b class="no">False!</b> The 8 sits in the ones place and is worth <b>8</b>; the 4 is worth 40.','quiz.q8':'5 · 6 is half of 10 · 6.','quiz.e8':'<b class="ok">True!</b> 10 · 6 = 60, half of that is <b>30</b> – exactly 5 · 6.',
 'lang.ok':'✓ Language pack “{name}” installed!','lang.err':'✗ Invalid JSON – please check the format (keys like in the template).','lang.installed':'Installed packs','lang.del':'Remove',
-'confirm.reset':'Really reset everything? Progress, badges and quick check will be lost.','confirm.del':'Remove pack “{name}”?','export.done':'✓ Progress exported.'
+'confirm.reset':'Really reset everything? Progress, badges and quick check will be lost.','confirm.del':'Remove pack “{name}”?','export.done':'✓ Progress exported.',
+'blitz.h2':'./blitz --times-tables',
+'blitz.lead':'Pick your rows, mode and task type – then sprint. Instant feedback, live stats and a personal best list await.',
+'blitz.rows':'1. Choose rows','blitz.mode':'2. Mode','blitz.typ':'3. Task type',
+'blitz.row':'{n}s','blitz.all':'All (2–10)','blitz.easy':'Easy (2, 5, 10)','blitz.hard':'Hard (6, 7, 8, 9)',
+'blitz.m60':'⏱ 60-second sprint','blitz.m20':'🎯 20-task round',
+'blitz.tMul':'Times (a · b)','blitz.tDiv':'Divide (c : a)','blitz.tMix':'Mixed',
+'blitz.auto':'Auto-check when the answer has the right number of digits (default: Enter)',
+'blitz.start':'⚡ Start!','blitz.warn':'Please pick at least one row!',
+'blitz.ph':'Your answer','blitz.stop':'✋ End round',
+'blitz.time':'Time','blitz.ok':'Correct','blitz.no':'Wrong','blitz.streak':'Streak',
+'blitz.result':'🏁 Results','blitz.acc':'Accuracy','blitz.usedtime':'Time used',
+'blitz.errTitle':'🔍 Tasks to review:','blitz.noErr':'No mistakes – perfect! 🌟','blitz.given':'your answer',
+'blitz.again':'↻ Play again','blitz.backsetup':'⚙ Settings',
+'blitz.bestTitle':'🏆 Personal best list','blitz.bestSprint':'60s sprint: best count','blitz.best20':'20-round: best time',
+'blitz.noRecords':'No record yet – start your first round!',
+'blitz.newRecord':'🎉 New record!','blitz.bestNow':'Current record: {n}',
+'blitz.fbOk':'✓ Correct','blitz.fbNo':'✗ Answer:',
 }
 };/* ================= State & Storage ================= */
 const DBKEY='glt-db',LANGKEY='glt-lang',PACKKEY='glt-packs';
@@ -554,7 +658,7 @@ document.documentElement.lang=LANG;
 document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute('data-i18n'));if(v!=null)el.innerHTML=v});
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=t(el.getAttribute('data-i18n-ph'));if(v!=null)el.placeholder=v});
 renderLangButtons();
-renderStats();renderBadges();renderQuiz();renderPv();renderDots();if(TASK)renderTask();
+renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderBlitzSetup();if(TASK)renderTask();
 }
 /* ================= Language packs ================= */
 function getPacks(){try{return JSON.parse(localStorage.getItem(PACKKEY))||{}}catch(e){return{}}}
@@ -802,7 +906,132 @@ function resetAll(){
 if(!confirm(t('confirm.reset')))return;
 localStorage.removeItem(DBKEY);loadDB();saveDB();
 $('levelSelect').value='1';TASK=null;newTask();renderStats();renderBadges();renderQuiz();
-}/* ================= Wiring ================= */
+}/* ================= Einmaleins-Blitz ================= */
+const BLITZKEY='glt-blitz-db';
+const BLITZ_ROWS=[2,3,4,5,6,7,8,9,10];
+let BLITZDB={bestSprint:null,best20:null};
+let BLZ={rows:BLITZ_ROWS.slice(),mode:'60',type:'mul',auto:false,running:false,ok:0,no:0,streak:0,task:null,timer:null,startTs:0,errors:[],lock:false};
+function loadBlitzDB(){try{const d=JSON.parse(localStorage.getItem(BLITZKEY));if(d&&typeof d==='object')BLITZDB={bestSprint:d.bestSprint==null?null:+d.bestSprint,best20:d.best20==null?null:+d.best20}}catch(e){BLITZDB={bestSprint:null,best20:null}}}
+function saveBlitzDB(){localStorage.setItem(BLITZKEY,JSON.stringify(BLITZDB))}
+function sameSet(a,b){return a.length===b.length&&b.every(x=>a.indexOf(x)>=0)}
+function renderBlitzSetup(){
+  const build=(box,items,cur,fn)=>{box.innerHTML='';items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='bchip'+(cur(it)?' on':'');b.textContent=it.label;b.addEventListener('click',()=>{fn(it);renderBlitzSetup()});box.appendChild(b)})};
+  const rowItems=[{q:'all',label:t('blitz.all')},{q:'easy',label:t('blitz.easy')},{q:'hard',label:t('blitz.hard')}].concat(BLITZ_ROWS.map(r=>({q:'r'+r,label:fmt(t('blitz.row'),{n:r})})));
+  build($('blitzRowChips'),rowItems,
+    it=>it.q==='all'?BLZ.rows.length===BLITZ_ROWS.length:it.q==='easy'?sameSet(BLZ.rows,[2,5,10]):it.q==='hard'?sameSet(BLZ.rows,[6,7,8,9]):BLZ.rows.indexOf(+it.q.slice(1))>=0,
+    it=>{if(it.q==='all')BLZ.rows=BLITZ_ROWS.slice();
+      else if(it.q==='easy')BLZ.rows=[2,5,10];
+      else if(it.q==='hard')BLZ.rows=[6,7,8,9];
+      else{const r=+it.q.slice(1),i=BLZ.rows.indexOf(r);if(i<0)BLZ.rows.push(r);else BLZ.rows.splice(i,1);BLZ.rows.sort((a,b)=>a-b)}});
+  build($('blitzModeChips'),[{q:'60',label:t('blitz.m60')},{q:'20',label:t('blitz.m20')}],it=>BLZ.mode===it.q,it=>{BLZ.mode=it.q});
+  build($('blitzTypeChips'),[{q:'mul',label:t('blitz.tMul')},{q:'div',label:t('blitz.tDiv')},{q:'mix',label:t('blitz.tMix')}],it=>BLZ.type===it.q,it=>{BLZ.type=it.q});
+  renderBlitzBest();
+}
+function renderBlitzBest(){
+  $('blBestSprint').textContent=BLITZDB.bestSprint==null?'–':BLITZDB.bestSprint;
+  $('blBest20').textContent=BLITZDB.best20==null?'–':BLITZDB.best20.toFixed(1)+'s';
+  $('blBestNote').textContent=BLITZDB.bestSprint==null&&BLITZDB.best20==null?t('blitz.noRecords'):'';
+}
+function blitzNewTask(){
+  const rows=BLZ.rows.length?BLZ.rows:BLITZ_ROWS;
+  const a=pick(rows);
+  const ty=BLZ.type==='mix'?pick(['mul','div']):BLZ.type;
+  let ans,txt;
+  if(ty==='mul'){const b=ri(2,10);ans=a*b;txt=a+' · '+b+' = ?'}
+  else{const q=ri(2,10),c=a*q;ans=q;txt=c+' : '+a+' = ?'}
+  BLZ.task={ans:ans,txt:txt,sol:txt.replace('= ?','= '+ans),digits:String(ans).length};
+  $('blitzTask').textContent=txt;
+}
+function blitzFb(ok){
+  const box=$('blitzQBox');
+  box.classList.remove('fok','fno');
+  void box.offsetWidth;
+  box.classList.add(ok?'fok':'fno');
+  $('blitzFb').innerHTML=ok?'<span style="color:var(--green2)">'+t('blitz.fbOk')+'</span>':'<span style="color:var(--red)">'+t('blitz.fbNo')+' '+BLZ.task.sol+'</span>';
+  setTimeout(()=>{box.classList.remove('fok','fno')},220);
+}
+function blitzRenderStats(){
+  $('blitzOk').textContent=BLZ.ok;$('blitzNo').textContent=BLZ.no;$('blitzStreak').textContent=BLZ.streak;
+  if(BLZ.mode==='60'){const left=Math.max(0,60-Math.floor((Date.now()-BLZ.startTs)/1000));$('blitzTime').textContent=left+'s'}
+  else $('blitzTime').textContent=((Date.now()-BLZ.startTs)/1000).toFixed(1)+'s';
+}
+function blitzShow(which){
+  $('blitzSetup').style.display=which==='setup'?'':'none';
+  $('blitzPlay').style.display=which==='play'?'':'none';
+  $('blitzResult').style.display=which==='result'?'':'none';
+}
+function blitzStart(){
+  if(!BLZ.rows.length){$('blitzSetupWarn').textContent=t('blitz.warn');return}
+  $('blitzSetupWarn').textContent='';
+  BLZ.running=true;BLZ.ok=0;BLZ.no=0;BLZ.streak=0;BLZ.errors=[];BLZ.startTs=Date.now();
+  $('blitzAuto').disabled=true;
+  blitzShow('play');blitzNext();
+  clearInterval(BLZ.timer);
+  BLZ.timer=setInterval(()=>{
+    blitzRenderStats();
+    if(BLZ.mode==='60'&&Date.now()-BLZ.startTs>=60000)blitzEnd(false);
+  },100);
+}
+function blitzNext(){
+  blitzNewTask();BLZ.lock=false;
+  const inp=$('blitzInput');inp.value='';inp.disabled=false;inp.focus();
+}
+function blitzCheck(){
+  if(!BLZ.running||!BLZ.task||BLZ.lock)return;
+  const inp=$('blitzInput');
+  const raw=inp.value.trim();
+  if(!/^\d+$/.test(raw))return;
+  BLZ.lock=true;
+  const val=parseInt(raw,10);
+  const ok=val===BLZ.task.ans;
+  if(ok){BLZ.ok++;BLZ.streak++}else{BLZ.no++;BLZ.streak=0;BLZ.errors.push({sol:BLZ.task.sol,given:raw})}
+  blitzFb(ok);blitzRenderStats();
+  if(BLZ.mode==='20'&&BLZ.ok+BLZ.no>=20){blitzEnd(true);return}
+  setTimeout(blitzNext,ok?120:420);
+}
+function blitzEnd(auto){
+  if(!BLZ.running)return;
+  BLZ.running=false;clearInterval(BLZ.timer);BLZ.timer=null;
+  const used=(Date.now()-BLZ.startTs)/1000;
+  const total=BLZ.ok+BLZ.no;
+  let note=[];
+  if(BLZ.mode==='60'){
+    if(BLITZDB.bestSprint==null||BLZ.ok>BLITZDB.bestSprint){BLITZDB.bestSprint=BLZ.ok;note.push(t('blitz.newRecord'))}
+  }else if(BLZ.ok>=20){
+    if(BLITZDB.best20==null||used<BLITZDB.best20){BLITZDB.best20=used;note.push(t('blitz.newRecord'))}
+  }
+  if(note.length)saveBlitzDB();
+  $('brOk').textContent=BLZ.ok;$('brNo').textContent=BLZ.no;
+  $('brAcc').textContent=total?Math.round(100*BLZ.ok/total)+' %':'–';
+  $('brTime').textContent=BLZ.mode==='60'?'60s':used.toFixed(1)+'s';
+  $('brBest').textContent=note.length?note.join(' '):(BLZ.mode==='60'?(BLITZDB.bestSprint!=null?t('blitz.bestNow').replace('{n}',BLITZDB.bestSprint):''):(BLITZDB.best20!=null?t('blitz.bestNow').replace('{n}',BLITZDB.best20.toFixed(1)+'s'):''));
+  const eb=$('brErrors');
+  if(BLZ.errors.length){
+    eb.innerHTML=BLZ.errors.map(e=>'<div class="br-err"><b>'+e.sol+'</b> <span class="muted">('+t('blitz.given')+': '+e.given+')</span></div>').join('');
+    eb.previousElementSibling.style.display='';
+  }else{
+    eb.innerHTML='<div class="muted">'+t('blitz.noErr')+'</div>';
+    eb.previousElementSibling.style.display='none';
+  }
+  $('blitzAuto').disabled=false;
+  blitzShow('result');renderBlitzBest();
+}
+function blitzInit(){
+  loadBlitzDB();
+  renderBlitzSetup();
+  $('btnBlitzStart').addEventListener('click',blitzStart);
+  $('btnBlitzStop').addEventListener('click',()=>blitzEnd(true));
+  $('btnBlitzAgain').addEventListener('click',blitzStart);
+  $('btnBlitzSetup').addEventListener('click',()=>{blitzShow('setup');renderBlitzSetup()});
+  $('blitzAuto').addEventListener('change',e=>{BLZ.auto=e.target.checked});
+  $('blitzInput').addEventListener('keydown',e=>{if(e.key==='Enter')blitzCheck()});
+  $('blitzInput').addEventListener('input',()=>{
+    if(!BLZ.auto||!BLZ.running||!BLZ.task)return;
+    const raw=$('blitzInput').value.trim();
+    if(raw.length===BLZ.task.digits)blitzCheck();
+  });
+}
+/* ================= Wiring ================= */
 function init(){
 loadDB();loadPacks();if(!I18N[LANG])LANG='de';
 $('levelSelect').value=String(DB.level);
@@ -823,7 +1052,7 @@ $('btnCheck').addEventListener('click',check);
 $('btnNew').addEventListener('click',newTask);
 $('btnHint').addEventListener('click',showHint);
 $('ansInput').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
-pvInit();dotsInit();candyInit();quizInit();
+pvInit();dotsInit();candyInit();quizInit();blitzInit();
 applyLang();
 if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 newTask();

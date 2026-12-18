@@ -146,6 +146,64 @@ h2::before{content:"$ ";color:var(--dim)}
   }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* gamification & grouping */
+.sec-head{margin:28px 0 12px;font-size:13px;font-weight:bold;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.sec-head::before{content:"## ";color:var(--sc,var(--blue))}
+.sec-line{display:block;height:1px;background:linear-gradient(90deg,var(--sc,var(--blue)),transparent);margin-top:6px;opacity:.5}
+.progline{margin:0 0 12px;font-size:11px;color:var(--dim)}
+.pbar{height:5px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:5px}
+.pbar i{display:block;height:100%;background:var(--ca,var(--blue));border-radius:4px;transition:width .3s}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:16px}
+.dbox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.dbox h3{font-size:12px;color:var(--dim);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.daily-num{font-size:26px;font-weight:bold;color:var(--gold)}
+.daily-num .daily-goal-lbl{font-size:12px;font-weight:normal;color:var(--dim)}
+.daily-bar{height:8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:8px 0}
+.daily-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green2));border-radius:6px;transition:width .3s}
+.daily-done{color:var(--green2);font-weight:bold;font-size:13px}
+.totals{display:flex;gap:22px;flex-wrap:wrap}
+.totals .tv{font-size:26px;font-weight:bold;color:var(--teal)}
+.totals .tl{font-size:11px;color:var(--dim)}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.badge{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px;opacity:.45;filter:grayscale(.7);transition:all .2s}
+.badge.on{opacity:1;filter:none;border-color:var(--gold);box-shadow:0 0 12px rgba(227,179,65,.15)}
+.badge .bi{font-size:20px}
+.badge .bn{font-size:12px;font-weight:bold;margin-top:4px}
+.badge .bd{font-size:10px;color:var(--dim);margin-top:2px}
+
+/* lehrer-modus / übungszettel */
+.lm-lbl{font-size:11px;color:var(--dim);min-width:86px}
+.lm-chip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:all .15s}
+.lm-chip:hover{border-color:var(--blue);color:var(--fg)}
+.lm-chip.on{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c)}
+.lm-ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:12px;cursor:pointer;margin-right:16px}
+.lm-ck input{accent-color:var(--blue);width:15px;height:15px}
+.lm-btn{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:8px;cursor:pointer;transition:all .15s}
+.lm-btn:hover{border-color:var(--blue);color:var(--blue)}
+.lm-btn.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}
+.lm-btn.primary:hover{border-color:var(--green2);color:var(--green2)}
+#printSheet{display:none}
+@media print{
+  @page{margin:14mm}
+  html,body{display:block!important;background:#fff!important;color:#000!important;height:auto!important;min-height:0!important}
+  body>*{display:none!important}
+  body>#printSheet{display:block!important}
+  #printSheet{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.45;color:#000}
+  #printSheet .ps-head{border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:14px}
+  #printSheet .ps-title{font-size:17pt;font-weight:bold}
+  #printSheet .ps-topic{font-size:12pt;margin-top:2px}
+  #printSheet .ps-meta{margin-top:10px;font-size:11.5pt}
+  #printSheet .ps-meta span{margin-right:26px}
+  #printSheet ol.ps-tasks{columns:2;column-gap:16mm;margin:6px 0 0 0;padding-left:0;list-style:none;counter-reset:psn}
+  #printSheet ol.ps-tasks li{break-inside:avoid;margin:0 0 13px 0;padding-left:26px;position:relative;font-size:12.5pt}
+  #printSheet ol.ps-tasks li::before{counter-increment:psn;content:counter(psn) ".";position:absolute;left:0;font-weight:bold}
+  #printSheet .ps-write{display:inline-block;min-width:52mm;border-bottom:1px solid #000;height:1em;margin-left:6px}
+  #printSheet .ps-solutions{break-before:page}
+  #printSheet .ps-sol-title{font-size:14pt;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:10px}
+  #printSheet ol.ps-sollist{columns:2;column-gap:16mm;margin:0;padding-left:22px;font-size:11pt}
+  #printSheet ol.ps-sollist li{margin-bottom:5px;break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -177,12 +235,50 @@ h2::before{content:"$ ";color:var(--dim)}
     Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.
   </p>
 
+  <div class="dash">
+    <div class="dbox">
+      <h3 data-i18n="daily.title">🎯 Tages-Challenge</h3>
+      <div class="daily-num"><span id="dailyNow">0</span>/<span id="dailyGoalN">10</span> <span class="daily-goal-lbl" data-i18n="daily.unit">Aufgaben heute</span></div>
+      <div class="daily-bar"><i id="dailyFill" style="width:0%"></i></div>
+      <div id="dailyDone" class="daily-done" style="display:none" data-i18n="daily.done">✓ Tages-Challenge geschafft!</div>
+    </div>
+    <div class="dbox">
+      <h3 data-i18n="dash.title">📈 Gesamt-Dashboard</h3>
+      <div class="totals">
+        <div><div class="tv" id="totSolved">0</div><div class="tl" data-i18n="dash.solved">Aufgaben gelöst</div></div>
+        <div><div class="tv" id="totBest">0</div><div class="tl" data-i18n="dash.best">Höchste Serie</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dbox" style="margin-bottom:8px">
+    <h3 data-i18n="badges.title">🏅 Abzeichen</h3>
+    <div class="badges" id="badgeGrid"></div>
+  </div>
+
+  <div class="dbox" style="margin-bottom:24px">
+    <h3 data-i18n="lm.title">🖨️ Lehrer-Modus / Übungszettel</h3>
+    <p class="muted" style="font-size:12px;color:var(--dim);margin-bottom:12px" data-i18n="lm.lead">Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.</p>
+    <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><span class="lm-lbl" data-i18n="lm.topic">Thema</span><span id="lmTopics" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+    <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><span class="lm-lbl" data-i18n="lm.count">Anzahl Aufgaben</span><span id="lmCounts" style="display:flex;gap:8px;flex-wrap:wrap"></span><button class="lm-btn" type="button" id="btnLmShuffle" data-i18n="lm.shuffle">↻ Neu mischen</button></div>
+    <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><span class="lm-lbl" data-i18n="lm.diff">Schwierigkeit</span><span id="lmDiffs" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+    <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <label class="lm-ck"><input type="checkbox" id="lmName" checked><span data-i18n="lm.withName">Mit Namens- &amp; Datumszeile</span></label>
+      <label class="lm-ck"><input type="checkbox" id="lmSol" checked><span data-i18n="lm.withSolutions">Lösungsblatt auf Seite 2 drucken</span></label>
+    </div>
+    <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="lm-btn primary" type="button" id="btnLmPrint" data-i18n="lm.print">🖨️ Drucken / als PDF speichern</button>
+    </div>
+  </div>
+
+  <h3 class="sec-head" style="--sc:var(--green2)"><span data-i18n="sec1.title">Grundschule &amp; Einstieg</span><span class="sec-line"></span></h3>
   <div class="grid">
     <a class="tcard" style="--ca:var(--pink)" href="./grundlagen-trainer.html">
       <div class="icon">🔢</div>
       <h3 data-i18n="c1.title">Grundlagen</h3>
       <p data-i18n="c1.desc">Stellenwert, Plus, Minus, Mal und Geteilt – mit Stellenwerttafel, Rechenstrich, Punktfeld und Gummibärchen-Verteiler.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.hints">3-Stufen-Tipps</span></div>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.hints">3-Stufen-Tipps</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-glt"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
@@ -190,15 +286,20 @@ h2::before{content:"$ ";color:var(--dim)}
       <div class="icon">🍕</div>
       <h3 data-i18n="c2.title">Bruchrechnen</h3>
       <p data-i18n="c2.desc">Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen – Schritt für Schritt erklärt.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.hints">3-Stufen-Tipps</span></div>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-bruch"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
+  </div>
 
+  <h3 class="sec-head" style="--sc:var(--blue)"><span data-i18n="sec2.title">Sekundarstufe I</span><span class="sec-line"></span></h3>
+  <div class="grid">
     <a class="tcard" style="--ca:var(--teal)" href="./dreisatz-trainer.html">
       <div class="icon">⚖️</div>
       <h3 data-i18n="c3.title">Dreisatz</h3>
       <p data-i18n="c3.desc">Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.adaptive">Adaptiv</span></div>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-dreisatz"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
@@ -206,7 +307,8 @@ h2::before{content:"$ ";color:var(--dim)}
       <div class="icon">%</div>
       <h3 data-i18n="c8.title">Prozent</h3>
       <p data-i18n="c8.desc">Grundwert, Prozentwert &amp; Prozentsatz, Rabatt, Aufschlag, MWST und Zinsrechnung – mit Prozent-Balken und Alltagsaufgaben.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-prozent"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
@@ -214,39 +316,8 @@ h2::before{content:"$ ";color:var(--dim)}
       <div class="icon">📐</div>
       <h3 data-i18n="c9.title">Flächen &amp; Volumen</h3>
       <p data-i18n="c9.desc">Perimeter, Flächen, Oberflächen und Volumina von Quadrat, Dreieck, Kreis, Quader und Zylinder – mit Einheitenumrechnung, Schnellcheck-Quiz und 5 Stufen.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
-      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
-    </a>
-
-    <a class="tcard" style="--ca:var(--blue)" href="./algebra-trainer.html">
-      <div class="icon">𝑥</div>
-      <h3 data-i18n="c4.title">Algebra</h3>
-      <p data-i18n="c4.desc">Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren und Gleichungen lösen.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.adaptive">Adaptiv</span></div>
-      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
-    </a>
-
-    <a class="tcard" style="--ca:var(--orange)" href="./potenzen-wurzeln-trainer.html">
-      <div class="icon">√</div>
-      <h3 data-i18n="c5.title">Potenzen &amp; Wurzeln</h3>
-      <p data-i18n="c5.desc">Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten und Nenner rational machen.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
-      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
-    </a>
-
-    <a class="tcard" style="--ca:var(--gold)" href="./mittelwerte-trainer.html">
-      <div class="icon">📊</div>
-      <h3 data-i18n="c6.title">Mittelwerte</h3>
-      <p data-i18n="c6.desc">Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag">H · G · A · Q</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
-      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
-    </a>
-
-    <a class="tcard" style="--ca:var(--purple)" href="./zahlenbereiche-induktion-trainer.html">
-      <div class="icon">ℕ</div>
-      <h3 data-i18n="c7.title">Zahlenbereiche &amp; Induktion</h3>
-      <p data-i18n="c7.desc">Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag">ℕ · ℤ · ℚ · ℝ · ℂ</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-fv"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
 
@@ -254,7 +325,47 @@ h2::before{content:"$ ";color:var(--dim)}
       <div class="icon">🐞</div>
       <h3 data-i18n="c10.title">Fehler-Finder</h3>
       <p data-i18n="c10.desc">Rechenfehler in Beispiel-Lösungen erkennen, die passende Regel finden und den korrekten Lösungsweg rekonstruieren – in 5 Stufen bis zum gemischten Prüfungs-Debugger.</p>
-      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels">5 Stufen</span></div>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-ff"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
+  </div>
+
+  <h3 class="sec-head" style="--sc:var(--purple)"><span data-i18n="sec3.title">Vertiefung / Mittelschule &amp; Gymnasium</span><span class="sec-line"></span></h3>
+  <div class="grid">
+    <a class="tcard" style="--ca:var(--blue)" href="./algebra-trainer.html">
+      <div class="icon">𝑥</div>
+      <h3 data-i18n="c4.title">Algebra</h3>
+      <p data-i18n="c4.desc">Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren und Gleichungen lösen.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-alg"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
+
+    <a class="tcard" style="--ca:var(--orange)" href="./potenzen-wurzeln-trainer.html">
+      <div class="icon">√</div>
+      <h3 data-i18n="c5.title">Potenzen &amp; Wurzeln</h3>
+      <p data-i18n="c5.desc">Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten und Nenner rational machen.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-pw"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
+
+    <a class="tcard" style="--ca:var(--gold)" href="./mittelwerte-trainer.html">
+      <div class="icon">📊</div>
+      <h3 data-i18n="c6.title">Mittelwerte</h3>
+      <p data-i18n="c6.desc">Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">H · G · A · Q</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-mw"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
+
+    <a class="tcard" style="--ca:var(--purple)" href="./zahlenbereiche-induktion-trainer.html">
+      <div class="icon">ℕ</div>
+      <h3 data-i18n="c7.title">Zahlenbereiche &amp; Induktion</h3>
+      <p data-i18n="c7.desc">Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">ℕ · ℤ · ℚ · ℝ · ℂ</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-zbi"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
   </div>
@@ -268,6 +379,8 @@ h2::before{content:"$ ";color:var(--dim)}
     </ul>
   </div>
 </main>
+
+<div id="printSheet" aria-hidden="true"></div>
 
 <script>
 "use strict";
@@ -292,14 +405,36 @@ const I18N={
     'c6.title':'Mittelwerte','c6.desc':'Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.',
     'c7.title':'Zahlenbereiche & Induktion','c7.desc':'Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.',
     'c10.title':'Fehler-Finder','c10.desc':'Rechenfehler in Beispiel-Lösungen erkennen, die passende Regel finden und den korrekten Lösungsweg rekonstruieren – in 5 Stufen bis zum gemischten Prüfungs-Debugger.',
-    'tag.offline':'Offline','tag.hints':'3-Stufen-Tipps','tag.adaptive':'Adaptiv','tag.levels':'5 Stufen',
+    'tag.offline':'Offline','tag.hints':'3-Stufen-Tipps','tag.levels5':'5 adaptive Stufen',
+    'sec1.title':'Grundschule & Einstieg','sec2.title':'Sekundarstufe I','sec3.title':'Vertiefung / Mittelschule & Gymnasium',
+    'daily.title':'🎯 Tages-Challenge','daily.unit':'Aufgaben heute','daily.done':'✓ Tages-Challenge geschafft!',
+    'dash.title':'📈 Gesamt-Dashboard','dash.solved':'Aufgaben gelöst','dash.best':'Höchste Serie',
+    'badges.title':'🏅 Abzeichen',
+    'prog.notstarted':'Noch nicht gestartet','prog.level':'Stufe {l}/5','prog.solved':'{n} gelöst','prog.acc':'{n} %',
+    'b1.n':'Erster Schritt','b1.d':'Mind. 1 Aufgabe gelöst',
+    'b2.n':'Serien-Starter','b2.d':'Beste Serie ≥ 5 in einem Trainer',
+    'b3.n':'Rechen-Profi','b3.d':'Mind. 50 Aufgaben insgesamt',
+    'b4.n':'Bug-Hunter','b4.d':'Mind. 5 Aufgaben im Fehler-Finder',
+    'b5.n':'Level-5-Meister','b5.d':'Stufe 5 in einem Trainer erreicht',
+    'b6.n':'Allrounder','b6.d':'In mind. 3 Trainern geübt',
+    'b7.n':'Polyglott','b7.d':'Sprache ungleich Deutsch aktiv',
     'btn.open':'Trainer öffnen →',
     'info.title':'Datenschutz & Nutzung',
     'info.l1':'Alle Trainer laufen komplett im Browser und ohne externe Tracker oder Cookies.',
     'info.l2':'Der Lernfortschritt wird ausschliesslich lokal im eigenen Browser (localStorage) gespeichert.',
     'info.l3':'Jedes Modul unterstützt Deutsch, Englisch sowie eigene JSON-Sprachpakete.',
     'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
-    'lang.installed':'Sprachpaket erfolgreich installiert.','lang.invalid':'Das Sprachpaket ist ungültig.'
+    'lang.installed':'Sprachpaket erfolgreich installiert.','lang.invalid':'Das Sprachpaket ist ungültig.',
+    'lm.title':'🖨️ Lehrer-Modus / Übungszettel',
+    'lm.lead':'Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.',
+    'lm.topic':'Thema','lm.count':'Anzahl Aufgaben','lm.diff':'Schwierigkeit',
+    'lm.shuffle':'↻ Neu mischen','lm.withName':'Mit Namens- & Datumszeile','lm.withSolutions':'Lösungsblatt auf Seite 2 drucken',
+    'lm.print':'🖨️ Drucken / als PDF speichern',
+    'lm.tMul':'Einmaleins','lm.tAddSub':'Addition & Subtraktion (bis 100)','lm.tBruch':'Brüche (addieren/kürzen)',
+    'lm.tProzent':'Prozentrechnung (einfach)','lm.tEinheiten':'Einheiten umrechnen (m²/cm², dm³/l)','lm.tEq':'Lineare Gleichungen',
+    'lm.tPot':'Potenzen & Wurzeln','lm.tMix':'Gemischte Wiederholung',
+    'lm.dLeicht':'Leicht','lm.dMittel':'Mittel','lm.dSchwer':'Schwer',
+    'lm.pOf':'von','lm.sheetTitle':'Übungszettel','lm.name':'Name','lm.date':'Datum','lm.solTitle':'Lösungsblatt','lm.nTasks':'Aufgaben'
   },
   en:{
     'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
@@ -320,14 +455,36 @@ const I18N={
     'c6.title':'Means','c6.desc':'Arithmetic, geometric, harmonic and quadratic means (H ≤ G ≤ A ≤ Q) with vivid word problems.',
     'c7.title':'Number Sets & Induction','c7.desc':'Mathematical induction (domino principle), algebraic properties of ℕ, ℤ, ℚ, ℝ and an outlook on complex numbers ℂ.',
     'c10.title':'Error Finder','c10.desc':'Spot calculation mistakes in sample solutions, find the right rule and rebuild the correct solution path – in 5 stages up to a mixed exam debugger.',
-    'tag.offline':'Offline','tag.hints':'3-stage hints','tag.adaptive':'Adaptive','tag.levels':'5 levels',
+    'tag.offline':'Offline','tag.hints':'3-stage hints','tag.levels5':'5 adaptive levels',
+    'sec1.title':'Primary School & Getting Started','sec2.title':'Secondary Level I','sec3.title':'Advanced / Middle & High School',
+    'daily.title':'🎯 Daily Challenge','daily.unit':'tasks today','daily.done':'✓ Daily challenge completed!',
+    'dash.title':'📈 Overall Dashboard','dash.solved':'Tasks solved','dash.best':'Best streak',
+    'badges.title':'🏅 Badges',
+    'prog.notstarted':'Not started yet','prog.level':'Level {l}/5','prog.solved':'{n} solved','prog.acc':'{n} %',
+    'b1.n':'First Step','b1.d':'Solve at least 1 task',
+    'b2.n':'Streak Starter','b2.d':'Best streak ≥ 5 in one trainer',
+    'b3.n':'Calculation Pro','b3.d':'At least 50 tasks solved in total',
+    'b4.n':'Bug Hunter','b4.d':'At least 5 tasks in Error Finder',
+    'b5.n':'Level 5 Master','b5.d':'Reach level 5 in one trainer',
+    'b6.n':'All-Rounder','b6.d':'Practised in at least 3 trainers',
+    'b7.n':'Polyglot','b7.d':'A language other than German active',
     'btn.open':'Open trainer →',
     'info.title':'Privacy & Usage',
     'info.l1':'All trainers run completely in your browser with no external trackers or cookies.',
     'info.l2':'Learning progress is stored exclusively locally in your browser (localStorage).',
     'info.l3':'Each module supports German, English and custom JSON language packs.',
     'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
-    'lang.installed':'Language package installed successfully.','lang.invalid':'The language package is invalid.'
+    'lang.installed':'Language package installed successfully.','lang.invalid':'The language package is invalid.',
+    'lm.title':'🖨️ Teacher Mode / Worksheet',
+    'lm.lead':'Generate a plain black-on-white print worksheet with optional name line and answer sheet.',
+    'lm.topic':'Topic','lm.count':'Number of tasks','lm.diff':'Difficulty',
+    'lm.shuffle':'↻ Shuffle','lm.withName':'With name & date line','lm.withSolutions':'Print answer sheet on page 2',
+    'lm.print':'🖨️ Print / save as PDF',
+    'lm.tMul':'Times tables','lm.tAddSub':'Addition & subtraction (up to 100)','lm.tBruch':'Fractions (add/reduce)',
+    'lm.tProzent':'Percents (simple)','lm.tEinheiten':'Unit conversion (m²/cm², dm³/l)','lm.tEq':'Linear equations',
+    'lm.tPot':'Powers & roots','lm.tMix':'Mixed review',
+    'lm.dLeicht':'Easy','lm.dMittel':'Medium','lm.dSchwer':'Hard',
+    'lm.pOf':'of','lm.sheetTitle':'Worksheet','lm.name':'Name','lm.date':'Date','lm.solTitle':'Answer sheet','lm.nTasks':'tasks'
   }
 };
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('mathLabExternalLangs')||'{}');
@@ -355,6 +512,8 @@ function applyLang(l){
     if(s)el.innerHTML=s;
   });
   renderLangButtons();
+  renderGamification();
+  lmRegen();lmRenderChips();lmRenderSheet();
 }
 function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
 function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
@@ -364,7 +523,168 @@ $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('mathLabExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();applyLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
 $('btnExportLang').addEventListener('click',()=>downloadJSON({code:LANG==='de'?'sprache':'language',name:LANG==='de'?'Neue Sprache':'New language',messages:I18N[LANG]},'sprach-vorlage.json'));
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1'};
+const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang'];
+const DAILY_KEY='mathLabDaily',DAILY_GOAL=10;
+const fillT=(s,v)=>String(s).replace('{n}',v);
+function readTrainers(){const out={};for(const id in TRAINER_KEYS){let d=null;try{d=JSON.parse(localStorage.getItem(TRAINER_KEYS[id])||'null')}catch(e){}if(d&&typeof d==='object')out[id]=d}return out}
+function solvedOf(d){return d.total||0}
+function okOf(d){return d.ok!=null?d.ok:(d.correct||0)}
+function renderGamification(){
+  const T=readTrainers();
+  let total=0,bestStreak=0,level5=false,trained=0,ffOk=0;
+  for(const id in T){const d=T[id];total+=solvedOf(d);bestStreak=Math.max(bestStreak,d.best||0);if((d.level||1)>=5)level5=true;if(solvedOf(d)>0)trained++;if(id==='ff')ffOk=okOf(d)}
+  for(const id in TRAINER_KEYS){const el=$('pg-'+id);if(!el)continue;const d=T[id];
+    if(!d||solvedOf(d)<=0){el.innerHTML=t('prog.notstarted')+'<div class="pbar"><i style="width:0%"></i></div>';continue}
+    const sol=solvedOf(d),acc=sol?Math.round(okOf(d)/sol*100):0,lv=Math.min(5,d.level||1);
+    el.innerHTML=t('prog.level').replace('{l}',lv)+' · '+fillT(t('prog.solved'),sol)+' · '+fillT(t('prog.acc'),acc)+'<div class="pbar"><i style="width:'+(lv/5*100)+'%"></i></div>'}
+  const today=new Date().toISOString().slice(0,10);
+  let daily=null;try{daily=JSON.parse(localStorage.getItem(DAILY_KEY)||'null')}catch(e){}
+  if(!daily||daily.d!==today){daily={d:today,s:total};try{localStorage.setItem(DAILY_KEY,JSON.stringify(daily))}catch(e){}}
+  const done=Math.max(0,total-(daily.s||0));
+  $('dailyNow').textContent=done;$('dailyGoalN').textContent=DAILY_GOAL;
+  $('dailyFill').style.width=Math.min(100,done/DAILY_GOAL*100)+'%';
+  $('dailyDone').style.display=done>=DAILY_GOAL?'block':'none';
+  $('totSolved').textContent=total;$('totBest').textContent=bestStreak;
+  const polyglot=LANG_KEYS.some(k=>{const v=localStorage.getItem(k);return v&&v!=='de'});
+  const cond={b1:total>=1,b2:bestStreak>=5,b3:total>=50,b4:ffOk>=5,b5:level5,b6:trained>=3,b7:polyglot};
+  const icons=['🌱','🔥','⚡','🐛','🏆','🎯','🌍'];
+  const grid=$('badgeGrid');if(grid){grid.innerHTML='';for(let i=1;i<=7;i++){const id='b'+i;const el=document.createElement('div');el.className='badge'+(cond[id]?' on':'');el.title=t(id+'.d');el.innerHTML='<div class="bi">'+icons[i-1]+'</div><div class="bn">'+t(id+'.n')+'</div><div class="bd">'+t(id+'.d')+'</div>';grid.appendChild(el)}}
+}
+/* ================= Lehrer-Modus (Übungszettel) ================= */
+const LM_TOPICS=['mul','addsub','bruch','prozent','einheiten','eq','pot','mix'];
+const LM={topic:'mul',count:10,diff:'mittel',tasks:[]};
+function lmRi(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function lmGcd(a,b){return b?lmGcd(b,a%b):a}
+function lmFrac(n,d){const g=lmGcd(n,d)||1;return (n/g)+'/'+(d/g)}
+function lmGen(topic,diff){
+  const T=[];
+  const push=(q,a)=>T.push({q:q,a:String(a)});
+  let i,a,b,n,d,k,c;
+  if(topic==='mul'){
+    for(i=0;i<LM.count;i++){
+      if(diff==='schwer'&&i%2===1){a=lmRi(2,9);b=lmRi(2,9);push(a+' · __ = '+(a*b),b)}
+      else{const hi=diff==='leicht'?5:9;a=lmRi(2,hi);b=lmRi(2,hi);push(a+' · '+b+' =',a*b)}
+    }
+  }else if(topic==='addsub'){
+    for(i=0;i<LM.count;i++){
+      if(i%2===0){
+        if(diff==='leicht'){a=lmRi(2,20);b=lmRi(2,20)}
+        else if(diff==='mittel'){a=lmRi(10,50);b=lmRi(10,50)}
+        else{a=lmRi(11,80);b=lmRi(11,100-a)}
+        push(a+' + '+b+' =',a+b);
+      }else{
+        if(diff==='leicht'){a=lmRi(10,20);b=lmRi(2,a-1)}
+        else if(diff==='mittel'){a=lmRi(30,90);b=lmRi(5,a-1)}
+        else{a=lmRi(50,100);b=lmRi(11,a-1)}
+        push(a+' − '+b+' =',a-b);
+      }
+    }
+  }else if(topic==='bruch'){
+    for(i=0;i<LM.count;i++){
+      if(diff==='leicht'){
+        if(i%2===0){b=lmRi(2,6);a=lmRi(1,b-1);k=lmRi(2,4);push((a*k)+'/'+(b*k)+' =',lmFrac(a,b))}
+        else{d=lmRi(3,8);a=lmRi(1,d-1);b=lmRi(1,d-a);push(a+'/'+d+' + '+b+'/'+d+' =',(a+b)+'/'+d)}
+      }else if(diff==='mittel'){
+        if(i%2===0){b=lmRi(3,9);a=lmRi(1,b-1);k=lmRi(2,5);push((a*k)+'/'+(b*k)+' =',lmFrac(a,b))}
+        else{d=lmRi(4,10);a=lmRi(1,d-2);b=lmRi(1,d-a-1);push(a+'/'+d+' + '+b+'/'+d+' =',(a+b)+'/'+d)}
+      }else{
+        if(i%2===0){d=lmRi(2,6);a=lmRi(1,d-1);n=lmRi(2,6);b=lmRi(1,n-1);k=d*n/lmGcd(d,n);push(a+'/'+d+' + '+b+'/'+n+' = '+(k)+'/',(a*k/d)+' + '+(b*k/n)+' = '+lmFrac(a*k/d+b*k/n,k))}
+        else{b=lmRi(4,12);a=lmRi(1,b-1);k=lmRi(2,6);push((a*k)+'/'+(b*k)+' =',lmFrac(a,b))}
+      }
+    }
+  }else if(topic==='prozent'){
+    const P=t('lm.pOf');
+    for(i=0;i<LM.count;i++){
+      if(diff==='leicht'){const ps=[10,20,25,50],p=ps[i%4];a=lmRi(2,10)*10;push(p+' '+P+' '+a+' =',p*a/100)}
+      else if(diff==='mittel'){const ps=[5,15,30,40,60,75,80],p=ps[lmRi(0,6)];a=lmRi(2,20)*10;push(p+' '+P+' '+a+' =',p*a/100)}
+      else{
+        if(i%2===0){const p=[10,20,25,50][lmRi(0,3)];b=lmRi(2,20)*4;push(p+' '+P+' ? = '+b,b*100/p)}
+        else{const p=[5,10,20,25][lmRi(0,3)];a=lmRi(2,40)*5;push(p+' '+P+' '+a+' =',p*a/100)}
+      }
+    }
+  }else if(topic==='einheiten'){
+    for(i=0;i<LM.count;i++){
+      const r=diff==='leicht'?i%3:i%4;
+      if(r===0){a=lmRi(2,9);push(a+' m² =',(a*10000)+' cm²')}
+      else if(r===1){a=lmRi(2,9);push(a+' dm³ =',a+' l')}
+      else if(r===2){
+        if(diff==='schwer'){a=lmRi(2,9);push(a+' m² =',(a*100)+' dm²')}
+        else{a=lmRi(2,9)*100;push(a+' cm³ =',(a/1000)+' dm³')}
+      }
+      else{
+        if(diff==='schwer'){a=lmRi(2,20)*100;push(a+' ml =',(a/1000)+' l')}
+        else{a=lmRi(2,9);push(a+' dm² =',(a*100)+' cm²')}
+      }
+    }
+  }else if(topic==='eq'){
+    for(i=0;i<LM.count;i++){
+      if(diff==='leicht'){a=lmRi(2,9);b=lmRi(2,9);push('x + '+a+' = '+(a+b),b)}
+      else if(diff==='mittel'){
+        if(i%2===0){a=lmRi(2,9);b=lmRi(2,9);push('x − '+a+' = '+b,a+b)}
+        else{a=lmRi(2,9);b=lmRi(2,9);push(a+' · x = '+(a*b),b)}
+      }else{
+        if(i%3===0){a=lmRi(2,6);b=lmRi(2,9);c=lmRi(1,9);push(a+' · x + '+b+' = '+(a*c+b),c)}
+        else if(i%3===1){a=lmRi(2,5);b=lmRi(2,6);c=lmRi(2,6);push(a+' · (x + '+b+') = '+(a*c),c-b)}
+        else{a=lmRi(2,4);b=lmRi(1,4);c=lmRi(2,9);push('x/'+a+' = '+c,c*a)}
+      }
+    }
+  }else if(topic==='pot'){
+    for(i=0;i<LM.count;i++){
+      if(diff==='leicht'){a=lmRi(2,9);b=lmRi(2,3);push(a+'² =',a*a);if(T.length<LM.count)push('√'+(b*b)+' =',b)}
+      else if(diff==='mittel'){
+        if(i%2===0){a=lmRi(2,12);b=lmRi(2,5);push(a+'² =',a*a)}
+        else{const sq=[4,9,16,25,36,49,64,81,100,121,144];a=sq[lmRi(0,10)];push('√'+a+' =',Math.round(Math.sqrt(a)))}
+      }else{
+        if(i%3===0){a=lmRi(2,9);b=lmRi(2,4);push(a+'² · '+a+' =',Math.pow(a,3))}
+        else if(i%3===1){a=lmRi(2,6);b=lmRi(2,4);push('('+a+'²)³ =',Math.pow(a,6))}
+        else{const sq=[4,9,16,25,36,49,64,81,100,121,144,169,196,225];a=sq[lmRi(0,13)];push('√'+a+' =',Math.round(Math.sqrt(a)))}
+      }
+    }
+    T.length=Math.min(T.length,LM.count);
+  }else{
+    const gens={mul:function(){return lmGen('mul',diff)},addsub:function(){return lmGen('addsub',diff)},eq:function(){return lmGen('eq',diff)},pot:function(){return lmGen('pot',diff)},bruch:function(){return lmGen('bruch',diff)}};
+    const keys=Object.keys(gens);
+    for(i=0;i<LM.count;i++){T.push(gens[keys[i%keys.length]]()[0])}
+  }
+  return T.slice(0,LM.count);
+}
+const LM_TKEY={mul:'lm.tMul',addsub:'lm.tAddSub',bruch:'lm.tBruch',prozent:'lm.tProzent',einheiten:'lm.tEinheiten',eq:'lm.tEq',pot:'lm.tPot',mix:'lm.tMix'};
+const LM_DKEY={leicht:'lm.dLeicht',mittel:'lm.dMittel',schwer:'lm.dSchwer'};
+function lmRegen(){LM.tasks=lmGen(LM.topic,LM.diff)}
+function lmRenderChips(){
+  const box=$('lmTopics');if(!box)return;box.innerHTML='';
+  LM_TOPICS.forEach(tp=>{const b=document.createElement('button');b.type='button';b.className='lm-chip'+(LM.topic===tp?' on':'');b.dataset.i18n=LM_TKEY[tp];b.textContent=t(LM_TKEY[tp]);b.addEventListener('click',()=>{LM.topic=tp;lmRenderChips();lmRegen();lmRenderSheet()});box.appendChild(b)});
+  const cb=$('lmCounts');if(cb){cb.innerHTML='';[10,15,20].forEach(n=>{const b=document.createElement('button');b.type='button';b.className='lm-chip'+(LM.count===n?' on':'');b.textContent=String(n);b.addEventListener('click',()=>{LM.count=n;lmRenderChips();lmRegen();lmRenderSheet()});cb.appendChild(b)})}
+  const db=$('lmDiffs');if(db){db.innerHTML='';['leicht','mittel','schwer'].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='lm-chip'+(LM.diff===d?' on':'');b.dataset.i18n=LM_DKEY[d];b.textContent=t(LM_DKEY[d]);b.addEventListener('click',()=>{LM.diff=d;lmRenderChips();lmRegen();lmRenderSheet()});db.appendChild(b)})}
+}
+function lmRenderSheet(){
+  const sheet=$('printSheet');if(!sheet)return;
+  if(!LM.tasks.length)lmRegen();
+  const nameOn=$('lmName')?$('lmName').checked:true;
+  const solOn=$('lmSol')?$('lmSol').checked:true;
+  const sub=t(LM_TKEY[LM.topic])+' · '+t(LM_DKEY[LM.diff])+' · '+LM.count+' '+t('lm.nTasks');
+  let h='<div class="ps-head"><div class="ps-title">'+t('lm.sheetTitle')+'</div><div class="ps-topic">'+sub+'</div>';
+  if(nameOn)h+='<div class="ps-meta"><span>'+t('lm.name')+': ______________________________</span><span>'+t('lm.date')+': ____________</span></div>';
+  h+='</div><ol class="ps-tasks">';
+  LM.tasks.forEach(tk=>{h+='<li>'+tk.q+' <span class="ps-write"></span></li>'});
+  h+='</ol>';
+  if(solOn){
+    h+='<div class="ps-solutions"><div class="ps-sol-title">'+t('lm.solTitle')+'</div><ol class="ps-sollist">';
+    LM.tasks.forEach(tk=>{h+='<li>'+tk.q+' <b>'+tk.a+'</b></li>'});
+    h+='</ol></div>';
+  }
+  sheet.innerHTML=h;
+}
+function lmInit(){
+  lmRenderChips();lmRegen();lmRenderSheet();
+  $('btnLmShuffle').addEventListener('click',()=>{lmRegen();lmRenderSheet()});
+  $('btnLmPrint').addEventListener('click',()=>{lmRenderSheet();window.print()});
+  $('lmName').addEventListener('change',lmRenderSheet);
+  $('lmSol').addEventListener('change',lmRenderSheet);
+}
 refreshLangOptions();
+lmInit();
 applyLang(LANG);
 if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 </script>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Flächen- &amp; Volumen-Trainer – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}
+.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:150px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+.rect-widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}.rect-widget label{display:block;font-size:12px;color:var(--dim);margin:8px 0 2px}.rect-widget input[type=range]{width:100%;accent-color:var(--teal)}.rect-widget .rw-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center}.rect-widget svg{background:var(--bg2);border:1px solid var(--border);border-radius:8px}.rect-readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;flex:1 1 220px}.rect-readout .stat{flex:1 1 110px;padding:10px}.rect-readout .stat .v{font-size:20px}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:120px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head>
+<body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Flächen- &amp; Volumen-Trainer</h1><div class="sub" data-i18n="app.sub">Fläche · Volumen · Einheiten · Kreis · Körper · Offline · v1.0</div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Flächen- &amp; Volumen-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Training von Flächen, Volumen und Einheiten (Umfang, Flächeninhalt, Oberfläche, Volumen, Umrechnen) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit Textaufgaben, stufenweisen Tipps und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Rechteck, Quadrat &amp; Einheiten: Umfang, Fläche, Umrechnen</option>
+<option value="2" data-i18n="lvl.2">2 – Dreieck, Parallelogramm &amp; Trapez: Flächen</option>
+<option value="3" data-i18n="lvl.3">3 – Kreis: Umfang &amp; Flächeninhalt</option>
+<option value="4" data-i18n="lvl.4">4 – Würfel, Quader, Prisma &amp; Zylinder: Volumen &amp; Oberfläche</option>
+<option value="5" data-i18n="lvl.5">5 – Zusammengesetzte Figuren, Pyramide &amp; Rückwärtsrechnen (Profi)</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section>
+<section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Umfang &amp; Flächeninhalt ebener Figuren, Oberfläche &amp; Volumen von Körpern, zerlegte Figuren, Einheiten umrechnen und typische Stolperfallen – mit interaktivem Rechteck-Widget zum Nachschlagen vor dem Training.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Umfang &amp; Flächeninhalt ebener Figuren</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1"><b>Der Umfang ist die Länge aller Seiten zusammen</b> (der „Zaun“ um die Figur), <b>der Flächeninhalt ist die Anzahl Quadrateinheiten</b>, die die Figur ausfüllt (der „Rasen“ darin). Die wichtigsten Formeln auf einen Blick:</p>
+<table class="cmp-table">
+<tr><th data-i18n="acc1.th1">Figur</th><th data-i18n="acc1.th2">Umfang u</th><th data-i18n="acc1.th3">Flächeninhalt A</th></tr>
+<tr><td data-i18n="acc1.f1">Quadrat</td><td><b>u = 4a</b></td><td><b>A = a²</b></td></tr>
+<tr><td data-i18n="acc1.f2">Rechteck</td><td><b>u = 2(a+b)</b></td><td><b>A = a·b</b></td></tr>
+<tr><td data-i18n="acc1.f3">Dreieck</td><td>–</td><td><b>A = g·h/2</b></td></tr>
+<tr><td data-i18n="acc1.f4">Parallelogramm</td><td>–</td><td><b>A = g·h</b></td></tr>
+<tr><td data-i18n="acc1.f5">Trapez</td><td>–</td><td><b>A = (a+c)/2 · h</b></td></tr>
+<tr><td data-i18n="acc1.f6">Kreis</td><td><b>u = 2πr</b></td><td><b>A = πr²</b></td></tr>
+</table>
+<p class="muted" data-i18n="acc1.note">Legende: a, b = Seiten · g = Grundlinie · h = zugehörige Höhe · c = zweite Parallelseite · r = Radius · π ≈ 3,14159. Beim Kreis ist auch u = πd möglich (d = Durchmesser).</p>
+<p data-i18n="acc1.widget"><b>Interaktiv: Der Rechteck-Flächenrechner.</b> Schiebe die Regler für a und b (1–12 cm) und beobachte, wie sich das Raster-Rechteck, der Umfang und der Flächeninhalt gleichzeitig ändern:</p>
+<div class="rect-widget">
+<div class="rw-flex">
+<svg id="rectSvg" width="232" height="204" viewBox="0 0 232 204" role="img" aria-label="Rechteck-Raster"></svg>
+<div style="flex:1 1 200px;min-width:180px">
+<label for="slA"><span data-i18n="acc1.wa">Länge a</span> = <b id="valA">5</b> cm</label>
+<input type="range" id="slA" min="1" max="12" step="1" value="5" aria-label="a">
+<label for="slB"><span data-i18n="acc1.wb">Breite b</span> = <b id="valB">3</b> cm</label>
+<input type="range" id="slB" min="1" max="12" step="1" value="3" aria-label="b">
+<p class="muted" style="margin-top:10px" data-i18n="acc1.grid">Jedes kleine Kästchen im Raster ist genau 1 cm².</p>
+</div>
+</div>
+<div class="rect-readout">
+<div class="stat"><div class="v" id="rwU">16 cm</div><div class="l" data-i18n="acc1.ru">Umfang u</div></div>
+<div class="stat"><div class="v" id="rwA">15 cm²</div><div class="l" data-i18n="acc1.ra">Flächeninhalt A</div></div>
+</div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Oberfläche &amp; Volumen von Körpern</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1"><b>Die Oberfläche O ist die Summe aller Flächenstücke</b> (die „Verpackung“ des Körpers), <b>das Volumen V gibt den Rauminhalt an</b> (wie viel Wasser hineinpasst). Die wichtigsten Formeln:</p>
+<table class="cmp-table">
+<tr><th data-i18n="acc2.th1">Körper</th><th data-i18n="acc2.th2">Oberfläche O</th><th data-i18n="acc2.th3">Volumen V</th></tr>
+<tr><td data-i18n="acc2.f1">Würfel</td><td><b>O = 6a²</b></td><td><b>V = a³</b></td></tr>
+<tr><td data-i18n="acc2.f2">Quader</td><td><b>O = 2(ab+ac+bc)</b></td><td><b>V = a·b·c</b></td></tr>
+<tr><td data-i18n="acc2.f3">Prisma</td><td>O = 2G + Mantel</td><td><b>V = G·h</b></td></tr>
+<tr><td data-i18n="acc2.f4">Zylinder</td><td><b>O = 2πr² + 2πrh</b></td><td><b>V = πr²h</b></td></tr>
+<tr><td data-i18n="acc2.f5">Pyramide</td><td>O = G + Seitenflächen</td><td><b>V = 1/3 · G · h</b></td></tr>
+<tr><td data-i18n="acc2.f6">Kegel</td><td>O = G + Mantel</td><td><b>V = 1/3 · G · h</b></td></tr>
+<tr><td data-i18n="acc2.f7">Kugel</td><td><b>O = 4πr²</b></td><td><b>V = 4/3 · πr³</b></td></tr>
+</table>
+<p class="muted" data-i18n="acc2.note">Legende: G = Grundfläche · h = Höhe · a, b, c = Kanten · r = Radius. Beim Prisma/Zylinder ist G jede der beiden parallelen Grundflächen.</p>
+<div class="rule-example" data-i18n="acc2.stack"><b>Kindgerechtes Bild 1: Grundfläche stapeln.</b> Ein Prisma (oder Zylinder) ist, als ob man die Grundfläche h-mal genau übereinanderstapelt – deshalb ist das Volumen einfach G · h. Stell dir einen Turm aus Spielkarten vor: jede Karte ist eine Lage mit der Fläche G.</div>
+<div class="rule-example" data-i18n="acc2.third"><b>Kindgerechtes Bild 2: dreimal passt genau hinein.</b> In eine Pyramide (oder einen Kegel) mit gleicher Grundfläche G und gleicher Höhe h passen <b>drei</b> gleiche Pyramiden genau in einen Quader (bzw. Zylinder). Deshalb ist ihr Volumen nur 1/3 · G · h – ein Drittel von G · h.</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc3.title">3. Zusammengesetzte Figuren &amp; Körper</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1"><b>Methode 1 – Zerlegen:</b> Eine unregelmässige Figur (z. B. L-Form) in zwei (oder mehr) einfache Teile zerlegen, deren Flächen du einzeln berechnest, und die Teile addieren: A_ges = A₁ + A₂.</p>
+<p data-i18n="acc3.p2"><b>Methode 2 – Ergänzen:</b> Die Figur zum grossen Rechteck auffüllen, dessen Fläche du berechnest, und dann die ergänzte Ecke abziehen: A_ges = A_gross − A_Ecke.</p>
+<svg viewBox="0 0 320 190" width="100%" style="max-width:340px;display:block;margin:12px auto" role="img" aria-label="L-Form, zerlegt in zwei Teilrechtecke">
+<rect x="40" y="20" width="120" height="150" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="1.5"></rect>
+<rect x="160" y="100" width="120" height="70" fill="rgba(63,185,80,.14)" stroke="#3fb950" stroke-width="1.5"></rect>
+<line x1="160" y1="20" x2="160" y2="170" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"></line>
+<text x="98" y="100" fill="#58a6ff" font-size="15" text-anchor="middle" font-family="inherit">A₁</text>
+<text x="220" y="140" fill="#3fb950" font-size="15" text-anchor="middle" font-family="inherit">A₂</text>
+<text x="100" y="14" fill="#8b98b8" font-size="12" text-anchor="middle" font-family="inherit">8 cm</text>
+<text x="220" y="186" fill="#8b98b8" font-size="12" text-anchor="middle" font-family="inherit">6 cm</text>
+<text x="24" y="100" fill="#8b98b8" font-size="12" text-anchor="middle" font-family="inherit">10 cm</text>
+<text x="296" y="140" fill="#8b98b8" font-size="12" text-anchor="middle" font-family="inherit">4 cm</text>
+</svg>
+<p class="muted" style="text-align:center" data-i18n="acc3.svg">Die gestrichelte Linie teilt die L-Form in die Teilrechtecke A₁ und A₂: A_ges = A₁ + A₂ (oder: gross 10 × 14 − Ecke 6 × 4).</p>
+<p data-i18n="acc3.p3"><b>Bei Körpern gilt genau dasselbe:</b> Ein zusammengesetzter Körper wird in Teilkörper zerlegt und die Volumina addiert – V_ges = V₁ + V₂. Passt ein Körper in einen anderen (z. B. ein Loch in einem Würfel), dann werden die Volumina subtrahiert: V_ges = V_aussen − V_innen.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc4.title">4. Einheiten sicher umrechnen (Länge, Fläche, Volumen)</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1"><b>Beim Umrechnen zählt, wie viele Schritte du machst:</b> Jeder Schritt zu einer kleineren Einheit multipliziert, jeder Schritt zu einer grösseren Einheit dividiert. Bei der Länge ist ein Schritt Faktor 10 – bei der Fläche Faktor 100 (10 · 10) – beim Volumen Faktor 1000 (10 · 10 · 10).</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc4.lenT">Länge – Faktor 10</h3><span class="formula">1 m = 10 dm = 100 cm = 1000 mm</span><p data-i18n="acc4.lenX">Ein Schritt nach unten (m → dm → cm → mm): mal 10. Ein Schritt nach oben: durch 10. Beispiel: 2,5 m = 250 cm (zwei Schritte × 10).</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.areaT">Fläche – Faktor 100</h3><span class="formula">1 m² = 100 dm² = 10'000 cm²</span><p data-i18n="acc4.areaX">Ein Schritt nach unten: mal 100. Beispiel: 3 m² = 300 dm² = 30'000 cm². Vorsicht: Der Faktor quadriert sich!</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.volT">Volumen – Faktor 1000</h3><span class="formula">1 m³ = 1000 dm³ = 1000 Liter</span><p data-i18n="acc4.volX">Ein Schritt nach unten: mal 1000. Und die praktischen Brücken: 1 dm³ = 1 Liter · 1 cm³ = 1 ml · 1 l = 1000 ml.</p></div>
+</div>
+<div class="rule-example" data-i18n="acc4.merke"><b>Merksatz:</b> 1 m² ist <b>nicht</b> 100 cm², sondern 100 · 100 = 10'000 cm² – denn in jede der 100 dm²-Flächen passen wieder 100 cm². Bei Volumen: 1 m³ = 1000 dm³ = 1'000'000 cm³.</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc5.title">5. Typische Geometrie-Stolperfallen</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc5.t1">Einheiten-Falle</h3><span class="formula trap" data-i18n="acc5.t1x">1 m² ≠ 100 cm² – sondern 10'000 cm²</span><p data-i18n="acc5.t1y">Beim Flächen-Umrechnen zählt der Faktor <b>zweimal</b>: 1 m = 100 cm, also 1 m² = 100 cm · 100 cm = <b>10'000 cm²</b>. Wer nur mit 100 multipliziert, rechnet Länge statt Fläche.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t2">Umfang vs. Fläche</h3><span class="formula trap" data-i18n="acc5.t2x">Zaun = Umfang u · Rasen = Fläche A</span><p data-i18n="acc5.t2y">Bei Rechteck-Textaufgaben: Der Zaun um den Rasen ist der <b>Umfang</b> u = 2(a+b); die Rasenfläche ist der <b>Flächeninhalt</b> A = a·b. Verwechsle nie die Formeln – Zaun misst cm, Rasen misst cm².</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t3">Radius vs. Durchmesser</h3><span class="formula trap" data-i18n="acc5.t3x">A = πr² – dort kommt r (Radius) hin, nicht d</span><p data-i18n="acc5.t3y">In A = πr² und u = 2πr steht der <b>Radius r</b> – also die Hälfte des Durchmessers (r = d/2). Ist z. B. d = 10 cm, dann rechnest du mit r = 5 cm: A = π · 25 ≈ 78,5 cm².</p></div>
+</div>
+<div class="rule-example" data-i18n="acc5.note">Merksatz: Immer zuerst fragen – <b>was</b> ist gesucht (Umfang oder Fläche? Volumen oder Oberfläche?) und <b>welche</b> Einheit hat die Antwort? cm, cm² und cm³ sind drei verschiedene Welten.</div>
+</div>
+</details>
+<div class="card">
+<h3 data-i18n="quiz.title">6. Interaktiver Schnellcheck: Geometrie-Fallen</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --flaechen --volumen --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="train.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 24 oder 3,2 oder 12 cm²"></div>
+<div class="hintbar"><button class="ui" id="hintBtn1">💡 <span data-i18n="hint.label1">Formel &amp; Idee</span></button><button class="ui" id="hintBtn2">💡 <span data-i18n="hint.label2">Ansatz</span></button><button class="ui" id="hintBtn3">💡 <span data-i18n="hint.label3">Lösungsweg</span></button></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button><button class="ui" id="btnReveal" data-i18n="train.reveal">💡 Lösung anzeigen</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Flächen- &amp; Volumen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Rechteck &amp; Einheiten → Dreieck &amp; Trapez → Kreis → Körper → gemischt</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:cm³|cm²|dm³|dm²|m³|m²|mm|cm|dm|liter|l|ml|m)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('flaechenVolumenTrainerExternalLangs')||'{}');
+let LANG=localStorage.getItem('flaechenVolumenTrainerLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='flaechen-volumen';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('flaechenVolumenTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updateRectWidget()}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('flaechenVolumenTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();if(PAGE==='train'&&CUR)newQuestion()}
+/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='flaechenVolumenTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+/* ---------- training engine ---------- */
+let CUR=null,hintOpen=[false,false,false],hintCounted=[false,false,false];
+function newQuestion(){CUR=GENS[DB.level]();hintOpen=[false,false,false];hintCounted=[false,false,false];$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnReveal').style.display='';$('btnNext').style.display='none';renderPrompt()}
+function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
+function hintHTML(i){const txt=[CUR.h1,CUR.h2,CUR.h3][i];return (i===0?'💡 '+t('hint.label1')+' · ':i===1?'💡 '+t('hint.label2')+' · ':'🧭 '+t('hint.label3')+' · ')+txt}
+function renderHints(){$('hintArea').innerHTML='';hintOpen.forEach((o,i)=>{if(!o)return;const d=document.createElement('div');d.className='hint';d.innerHTML=hintHTML(i);$('hintArea').appendChild(d)})}
+function toggleHint(i){if(hintOpen[i]){hintOpen[i]=false}else{hintOpen[i]=true;if(!hintCounted[i]){hintCounted[i]=true;DB.hints++;saveDB();renderMinibar()}}renderHints()}
+function openNextHint(){const i=hintOpen.findIndex(o=>!o);if(i>=0)toggleHint(i)}
+function check(reveal){if(!CUR)return;const inp=$('ansMain'),u=parseNum(inp.value);const fb=$('trainFeedback');if(u===null){fb.className='feedback info';fb.innerHTML='⚠ '+t('fb.nan');return}const ok=reveal||numEq(u,CUR.ans,CUR.tol);const au=CUR.unit?' '+CUR.unit:'';inp.disabled=true;$('btnCheck').style.display='none';$('btnReveal').style.display='none';$('btnNext').style.display='';fb.className='feedback '+(ok?'ok':'no');fb.innerHTML=ok?('✅ '+t('fb.ok')+fmt(CUR.ans)+au):('❌ '+t('fb.no')+'<b>'+t('fb.ans')+'</b> '+fmt(CUR.ans)+au);if(!ok)openNextHint();record(CUR.key,ok);renderStats()}
+/* ---------- generators ---------- */
+const PI=Math.PI;
+function gL1a(){const a=randi(3,12),b=randi(3,12),u=2*(a+b);return{key:'l1a',prompt:t('q.rectU',{a,b}),ans:u,tol:1e-9,unit:'cm',h1:t('h.rectU1'),h2:t('h.rectU2',{a,b}),h3:t('h.rectU3',{a,b,u})}}
+function gL1b(){const a=randi(2,12),b=randi(2,12),A=a*b;return{key:'l1b',prompt:t('q.rectA',{a,b}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.rectA1'),h2:t('h.rectA2',{a,b}),h3:t('h.rectA3',{a,b,A})}}
+function gL1c(){const a=randi(3,12),u=4*a;return{key:'l1c',prompt:t('q.sqU',{a}),ans:u,tol:1e-9,unit:'cm',h1:t('h.sqU1'),h2:t('h.sqU2',{a}),h3:t('h.sqU3',{a,u})}}
+function gL1d(){const a=randi(2,12),A=a*a;return{key:'l1d',prompt:t('q.sqA',{a}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.sqA1'),h2:t('h.sqA2',{a}),h3:t('h.sqA3',{a,A})}}
+function gL1e(){const c=rnd([[2,9,'m','dm',10],[2,9,'dm','cm',10],[2,9,'m','cm',100],[2,9,'m²','dm²',100],[2,9,'dm²','cm²',100],[2,5,'m³','dm³',1000],[2,9,'dm³','l',1],[2,9,'cm³','ml',1]]);const v=randi(c[0],c[1]),f=c[4],ans=v*f;return{key:'l1e',prompt:t('q.unit',{v,from:c[2],to:c[3]}),ans,tol:1e-9,unit:c[3],h1:t('h.unit1',{from:c[2],to:c[3]}),h2:t('h.unit2',{v,from:c[2],to:c[3],f}),h3:t('h.unit3',{v,f,ans,to:c[3]})}}
+function gL2a(){let g=randi(4,16),h=randi(3,9);if((g*h)%2)g++;const A=g*h/2;return{key:'l2a',prompt:t('q.triA',{g,h}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.triA1'),h2:t('h.triA2',{g,h}),h3:t('h.triA3',{g,h,A})}}
+function gL2b(){const g=randi(4,14),h=randi(3,9),A=g*h;return{key:'l2b',prompt:t('q.parA',{g,h}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.parA1'),h2:t('h.parA2',{g,h}),h3:t('h.parA3',{g,h,A})}}
+function gL2c(){let a=randi(4,14),c=randi(4,14),h=randi(3,9);if((a+c)%2)a++;const A=(a+c)/2*h;return{key:'l2c',prompt:t('q.trapA',{a,c,h}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.trapA1'),h2:t('h.trapA2',{a,c,h}),h3:t('h.trapA3',{a,c,h,A})}}
+function gL2d(){let g=randi(6,18),h=randi(4,10);if((g*h)%2)g++;const A=g*h/2;return{key:'l2d',prompt:t('q.triStory',{g,h}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.triA1'),h2:t('h.triA2',{g,h}),h3:t('h.triA3',{g,h,A})}}
+function gL3a(){const r=randi(2,10),u=round2(2*PI*r);return{key:'l3a',prompt:t('q.circU',{r}),ans:u,tol:0.15,unit:'cm',h1:t('h.circU1'),h2:t('h.circU2',{r}),h3:t('h.circU3',{r,u})}}
+function gL3b(){const d=randi(2,10)*2,r=d/2,u=round2(PI*d);return{key:'l3b',prompt:t('q.circUd',{d}),ans:u,tol:0.15,unit:'cm',h1:t('h.circU1'),h2:t('h.circUd2',{d,r}),h3:t('h.circUd3',{d,u})}}
+function gL3c(){const r=randi(2,10),A=round2(PI*r*r);return{key:'l3c',prompt:t('q.circA',{r}),ans:A,tol:0.15,unit:'cm²',h1:t('h.circA1'),h2:t('h.circA2',{r}),h3:t('h.circA3',{r,A})}}
+function gL4a(){const a=randi(2,9),V=a*a*a;return{key:'l4a',prompt:t('q.cubeV',{a}),ans:V,tol:1e-9,unit:'cm³',h1:t('h.cubeV1'),h2:t('h.cubeV2',{a}),h3:t('h.cubeV3',{a,V})}}
+function gL4b(){const a=randi(2,9),b=randi(2,9),c=randi(2,9),V=a*b*c;return{key:'l4b',prompt:t('q.cuboidV',{a,b,c}),ans:V,tol:1e-9,unit:'cm³',h1:t('h.cuboidV1'),h2:t('h.cuboidV2',{a,b,c}),h3:t('h.cuboidV3',{a,b,c,V})}}
+function gL4c(){const g=randi(3,9)*4,h=randi(3,9),V=g*h;return{key:'l4c',prompt:t('q.prismV',{g,h}),ans:V,tol:1e-9,unit:'cm³',h1:t('h.prismV1'),h2:t('h.prismV2',{g,h}),h3:t('h.prismV3',{g,h,V})}}
+function gL4d(){const r=randi(2,6),h=randi(3,9),V=round2(PI*r*r*h);return{key:'l4d',prompt:t('q.cylV',{r,h}),ans:V,tol:0.15,unit:'cm³',h1:t('h.cylV1'),h2:t('h.cylV2',{r,h}),h3:t('h.cylV3',{r,h,V})}}
+function gL4e(){const l=randi(4,10)*10,b=randi(3,8)*10,h=randi(2,6)*10,V=l*b*h,lit=V/1000;return{key:'l4e',prompt:t('q.aquarium',{l,b,h}),ans:lit,tol:1e-9,unit:'l',h1:t('h.aqua1'),h2:t('h.aqua2',{l,b,h}),h3:t('h.aqua3',{l,b,h,V,lit})}}
+function gL5a(){const w=randi(3,8),H=randi(6,12),d=randi(2,6),W1=w*H,W2=d*(H-4),A=W1+W2;return{key:'l5a',prompt:t('q.lshape',{w,H,H4:H-4,d}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.lshape1',{w,H,d,H4:H-4}),h2:t('h.lshape2',{w,H,W1,d,H4:H-4,W2}),h3:t('h.lshape3',{A})}}
+function gL5b(){const a=randi(2,8),h=rnd([3,6,9]),G=a*a,V=G*h/3;return{key:'l5b',prompt:t('q.pyramidV',{a,h}),ans:V,tol:1e-9,unit:'cm³',h1:t('h.pyrV1'),h2:t('h.pyrV2',{a,h,G}),h3:t('h.pyrV3',{G,h,V})}}
+function gL5c(){const a=randi(3,12),A=a*a;return{key:'l5c',prompt:t('q.revSq',{A}),ans:a,tol:1e-9,unit:'cm',h1:t('h.revSq1'),h2:t('h.revSq2',{A}),h3:t('h.revSq3',{A,a})}}
+function gL5d(){const a=randi(3,12),V=a*a*a;return{key:'l5d',prompt:t('q.revCube',{V}),ans:a,tol:1e-9,unit:'cm',h1:t('h.revCube1'),h2:t('h.revCube2',{V}),h3:t('h.revCube3',{V,a})}}
+function round2(x){return Math.round(x*100)/100}
+const GENS={1:()=>rnd([gL1a,gL1b,gL1c,gL1d,gL1e])(),2:()=>rnd([gL2a,gL2b,gL2c,gL2d])(),3:()=>rnd([gL3a,gL3b,gL3c])(),4:()=>rnd([gL4a,gL4b,gL4c,gL4d,gL4e])(),5:()=>rnd([gL5a,gL5b,gL5c,gL5d])()};
+/* ---------- quiz (Wahr/Falsch) ---------- */
+const QUIZ=[
+{q:'quiz.q1',a:false,w:'quiz.e1'},
+{q:'quiz.q2',a:false,w:'quiz.e2'},
+{q:'quiz.q3',a:true,w:'quiz.e3'},
+{q:'quiz.q4',a:false,w:'quiz.e4'},
+{q:'quiz.q5',a:true,w:'quiz.e5'},
+{q:'quiz.q6',a:false,w:'quiz.e6'},
+{q:'quiz.q7',a:true,w:'quiz.e7'},
+{q:'quiz.q8',a:true,w:'quiz.e8'}
+];
+let QANS=[];
+try{QANS=JSON.parse(localStorage.getItem('flaechenVolumenTrainerQuiz')||'[]')}catch(e){}
+function renderQuiz(){const box=$('quizList');box.innerHTML='';QUIZ.forEach((item,i)=>{const d=document.createElement('div');d.className='quiz-item';const given=QANS[i];d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t(item.q)+'</div><div class="qopts"><button class="qopt" data-i="'+i+'" data-v="1">✔ '+t('quiz.true')+'</button><button class="qopt" data-i="'+i+'" data-v="0">✘ '+t('quiz.false')+'</button></div>';const exp=document.createElement('div');exp.className='muted';exp.style.display=given===undefined?'none':'block';exp.innerHTML=(given===undefined?'':given===item.a?'✅ ':'❌ ')+t(item.w);d.appendChild(exp);if(given!==undefined){d.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;if(+b.dataset.v===item.a)b.classList.add('right');else if(+b.dataset.v===given&&given!==item.a)b.classList.add('wrong')})}d.querySelectorAll('.qopt').forEach(b=>{b.addEventListener('click',()=>{QANS[i]=+b.dataset.v;try{localStorage.setItem('flaechenVolumenTrainerQuiz',JSON.stringify(QANS))}catch(e){}renderQuiz();renderQuizScore()})});box.appendChild(d)});renderQuizScore()}
+function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const n=QANS.filter((v,i)=>v===QUIZ[i].a).length;$('quizScore').textContent=t('quiz.score',{n,done,total:QUIZ.length})}
+/* ---------- rectangle widget ---------- */
+function updateRectWidget(){const s=$('slA');if(!s)return;const a=+s.value,b=+$('slB').value,cs=14,x0=52,y0=26;let g='';g+='<rect x="'+x0+'" y="'+y0+'" width="'+(a*cs)+'" height="'+(b*cs)+'" fill="rgba(88,166,255,.12)" stroke="#39d2c0" stroke-width="1.5"/>';for(let i=0;i<=a;i++)g+='<line x1="'+(x0+i*cs)+'" y1="'+y0+'" x2="'+(x0+i*cs)+'" y2="'+(y0+b*cs)+'" stroke="#2e3a52" stroke-width="1"/>';for(let j=0;j<=b;j++)g+='<line x1="'+x0+'" y1="'+(y0+j*cs)+'" x2="'+(x0+a*cs)+'" y2="'+(y0+j*cs)+'" stroke="#2e3a52" stroke-width="1"/>';g+='<text x="'+(x0+a*cs/2)+'" y="'+(y0-10)+'" fill="#8b98b8" font-size="12" text-anchor="middle" font-family="inherit">a = '+a+' cm</text>';g+='<text x="'+(x0-8)+'" y="'+(y0+b*cs/2+4)+'" fill="#8b98b8" font-size="12" text-anchor="end" font-family="inherit">b = '+b+'</text>';$('rectSvg').innerHTML=g;$('valA').textContent=a;$('valB').textContent=b;$('rwU').textContent=2*(a+b)+' cm';$('rwA').textContent=a*b+' cm²'}
+/* ---------- stats & export ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function langStatus(msg,cls){let el=$('langStatus');if(!el){el=document.createElement('div');el.id='langStatus';document.querySelector('.lang-panel').appendChild(el)}el.className='muted '+(cls||'');el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}
+/* ---------- navigation & init ---------- */
+let PAGE='start';
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');PAGE=b.dataset.page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+PAGE).classList.add('active');if(PAGE==='train'&&!CUR)newQuestion();if(PAGE==='train'){renderPrompt();renderMinibar()}if(PAGE==='start')renderStats();if(window.innerWidth<=760)$('sidebar').classList.add('hidden')})});
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+$('btnStartTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="train"]').click());
+$('btnQuitTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="start"]').click());
+$('btnCheck').addEventListener('click',()=>check(false));
+$('btnReveal').addEventListener('click',()=>check(true));
+$('btnNext').addEventListener('click',()=>newQuestion());
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
+['hintBtn1','hintBtn2','hintBtn3'].forEach((id,i)=>$(id).addEventListener('click',()=>toggleHint(i)));
+$('slA').addEventListener('input',updateRectWidget);
+$('slB').addEventListener('input',updateRectWidget);
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats();renderMinibar();if(PAGE==='train')newQuestion()});
+$('btnExport').addEventListener('click',()=>download('flaechen-volumen-fortschritt.json',JSON.stringify(DB,null,2)));
+$('btnReset').addEventListener('click',()=>{if(confirm(t('reset.confirm'))){DB=defaultDB();QANS=[];try{localStorage.removeItem(DBKEY);localStorage.removeItem('flaechenVolumenTrainerQuiz')}catch(e){}saveDB();$('levelSelect').value=1;renderStats();renderMinibar();renderQuiz();if(CUR)newQuestion()}});
+$('btnQuizReset').addEventListener('click',()=>{QANS=[];try{localStorage.removeItem('flaechenVolumenTrainerQuiz')}catch(e){}renderQuiz()});
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.code||!p.name||typeof p.messages!=='object')throw 0;EXTERNAL_LANGS[p.code]=p;try{localStorage.setItem('flaechenVolumenTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();renderLangButtons();langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',()=>download('flaechen-volumen-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
+window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});
+Object.assign(I18N.de,{
+'app.title':'Flächen- &amp; Volumen-Trainer','app.sub':'Fläche · Volumen · Einheiten · Kreis · Körper · Offline · v1.0',
+'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Flächen- &amp; Volumen-Trainer','nav.info':'📐 Architektur &amp; Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Flächen, Volumen und Einheiten (Umfang, Flächeninhalt, Oberfläche, Volumen, Umrechnen) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit Textaufgaben, stufenweisen Tipps und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'start.levels':'Level-Auswahl (gezieltes Training)',
+'lvl.1':'1 – Rechteck, Quadrat &amp; Einheiten: Umfang, Fläche, Umrechnen','lvl.2':'2 – Dreieck, Parallelogramm &amp; Trapez: Flächen','lvl.3':'3 – Kreis: Umfang &amp; Flächeninhalt','lvl.4':'4 – Würfel, Quader, Prisma &amp; Zylinder: Volumen &amp; Oberfläche','lvl.5':'5 – Zusammengesetzte Figuren, Pyramide &amp; Rückwärtsrechnen (Profi)',
+'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
+'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
+'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Umfang &amp; Flächeninhalt ebener Figuren, Oberfläche &amp; Volumen von Körpern, zerlegte Figuren, Einheiten umrechnen und typische Stolperfallen – mit interaktivem Rechteck-Widget zum Nachschlagen vor dem Training.',
+'acc1.title':'1. Umfang &amp; Flächeninhalt ebener Figuren',
+'acc1.p1':'<b>Der Umfang ist die Länge aller Seiten zusammen</b> (der „Zaun“ um die Figur), <b>der Flächeninhalt ist die Anzahl Quadrateinheiten</b>, die die Figur ausfüllt (der „Rasen“ darin). Die wichtigsten Formeln auf einen Blick:',
+'acc1.th1':'Figur','acc1.th2':'Umfang u','acc1.th3':'Flächeninhalt A',
+'acc1.f1':'Quadrat','acc1.f2':'Rechteck','acc1.f3':'Dreieck','acc1.f4':'Parallelogramm','acc1.f5':'Trapez','acc1.f6':'Kreis',
+'acc1.note':'Legende: a, b = Seiten · g = Grundlinie · h = zugehörige Höhe · c = zweite Parallelseite · r = Radius · π ≈ 3,14159. Beim Kreis ist auch u = πd möglich (d = Durchmesser).',
+'acc1.widget':'<b>Interaktiv: Der Rechteck-Flächenrechner.</b> Schiebe die Regler für a und b (1–12 cm) und beobachte, wie sich das Raster-Rechteck, der Umfang und der Flächeninhalt gleichzeitig ändern:',
+'acc1.wa':'Länge a','acc1.wb':'Breite b','acc1.grid':'Jedes kleine Kästchen im Raster ist genau 1 cm².','acc1.ru':'Umfang u','acc1.ra':'Flächeninhalt A',
+'acc2.title':'2. Oberfläche &amp; Volumen von Körpern',
+'acc2.p1':'<b>Die Oberfläche O ist die Summe aller Flächenstücke</b> (die „Verpackung“ des Körpers), <b>das Volumen V gibt den Rauminhalt an</b> (wie viel Wasser hineinpasst). Die wichtigsten Formeln:',
+'acc2.th1':'Körper','acc2.th2':'Oberfläche O','acc2.th3':'Volumen V',
+'acc2.f1':'Würfel','acc2.f2':'Quader','acc2.f3':'Prisma','acc2.f4':'Zylinder','acc2.f5':'Pyramide','acc2.f6':'Kegel','acc2.f7':'Kugel',
+'acc2.note':'Legende: G = Grundfläche · h = Höhe · a, b, c = Kanten · r = Radius. Beim Prisma/Zylinder ist G jede der beiden parallelen Grundflächen.',
+'acc2.stack':'<b>Kindgerechtes Bild 1: Grundfläche stapeln.</b> Ein Prisma (oder Zylinder) ist, als ob man die Grundfläche h-mal genau übereinanderstapelt – deshalb ist das Volumen einfach G · h. Stell dir einen Turm aus Spielkarten vor: jede Karte ist eine Lage mit der Fläche G.',
+'acc2.third':'<b>Kindgerechtes Bild 2: dreimal passt genau hinein.</b> In eine Pyramide (oder einen Kegel) mit gleicher Grundfläche G und gleicher Höhe h passen <b>drei</b> gleiche Pyramiden genau in einen Quader (bzw. Zylinder). Deshalb ist ihr Volumen nur 1/3 · G · h – ein Drittel von G · h.',
+'acc3.title':'3. Zusammengesetzte Figuren &amp; Körper',
+'acc3.p1':'<b>Methode 1 – Zerlegen:</b> Eine unregelmässige Figur (z. B. L-Form) in zwei (oder mehr) einfache Teile zerlegen, deren Flächen du einzeln berechnest, und die Teile addieren: A_ges = A₁ + A₂.',
+'acc3.p2':'<b>Methode 2 – Ergänzen:</b> Die Figur zum grossen Rechteck auffüllen, dessen Fläche du berechnest, und dann die ergänzte Ecke abziehen: A_ges = A_gross − A_Ecke.',
+'acc3.svg':'Die gestrichelte Linie teilt die L-Form in die Teilrechtecke A₁ und A₂: A_ges = A₁ + A₂ (oder: gross 10 × 14 − Ecke 6 × 4).',
+'acc3.p3':'<b>Bei Körpern gilt genau dasselbe:</b> Ein zusammengesetzter Körper wird in Teilkörper zerlegt und die Volumina addiert – V_ges = V₁ + V₂. Passt ein Körper in einen anderen (z. B. ein Loch in einem Würfel), dann werden die Volumina subtrahiert: V_ges = V_aussen − V_innen.',
+'acc4.title':'4. Einheiten sicher umrechnen (Länge, Fläche, Volumen)',
+'acc4.p1':'<b>Beim Umrechnen zählt, wie viele Schritte du machst:</b> Jeder Schritt zu einer kleineren Einheit multipliziert, jeder Schritt zu einer grösseren Einheit dividiert. Bei der Länge ist ein Schritt Faktor 10 – bei der Fläche Faktor 100 (10 · 10) – beim Volumen Faktor 1000 (10 · 10 · 10).',
+'acc4.lenT':'Länge – Faktor 10','acc4.lenX':'Ein Schritt nach unten (m → dm → cm → mm): mal 10. Ein Schritt nach oben: durch 10. Beispiel: 2,5 m = 250 cm (zwei Schritte × 10).',
+'acc4.areaT':'Fläche – Faktor 100','acc4.areaX':'Ein Schritt nach unten: mal 100. Beispiel: 3 m² = 300 dm² = 30\'000 cm². Vorsicht: Der Faktor quadriert sich!',
+'acc4.volT':'Volumen – Faktor 1000','acc4.volX':'Ein Schritt nach unten: mal 1000. Und die praktischen Brücken: 1 dm³ = 1 Liter · 1 cm³ = 1 ml · 1 l = 1000 ml.',
+'acc4.merke':'<b>Merksatz:</b> 1 m² ist <b>nicht</b> 100 cm², sondern 100 · 100 = 10\'000 cm² – denn in jede der 100 dm²-Flächen passen wieder 100 cm². Bei Volumen: 1 m³ = 1000 dm³ = 1\'000\'000 cm³.',
+'acc5.title':'5. Typische Geometrie-Stolperfallen',
+'acc5.t1':'Einheiten-Falle','acc5.t1x':'1 m² ≠ 100 cm² – sondern 10\'000 cm²',
+'acc5.t1y':'Beim Flächen-Umrechnen zählt der Faktor <b>zweimal</b>: 1 m = 100 cm, also 1 m² = 100 cm · 100 cm = <b>10\'000 cm²</b>. Wer nur mit 100 multipliziert, rechnet Länge statt Fläche.',
+'acc5.t2':'Umfang vs. Fläche','acc5.t2x':'Zaun = Umfang u · Rasen = Fläche A',
+'acc5.t2y':'Bei Rechteck-Textaufgaben: Der Zaun um den Rasen ist der <b>Umfang</b> u = 2(a+b); die Rasenfläche ist der <b>Flächeninhalt</b> A = a·b. Verwechsle nie die Formeln – Zaun misst cm, Rasen misst cm².',
+'acc5.t3':'Radius vs. Durchmesser','acc5.t3x':'A = πr² – dort kommt r (Radius) hin, nicht d',
+'acc5.t3y':'In A = πr² und u = 2πr steht der <b>Radius r</b> – also die Hälfte des Durchmessers (r = d/2). Ist z. B. d = 10 cm, dann rechnest du mit r = 5 cm: A = π · 25 ≈ 78,5 cm².',
+'acc5.note':'Merksatz: Immer zuerst fragen – <b>was</b> ist gesucht (Umfang oder Fläche? Volumen oder Oberfläche?) und <b>welche</b> Einheit hat die Antwort? cm, cm² und cm³ sind drei verschiedene Welten.',
+'quiz.title':'6. Interaktiver Schnellcheck: Geometrie-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
+'quiz.q1':'Die Fläche eines Dreiecks ist A = g · h.','quiz.q2':'1 m² = 100 cm².','quiz.q3':'1 dm³ entspricht genau 1 Liter.',
+'quiz.q4':'In A = πr² steht r für den Durchmesser.','quiz.q5':'Das Volumen einer Pyramide ist V = 1/3 · G · h.','quiz.q6':'Die Zaunlänge um einen rechteckigen Rasen ist seine Fläche.',
+'quiz.q7':'1 m³ = 1000 dm³.','quiz.q8':'Die Fläche eines Parallelogramms ist A = g · h.',
+'quiz.e1':'Falsch – das Dreieck ist halb so gross wie das passende Parallelogramm: A = g · h / 2.',
+'quiz.e2':'Falsch – 1 m² = 100 cm · 100 cm = 10\'000 cm². Der Umrechnungsfaktor quadriert sich.',
+'quiz.e3':'Richtig – 1 dm³ = 1 l und 1 cm³ = 1 ml. Liter und Kubikdezimeter sind dasselbe.',
+'quiz.e4':'Falsch – r ist der Radius = d/2. Bei d = 10 cm rechnest du mit r = 5 cm.',
+'quiz.e5':'Richtig – drei gleiche Pyramiden passen genau in den Quader bzw. Zylinder mit gleichem G und h.',
+'quiz.e6':'Falsch – der Zaun ist der Umfang u = 2(a+b); der Rasen ist die Fläche A = a·b.',
+'quiz.e7':'Richtig – beim Volumen ist ein Schritt Faktor 1000 (10³).',
+'quiz.e8':'Richtig – ein Parallelogramm lässt sich in ein gleich grosses Rechteck mit gleicher Grundlinie und Höhe umwandeln.',
+'train.h2':'train --flaechen --volumen --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden',
+'train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Prüfen','train.next':'Weiter →','train.hint':'Tipp','train.reveal':'💡 Lösung anzeigen',
+'ans.label':'Ergebnis','ans.ph':'z. B. 24 oder 3,2 oder 12 cm²',
+'fb.ok':'Richtig! Die Antwort ist: ','fb.no':'Leider falsch. ','fb.ans':'Richtig wäre: ','fb.nan':'Bitte eine Zahl eingeben (z. B. 24, 3,2 oder 12 cm²).',
+'hint.label1':'Formel &amp; Idee','hint.label2':'Ansatz','hint.label3':'Lösungsweg',
+'level.up':'⬆ Stufe aufgestiegen! Willkommen auf Stufe {level}.','level.down':'⬇ Stufe zurückgegangen. Kein Problem – übe die Stufe {level} weiter, bis sie sich wieder sicher anfühlt.',
+'reset.confirm':'Wirklich allen Fortschritt zurücksetzen?',
+'lang.installed':'Sprache installiert ✓','lang.invalid':'Ungültiges Sprachpaket (erwartet {code, name, messages}).',
+'stats.weak':'Schwerpunkte zum Üben: {types}',
+'task.l1a':'Rechteck: Umfang','task.l1b':'Rechteck: Flächeninhalt','task.l1c':'Quadrat: Umfang','task.l1d':'Quadrat: Flächeninhalt','task.l1e':'Einheiten umrechnen',
+'task.l2a':'Dreieck: Fläche','task.l2b':'Parallelogramm: Fläche','task.l2c':'Trapez: Fläche','task.l2d':'Dreieck: Textaufgabe',
+'task.l3a':'Kreis: Umfang','task.l3b':'Kreis: Umfang (d)','task.l3c':'Kreis: Fläche',
+'task.l4a':'Würfel: Volumen','task.l4b':'Quader: Volumen','task.l4c':'Prisma: Volumen','task.l4d':'Zylinder: Volumen','task.l4e':'Aquarium: Liter',
+'task.l5a':'L-Form: Fläche','task.l5b':'Pyramide: Volumen','task.l5c':'Rückwärts: Quadratseite','task.l5d':'Rückwärts: Würfelkante',
+'info.h2':'architektur --info','info.lead':'Flächen- &amp; Volumen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.',
+'info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)',
+'info.gen':'Generatoren','info.gen.t':'5 Stufen: Rechteck &amp; Einheiten → Dreieck &amp; Trapez → Kreis → Körper → gemischt',
+'info.hint':'Tipp-System','info.hint.t':'3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg',
+'info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung',
+'info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.'
+});
+Object.assign(I18N.de,{
+'q.rectU':'Ein Rechteck hat die Seiten a = {a} cm und b = {b} cm. Wie gross ist der Umfang u?',
+'q.rectA':'Ein Rechteck hat die Seiten a = {a} cm und b = {b} cm. Wie gross ist der Flächeninhalt A?',
+'q.sqU':'Ein Quadrat hat die Seitenlänge a = {a} cm. Wie gross ist der Umfang u?',
+'q.sqA':'Ein Quadrat hat die Seitenlänge a = {a} cm. Wie gross ist der Flächeninhalt A?',
+'q.unit':'Rechne um: {v} {from} = ? {to}   (Gib nur die Zahl an.)',
+'q.triA':'Ein Dreieck hat die Grundlinie g = {g} cm und die Höhe h = {h} cm. Wie gross ist die Fläche A?',
+'q.parA':'Ein Parallelogramm hat die Grundlinie g = {g} cm und die Höhe h = {h} cm. Wie gross ist die Fläche A?',
+'q.trapA':'Ein Trapez hat die parallelen Seiten a = {a} cm und c = {c} cm sowie die Höhe h = {h} cm. Wie gross ist die Fläche A?',
+'q.triStory':'Ein dreieckiges Beet hat die Grundlinie g = {g} cm und die Höhe h = {h} cm. Wie gross ist seine Fläche A?',
+'q.circU':'Ein Kreis hat den Radius r = {r} cm. Wie gross ist der Umfang u? (Verwende π und runde auf 2 Nachkommastellen.)',
+'q.circUd':'Ein Kreis hat den Durchmesser d = {d} cm. Wie gross ist der Umfang u? (Runde auf 2 Nachkommastellen.)',
+'q.circA':'Ein Kreis hat den Radius r = {r} cm. Wie gross ist der Flächeninhalt A? (Runde auf 2 Nachkommastellen.)',
+'q.cubeV':'Ein Würfel hat die Kantenlänge a = {a} cm. Wie gross ist das Volumen V?',
+'q.cuboidV':'Ein Quader hat die Kanten a = {a} cm, b = {b} cm und c = {c} cm. Wie gross ist das Volumen V?',
+'q.prismV':'Ein Prisma hat die Grundfläche G = {g} cm² und die Höhe h = {h} cm. Wie gross ist das Volumen V?',
+'q.cylV':'Ein Zylinder hat den Radius r = {r} cm und die Höhe h = {h} cm. Wie gross ist das Volumen V? (Runde auf 2 Nachkommastellen.)',
+'q.aquarium':'Ein Aquarium misst {l} cm × {b} cm × {h} cm und ist randvoll mit Wasser gefüllt. Wie viel Liter Wasser enthält es? (1 dm³ = 1 l)',
+'q.lshape':'Eine L-Form setzt sich aus zwei Teilrechtecken zusammen: links {w} cm breit und {H} cm hoch, rechts {d} cm breit und {H4} cm hoch. Wie gross ist die Gesamtfläche A?',
+'q.pyramidV':'Eine Pyramide hat die quadratische Grundfläche mit der Kantenlänge a = {a} cm und die Höhe h = {h} cm. Wie gross ist das Volumen V?',
+'q.revSq':'Ein Quadrat hat den Flächeninhalt A = {A} cm². Wie lang ist seine Seitenlänge a?',
+'q.revCube':'Ein Würfel hat das Volumen V = {V} cm³. Wie lang ist seine Kantenlänge a?',
+'h.rectU1':'Der Umfang ist die Länge aller Seiten zusammen: u = a + b + a + b = 2 · (a + b).',
+'h.rectU2':'Setze die Seitenwerte ein: u = 2 · ({a} + {b}) cm.',
+'h.rectU3':'u = 2 · ({a} + {b}) = {u} cm.',
+'h.rectA1':'Der Flächeninhalt eines Rechtecks ist A = a · b.',
+'h.rectA2':'Setze ein: A = {a} cm · {b} cm.',
+'h.rectA3':'A = {a} · {b} = {A} cm².',
+'h.sqU1':'Alle vier Seiten eines Quadrats sind gleich lang: u = 4 · a.',
+'h.sqU2':'Setze ein: u = 4 · {a} cm.',
+'h.sqU3':'u = {u} cm.',
+'h.sqA1':'Der Flächeninhalt eines Quadrats ist A = a · a = a².',
+'h.sqA2':'Setze ein: A = {a} cm · {a} cm.',
+'h.sqA3':'A = {a}² = {A} cm².',
+'h.unit1':'Merke dir die Tabelle: 1 Schritt Länge = Faktor 10, 1 Schritt Fläche = Faktor 100, 1 Schritt Volumen = Faktor 1000. Ausserdem: 1 dm³ = 1 l und 1 cm³ = 1 ml.',
+'h.unit2':'Frage dich: Gehe ich von einer grösseren zu einer kleineren Einheit (mal) oder umgekehrt (durch)? Hier: {v} {from} × {f} = ? {to}.',
+'h.unit3':'{v} × {f} = {ans} {to}.',
+'h.triA1':'Die Fläche eines Dreiecks ist halb so gross wie die eines Parallelogramms mit gleicher Grundlinie und Höhe: A = g · h / 2.',
+'h.triA2':'Setze ein: A = {g} cm · {h} cm / 2.',
+'h.triA3':'A = {g} · {h} / 2 = {A} cm².',
+'h.parA1':'Ein Parallelogramm hat dieselbe Fläche wie ein Rechteck mit gleicher Grundlinie und Höhe: A = g · h.',
+'h.parA2':'Setze ein: A = {g} cm · {h} cm.',
+'h.parA3':'A = {g} · {h} = {A} cm².',
+'h.trapA1':'Die Fläche eines Trapezes ist A = (a + c) / 2 · h – der Mittelwert der parallelen Seiten mal die Höhe.',
+'h.trapA2':'Setze ein: A = ({a} + {c}) / 2 · {h} cm.',
+'h.trapA3':'A = {A} cm².',
+'h.circU1':'Der Umfang eines Kreises ist u = 2 · π · r (mit r = Radius) bzw. u = π · d (mit d = Durchmesser).',
+'h.circU2':'Setze ein: u = 2 · π · {r} cm. Verwende π ≈ 3,14159.',
+'h.circU3':'u = 2 · π · {r} ≈ {u} cm.',
+'h.circUd2':'Erst den Radius bestimmen: r = d / 2 = {d} / 2 = {r} cm. Dann u = π · d.',
+'h.circUd3':'u = π · {d} ≈ {u} cm.',
+'h.circA1':'Der Flächeninhalt eines Kreises ist A = π · r².',
+'h.circA2':'Setze ein: A = π · {r}² cm². Verwende π ≈ 3,14159.',
+'h.circA3':'A = π · {r}² ≈ {A} cm².',
+'h.cubeV1':'Alle Kanten eines Würfels sind gleich lang: V = a · a · a = a³.',
+'h.cubeV2':'Setze ein: V = {a} cm · {a} cm · {a} cm.',
+'h.cubeV3':'V = {a}³ = {V} cm³.',
+'h.cuboidV1':'Das Volumen eines Quaders ist V = a · b · c (Länge × Breite × Höhe).',
+'h.cuboidV2':'Setze ein: V = {a} cm · {b} cm · {c} cm.',
+'h.cuboidV3':'V = {a} · {b} · {c} = {V} cm³.',
+'h.prismV1':'Das Volumen eines Prismas ist V = G · h (Grundfläche mal Höhe).',
+'h.prismV2':'Setze ein: V = {g} cm² · {h} cm.',
+'h.prismV3':'V = {g} · {h} = {V} cm³.',
+'h.cylV1':'Ein Zylinder ist ein Prisma mit kreisrunder Grundfläche: V = π · r² · h.',
+'h.cylV2':'Setze ein: V = π · {r}² · {h} cm³. Verwende π ≈ 3,14159.',
+'h.cylV3':'V = π · {r}² · {h} ≈ {V} cm³.',
+'h.aqua1':'Erst das Volumen in cm³: V = Länge × Breite × Höhe. Dann in Liter umrechnen: 1000 cm³ = 1 l, also durch 1000 teilen.',
+'h.aqua2':'V = {l} cm · {b} cm · {h} cm = ? cm³.',
+'h.aqua3':'V = {l} · {b} · {h} = {V} cm³ = {lit} l.',
+'h.lshape1':'Zerlege die L-Form in zwei Rechtecke: links {w} cm × {H} cm und rechts {d} cm × {H4} cm. Addiere die beiden Flächen.',
+'h.lshape2':'A₁ = {w} · {H} = {W1} cm² und A₂ = {d} · {H4} = {W2} cm².',
+'h.lshape3':'A = A₁ + A₂ = {A} cm².',
+'h.pyrV1':'Das Volumen einer Pyramide ist ein Drittel von G · h: V = 1/3 · G · h.',
+'h.pyrV2':'Die quadratische Grundfläche ist G = a² = {a}² = {G} cm².',
+'h.pyrV3':'V = 1/3 · {G} · {h} = {V} cm³.',
+'h.revSq1':'Die Seitenlänge eines Quadrats ist die Quadratwurzel aus dem Flächeninhalt: a = √A.',
+'h.revSq2':'Gesucht ist eine Zahl, deren Quadrat {A} ergibt.',
+'h.revSq3':'a² = {A}, also a = {a} cm.',
+'h.revCube1':'Die Kantenlänge eines Würfels ist die dritte Wurzel aus dem Volumen: a = ³√V.',
+'h.revCube2':'Gesucht ist eine Zahl, deren dritte Potenz {V} ergibt.',
+'h.revCube3':'a³ = {V}, also a = {a} cm.'
+});
+Object.assign(I18N.en,{
+'app.title':'Areas &amp; Volumes Trainer','app.sub':'Area · Volume · Units · Circle · Solids · Offline · v1.0',
+'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Areas &amp; Volumes Trainer','nav.info':'📐 Architecture &amp; Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'start.h2':'./start --progress','start.lead':'Progressive training of areas, volumes and units (perimeter, area, surface, volume, conversion) based on the Swiss secondary-school reference (DMK/DPK „Formulas and Tables“) – with word problems, step-by-step hints and adaptive levels.',
+'start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'start.levels':'Level selection (targeted training)',
+'lvl.1':'1 – Rectangle, square &amp; units: perimeter, area, conversion','lvl.2':'2 – Triangle, parallelogram &amp; trapezium: areas','lvl.3':'3 – Circle: circumference &amp; area','lvl.4':'4 – Cube, cuboid, prism &amp; cylinder: volume &amp; surface','lvl.5':'5 – Composite shapes, pyramid &amp; working backwards (pro)',
+'start.progmode':'Adaptive levels: automatically up &amp; down','start.auto':'5 correct answers in a row → level up · 3 wrong in a row → level down (min. 1, max. 5).',
+'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
+'basics.h2':'basics --theory','basics.lead':'Quick reference based on the DMK/DPK „Formulas and Tables“: perimeter &amp; area of plane figures, surface &amp; volume of solids, composite shapes, unit conversion and typical pitfalls – with an interactive rectangle widget to look things up before training.',
+'acc1.title':'1. Perimeter &amp; area of plane figures',
+'acc1.p1':'<b>The perimeter is the total length of all sides</b> (the “fence” around the figure), <b>the area is the number of unit squares</b> the figure covers (the “lawn” inside it). The most important formulas at a glance:',
+'acc1.th1':'Figure','acc1.th2':'Perimeter u','acc1.th3':'Area A',
+'acc1.f1':'Square','acc1.f2':'Rectangle','acc1.f3':'Triangle','acc1.f4':'Parallelogram','acc1.f5':'Trapezium','acc1.f6':'Circle',
+'acc1.note':'Legend: a, b = sides · g = base · h = corresponding height · c = second parallel side · r = radius · π ≈ 3.14159. For the circle, u = πd also works (d = diameter).',
+'acc1.widget':'<b>Interactive: the rectangle area calculator.</b> Move the sliders for a and b (1–12 cm) and watch the grid rectangle, the perimeter and the area change at the same time:',
+'acc1.wa':'Length a','acc1.wb':'Width b','acc1.grid':'Every small square in the grid is exactly 1 cm².','acc1.ru':'Perimeter u','acc1.ra':'Area A',
+'acc2.title':'2. Surface &amp; volume of solids',
+'acc2.p1':'<b>The surface O is the sum of all face areas</b> (the “wrapping” of the solid), <b>the volume V tells how much space it takes up</b> (how much water fits inside). The most important formulas:',
+'acc2.th1':'Solid','acc2.th2':'Surface O','acc2.th3':'Volume V',
+'acc2.f1':'Cube','acc2.f2':'Cuboid','acc2.f3':'Prism','acc2.f4':'Cylinder','acc2.f5':'Pyramid','acc2.f6':'Cone','acc2.f7':'Sphere',
+'acc2.note':'Legend: G = base area · h = height · a, b, c = edges · r = radius. For prism/cylinder, G is either of the two parallel base faces.',
+'acc2.stack':'<b>Kid-friendly picture 1: stacking the base.</b> A prism (or cylinder) is as if you stacked the base area exactly h times on top of each other – that is why the volume is simply G · h. Imagine a tower of playing cards: each card is one layer with area G.',
+'acc2.third':'<b>Kid-friendly picture 2: three fit exactly.</b> <b>Three</b> identical pyramids (or cones) with the same base area G and the same height h fit exactly into a cuboid (or cylinder). That is why their volume is only 1/3 · G · h – one third of G · h.',
+'acc3.title':'3. Composite figures &amp; solids',
+'acc3.p1':'<b>Method 1 – splitting:</b> Cut an irregular shape (e. g. an L-shape) into two (or more) simple parts, calculate their areas separately and add them up: A_total = A₁ + A₂.',
+'acc3.p2':'<b>Method 2 – completing:</b> Fill the shape up into a large rectangle, calculate its area, and then subtract the added corner: A_total = A_big − A_corner.',
+'acc3.svg':'The dashed line splits the L-shape into the rectangles A₁ and A₂: A_total = A₁ + A₂ (or: big 10 × 14 − corner 6 × 4).',
+'acc3.p3':'<b>The same applies to solids:</b> A composite solid is split into parts and the volumes are added – V_total = V₁ + V₂. If one solid fits inside another (e. g. a hole in a cube), the volumes are subtracted: V_total = V_outside − V_inside.',
+'acc4.title':'4. Converting units with confidence (length, area, volume)',
+'acc4.p1':'<b>When converting, what counts is how many steps you take:</b> Each step to a smaller unit multiplies, each step to a larger unit divides. For length one step is factor 10 – for area factor 100 (10 · 10) – for volume factor 1000 (10 · 10 · 10).',
+'acc4.lenT':'Length – factor 10','acc4.lenX':'One step down (m → dm → cm → mm): times 10. One step up: divide by 10. Example: 2.5 m = 250 cm (two steps × 10).',
+'acc4.areaT':'Area – factor 100','acc4.areaX':'One step down: times 100. Example: 3 m² = 300 dm² = 30,000 cm². Careful: the factor squares itself!',
+'acc4.volT':'Volume – factor 1000','acc4.volX':'One step down: times 1000. And the practical bridges: 1 dm³ = 1 litre · 1 cm³ = 1 ml · 1 l = 1000 ml.',
+'acc4.merke':'<b>Remember:</b> 1 m² is <b>not</b> 100 cm², it is 100 · 100 = 10,000 cm² – because each of the 100 dm² squares again holds 100 cm². For volume: 1 m³ = 1000 dm³ = 1,000,000 cm³.',
+'acc5.title':'5. Typical geometry pitfalls',
+'acc5.t1':'Units trap','acc5.t1x':'1 m² ≠ 100 cm² – it is 10,000 cm²',
+'acc5.t1y':'When converting areas the factor counts <b>twice</b>: 1 m = 100 cm, so 1 m² = 100 cm · 100 cm = <b>10,000 cm²</b>. Anyone who only multiplies by 100 is computing length instead of area.',
+'acc5.t2':'Perimeter vs. area','acc5.t2x':'Fence = perimeter u · Lawn = area A',
+'acc5.t2y':'In rectangle word problems: the fence around the lawn is the <b>perimeter</b> u = 2(a+b); the lawn itself is the <b>area</b> A = a·b. Never mix up the formulas – the fence is measured in cm, the lawn in cm².',
+'acc5.t3':'Radius vs. diameter','acc5.t3x':'A = πr² – the r (radius) goes in there, not d',
+'acc5.t3y':'A = πr² and u = 2πr use the <b>radius r</b> – half of the diameter (r = d/2). If e. g. d = 10 cm, you compute with r = 5 cm: A = π · 25 ≈ 78.5 cm².',
+'acc5.note':'Rule of thumb: always ask first – <b>what</b> is being asked (perimeter or area? volume or surface?) and <b>which</b> unit does the answer have? cm, cm² and cm³ are three different worlds.',
+'quiz.title':'6. Interactive quick check: geometry traps','quiz.lead':'Eight short questions – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
+'quiz.q1':'The area of a triangle is A = g · h.','quiz.q2':'1 m² = 100 cm².','quiz.q3':'1 dm³ is exactly 1 litre.',
+'quiz.q4':'In A = πr², r stands for the diameter.','quiz.q5':'The volume of a pyramid is V = 1/3 · G · h.','quiz.q6':'The length of a fence around a rectangular lawn is its area.',
+'quiz.q7':'1 m³ = 1000 dm³.','quiz.q8':'The area of a parallelogram is A = g · h.',
+'quiz.e1':'False – a triangle is half the size of the matching parallelogram: A = g · h / 2.',
+'quiz.e2':'False – 1 m² = 100 cm · 100 cm = 10,000 cm². The conversion factor squares itself.',
+'quiz.e3':'True – 1 dm³ = 1 l and 1 cm³ = 1 ml. A litre and a cubic decimetre are the same thing.',
+'quiz.e4':'False – r is the radius = d/2. With d = 10 cm you compute with r = 5 cm.',
+'quiz.e5':'True – three identical pyramids fit exactly into the cuboid or cylinder with the same G and h.',
+'quiz.e6':'False – the fence is the perimeter u = 2(a+b); the lawn is the area A = a·b.',
+'quiz.e7':'True – for volume one step is factor 1000 (10³).',
+'quiz.e8':'True – a parallelogram can be transformed into a rectangle of the same size with the same base and height.',
+'train.h2':'train --areas --volumes --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit',
+'train.streak':'Streak','train.acc':'Hit rate','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →','train.hint':'Hint','train.reveal':'💡 Show solution',
+'ans.label':'Result','ans.ph':'e. g. 24 or 3.2 or 12 cm²',
+'fb.ok':'Correct! The answer is: ','fb.no':'Sorry, wrong. ','fb.ans':'The correct answer is: ','fb.nan':'Please enter a number (e. g. 24, 3.2 or 12 cm²).',
+'hint.label1':'Formula &amp; idea','hint.label2':'Approach','hint.label3':'Solution path',
+'level.up':'⬆ Level up! Welcome to level {level}.','level.down':'⬇ Level down. No problem – keep practising level {level} until it feels safe again.',
+'reset.confirm':'Really reset all progress?',
+'lang.installed':'Language installed ✓','lang.invalid':'Invalid language pack (expected {code, name, messages}).',
+'stats.weak':'Focus areas for practice: {types}',
+'task.l1a':'Rectangle: perimeter','task.l1b':'Rectangle: area','task.l1c':'Square: perimeter','task.l1d':'Square: area','task.l1e':'Unit conversion',
+'task.l2a':'Triangle: area','task.l2b':'Parallelogram: area','task.l2c':'Trapezium: area','task.l2d':'Triangle: word problem',
+'task.l3a':'Circle: circumference','task.l3b':'Circle: circumference (d)','task.l3c':'Circle: area',
+'task.l4a':'Cube: volume','task.l4b':'Cuboid: volume','task.l4c':'Prism: volume','task.l4d':'Cylinder: volume','task.l4e':'Aquarium: litres',
+'task.l5a':'L-shape: area','task.l5b':'Pyramid: volume','task.l5c':'Backwards: square side','task.l5d':'Backwards: cube edge',
+'info.h2':'architecture --info','info.lead':'Areas &amp; Volumes Trainer: A single HTML file, no dependencies, completely offline.',
+'info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)',
+'info.gen':'Generators','info.gen.t':'5 levels: rectangle &amp; units → triangle &amp; trapezium → circle → solids → mixed',
+'info.hint':'Hint system','info.hint.t':'3 levels: formula &amp; idea → approach → solution path',
+'info.prog':'Progress','info.prog.t':'localStorage + adaptive levels',
+'info.i18n':'i18n layer','info.i18n.t':'DE/EN built in + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.'
+});
+Object.assign(I18N.en,{
+'q.rectU':'A rectangle has sides a = {a} cm and b = {b} cm. What is the perimeter u?',
+'q.rectA':'A rectangle has sides a = {a} cm and b = {b} cm. What is the area A?',
+'q.sqU':'A square has side length a = {a} cm. What is the perimeter u?',
+'q.sqA':'A square has side length a = {a} cm. What is the area A?',
+'q.unit':'Convert: {v} {from} = ? {to}   (Enter the number only.)',
+'q.triA':'A triangle has base g = {g} cm and height h = {h} cm. What is the area A?',
+'q.parA':'A parallelogram has base g = {g} cm and height h = {h} cm. What is the area A?',
+'q.trapA':'A trapezium has parallel sides a = {a} cm and c = {c} cm and height h = {h} cm. What is the area A?',
+'q.triStory':'A triangular flower bed has base g = {g} cm and height h = {h} cm. What is its area A?',
+'q.circU':'A circle has radius r = {r} cm. What is the circumference u? (Use π and round to 2 decimal places.)',
+'q.circUd':'A circle has diameter d = {d} cm. What is the circumference u? (Round to 2 decimal places.)',
+'q.circA':'A circle has radius r = {r} cm. What is the area A? (Round to 2 decimal places.)',
+'q.cubeV':'A cube has edge length a = {a} cm. What is the volume V?',
+'q.cuboidV':'A cuboid has edges a = {a} cm, b = {b} cm and c = {c} cm. What is the volume V?',
+'q.prismV':'A prism has base area G = {g} cm² and height h = {h} cm. What is the volume V?',
+'q.cylV':'A cylinder has radius r = {r} cm and height h = {h} cm. What is the volume V? (Round to 2 decimal places.)',
+'q.aquarium':'An aquarium measures {l} cm × {b} cm × {h} cm and is filled to the brim with water. How many litres of water does it hold? (1 dm³ = 1 l)',
+'q.lshape':'An L-shape consists of two rectangles: left {w} cm wide and {H} cm high, right {d} cm wide and {H4} cm high. What is the total area A?',
+'q.pyramidV':'A pyramid has a square base with edge length a = {a} cm and height h = {h} cm. What is the volume V?',
+'q.revSq':'A square has area A = {A} cm². How long is its side a?',
+'q.revCube':'A cube has volume V = {V} cm³. How long is its edge a?',
+'h.rectU1':'The perimeter is the total length of all sides: u = a + b + a + b = 2 · (a + b).',
+'h.rectU2':'Insert the side lengths: u = 2 · ({a} + {b}) cm.',
+'h.rectU3':'u = 2 · ({a} + {b}) = {u} cm.',
+'h.rectA1':'The area of a rectangle is A = a · b.',
+'h.rectA2':'Insert: A = {a} cm · {b} cm.',
+'h.rectA3':'A = {a} · {b} = {A} cm².',
+'h.sqU1':'All four sides of a square are the same length: u = 4 · a.',
+'h.sqU2':'Insert: u = 4 · {a} cm.',
+'h.sqU3':'u = {u} cm.',
+'h.sqA1':'The area of a square is A = a · a = a².',
+'h.sqA2':'Insert: A = {a} cm · {a} cm.',
+'h.sqA3':'A = {a}² = {A} cm².',
+'h.unit1':'Remember the table: 1 step of length = factor 10, 1 step of area = factor 100, 1 step of volume = factor 1000. Also: 1 dm³ = 1 l and 1 cm³ = 1 ml.',
+'h.unit2':'Ask yourself: am I going from a larger to a smaller unit (multiply) or the other way round (divide)? Here: {v} {from} × {f} = ? {to}.',
+'h.unit3':'{v} × {f} = {ans} {to}.',
+'h.triA1':'The area of a triangle is half that of a parallelogram with the same base and height: A = g · h / 2.',
+'h.triA2':'Insert: A = {g} cm · {h} cm / 2.',
+'h.triA3':'A = {g} · {h} / 2 = {A} cm².',
+'h.parA1':'A parallelogram has the same area as a rectangle with the same base and height: A = g · h.',
+'h.parA2':'Insert: A = {g} cm · {h} cm.',
+'h.parA3':'A = {g} · {h} = {A} cm².',
+'h.trapA1':'The area of a trapezium is A = (a + c) / 2 · h – the mean of the parallel sides times the height.',
+'h.trapA2':'Insert: A = ({a} + {c}) / 2 · {h} cm.',
+'h.trapA3':'A = {A} cm².',
+'h.circU1':'The circumference of a circle is u = 2 · π · r (with r = radius) or u = π · d (with d = diameter).',
+'h.circU2':'Insert: u = 2 · π · {r} cm. Use π ≈ 3.14159.',
+'h.circU3':'u = 2 · π · {r} ≈ {u} cm.',
+'h.circUd2':'First find the radius: r = d / 2 = {d} / 2 = {r} cm. Then u = π · d.',
+'h.circUd3':'u = π · {d} ≈ {u} cm.',
+'h.circA1':'The area of a circle is A = π · r².',
+'h.circA2':'Insert: A = π · {r}² cm². Use π ≈ 3.14159.',
+'h.circA3':'A = π · {r}² ≈ {A} cm².',
+'h.cubeV1':'All edges of a cube are the same length: V = a · a · a = a³.',
+'h.cubeV2':'Insert: V = {a} cm · {a} cm · {a} cm.',
+'h.cubeV3':'V = {a}³ = {V} cm³.',
+'h.cuboidV1':'The volume of a cuboid is V = a · b · c (length × width × height).',
+'h.cuboidV2':'Insert: V = {a} cm · {b} cm · {c} cm.',
+'h.cuboidV3':'V = {a} · {b} · {c} = {V} cm³.',
+'h.prismV1':'The volume of a prism is V = G · h (base area times height).',
+'h.prismV2':'Insert: V = {g} cm² · {h} cm.',
+'h.prismV3':'V = {g} · {h} = {V} cm³.',
+'h.cylV1':'A cylinder is a prism with a circular base: V = π · r² · h.',
+'h.cylV2':'Insert: V = π · {r}² · {h} cm³. Use π ≈ 3.14159.',
+'h.cylV3':'V = π · {r}² · {h} ≈ {V} cm³.',
+'h.aqua1':'First the volume in cm³: V = length × width × height. Then convert to litres: 1000 cm³ = 1 l, so divide by 1000.',
+'h.aqua2':'V = {l} cm · {b} cm · {h} cm = ? cm³.',
+'h.aqua3':'V = {l} · {b} · {h} = {V} cm³ = {lit} l.',
+'h.lshape1':'Split the L-shape into two rectangles: left {w} cm × {H} cm and right {d} cm × {H4} cm. Add the two areas.',
+'h.lshape2':'A₁ = {w} · {H} = {W1} cm² and A₂ = {d} · {H4} = {W2} cm².',
+'h.lshape3':'A = A₁ + A₂ = {A} cm².',
+'h.pyrV1':'The volume of a pyramid is one third of G · h: V = 1/3 · G · h.',
+'h.pyrV2':'The square base area is G = a² = {a}² = {G} cm².',
+'h.pyrV3':'V = 1/3 · {G} · {h} = {V} cm³.',
+'h.revSq1':'The side length of a square is the square root of the area: a = √A.',
+'h.revSq2':'You are looking for a number whose square is {A}.',
+'h.revSq3':'a² = {A}, so a = {a} cm.',
+'h.revCube1':'The edge length of a cube is the cube root of the volume: a = ³√V.',
+'h.revCube2':'You are looking for a number whose cube is {V}.',
+'h.revCube3':'a³ = {V}, so a = {a} cm.'
+});
+/* ---------- boot ---------- */
+refreshLangOptions();
+applyI18n();
+renderStats();
+renderMinibar();
+renderQuiz();
+updateRectWidget();
+</script>
+</body>
+</html>

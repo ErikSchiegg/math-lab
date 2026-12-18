@@ -14,7 +14,7 @@
 - **Interaktive Visualisierungen:** z. B. Stellenwerttafel, Punktfeld, Gummibärchen-Verteiler und Prozent-Balken zum Mitschieben und Ausprobieren.
 - **6 Sprachen:** Deutsch (**DE**), Englisch (**EN**), Französisch (**FR**), Italienisch (**IT**), Spanisch (**ES**) und Ukrainisch (**УКР**). DE & EN sind fest in den Trainern eingebaut; die übrigen Sprachen werden automatisch per `fetch` aus dem Ordner `./lang/` nachgeladen. Eigene Sprachpakete lassen sich als JSON **exportieren und importieren**.
 
-## Die 8 Trainer
+## Die 9 Trainer
 
 | Trainer | Datei | Themen | Live |
 | :--- | :--- | :--- | :--- |
@@ -22,6 +22,7 @@
 | Bruchrechnen | `bruch-trainer.html` | Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen | [Öffnen](https://erikschiegg.github.io/math-lab/bruch-trainer.html) |
 | Dreisatz | `dreisatz-trainer.html` | Proportionale und antiproportionale Zuordnungen in Alltagsaufgaben | [Öffnen](https://erikschiegg.github.io/math-lab/dreisatz-trainer.html) |
 | Prozentrechnung | `prozent-trainer.html` | G/W/p, Rabatt, Aufschlag, Schweizer MWST, Zins | [Öffnen](https://erikschiegg.github.io/math-lab/prozent-trainer.html) |
+| Flächen & Volumen | `flaechen-volumen-trainer.html` | Perimeter, Flächen, Oberflächen, Volumina, Einheitenumrechnung | [Öffnen](https://erikschiegg.github.io/math-lab/flaechen-volumen-trainer.html) |
 | Algebra | `algebra-trainer.html` | Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren, Gleichungen | [Öffnen](https://erikschiegg.github.io/math-lab/algebra-trainer.html) |
 | Potenzen & Wurzeln | `potenzen-wurzeln-trainer.html` | Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten | [Öffnen](https://erikschiegg.github.io/math-lab/potenzen-wurzeln-trainer.html) |
 | Mittelwerte | `mittelwerte-trainer.html` | Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit Textaufgaben | [Öffnen](https://erikschiegg.github.io/math-lab/mittelwerte-trainer.html) |
@@ -36,6 +37,7 @@ math-lab/
 ├── bruch-trainer.html                         Single-File-HTML-Datei
 ├── dreisatz-trainer.html                      (ohne externe Abhängigkeiten)
 ├── prozent-trainer.html
+├── flaechen-volumen-trainer.html
 ├── algebra-trainer.html
 ├── potenzen-wurzeln-trainer.html
 ├── mittelwerte-trainer.html
@@ -47,6 +49,7 @@ math-lab/
     ├── bruch-{fr,it,es,uk}.json              (DE & EN sind fest im
     ├── dreisatz-{fr,it,es,uk}.json            jeweiligen HTML eingebaut)
     ├── prozent-{fr,it,es,uk}.json
+    ├── flaechen-volumen-{fr,it,es,uk}.json
     ├── algebra-{fr,it,es,uk}.json
     ├── potenzen-wurzeln-{fr,it,es,uk}.json
     ├── mittelwerte-{fr,it,es,uk}.json

@@ -1,59 +1,61 @@
 # Math Lab
 
-Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) — direkt im Browser, ohne Tracking, ohne Installation.
-
-Interactive, free offline math trainers inspired by the Swiss secondary-school reference (DMK/DPK “Formulas and Tables”) — right in your browser, no tracking, no installation.
+**Interaktive, kostenlose Offline-Mathe-Trainer** im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) sowie Grundschul-Grundlagen — direkt im Browser, ohne Installation, ohne Tracking.
 
 **Live:** [https://erikschiegg.github.io/math-lab/](https://erikschiegg.github.io/math-lab/)
 
 ---
 
-## Deutsch
+## Features
 
-### Enthaltene Trainer
+- **Single-File-HTML-Architektur:** Jeder Trainer ist eine eigenständige HTML-Datei — keine externen Abhängigkeiten, keine CDNs, kein Tracking, keine Cookies.
+- **Lokaler Fortschritt & adaptives Level-System:** Der Lernstand wird per `localStorage` im Browser gespeichert. 5 Stufen mit automatischer Anpassung: **5 Richtige in Folge → Stufe auf, 3 Falsche in Folge → Stufe ab.**
+- **3-stufiges Tippsystem:** Strategie → Ansatz → Lösungsweg, zusätzlich ein **Wahr/Falsch-Schnellcheck** zu typischen Stolperfallen.
+- **Interaktive Visualisierungen:** z. B. Stellenwerttafel, Punktfeld, Gummibärchen-Verteiler und Prozent-Balken zum Mitschieben und Ausprobieren.
+- **6 Sprachen:** Deutsch (**DE**), Englisch (**EN**), Französisch (**FR**), Italienisch (**IT**), Spanisch (**ES**) und Ukrainisch (**УКР**). DE & EN sind fest in den Trainern eingebaut; die übrigen Sprachen werden automatisch per `fetch` aus dem Ordner `./lang/` nachgeladen. Eigene Sprachpakete lassen sich als JSON **exportieren und importieren**.
 
-| Modul | Datei | Themen |
-| :--- | :--- | :--- |
-| Bruchrechnen | `bruch-trainer.html` | Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen |
-| Dreisatz | `dreisatz-trainer.html` | Proportionale und umgekehrt proportionale Zuordnungen in Alltagsaufgaben |
-| Algebra | `algebra-trainer.html` | Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren, Gleichungen |
-| Potenzen & Wurzeln | `potenzen-wurzeln-trainer.html` | Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten, Nenner rational machen |
-| Mittelwerte | `mittelwerte-trainer.html` | Arithmetisches, geometrisches, harmonisches und quadratisches Mittel ($H \le G \le A \le Q$) mit Textaufgaben |
-| Zahlenbereiche & Induktion | `zahlenbereiche-induktion-trainer.html` | Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$ sowie Ausblick auf $\mathbb{C}$ |
+## Die 8 Trainer
 
-### Funktionen
-- **Single-File-HTML:** Jeder Trainer besteht aus einer einzelnen HTML-Datei ohne externe Abhängigkeiten oder CDNs.
-- **Grundlagen & Schnellcheck:** Anschauliche Theorie nach DMK/DPK mit Beispielen und interaktivem Quiz zu typischen Stolperfallen.
-- **Adaptives Training:** 5 ansteigende Schwierigkeitsstufen mit automatischer Anpassung (5 Richtige in Folge → Stufe auf, 3 Falsche in Folge → Stufe ab).
-- **3-stufiges Tippsystem:** Von der Grundidee über den Ansatz bis zum kompletten Lösungsweg.
-- **Mehrsprachig:** Deutsch und Englisch eingebaut, eigene Sprachpakete lassen sich per JSON importieren und als Vorlage exportieren.
-- **Datenschutz:** Keine Cookies, keine Tracker, kein Server-Upload. Der Lernfortschritt bleibt ausschliesslich lokal im Browser (`localStorage`).
+| Trainer | Datei | Themen | Live |
+| :--- | :--- | :--- | :--- |
+| Grundlagen | `grundlagen-trainer.html` | Stellenwert, Grundrechenarten, Einmaleins | [Öffnen](https://erikschiegg.github.io/math-lab/grundlagen-trainer.html) |
+| Bruchrechnen | `bruch-trainer.html` | Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen | [Öffnen](https://erikschiegg.github.io/math-lab/bruch-trainer.html) |
+| Dreisatz | `dreisatz-trainer.html` | Proportionale und antiproportionale Zuordnungen in Alltagsaufgaben | [Öffnen](https://erikschiegg.github.io/math-lab/dreisatz-trainer.html) |
+| Prozentrechnung | `prozent-trainer.html` | G/W/p, Rabatt, Aufschlag, Schweizer MWST, Zins | [Öffnen](https://erikschiegg.github.io/math-lab/prozent-trainer.html) |
+| Algebra | `algebra-trainer.html` | Terme umformen, Klammern auflösen, binomische Formeln, Faktorisieren, Gleichungen | [Öffnen](https://erikschiegg.github.io/math-lab/algebra-trainer.html) |
+| Potenzen & Wurzeln | `potenzen-wurzeln-trainer.html` | Potenzgesetze, Vorzeichen-Fallen, Zehnerpotenzen, teilweises Wurzelziehen, rationale Exponenten | [Öffnen](https://erikschiegg.github.io/math-lab/potenzen-wurzeln-trainer.html) |
+| Mittelwerte | `mittelwerte-trainer.html` | Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit Textaufgaben | [Öffnen](https://erikschiegg.github.io/math-lab/mittelwerte-trainer.html) |
+| Zahlenbereiche & Induktion | `zahlenbereiche-induktion-trainer.html` | Zahlenbereiche (ℕ, ℤ, ℚ, ℝ, ℂ) & vollständige Induktion (Domino-Prinzip) | [Öffnen](https://erikschiegg.github.io/math-lab/zahlenbereiche-induktion-trainer.html) |
 
-### Lokal nutzen
-Repository herunterladen oder klonen und `index.html` (oder eine beliebige `*-trainer.html`) direkt im Browser öffnen — es wird kein Webserver benötigt.
+## Ordnerstruktur & eigene Nutzung
 
----
+```
+math-lab/
+├── index.html                              ← Startseite mit Kachel-Übersicht aller Trainer
+├── grundlagen-trainer.html                 ← je Trainer eine eigenständige
+├── bruch-trainer.html                         Single-File-HTML-Datei
+├── dreisatz-trainer.html                      (ohne externe Abhängigkeiten)
+├── prozent-trainer.html
+├── algebra-trainer.html
+├── potenzen-wurzeln-trainer.html
+├── mittelwerte-trainer.html
+├── zahlenbereiche-induktion-trainer.html
+├── Logoohnetext.png                        ← Logo-Asset ohne Schriftzug
+└── lang/                                   ← externe Sprachpakete (JSON)
+    ├── index-{fr,it,es,uk}.json            ← Übersetzungen der Startseite
+    ├── grundlagen-{fr,it,es,uk}.json       ← je Trainer 4 Sprachen
+    ├── bruch-{fr,it,es,uk}.json              (DE & EN sind fest im
+    ├── dreisatz-{fr,it,es,uk}.json            jeweiligen HTML eingebaut)
+    ├── prozent-{fr,it,es,uk}.json
+    ├── algebra-{fr,it,es,uk}.json
+    ├── potenzen-wurzeln-{fr,it,es,uk}.json
+    ├── mittelwerte-{fr,it,es,uk}.json
+    └── zahlenbereiche-induktion-{fr,it,es,uk}.json
+```
 
-## English
+**Lokal nutzen:** Repository herunterladen oder klonen und `index.html` (oder eine beliebige `*-trainer.html`) direkt im Browser öffnen — für den Offline-Kernbetrieb wird kein Webserver benötigt. Auf einem lokalen Server oder auf GitHub Pages werden zusätzlich die externen Sprachpakete aus `lang/` automatisch per `fetch` nachgeladen (bei Aufruf via `file://` kann der Browser das aus Sicherheitsgründen blockieren — dann greifen die eingebauten DE/EN-Texte).
 
-### Included Trainers
+## Datenschutz & Lizenz
 
-| Module | File | Topics |
-| :--- | :--- | :--- |
-| Fractions | `bruch-trainer.html` | Reducing, expanding, adding, subtracting, multiplying, and dividing fractions |
-| Rule of Three | `dreisatz-trainer.html` | Direct and inverse proportions in everyday word problems |
-| Algebra | `algebra-trainer.html` | Simplifying expressions, expanding brackets, binomial formulas, factoring, equations |
-| Powers & Roots | `potenzen-wurzeln-trainer.html` | Power laws, sign traps, powers of ten, partial root extraction, rational exponents, rationalizing denominators |
-| Means | `mittelwerte-trainer.html` | Arithmetic, geometric, harmonic, and quadratic means ($H \le G \le A \le Q$) with word problems |
-| Number Sets & Induction | `zahlenbereiche-induktion-trainer.html` | Mathematical induction (domino principle), algebraic properties of $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$, and an outlook on $\mathbb{C}$ |
-
-### Features
-- **Single-file HTML:** Each trainer is a standalone HTML file with zero external dependencies or CDNs.
-- **Basics & Quick Check:** Clear theory based on DMK/DPK with examples and an interactive quiz on common traps.
-- **Adaptive Training:** 5 progressive difficulty levels with automatic adjustment (5 correct in a row → level up, 3 wrong in a row → level down).
-- **3-Stage Hint System:** From the core principle over the setup to the complete solution path.
-- **Multilingual:** Built-in German and English, plus custom JSON language pack import and template export.
-- **Privacy:** No cookies, no trackers, no server uploads. Progress is stored exclusively locally in your browser (`localStorage`).
-
-### Local Use
-Download or clone the repository and open `index.html` (or any `*-trainer.html`) directly in your browser — no web server required.
+- **Datenschutz:** Alle Daten bleiben lokal im Browser (`localStorage`). Es gibt keine Cookies, keine Tracker und keinen Server-Upload — der Lernfortschritt verlässt dein Gerät nie.
+- **Lizenz:** Die Trainer sind kostenlose, frei nutzbare Lernhilfen. Eine separate `LICENSE`-Datei befindet sich bisher nicht im Repository — ergänze sie bei Bedarf.

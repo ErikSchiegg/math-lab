@@ -122,7 +122,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <div class="acc-body">
 <p data-i18n="acc2.p1"><b>Jede Prozentaufgabe besteht aus genau drei Grössen.</b> Der <b>Grundwert G</b> ist das Ganze – also 100 % (der Preis, die Anzahl, die Summe). Der <b>Prozentsatz p %</b> gibt an, wie viel Hundertstel gemeint sind. Der <b>Prozentwert W</b> ist der Teil, den du berechnest oder erkennst.</p>
 <div class="rule-example" data-i18n="acc2.story"><b>Kindgerechtes Bild: die Pizza.</b> Du bestellst eine Pizza (= Grundwert G = 100 %). Du isst ein Viertel davon: der Prozentsatz ist p = 25 %, und die Stückchen, die du gegessen hast, sind der Prozentwert W = 25 % von G.</div>
-<p data-i18n="acc2.formulas"><b>Die drei Formeln</b> (das bekannte Formeldreieck – decke die gesuchte Grösse ab, was übrig bleibt, steht im Rechnung):</p>
+<p data-i18n="acc2.formulas"><b>Die drei Formeln</b> (das bekannte Formeldreieck – decke die gesuchte Grösse ab, was übrig bleibt, steht in der Rechnung):</p>
 <span class="formula">Prozentwert: W = G · p / 100</span>
 <span class="formula">Prozentsatz: p = W / G · 100</span>
 <span class="formula">Grundwert: G = W · 100 / p</span>
@@ -135,7 +135,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <details class="acc">
 <summary data-i18n="acc3.title">3. Prozent im Alltag: Rabatt, Aufschlag &amp; Mehrwertsteuer (MWST)</summary>
 <div class="acc-body">
-<p data-i18n="acc3.p1"><b>Kindgerechtes Bild: Der Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.</p>
+<p data-i18n="acc3.p1"><b>Kindgerechtes Bild: Das Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.</p>
 <div class="rule-example" data-i18n="acc3.rabatt"><b>Rabatt / Preisnachlass:</b> 20 % Rabatt → man bezahlt noch 80 % · neu = alt · 0,8. Beispiel: 120 CHF mit 25 % Rabatt → 120 · 0,75 = <b>90 CHF</b>.</div>
 <div class="rule-example" data-i18n="acc3.aufschlag"><b>Aufschlag / Teuerung:</b> +10 % → neuer Wert ist 110 % · neu = alt · 1,1. Beispiel: 80 CHF + 10 % → 80 · 1,1 = <b>88 CHF</b>.</div>
 <p data-i18n="acc3.mwst"><b>Schweizer MWST als Praxisbeispiel:</b> Der Normalsatz beträgt <b>8,1 %</b>, der reduzierte Satz <b>2,6 %</b> (z. B. für Lebensmittel, Bücher, Arzneimittel). Der Bruttopreis (Endpreis für dich) = Nettopreis · 1,081 bzw. Nettopreis · 1,026.</p>
@@ -148,7 +148,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <div class="acc-body">
 <p data-i18n="acc4.p1"><b>Zinsen sind „Prozent auf Geld“.</b> Du leihst einer Bank Geld (Kapital K), sie zahlt dir dafür eine Gebühr – den Zins Z – pro Jahr. Der Zinssatz p % gibt an, wie viel Prozent deines Kapitals pro Jahr an Zinsen dazukommen.</p>
 <span class="formula">Jahreszins: Z = K · p / 100&nbsp;&nbsp;(K = Kapital, p = Zinssatz in %)</span>
-<p data-i18n="acc4.story"><b>Kindgerechtes Bild: Die Zins-Bank.</b> Du stellst 1000 CHF auf die „Prozent-Bank“. Bei 4 % Zins pro Jahr legt die Bank pro Jahr 4 % von 1000 = 40 CHF dazu – so, als-ob die Bank 4 % deines Kapitals „als Geschenk“ überwiese.</p>
+<p data-i18n="acc4.story"><b>Kindgerechtes Bild: Die Zins-Bank.</b> Du stellst 1000 CHF auf die „Prozent-Bank“. Bei 4 % Zins pro Jahr legt die Bank pro Jahr 4 % von 1000 = 40 CHF dazu – so, als ob die Bank 4 % deines Kapitals „als Geschenk“ überwiese.</p>
 <p data-i18n="acc4.month"><b>Monatszins (Schweizer Usanz, 360-Tage-Jahr / 12 Monate):</b> Für Teile eines Jahres rechnet man monatsproportional – einfach die Jahreszinsen mit m/12:</p>
 <span class="formula">Monatszins: Z = K · p / 100 · m / 12&nbsp;&nbsp;(m = Anzahl Monate)</span>
 <p data-i18n="acc4.ex1"><b>Beispiel Jahreszins:</b> K = 2000 CHF, p = 4 % → Z = 2000 · 4/100 = <b>80 CHF</b> pro Jahr.</p>
@@ -256,7 +256,7 @@ function gL2b(){const p=rnd([5,10,20,25,50,75]),G=randi(2,12)*20,W=G*p/100;retur
 function gL2c(){const p=rnd([10,20,25,50]),G=randi(4,20)*10,W=G*p/100;return{key:'l2c',prompt:t('q.g',{W,p}),ans:G,tol:1e-9,unit:'',h1:t('h.g1'),h2:t('h.g2',{W,p}),h3:t('h.g3',{W,p,G})}}
 function gL3a(){const G=randi(3,20)*10,p=rnd([10,20,25,30,50]),a=G*(1-p/100);return{key:'l3a',prompt:t('q.rabatt',{p,G}),ans:a,tol:1e-9,unit:'',h1:t('h.rab1'),h2:t('h.rab2',{p,G,rest:100-p}),h3:t('h.rab3',{G,p,mult:fmt(1-p/100),a})}}
 function gL3b(){const G=randi(3,20)*10,p=rnd([5,10,20,25]),a=G*(1+p/100);return{key:'l3b',prompt:t('q.aufschlag',{p,G}),ans:a,tol:1e-9,unit:'',h1:t('h.auf1'),h2:t('h.auf2',{newp:100+p,G}),h3:t('h.auf3',{G,p,mult:fmt(1+p/100),a})}}
-function gL3c(){const G=randi(3,20)*10,p=rnd([10,20,25,30]),a=G*p/100;return{key:'l3c',prompt:t('q.rabattBetrag',{p,G}),ans:a,tol:1e-9,unit:'',h1:t('h.rab1'),h2:t('h.rab2',{p,G,rest:100-p}),h3:t('h.rab3',{G,p,mult:fmt(1-p/100),a})}}
+function gL3c(){const G=randi(3,20)*10,p=rnd([10,20,25,30]),a=G*p/100;return{key:'l3c',prompt:t('q.rabattBetrag',{p,G}),ans:a,tol:1e-9,unit:'',h1:t('h.w1'),h2:t('h.w2',{p,G}),h3:t('h.w3',{p,G,a})}}
 function gL4a(){const r=rnd([8.1,2.6]),G=randi(3,20)*10,a=G*(1+r/100);return{key:'l4a',prompt:t('q.mwst',{r,G}),ans:a,tol:0.011,unit:'',h1:t('h.mwst1'),h2:t('h.mwst2',{r,G,mult:fmt(1+r/100)}),h3:t('h.mwst3',{G,mult:fmt(1+r/100),a:Math.round(a*100)/100})}}
 function gL4b(){const K=randi(2,25)*500,p=rnd([2,3,4,5,6]),a=K*p/100;return{key:'l4b',prompt:t('q.zins',{K,p}),ans:a,tol:1e-9,unit:'',h1:t('h.zins1'),h2:t('h.zins2',{K,p}),h3:t('h.zins3',{K,p,a})}}
 function gL4c(){const K=randi(2,20)*600,p=rnd([3,4,6,8]),m=rnd([3,4,6,9]),a=K*p/100*m/12;return{key:'l4c',prompt:t('q.mzins',{K,p,m}),ans:a,tol:1e-9,unit:'',h1:t('h.mz1'),h2:t('h.mz2',{K,p,m}),h3:t('h.mz3',{K,p,m,a})}}
@@ -287,7 +287,7 @@ function renderQuiz(){const box=$('quizList');box.innerHTML='';QUIZ.forEach((ite
 function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const n=QANS.filter((v,i)=>v===QUIZ[i].a).length;$('quizScore').textContent=t('quiz.score',{n,done,total:QUIZ.length})}
 /* ---------- percent widget ---------- */
 function gcd(a,b){return b?gcd(b,a%b):a}
-function updatePctWidget(){const s=$('pctSlider');if(!s)return;const p=+s.value,g=gcd(p,100);$('pctBar').style.width=p+'%';$('pctPct').textContent=p+' %';$('pctDec').textContent=fmt(p/100);$('pctFrac').textContent=p===0?'0':p===100?'100':(g===1?p+'/100':(p/g)+'/'+(100/g))}
+function updatePctWidget(){const s=$('pctSlider');if(!s)return;const p=+s.value,g=gcd(p,100);$('pctBar').style.width=p+'%';$('pctPct').textContent=p+' %';$('pctDec').textContent=fmt(p/100);$('pctFrac').textContent=p===0?'0':p===100?'1':(g===1?p+'/100':(p/g)+'/'+(100/g))}
 /* ---------- stats & export ---------- */
 function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -341,7 +341,7 @@ Object.assign(I18N.de,{
 'acc2.ex2':'Beispiel 15 % von 80 CHF: 10 % = 8 CHF · 5 % = 4 CHF → 15 % = 8 + 4 = <b>12 CHF</b>',
 'acc2.ex3':'Beispiel 1 % von 350 CHF: Komma zwei Stellen nach links → <b>3,50 CHF</b>',
 'acc3.title':'3. Prozent im Alltag: Rabatt, Aufschlag &amp; Mehrwertsteuer (MWST)',
-'acc3.p1':'<b>Kindgerechtes Bild: Der Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.',
+'acc3.p1':'<b>Kindgerechtes Bild: Das Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.',
 'acc3.rabatt':'<b>Rabatt / Preisnachlass:</b> 20 % Rabatt → man bezahlt noch 80 % · neu = alt · 0,8. Beispiel: 120 CHF mit 25 % Rabatt → 120 · 0,75 = <b>90 CHF</b>.',
 'acc3.aufschlag':'<b>Aufschlag / Teuerung:</b> +10 % → neuer Wert ist 110 % · neu = alt · 1,1. Beispiel: 80 CHF + 10 % → 80 · 1,1 = <b>88 CHF</b>.',
 'acc3.mwst':'<b>Schweizer MWST als Praxisbeispiel:</b> Der Normalsatz beträgt <b>8,1 %</b>, der reduzierte Satz <b>2,6 %</b> (z. B. für Lebensmittel, Bücher, Arzneimittel). Der Bruttopreis (Endpreis für dich) = Nettopreis · 1,081 bzw. Nettopreis · 1,026.',
@@ -418,7 +418,7 @@ Object.assign(I18N.de,{
 'h.w2':'Setze ein: W = {G} · {p}/100.',
 'h.w3':'W = {G} · {p}/100 = {a} CHF.',
 'h.p1':'Gesucht ist der Prozentsatz p. Formel: p = W/G · 100 – der Anteil am Ganzen, mal 100.',
-'h.p2':'Teile {W} durch {G} – das ist der Anteil als Dezimalzahl. Male 100, um Prozent zu erhalten.',
+'h.p2':'Teile {W} durch {G} – das ist der Anteil als Dezimalzahl. Mal 100, um Prozent zu erhalten.',
 'h.p3':'p = {W}/{G} · 100 = {p} %.',
 'h.g1':'Gesucht ist der Grundwert G (das Ganze = 100 %). Formel: G = W · 100/p.',
 'h.g2':'Setze ein: G = {W} · 100/{p}. Oder: Wenn {p} % = {W} CHF, dann ist 1 % = {W}/{p} CHF.',
@@ -431,7 +431,7 @@ Object.assign(I18N.de,{
 'h.auf3':'{G} · (1 + {p}/100) = {G} · {mult} = {a} CHF.',
 'h.mwst1':'Bruttopreis = Nettopreis · (1 + r/100). Schweiz: 8,1 % Normal-, 2,6 % reduzierter Satz.',
 'h.mwst2':'Setze ein: {G} · (1 + {r}/100) = {G} · {mult}.',
-'h.mwst3':'{G} · {mult} = {a} CHF (auf 2 Runden kaufmännisch).',
+'h.mwst3':'{G} · {mult} = {a} CHF (kaufmännisch auf 2 Nachkommastellen runden).',
 'h.zins1':'Jahreszins-Formel: Z = K · p/100. Zins ist Prozentrechnung – K ist der Grundwert.',
 'h.zins2':'Setze ein: Z = {K} · {p}/100.',
 'h.zins3':'Z = {K} · {p}/100 = {a} CHF.',

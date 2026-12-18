@@ -425,7 +425,7 @@ const I18N={
     'b4.n':'Bug-Hunter','b4.d':'Mind. 5 Aufgaben im Fehler-Finder',
     'b5.n':'Level-5-Meister','b5.d':'Stufe 5 in einem Trainer erreicht',
     'b6.n':'Allrounder','b6.d':'In mind. 3 Trainern geübt',
-    'b7.n':'Polyglott','b7.d':'Sprache ungleich Deutsch aktiv',
+    'b7.n':'Polyglott','b7.d':'Mind. 2 Sprachen genutzt',
     'btn.open':'Trainer öffnen →',
     'info.title':'Datenschutz & Nutzung',
     'info.l1':'Alle Trainer laufen komplett im Browser und ohne externe Tracker oder Cookies.',
@@ -476,7 +476,7 @@ const I18N={
     'b4.n':'Bug Hunter','b4.d':'At least 5 tasks in Error Finder',
     'b5.n':'Level 5 Master','b5.d':'Reach level 5 in one trainer',
     'b6.n':'All-Rounder','b6.d':'Practised in at least 3 trainers',
-    'b7.n':'Polyglot','b7.d':'A language other than German active',
+    'b7.n':'Polyglot','b7.d':'Used at least 2 languages',
     'btn.open':'Open trainer →',
     'info.title':'Privacy & Usage',
     'info.l1':'All trainers run completely in your browser with no external trackers or cookies.',
@@ -515,6 +515,7 @@ function t(key){return (I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXT
 function applyLang(l){
   LANG=(l==='de'||l==='en'||EXTERNAL_LANGS[l])?l:'de';
   try{localStorage.setItem('mathLabLang',LANG)}catch(e){}
+  usedLangsAdd(LANG);
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k=el.dataset.i18n;
@@ -535,6 +536,10 @@ $('btnExportLang').addEventListener('click',()=>downloadJSON({code:LANG==='de'?'
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
 const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1'};
 const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang'];
+const USED_LANGS_KEY='mathLabUsedLangs';
+function usedLangsGet(){let a=null;try{a=JSON.parse(localStorage.getItem(USED_LANGS_KEY)||'null')}catch(e){}return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x):[]}
+function usedLangsAdd(code){if(!code)return;const a=usedLangsGet();if(a.indexOf(code)<0){a.push(code);try{localStorage.setItem(USED_LANGS_KEY,JSON.stringify(a))}catch(e){}}}
+function usedLangsSet(){const s=new Set(usedLangsGet());LANG_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)s.add(v)});return s}
 const DAILY_KEY='mathLabDaily',DAILY_GOAL=10;
 const fillT=(s,v)=>String(s).replace('{n}',v);
 function readTrainers(){const out={};for(const id in TRAINER_KEYS){let d=null;try{d=JSON.parse(localStorage.getItem(TRAINER_KEYS[id])||'null')}catch(e){}if(d&&typeof d==='object')out[id]=d}return out}
@@ -556,7 +561,7 @@ function renderGamification(){
   $('dailyFill').style.width=Math.min(100,done/DAILY_GOAL*100)+'%';
   $('dailyDone').style.display=done>=DAILY_GOAL?'block':'none';
   $('totSolved').textContent=total;$('totBest').textContent=bestStreak;
-  const polyglot=LANG_KEYS.some(k=>{const v=localStorage.getItem(k);return v&&v!=='de'});
+  const polyglot=usedLangsSet().size>=2;
   const cond={b1:total>=1,b2:bestStreak>=5,b3:total>=50,b4:ffOk>=5,b5:level5,b6:trained>=3,b7:polyglot};
   const icons=['🌱','🔥','⚡','🐛','🏆','🎯','🌍'];
   const grid=$('badgeGrid');if(grid){grid.innerHTML='';for(let i=1;i<=7;i++){const id='b'+i;const el=document.createElement('div');el.className='badge'+(cond[id]?' on':'');el.title=t(id+'.d');el.innerHTML='<div class="bi">'+icons[i-1]+'</div><div class="bn">'+t(id+'.n')+'</div><div class="bd">'+t(id+'.d')+'</div>';grid.appendChild(el)}}

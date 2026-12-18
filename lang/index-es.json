@@ -88,6 +88,8 @@
   "lm.withName": "Con línea de nombre y fecha",
   "lm.withSolutions": "Imprimir soluciones en la página 2",
   "lm.print": "🖨️ Imprimir / guardar como PDF",
+  "lm.open": "🖨️ Abrir modo docente / hoja ▸",
+  "lm.close": "🖨️ Cerrar modo docente / hoja ▾",
   "lm.tMul": "Tablas de multiplicar",
   "lm.tAddSub": "Suma y resta (hasta 100)",
   "lm.tBruch": "Fracciones (sumar / simplificar)",

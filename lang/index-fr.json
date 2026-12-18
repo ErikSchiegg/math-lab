@@ -88,6 +88,8 @@
   "lm.withName": "Avec ligne nom et date",
   "lm.withSolutions": "Imprimer le corrigé en page 2",
   "lm.print": "🖨️ Imprimer / enregistrer en PDF",
+  "lm.open": "🖨️ Ouvrir le mode enseignant / la fiche ▸",
+  "lm.close": "🖨️ Fermer le mode enseignant / la fiche ▾",
   "lm.tMul": "Tables de multiplication",
   "lm.tAddSub": "Additions et soustractions (jusqu’à 100)",
   "lm.tBruch": "Fractions (additionner / simplifier)",

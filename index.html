@@ -183,6 +183,12 @@ h2::before{content:"$ ";color:var(--dim)}
 .lm-btn:hover{border-color:var(--blue);color:var(--blue)}
 .lm-btn.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}
 .lm-btn.primary:hover{border-color:var(--green2);color:var(--green2)}
+.lm-toggle{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between}
+.lm-toggle .lm-lb-close{display:none}
+.lm-toggle.on .lm-lb-open{display:none}
+.lm-toggle.on .lm-lb-close{display:inline}
+#lmBody{display:none;margin-top:12px}
+#lmBody.open{display:block}
 #printSheet{display:none}
 @media print{
   @page{margin:14mm}
@@ -257,7 +263,8 @@ h2::before{content:"$ ";color:var(--dim)}
   </div>
 
   <div class="dbox" style="margin-bottom:24px">
-    <h3 data-i18n="lm.title">🖨️ Lehrer-Modus / Übungszettel</h3>
+    <button class="lm-btn lm-toggle" type="button" id="btnLmToggle" aria-expanded="false" aria-controls="lmBody"><span class="lm-lb-open" data-i18n="lm.open">🖨️ Lehrer-Modus / Übungszettel öffnen ▸</span><span class="lm-lb-close" data-i18n="lm.close">🖨️ Lehrer-Modus / Übungszettel schliessen ▾</span></button>
+    <div id="lmBody">
     <p class="muted" style="font-size:12px;color:var(--dim);margin-bottom:12px" data-i18n="lm.lead">Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.</p>
     <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><span class="lm-lbl" data-i18n="lm.topic">Thema</span><span id="lmTopics" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
     <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><span class="lm-lbl" data-i18n="lm.count">Anzahl Aufgaben</span><span id="lmCounts" style="display:flex;gap:8px;flex-wrap:wrap"></span><button class="lm-btn" type="button" id="btnLmShuffle" data-i18n="lm.shuffle">↻ Neu mischen</button></div>
@@ -268,6 +275,7 @@ h2::before{content:"$ ";color:var(--dim)}
     </div>
     <div class="lm-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="lm-btn primary" type="button" id="btnLmPrint" data-i18n="lm.print">🖨️ Drucken / als PDF speichern</button>
+    </div>
     </div>
   </div>
 
@@ -430,6 +438,7 @@ const I18N={
     'lm.topic':'Thema','lm.count':'Anzahl Aufgaben','lm.diff':'Schwierigkeit',
     'lm.shuffle':'↻ Neu mischen','lm.withName':'Mit Namens- & Datumszeile','lm.withSolutions':'Lösungsblatt auf Seite 2 drucken',
     'lm.print':'🖨️ Drucken / als PDF speichern',
+    'lm.open':'🖨️ Lehrer-Modus / Übungszettel öffnen ▸','lm.close':'🖨️ Lehrer-Modus / Übungszettel schliessen ▾',
     'lm.tMul':'Einmaleins','lm.tAddSub':'Addition & Subtraktion (bis 100)','lm.tBruch':'Brüche (addieren/kürzen)',
     'lm.tProzent':'Prozentrechnung (einfach)','lm.tEinheiten':'Einheiten umrechnen (m²/cm², dm³/l)','lm.tEq':'Lineare Gleichungen',
     'lm.tPot':'Potenzen & Wurzeln','lm.tMix':'Gemischte Wiederholung',
@@ -480,6 +489,7 @@ const I18N={
     'lm.topic':'Topic','lm.count':'Number of tasks','lm.diff':'Difficulty',
     'lm.shuffle':'↻ Shuffle','lm.withName':'With name & date line','lm.withSolutions':'Print answer sheet on page 2',
     'lm.print':'🖨️ Print / save as PDF',
+    'lm.open':'🖨️ Open teacher mode / worksheet ▸','lm.close':'🖨️ Close teacher mode / worksheet ▾',
     'lm.tMul':'Times tables','lm.tAddSub':'Addition & subtraction (up to 100)','lm.tBruch':'Fractions (add/reduce)',
     'lm.tProzent':'Percents (simple)','lm.tEinheiten':'Unit conversion (m²/cm², dm³/l)','lm.tEq':'Linear equations',
     'lm.tPot':'Powers & roots','lm.tMix':'Mixed review',
@@ -678,6 +688,7 @@ function lmRenderSheet(){
 }
 function lmInit(){
   lmRenderChips();lmRegen();lmRenderSheet();
+  $('btnLmToggle').addEventListener('click',function(){const on=this.classList.toggle('on');$('lmBody').classList.toggle('open',on);this.setAttribute('aria-expanded',on?'true':'false')});
   $('btnLmShuffle').addEventListener('click',()=>{lmRegen();lmRenderSheet()});
   $('btnLmPrint').addEventListener('click',()=>{lmRenderSheet();window.print()});
   $('lmName').addEventListener('change',lmRenderSheet);

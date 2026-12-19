@@ -112,6 +112,7 @@
   "acc5.t3x": "0⁰ no está definido · a ≠ 0 en a⁻ⁿ · ²√a solo existe para a ≥ 0 (en ℝ)",
   "acc5.t3y": "La división entre 0 no está definida; los radicandos negativos solo se permiten con exponentes de raíz impares. Nunca escondas a = 0 en una condición.",
   "acc5.t3z": "<b>Mal vs. bien:</b> 5⁻² = 1/5² = 1/25 ✓ (¡condición previa a ≠ 0!) pero 0⁻² = 1/0 ✗ – no está definido. Y: √(−9) ✗ no existe en ℝ, mientras que ³√(−8) = −2 ✓ (exponente de raíz impar) sí funciona.",
+  "acc5.infplus": "📌 <b>Dos símbolos en breve: ∞ (infinito) y ± (más/menos)</b> – <b>∞</b> no es un número, sino el símbolo de „sin fin“: 1/2, 1/3, 1/4, … se hace cada vez más pequeño, pero nunca llega a 0 – el límite es ∞. <b>±</b> significa „más o menos“ – ambas soluciones juntas: <b>x² = 9 ⇒ x = ±3</b> (o sea x = 3 o x = −3). ¡Pero ojo!: <b>√9 = 3</b>, porque el signo de raíz está por definición solo para la solución no negativa (¡justo la trampa n.º 2 de arriba!).",
   "acc5.note": "Regla mnemotécnica: antes de aplicar cada ley, comprueba primero el dominio de definición – en DMK/DPK esto es explícitamente parte de la referencia.",
   "quiz.title": "6. Comprobación rápida: trampas de potencias y raíces",
   "quiz.lead": "Ocho preguntas cortas – cada respuesta con justificación DMK.",

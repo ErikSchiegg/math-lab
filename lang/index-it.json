@@ -115,6 +115,9 @@
         "lm.nTasks": "esercizi",
         "nav.trig": "∠ Trigonometria",
         "c13.title": "Trigonometria",
-        "c13.desc": "Cateto opposto, adiacente & ipotenusa, sin/cos/tan, cerchio unitario e rilevamento triangolare – con esploratore interattivo degli angoli, quiz veloce e 5 livelli adattivi."
+        "c13.desc": "Cateto opposto, adiacente & ipotenusa, sin/cos/tan, cerchio unitario e rilevamento triangolare – con esploratore interattivo degli angoli, quiz veloce e 5 livelli adattivi.",
+        "search.ph": "Cerca un argomento o un termine (es. valore assoluto, modulo, n!, Pitagora …)",
+        "search.none": "Nessun risultato – prova con un altro termine o simbolo.",
+        "search.open": "Apri →"
     }
 }

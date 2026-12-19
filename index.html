@@ -93,6 +93,20 @@ main{flex:1;padding:28px 34px;max-width:1120px}
 h2{color:var(--green2);font-size:22px;margin-bottom:6px}
 h2::before{content:"$ ";color:var(--dim)}
 .lead{color:var(--dim);margin-bottom:24px;max-width:780px}
+.search-wrap{position:relative;margin-bottom:24px;max-width:780px}
+.search-input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:10px 14px;border-radius:10px;outline:none;transition:border-color .15s}
+.search-input:focus{border-color:var(--teal)}
+.search-input::placeholder{color:var(--dim)}
+.search-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:var(--bg2);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-height:340px;overflow-y:auto}
+.search-item{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--border)}
+.search-item:last-child{border-bottom:none}
+.search-item:hover,.search-item:focus{background:var(--bg3)}
+.search-item .si-icon{font-size:18px;flex:0 0 24px;text-align:center}
+.search-item .si-main{flex:1;min-width:0}
+.search-item .si-title{font-size:13px;font-weight:bold}
+.search-item .si-desc{font-size:11px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-item .si-open{font-size:11px;color:var(--teal);white-space:nowrap}
+.search-none{padding:10px 14px;font-size:12px;color:var(--dim)}
 
 .grid{
   display:grid;
@@ -243,6 +257,13 @@ h2::before{content:"$ ";color:var(--dim)}
   <p class="lead" data-i18n="main.lead">
     Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.
   </p>
+
+  <div class="search-wrap">
+    <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Suche nach Thema oder Begriff (z. B. Betrag, Modulo, n!, Pythagoras …)"
+           data-i18n-ph="search.ph" aria-label="Suche">
+    <div id="searchResults" class="search-results" style="display:none" role="listbox"></div>
+  </div>
 
   <div class="dash">
     <div class="dbox">
@@ -436,6 +457,7 @@ const I18N={
     'nav.kvm':'🧭 Koordinaten, Vektoren & Matrizen',
     'main.h2':'./math-lab --übersicht',
     'main.lead':'Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.',
+    'search.ph':'Suche nach Thema oder Begriff (z. B. Betrag, Modulo, n!, Pythagoras …)','search.none':'Keine Treffer – versuch es mit einem anderen Begriff oder Symbol.','search.open':'Öffnen →',
     'c1.title':'Grundlagen','c1.desc':'Stellenwert, Plus, Minus, Mal und Geteilt – mit Stellenwerttafel, Rechenstrich, Punktfeld und Gummibärchen-Verteiler.',
     'c2.title':'Bruchrechnen','c2.desc':'Kürzen, Erweitern, Addieren, Subtrahieren, Multiplizieren und Dividieren mit Brüchen – Schritt für Schritt erklärt.',
     'c3.title':'Dreisatz','c3.desc':'Proportionale und umgekehrt proportionale Zuordnungen sicher erkennen und in praxisnahen Alltagsaufgaben lösen.',
@@ -493,6 +515,7 @@ const I18N={
     'nav.kvm':'🧭 Coordinates, Vectors & Matrices',
     'main.h2':'./math-lab --overview',
     'main.lead':'Interactive, free offline math trainers inspired by the Swiss secondary-school reference (DMK/DPK “Formulas and Tables”) – with clear basics, quick-check quizzes, 3-stage hints and adaptive leveling.',
+    'search.ph':'Search for a topic or term (e.g. absolute value, modulo, n!, Pythagoras …)','search.none':'No results – try another term or symbol.','search.open':'Open →',
     'c1.title':'Basics','c1.desc':'Place value, addition, subtraction, multiplication and division – with place-value chart, number line, dot array and gummy-bear sharing.',
     'c2.title':'Fractions','c2.desc':'Reducing, expanding, adding, subtracting, multiplying and dividing fractions – explained step by step.',
     'c3.title':'Rule of Three','c3.desc':'Recognize direct and inverse proportions and solve practical everyday word problems.',
@@ -565,6 +588,12 @@ function applyLang(l){
     const s=(I18N[LANG]&&I18N[LANG][k])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[k]);
     if(s)el.innerHTML=s;
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k=el.dataset.i18nPh;
+    const s=(I18N[LANG]&&I18N[LANG][k])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[k]);
+    if(s)el.placeholder=s;
+  });
+  renderSearch();
   renderLangButtons();
   renderGamification();
   lmRegen();lmRenderChips();lmRenderSheet();
@@ -742,6 +771,53 @@ function lmInit(){
   $('lmName').addEventListener('change',lmRenderSheet);
   $('lmSol').addEventListener('change',lmRenderSheet);
 }
+const SEARCH_INDEX=[
+  {href:'./grundlagen-trainer.html',titleKey:'c1.title',icon:'🔢',keywords:'plus minus mal geteilt einmaleins blitz stellenwert negative zahlen zahlengerade betrag |x| modulo mod rest division ≈ ≠ ≤ ≥ addition subtraction multiplication divide place value number line absolute value basics'},
+  {href:'./bruch-trainer.html',titleKey:'c2.title',icon:'🍕',keywords:'bruch brüche kürzen erweitern zähler nenner fraction fractions reduce expand numerator denominator'},
+  {href:'./dreisatz-trainer.html',titleKey:'c3.title',icon:'⚖️',keywords:'dreisatz proportional umgekehrt zuordnung ratio proportion direct inverse rule of three'},
+  {href:'./prozent-trainer.html',titleKey:'c8.title',icon:'%',keywords:'prozent % rabatt mwst zins aufschlag grundwert percent vat discount interest markup base value'},
+  {href:'./flaechen-volumen-trainer.html',titleKey:'c9.title',icon:'📐',keywords:'fläche volumen umfang kreis quader zylinder einheiten area volume perimeter circle cuboid cylinder units'},
+  {href:'./fehler-finder-trainer.html',titleKey:'c10.title',icon:'🐞',keywords:'fehler bug debugger prüfliste gegenbeispiel punkt vor strich error mistake find'},
+  {href:'./dreiecke-pythagoras-trainer.html',titleKey:'c11.title',icon:'🔺',keywords:'dreieck pythagoras kathete hypotenuse höhensatz kathetensatz winkelsumme a²+b²=c² triangle pythagorean leg'},
+  {href:'./trigonometrie-trainer.html',titleKey:'c13.title',icon:'α',keywords:'trigonometrie sinus sin cosinus cos tangens tan soh cah toa einheitskreis grad deg rad arcsin arctan trigonometry unit circle angle'},
+  {href:'./algebra-trainer.html',titleKey:'c4.title',icon:'𝑥',keywords:'algebra term klammer binomisch faktorisieren gleichung x term bracket binomial factor equation'},
+  {href:'./potenzen-wurzeln-trainer.html',titleKey:'c5.title',icon:'√',keywords:'potenz wurzel √ exponent zehnerpotenz unendlich ∞ ± power root exponent infinity plus minus'},
+  {href:'./mittelwerte-trainer.html',titleKey:'c6.title',icon:'📊',keywords:'mittelwert durchschnitt arithmetisch geometrisch harmonisch quadratisch mean average median mode'},
+  {href:'./zahlenbereiche-induktion-trainer.html',titleKey:'c7.title',icon:'ℕ',keywords:'induktion domino zahlenbereiche fakultät n! 0! modulo mod summenzeichen sigma Σ produkt Π ℕ ℤ ℚ ℝ ℂ induction factorial natural number sets complex'},
+  {href:'./koordinaten-vektoren-matrizen-trainer.html',titleKey:'c12.title',icon:'🧭',keywords:'koordinaten 2d 3d quadrant vektor skalarprodukt matrix determinante det coordinates vector scalar dot product matrix determinant'}
+];
+const searchInput=$('searchInput'),searchResults=$('searchResults');
+function searchModules(q){
+  q=q.trim().toLowerCase();
+  if(!q)return[];
+  return SEARCH_INDEX.filter(m=>{
+    const hay=[t(m.titleKey),t(m.titleKey.replace('.title','.desc')),m.keywords].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+function renderSearch(){
+  if(!searchInput)return;
+  const q=searchInput.value;
+  if(!q.trim()){searchResults.style.display='none';searchResults.innerHTML='';return}
+  const hits=searchModules(q);
+  if(!hits.length){
+    searchResults.innerHTML='<div class="search-none">'+t('search.none')+'</div>';
+    searchResults.style.display='block';
+    return;
+  }
+  searchResults.innerHTML=hits.map(m=>{
+    const title=t(m.titleKey),desc=t(m.titleKey.replace('.title','.desc'));
+    return '<a class="search-item" href="'+m.href+'" role="option"><span class="si-icon">'+m.icon+'</span><span class="si-main"><span class="si-title">'+title+'</span><span class="si-desc">'+desc+'</span></span><span class="si-open">'+t('search.open')+'</span></a>';
+  }).join('');
+  searchResults.style.display='block';
+}
+searchInput.addEventListener('input',renderSearch);
+searchInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();const hits=searchModules(searchInput.value);if(hits.length)location.href=hits[0].href;}
+  else if(e.key==='Escape'){searchInput.value='';renderSearch();}
+});
+document.addEventListener('click',e=>{if(e.target!==searchInput&&!searchResults.contains(e.target))searchResults.style.display='none'});
+
 refreshLangOptions();
 lmInit();
 applyLang(LANG);

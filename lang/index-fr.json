@@ -115,6 +115,9 @@
         "lm.nTasks": "exercices",
         "nav.trig": "∠ Trigonométrie",
         "c13.title": "Trigonométrie",
-        "c13.desc": "Opposé, adjacent & hypoténuse, sin/cos/tan, cercle unité et arpentage de triangles – avec explorateur d’angles interactif, quiz express et 5 niveaux adaptatifs."
+        "c13.desc": "Opposé, adjacent & hypoténuse, sin/cos/tan, cercle unité et arpentage de triangles – avec explorateur d’angles interactif, quiz express et 5 niveaux adaptatifs.",
+        "search.ph": "Rechercher un thème ou un terme (ex. : valeur absolue, modulo, n!, Pythagore …)",
+        "search.none": "Aucun résultat – essayez un autre terme ou symbole.",
+        "search.open": "Ouvrir →"
     }
 }

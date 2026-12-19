@@ -112,6 +112,7 @@
   "acc5.t3x": "0⁰ non è definito · a ≠ 0 in a⁻ⁿ · ²√a esiste solo per a ≥ 0 (in ℝ)",
   "acc5.t3y": "La divisione per 0 non è definita; i radicandi negativi sono ammessi solo con esponenti radicali dispari. Non nascondere mai a = 0 in una condizione.",
   "acc5.t3z": "<b>Sbagliato vs. corretto:</b> 5⁻² = 1/5² = 1/25 ✓ (presupposto a ≠ 0!) ma 0⁻² = 1/0 ✗ – non definito. E inoltre: √(−9) ✗ non esiste in ℝ, mentre ³√(−8) = −2 ✓ (esponente radicale dispari) funziona.",
+  "acc5.infplus": "📌 <b>Due simboli in breve: ∞ (infinito) e ± (più/meno)</b> – <b>∞</b> non è un numero, ma il simbolo di „senza fine“: 1/2, 1/3, 1/4, … diventa sempre più piccolo, ma non arriva mai a 0 – il limite è ∞. <b>±</b> sta per „più o meno“ – entrambe le soluzioni insieme: <b>x² = 9 ⇒ x = ±3</b> (quindi x = 3 oppure x = −3). Ma attenzione: <b>√9 = 3</b>, perché il segno di radice sta per definizione solo per la soluzione non negativa (è proprio la trappola n. 2 qui sopra!).",
   "acc5.note": "Regola mnemonica: prima di applicare ogni proprietà, controlla il campo di definizione – questo è in DMK/DPK esplicitamente parte del riferimento.",
   "quiz.title": "6. Verifica rapida: trappole di potenze e radici",
   "quiz.lead": "Otto brevi domande – ogni risposta con motivazione DMK.",

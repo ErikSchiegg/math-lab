@@ -115,6 +115,9 @@
         "lm.nTasks": "ejercicios",
         "nav.trig": "∠ Trigonometría",
         "c13.title": "Trigonometría",
-        "c13.desc": "Cateto opuesto, adyacente & hipotenusa, sin/cos/tan, círculo unitario y topografía de triángulos – con explorador interactivo de ángulos, prueba rápida y 5 niveles adaptativos."
+        "c13.desc": "Cateto opuesto, adyacente & hipotenusa, sin/cos/tan, círculo unitario y topografía de triángulos – con explorador interactivo de ángulos, prueba rápida y 5 niveles adaptativos.",
+        "search.ph": "Busca un tema o término (p. ej. valor absoluto, módulo, n!, Pitágoras …)",
+        "search.none": "Sin resultados – prueba con otro término o símbolo.",
+        "search.open": "Abrir →"
     }
 }

@@ -112,6 +112,7 @@
   "acc5.t3x": "0⁰ não é definido · a ≠ 0 para a⁻ⁿ · ²√a só existe para a ≥ 0 (em ℝ)",
   "acc5.t3y": "A divisão por 0 não é definida; radicandos negativos só são permitidos com expoentes de raiz ímpares. Nunca esconda a = 0 numa condição.",
   "acc5.t3z": "<b>Errado vs certo:</b> 5⁻² = 1/5² = 1/25 ✓ (condição prévia a ≠ 0!) mas 0⁻² = 1/0 ✗ – não definido. E: √(−9) ✗ não existe em ℝ, enquanto ³√(−8) = −2 ✓ (expoente de raiz ímpar) funciona.",
+  "acc5.infplus": "📌 <b>Dois símbolos em resumo: ∞ (infinito) e ± (mais/menos)</b> – <b>∞</b> não é um número, mas o sinal de „sem fim“: 1/2, 1/3, 1/4, … fica cada vez menor, mas nunca chega a 0 – o limite é ∞. <b>±</b> significa „mais ou menos“ – as duas soluções juntas: <b>x² = 9 ⇒ x = ±3</b> (ou seja x = 3 ou x = −3). Mas atenção: <b>√9 = 3</b>, porque o sinal de raiz está por definição apenas para a solução não negativa (exatamente a armadilha n.º 2 acima!).",
   "acc5.note": "Mnemônico: antes de aplicar cada lei, verifique primeiro o domínio de definição – isso faz parte explicitamente da referência em DMK/DPK.",
   "quiz.title": "6. Teste rápido: armadilhas das potências e das raízes",
   "quiz.lead": "Oito perguntas curtas – cada resposta com uma justificativa conforme o DMK.",
@@ -243,7 +244,6 @@
   "h.rc3": "Etapa 1: {expr2}.<br>Etapa 2: denominador = {d}.<br>Coeficiente k = <b>{ans}</b>",
   "h.rn1": "Lei e domínio: (aᵐ)ⁿ = aᵐ·ⁿ e (a·b)ⁿ = aⁿ·bⁿ; os expoentes negativos invertem: a⁻ⁿ = 1/aⁿ. Simplifique primeiro a fração no parêntese com aᵐ : aⁿ = aᵐ⁻ⁿ.",
   "h.rn2": "Base simplificada: {s1}",
-  "h.rn3": "Etapa 1: {s1}.<br>Etapa 2: ({s1})⁻² → expoente {s2}.<br>p = <b>{ans}</b>",
-  "acc5.note": "Mnemônico: antes de aplicar cada lei, verifique primeiro o domínio de definição – isso faz parte explicitamente da referência em DMK/DPK."
+  "h.rn3": "Etapa 1: {s1}.<br>Etapa 2: ({s1})⁻² → expoente {s2}.<br>p = <b>{ans}</b>"
   }
 }

@@ -244,6 +244,7 @@ updateSoundButton();
 <div class="dot-eq" id="candyEq">12 : 3 = ?</div>
 </div>
 <p data-i18n="acc4.p3"><b>Division mit Rest:</b> Nicht alles geht ohne Überreste auf: <b>14 : 4 = 3 Rest 2</b> – jedes Kind bekommt 3 Kekse (3 · 4 = 12), und <b>2 Kekse bleiben übrig</b>, für die es nicht reicht. Der Rest ist immer kleiner als die Zahl, durch die geteilt wird.</p>
+<div class="rule-example" data-i18n="acc4.mod">📌 <b>Fachbegriff: Modulo (Rest-Rechnung)</b> – das „mod“-Zeichen ist die Kurzschreibweise für Division mit Rest: <b>14 mod 4 = 2</b> (der Rest von 14 : 4). Alltagsbeispiel Uhrzeit: Nach 12 Stunden zeigt die Uhr wieder von vorn an – <b>15 Uhr = 3 Uhr mod 12</b>. Diese „Uhr-Rechnung“ heißt Fachsprachlich <b>Restklassenrechnung</b> (im Modul „Zahlenbereiche“ kommt sie mit dem Zeichen ≡ noch einmal).</div>
 <p data-i18n="acc4.p4"><b>Wichtige Regel – Teilen durch 0 geht nicht!</b> Stell dir vor, du sollst 12 Gummibärchen an <b>0 Kinder</b> verteilen: Da niemand da ist, kannst du nichts verteilen – die Frage ergibt keinen Sinn. Deshalb: <b>Division durch 0 ist verboten</b> (und führt zu keinem Ergebnis).</p>
 </div>
 </details><details class="acc">
@@ -268,6 +269,7 @@ updateSoundButton();
 <span class="formula" data-i18n="acc6.rule">Die goldene Regel: −8 &lt; −2 – links ist immer kleiner als rechts!</span>
 <p data-i18n="acc6.abs"><b>Gegenzahl &amp; Betrag:</b> Die Gegenzahl von +4 ist −4 – gleich weit von 0 entfernt, nur auf der anderen Seite. Der <b>Betrag</b> |−4| = 4 ist die Entfernung zur 0 und immer positiv.</p>
 <div class="widget">
+<div class="rule-example" data-i18n="acc6.modbox">📌 <b>Der Betrag |x| in Kürze:</b> |−5| = 5 · |5| = 5 · |0| = 0 – der Betrag ist der <b>Abstand zur 0</b> auf der Zahlengeraden, deshalb immer positiv (oder 0). Beispiel: −5 °C ist 5 Grad kalt unter Null, +5 °C ist 5 Grad warm über Null – der Betrag |−5| = 5 zählt nur „wie weit weg“, nie „welche Richtung“.</div>
 <h4 data-i18n="acc6.widget">🎮 Interaktive Zahlengerade – schiebe die Regler und springe zwischen den Zahlen!</h4>
 <div class="svgwrap"><svg id="nlSvg" width="620" height="150" viewBox="0 0 620 150" role="img" aria-label="Zahlengerade"></svg></div>
 <div class="ctl-row"><span data-i18n="widget.start">Startzahl</span><input type="range" id="nlA" min="-10" max="10" value="-3" aria-label="Startzahl"><span id="nlAV">−3</span><span data-i18n="widget.step">Schritt</span><input type="range" id="nlS" min="-8" max="8" value="5" aria-label="Schritt"><span id="nlSV">+5</span></div>
@@ -275,6 +277,19 @@ updateSoundButton();
 </div>
 </div>
 </details>
+<div class="card">
+<h3 data-i18n="symbols.h2">⭐ Merkblick: Rundungs- &amp; Vergleichszeichen</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="symbols.lead">Diese Zeichen siehst du überall in der Mathematik – eine kompakte Merk-Tabelle mit Alltagsbeispielen:</p>
+<table class="cmp-table"><thead><tr><th data-i18n="symbols.th1">Zeichen</th><th data-i18n="symbols.th2">Name &amp; Bedeutung</th><th data-i18n="symbols.th3">Beispiel</th></tr></thead><tbody>
+<tr><td><b>≈</b></td><td data-i18n="symbols.r1">ungefähr gleich</td><td data-i18n="symbols.ex1">π ≈ 3,14 – der Kreis ist ungefähr 3,14-mal so lang wie sein Durchmesser.</td></tr>
+<tr><td><b>≠</b></td><td data-i18n="symbols.r2">ungleich (nicht gleich)</td><td data-i18n="symbols.ex2">305 ≠ 35 – die 0 auf der Zehnerstelle muss mit!</td></tr>
+<tr><td><b>&lt;</b></td><td data-i18n="symbols.r3">kleiner als</td><td data-i18n="symbols.ex3">4 &lt; 9 – 4 ist kleiner als 9.</td></tr>
+<tr><td><b>&gt;</b></td><td data-i18n="symbols.r4">grösser als</td><td data-i18n="symbols.ex4">7 &gt; 2 – 7 ist größer als 2.</td></tr>
+<tr><td><b>≤</b></td><td data-i18n="symbols.r5">kleiner oder gleich</td><td data-i18n="symbols.ex5">x ≤ 5 – du darfst höchstens 5 sein (5 selbst zählt!).</td></tr>
+<tr><td><b>≥</b></td><td data-i18n="symbols.r6">grösser oder gleich</td><td data-i18n="symbols.ex6">ab 18 Jahren ≥ 18 – wer 18 oder älter ist, bekommt das Ticket.</td></tr>
+</tbody></table>
+<p class="lead" style="margin-top:10px;margin-bottom:0" data-i18n="symbols.tip">💡 Merk-Tipp: Die offene Spitze des Zeigers zeigt immer zur <b>kleineren</b> Zahl – „die kleine Seite schaut zur kleinen Zahl“.</p>
+</div>
 <div class="card">
 <h3 data-i18n="quiz.title">7. Interaktiver Schnellcheck (10 Fragen)</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Zehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich und negativen Zahlen – mit freundlicher Begründung.</p>
@@ -490,6 +505,18 @@ de:{
 'acc6.abs':'<b>Gegenzahl &amp; Betrag:</b> Die Gegenzahl von +4 ist −4 – gleich weit von 0 entfernt, nur auf der anderen Seite. Der <b>Betrag</b> |−4| = 4 ist die Entfernung zur 0 und immer positiv.',
 'acc6.widget':'🎮 Interaktive Zahlengerade – schiebe die Regler und springe zwischen den Zahlen!',
 'widget.start':'Startzahl','widget.step':'Schritt',
+'acc4.mod':'📌 <b>Fachbegriff: Modulo (Rest-Rechnung)</b> – das „mod“-Zeichen ist die Kurzschreibweise für Division mit Rest: <b>14 mod 4 = 2</b> (der Rest von 14 : 4). Alltagsbeispiel Uhrzeit: Nach 12 Stunden zeigt die Uhr wieder von vorn an – <b>15 Uhr = 3 Uhr mod 12</b>. Diese „Uhr-Rechnung“ heißt Fachsprachlich <b>Restklassenrechnung</b> (im Modul „Zahlenbereiche“ kommt sie mit dem Zeichen ≡ noch einmal).',
+'acc6.modbox':'📌 <b>Der Betrag |x| in Kürze:</b> |−5| = 5 · |5| = 5 · |0| = 0 – der Betrag ist der <b>Abstand zur 0</b> auf der Zahlengeraden, deshalb immer positiv (oder 0). Beispiel: −5 °C ist 5 Grad kalt unter Null, +5 °C ist 5 Grad warm über Null – der Betrag |−5| = 5 zählt nur „wie weit weg“, nie „welche Richtung“.',
+'symbols.h2':'⭐ Merkblick: Rundungs- &amp; Vergleichszeichen',
+'symbols.lead':'Diese Zeichen siehst du überall in der Mathematik – eine kompakte Merk-Tabelle mit Alltagsbeispielen:',
+'symbols.th1':'Zeichen','symbols.th2':'Name &amp; Bedeutung','symbols.th3':'Beispiel',
+'symbols.r1':'ungefähr gleich','symbols.ex1':'π ≈ 3,14 – der Kreis ist ungefähr 3,14-mal so lang wie sein Durchmesser.',
+'symbols.r2':'ungleich (nicht gleich)','symbols.ex2':'305 ≠ 35 – die 0 auf der Zehnerstelle muss mit!',
+'symbols.r3':'kleiner als','symbols.ex3':'4 &lt; 9 – 4 ist kleiner als 9.',
+'symbols.r4':'grösser als','symbols.ex4':'7 &gt; 2 – 7 ist größer als 2.',
+'symbols.r5':'kleiner oder gleich','symbols.ex5':'x ≤ 5 – du darfst höchstens 5 sein (5 selbst zählt!).',
+'symbols.r6':'grösser oder gleich','symbols.ex6':'ab 18 Jahren ≥ 18 – wer 18 oder älter ist, bekommt das Ticket.',
+'symbols.tip':'💡 Merk-Tipp: Die offene Spitze des Zeigers zeigt immer zur <b>kleineren</b> Zahl – „die kleine Seite schaut zur kleinen Zahl“.',
 'quiz.title':'7. Interaktiver Schnellcheck (10 Fragen)',
 'quiz.lead':'Zehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich und negativen Zahlen – mit freundlicher Begründung.',
 'quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'Richtig: {n} / 10 – {msg}',
@@ -658,6 +685,18 @@ de:{
 'acc6.abs':'<b>Opposite &amp; absolute value:</b> The opposite of +4 is −4 – the same distance from 0, just on the other side. The <b>absolute value</b> |−4| = 4 is the distance to 0 and always positive.',
 'acc6.widget':'🎮 Interactive number line – move the sliders and jump between the numbers!',
 'widget.start':'Start number','widget.step':'Step',
+'acc4.mod':'📌 <b>Jargon term: modulo (remainder arithmetic)</b> – the “mod” sign is shorthand for division with remainder: <b>14 mod 4 = 2</b> (the remainder of 14 : 4). Everyday example, clock time: after 12 hours the clock starts again from the front – <b>3 pm = 3 o’clock mod 12</b>. In technical language this “clock arithmetic” is called <b>residue class arithmetic</b> (the module “number sets” revisits it with the ≡ sign).',
+'acc6.modbox':'📌 <b>Absolute value |x| in a nutshell:</b> |−5| = 5 · |5| = 5 · |0| = 0 – the absolute value is the <b>distance to 0</b> on the number line, hence always positive (or 0). Example: −5 °C is five degrees cold below zero, +5 °C is five degrees warm above zero – |−5| = 5 only counts “how far away”, never “which direction”.',
+'symbols.h2':'⭐ Quick reference: rounding &amp; comparison signs',
+'symbols.lead':'You will see these signs all over mathematics – a compact cheat-sheet table with everyday examples:',
+'symbols.th1':'Sign','symbols.th2':'Name &amp; meaning','symbols.th3':'Example',
+'symbols.r1':'approximately equal to','symbols.ex1':'π ≈ 3.14 – the circle is about 3.14 times as long as its diameter.',
+'symbols.r2':'not equal to','symbols.ex2':'305 ≠ 35 – the 0 in the tens place matters!',
+'symbols.r3':'less than','symbols.ex3':'4 &lt; 9 – 4 is smaller than 9.',
+'symbols.r4':'greater than','symbols.ex4':'7 &gt; 2 – 7 is greater than 2.',
+'symbols.r5':'less than or equal to','symbols.ex5':'x ≤ 5 – you may be at most 5 (5 itself counts!).',
+'symbols.r6':'greater than or equal to','symbols.ex6':'18 years and over ≥ 18 – whoever is 18 or older gets the ticket.',
+'symbols.tip':'💡 Memory tip: the open tip of the sign always points to the <b>smaller</b> number – “the small side looks at the small number”.',
 'quiz.title':'7. Interactive quick check (10 questions)',
 'quiz.lead':'Ten short true/false questions about place value, partners of ten, times tables, dividing by 0, remainders, order of operations and negative numbers – with friendly explanations.',
 'quiz.reset':'↺ Reset quick check','quiz.true':'True','quiz.false':'False','quiz.score':'Correct: {n} / 10 – {msg}',

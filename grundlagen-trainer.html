@@ -216,10 +216,28 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <div class="rule-card"><h3 data-i18n="acc5.t3">Punkt vor Strich</h3><span class="formula trap" data-i18n="acc5.t3x">2 + 3 · 4 = 14, nicht 20</span><p data-i18n="acc5.t3y">In einer Aufgabe mit Plus <b>und</b> Mal gilt: <b>Zuerst malnehmen, dann addieren!</b> Also 2 + 3 · 4 = 2 + 12 = <b>14</b> – nicht (2 + 3) · 4 = 20. Merksatz: „Punkt (·) vor Strich (+)“.</p></div>
 </div>
 </div>
+</details><details class="acc">
+<summary data-i18n="acc6.title">6. Negative Zahlen &amp; Zahlengerade – unter Null</summary>
+<div class="acc-body">
+<p data-i18n="acc6.lead">Manche Zahlen liegen unter Null – wie im Keller eines Hauses. Die Zahlengerade zeigt: Je weiter links, desto kleiner. Rechts von 0: +1, +2, +3 … links davon: −1, −2, −3 …</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc6.c1">🌡️ Thermometer</h3><p data-i18n="acc6.c1x">+5 °C ist warm – fünf Grad über Null. −3 °C ist kalt – drei Grad unter Null. Und −8 °C ist noch kälter als −2 °C, obwohl 8 größer als 2 ist.</p></div>
+<div class="rule-card"><h3 data-i18n="acc6.c2">🛗 Lift im Parkhaus</h3><p data-i18n="acc6.c2x">0 ist die Ebene des Erdgeschosses. −1 und −2 sind Untergeschoße. Wenn du −2 drückst, fährst du zwei Etagen unter null.</p></div>
+<div class="rule-card"><h3 data-i18n="acc6.c3">💳 Kontostand</h3><p data-i18n="acc6.c3x">−10 CHF auf dem Konto heißt: Du bist 10 CHF im Minus. −10 CHF ist weniger als +50 CHF – je weiter links auf der Zahlengeraden, desto weniger.</p></div>
+</div>
+<span class="formula" data-i18n="acc6.rule">Die goldene Regel: −8 &lt; −2 – links ist immer kleiner als rechts!</span>
+<p data-i18n="acc6.abs"><b>Gegenzahl &amp; Betrag:</b> Die Gegenzahl von +4 ist −4 – gleich weit von 0 entfernt, nur auf der anderen Seite. Der <b>Betrag</b> |−4| = 4 ist die Entfernung zur 0 und immer positiv.</p>
+<div class="widget">
+<h4 data-i18n="acc6.widget">🎮 Interaktive Zahlengerade – schiebe die Regler und springe zwischen den Zahlen!</h4>
+<div class="svgwrap"><svg id="nlSvg" width="620" height="150" viewBox="0 0 620 150" role="img" aria-label="Zahlengerade"></svg></div>
+<div class="ctl-row"><span data-i18n="widget.start">Startzahl</span><input type="range" id="nlA" min="-10" max="10" value="-3" aria-label="Startzahl"><span id="nlAV">−3</span><span data-i18n="widget.step">Schritt</span><input type="range" id="nlS" min="-8" max="8" value="5" aria-label="Schritt"><span id="nlSV">+5</span></div>
+<div class="dot-eq" id="nlEq"></div>
+</div>
+</div>
 </details>
 <div class="card">
-<h3 data-i18n="quiz.title">6. Interaktiver Schnellcheck (8 Fragen)</h3>
-<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest und Punkt vor Strich – mit freundlicher Begründung.</p>
+<h3 data-i18n="quiz.title">7. Interaktiver Schnellcheck (10 Fragen)</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Zehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich und negativen Zahlen – mit freundlicher Begründung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
 </div>
@@ -406,9 +424,18 @@ de:{
 'acc5.t2y':'Bei <b>52 − 7</b> versuchen viele, einfach 7 − 2 = 5 zu rechnen und vorne anzuhängen → 55. Falsch! Beim Subtrahieren wird es <b>kleiner</b>, nicht größer. Richtig: 52 − 2 = 50, dann −5 → <b>45</b>. Kontrolle: 45 + 7 = 52 ✓',
 'acc5.t3':'Punkt vor Strich','acc5.t3x':'2 + 3 · 4 = 14, nicht 20',
 'acc5.t3y':'In einer Aufgabe mit Plus <b>und</b> Mal gilt: <b>Zuerst malnehmen, dann addieren!</b> Also 2 + 3 · 4 = 2 + 12 = <b>14</b> – nicht (2 + 3) · 4 = 20. Merksatz: „Punkt (·) vor Strich (+)“.',
-'quiz.title':'6. Interaktiver Schnellcheck (8 Fragen)',
-'quiz.lead':'Acht kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest und Punkt vor Strich – mit freundlicher Begründung.',
-'quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'Richtig: {n} / 8 – {msg}',
+'acc6.title':'6. Negative Zahlen &amp; Zahlengerade – unter Null',
+'acc6.lead':'Manche Zahlen liegen unter Null – wie im Keller eines Hauses. Die Zahlengerade zeigt: Je weiter links, desto kleiner. Rechts von 0: +1, +2, +3 … links davon: −1, −2, −3 …',
+'acc6.c1':'🌡️ Thermometer','acc6.c1x':'+5 °C ist warm – fünf Grad über Null. −3 °C ist kalt – drei Grad unter Null. Und −8 °C ist noch kälter als −2 °C, obwohl 8 größer als 2 ist.',
+'acc6.c2':'🛗 Lift im Parkhaus','acc6.c2x':'0 ist die Ebene des Erdgeschosses. −1 und −2 sind Untergeschoße. Wenn du −2 drückst, fährst du zwei Etagen unter null.',
+'acc6.c3':'💳 Kontostand','acc6.c3x':'−10 CHF auf dem Konto heißt: Du bist 10 CHF im Minus. −10 CHF ist weniger als +50 CHF – je weiter links auf der Zahlengeraden, desto weniger.',
+'acc6.rule':'Die goldene Regel: −8 &lt; −2 – links ist immer kleiner als rechts!',
+'acc6.abs':'<b>Gegenzahl &amp; Betrag:</b> Die Gegenzahl von +4 ist −4 – gleich weit von 0 entfernt, nur auf der anderen Seite. Der <b>Betrag</b> |−4| = 4 ist die Entfernung zur 0 und immer positiv.',
+'acc6.widget':'🎮 Interaktive Zahlengerade – schiebe die Regler und springe zwischen den Zahlen!',
+'widget.start':'Startzahl','widget.step':'Schritt',
+'quiz.title':'7. Interaktiver Schnellcheck (10 Fragen)',
+'quiz.lead':'Zehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich und negativen Zahlen – mit freundlicher Begründung.',
+'quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'Richtig: {n} / 10 – {msg}',
 'quiz.score1':'Super, alles klar! 🌟','quiz.score2':'Gut gemacht! 👍','quiz.score3':'Übe weiter – die Grundlagen-Seite hilft! 📚',
 'train.h2':'./train --aufgabe',
 'train.lead':'Wähle deine Stufe oder lass die adaptive Stufung arbeiten. Der erste Tipp kommt erst nach einem Fehler – tippe erneut, wenn du mehr Hilfe brauchst.',
@@ -471,7 +498,19 @@ de:{
 'h1.half':'Halbieren heißt: in zwei gleiche Teile teilen.','h2.half':'Welche Zahl mal 2 ergibt {a}?','h3.half':'Die Hälfte von {a} ist <b>{ans}</b>, weil {ans} · 2 = {a}.',
 'h1.word':'Lies genau: Was ist die Aufgabe gefragt?','h2.word':'Rechne: {a} {op} {b} = ?','h3.word':'{a} {op} {b} = <b>{ans}</b>.',
 'h1.pps':'Punkt vor Strich: Was muss zuerst gerechnet werden?','h2.pps':'Erst {op1}: {x} · {y} = {prod}, dann {op2} {prod}.','h3.pps':'{lhs} = <b>{ans}</b>. Merksatz: Punkt (·) vor Strich (+).',
-'quiz.q1':'305 hat in der Zehner-Spalte eine 0.','quiz.e1':'<b class="ok">Wahr!</b> Ohne Zehner bleibt die 0 als „leere Kiste“ stehen: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, weil 7 − 2 = 5.','quiz.e2':'<b class="no">Falsch!</b> Subtrahieren macht die Zahl kleiner: 52 − 7 = 45. Kontrolle: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">Falsch!</b> Punkt vor Strich: erst 3 · 4 = 12, dann 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">Falsch!</b> Division durch 0 ist nicht erlaubt – es gibt kein Ergebnis.','quiz.q5':'14 : 4 = 3 Rest 2.','quiz.e5':'<b class="ok">Wahr!</b> 3 · 4 = 12 und 14 − 12 = 2, der Rest ist kleiner als 4.','quiz.q6':'3 · 8 und 8 · 3 ergeben dasselbe.','quiz.e6':'<b class="ok">Wahr!</b> Tausch-Regel: a · b = b · a – beide sind 24.','quiz.q7':'In 48 steht die 8 für 80.','quiz.e7':'<b class="no">Falsch!</b> Die 8 sitzt auf der Einer-Stelle und ist <b>8</b> wert; die 4 ist es für 40.','quiz.q8':'5 · 6 ist die Hälfte von 10 · 6.','quiz.e8':'<b class="ok">Wahr!</b> 10 · 6 = 60, die Hälfte ist <b>30</b> – genau 5 · 6.',
+'q.tempWarm':'Es sind {a} °C. Es wird {b} °C wärmer. Wie warm ist es jetzt?',
+'q.tempCold':'Es sind {a} °C. Es wird {b} °C kälter. Wie warm ist es jetzt?',
+'q.negAdd':'{a} + {b} = ?','q.negSub':'{a} − {b} = ?',
+'h1.negCmp':'Stell dir die Zahlengerade vor: Je weiter rechts eine Zahl steht, desto größer ist sie.',
+'h2.negCmp':'Bei negativen Zahlen gilt: Je kleiner die Zahl ohne Minus, desto größer ist die Zahl mit Minus. 3 ist kleiner als 7, also ist −3 größer als −7.',
+'h3.negCmp':'<b>{ans}</b> ist größer, weil es weiter rechts auf der Zahlengeraden steht.',
+'h1.temp':'Denk an das Thermometer oder die Zahlengerade: „wärmer“ heißt: nach rechts springen. „Kälter“ heißt: nach links springen.',
+'h2.temp':'Starte bei {a} und springe {b} Schritte {dir}.',
+'h3.temp':'{a} {op} {b} = <b>{ans}</b>. Prüfe den Weg auf der Zahlengerade!',
+'h1.negCalc':'Zieh die Zahlengerade heran: Starte bei {a} und springe {b} Schritte {dir}.',
+'h2.negCalc':'Plus heißt: nach rechts springen. Minus heißt: nach links springen.',
+'h3.negCalc':'{a} {op} {b} = <b>{ans}</b>.','dir.right':'nach rechts','dir.left':'nach links',
+'quiz.q1':'305 hat in der Zehner-Spalte eine 0.','quiz.e1':'<b class="ok">Wahr!</b> Ohne Zehner bleibt die 0 als „leere Kiste“ stehen: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, weil 7 − 2 = 5.','quiz.e2':'<b class="no">Falsch!</b> Subtrahieren macht die Zahl kleiner: 52 − 7 = 45. Kontrolle: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">Falsch!</b> Punkt vor Strich: erst 3 · 4 = 12, dann 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">Falsch!</b> Division durch 0 ist nicht erlaubt – es gibt kein Ergebnis.','quiz.q5':'14 : 4 = 3 Rest 2.','quiz.e5':'<b class="ok">Wahr!</b> 3 · 4 = 12 und 14 − 12 = 2, der Rest ist kleiner als 4.','quiz.q6':'3 · 8 und 8 · 3 ergeben dasselbe.','quiz.e6':'<b class="ok">Wahr!</b> Tausch-Regel: a · b = b · a – beide sind 24.','quiz.q7':'In 48 steht die 8 für 80.','quiz.e7':'<b class="no">Falsch!</b> Die 8 sitzt auf der Einer-Stelle und ist <b>8</b> wert; die 4 ist es für 40.','quiz.q8':'5 · 6 ist die Hälfte von 10 · 6.','quiz.e8':'<b class="ok">Wahr!</b> 10 · 6 = 60, die Hälfte ist <b>30</b> – genau 5 · 6.','quiz.q9':'−3 °C ist kälter als +2 °C.','quiz.e9':'<b class="ok">Wahr!</b> −3 °C liegt auf der Zahlengeraden links von +2 °C – links ist immer kälter (und kleiner).','quiz.q10':'−8 ist größer als −2, weil 8 größer als 2 ist.','quiz.e10':'<b class="no">Falsch!</b> Auf der Zahlengeraden liegt −8 links von −2. Je weiter links, desto kleiner: −8 &lt; −2.',
 'lang.ok':'✓ Sprachpaket „{name}“ installiert!','lang.err':'✗ Ungültiges JSON – bitte Format prüfen (Keys wie in der Vorlage).','lang.installed':'Installierte Pakete','lang.del':'Entfernen',
 'confirm.reset':'Wirklich alles zurücksetzen? Fortschritt, Abzeichen und Schnellcheck gehen verloren.','confirm.del':'Paket „{name}“ entfernen?','export.done':'✓ Fortschritt exportiert.',
 'blitz.h2':'./blitz --einmaleins',
@@ -547,9 +586,18 @@ de:{
 'acc5.t2y':'With <b>52 − 7</b> many try to compute 7 − 2 = 5 and hang it in front → 55. Wrong! Subtracting makes the number <b>smaller</b>, not bigger. Right: 52 − 2 = 50, then −5 → <b>45</b>. Check: 45 + 7 = 52 ✓',
 'acc5.t3':'Order of operations','acc5.t3x':'2 + 3 · 4 = 14, not 20',
 'acc5.t3y':'In a task with plus <b>and</b> times: <b>Multiply first, then add!</b> So 2 + 3 · 4 = 2 + 12 = <b>14</b> – not (2 + 3) · 4 = 20. Chant: “Dot before plus”.',
-'quiz.title':'6. Interactive quick check (8 questions)',
-'quiz.lead':'Eight short true/false questions about place value, partners of ten, times tables, dividing by 0, remainders and order of operations – with friendly explanations.',
-'quiz.reset':'↺ Reset quick check','quiz.true':'True','quiz.false':'False','quiz.score':'Correct: {n} / 8 – {msg}',
+'acc6.title':'6. Negative numbers &amp; the number line – below zero',
+'acc6.lead':'Some numbers lie below zero – like in the basement of a house. The number line shows it: the further left, the smaller. Right of 0: +1, +2, +3 … left of it: −1, −2, −3 …',
+'acc6.c1':'🌡️ Thermometer','acc6.c1x':'+5 °C is warm – five degrees above zero. −3 °C is cold – three degrees below zero. And −8 °C is even colder than −2 °C, although 8 is bigger than 2.',
+'acc6.c2':'🛗 Lift in the car park','acc6.c2x':'0 is the ground floor level. −1 and −2 are basement levels. Press −2 and you ride two floors below zero.',
+'acc6.c3':'💳 Account balance','acc6.c3x':'−10 CHF on an account means: you are 10 CHF in the red. −10 CHF is less than +50 CHF – the further left on the number line, the less.',
+'acc6.rule':'The golden rule: −8 &lt; −2 – left is always smaller than right!',
+'acc6.abs':'<b>Opposite &amp; absolute value:</b> The opposite of +4 is −4 – the same distance from 0, just on the other side. The <b>absolute value</b> |−4| = 4 is the distance to 0 and always positive.',
+'acc6.widget':'🎮 Interactive number line – move the sliders and jump between the numbers!',
+'widget.start':'Start number','widget.step':'Step',
+'quiz.title':'7. Interactive quick check (10 questions)',
+'quiz.lead':'Ten short true/false questions about place value, partners of ten, times tables, dividing by 0, remainders, order of operations and negative numbers – with friendly explanations.',
+'quiz.reset':'↺ Reset quick check','quiz.true':'True','quiz.false':'False','quiz.score':'Correct: {n} / 10 – {msg}',
 'quiz.score1':'Great, all clear! 🌟','quiz.score2':'Well done! 👍','quiz.score3':'Keep practising – the basics page helps! 📚',
 'train.h2':'./train --task',
 'train.lead':'Pick your level or let the adaptive levels work. The first hint appears only after a wrong answer – click again if you need more help.',
@@ -612,7 +660,19 @@ de:{
 'h1.half':'Halving means: sharing into two equal parts.','h2.half':'Which number times 2 gives {a}?','h3.half':'Half of {a} is <b>{ans}</b>, because {ans} · 2 = {a}.',
 'h1.word':'Read carefully: what is the task asking?','h2.word':'Compute: {a} {op} {b} = ?','h3.word':'{a} {op} {b} = <b>{ans}</b>.',
 'h1.pps':'Order of operations: what must be computed first?','h2.pps':'First {op1}: {x} · {y} = {prod}, then {op2} {prod}.','h3.pps':'{lhs} = <b>{ans}</b>. Chant: dot before plus.',
-'quiz.q1':'305 has a 0 in the tens column.','quiz.e1':'<b class="ok">True!</b> Without tens, the 0 stays as an “empty box”: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, because 7 − 2 = 5.','quiz.e2':'<b class="no">False!</b> Subtracting makes the number smaller: 52 − 7 = 45. Check: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">False!</b> Multiply first: 3 · 4 = 12, then 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">False!</b> Dividing by 0 is not allowed – there is no result.','quiz.q5':'14 : 4 = 3 remainder 2.','quiz.e5':'<b class="ok">True!</b> 3 · 4 = 12 and 14 − 12 = 2; the remainder is smaller than 4.','quiz.q6':'3 · 8 and 8 · 3 give the same result.','quiz.e6':'<b class="ok">True!</b> Swap rule: a · b = b · a – both are 24.','quiz.q7':'In 48 the 8 stands for 80.','quiz.e7':'<b class="no">False!</b> The 8 sits in the ones place and is worth <b>8</b>; the 4 is worth 40.','quiz.q8':'5 · 6 is half of 10 · 6.','quiz.e8':'<b class="ok">True!</b> 10 · 6 = 60, half of that is <b>30</b> – exactly 5 · 6.',
+'q.tempWarm':'It is {a} °C. It gets {b} °C warmer. How warm is it now?',
+'q.tempCold':'It is {a} °C. It gets {b} °C colder. How warm is it now?',
+'q.negAdd':'{a} + {b} = ?','q.negSub':'{a} − {b} = ?',
+'h1.negCmp':'Imagine the number line: the further right a number stands, the bigger it is.',
+'h2.negCmp':'With negative numbers: the smaller the number without the minus, the bigger the number with the minus. 3 is smaller than 7, so −3 is bigger than −7.',
+'h3.negCmp':'<b>{ans}</b> is bigger because it stands further right on the number line.',
+'h1.temp':'Think of the thermometer or the number line: “warmer” means: jump right. “Colder” means: jump left.',
+'h2.temp':'Start at {a} and jump {b} steps {dir}.',
+'h3.temp':'{a} {op} {b} = <b>{ans}</b>. Check the way on the number line!',
+'h1.negCalc':'Bring the number line to mind: start at {a} and jump {b} steps {dir}.',
+'h2.negCalc':'Plus means: jump right. Minus means: jump left.',
+'h3.negCalc':'{a} {op} {b} = <b>{ans}</b>.','dir.right':'to the right','dir.left':'to the left',
+'quiz.q1':'305 has a 0 in the tens column.','quiz.e1':'<b class="ok">True!</b> Without tens, the 0 stays as an “empty box”: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, because 7 − 2 = 5.','quiz.e2':'<b class="no">False!</b> Subtracting makes the number smaller: 52 − 7 = 45. Check: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">False!</b> Multiply first: 3 · 4 = 12, then 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">False!</b> Dividing by 0 is not allowed – there is no result.','quiz.q5':'14 : 4 = 3 remainder 2.','quiz.e5':'<b class="ok">True!</b> 3 · 4 = 12 and 14 − 12 = 2; the remainder is smaller than 4.','quiz.q6':'3 · 8 and 8 · 3 give the same result.','quiz.e6':'<b class="ok">True!</b> Swap rule: a · b = b · a – both are 24.','quiz.q7':'In 48 the 8 stands for 80.','quiz.e7':'<b class="no">False!</b> The 8 sits in the ones place and is worth <b>8</b>; the 4 is worth 40.','quiz.q8':'5 · 6 is half of 10 · 6.','quiz.e8':'<b class="ok">True!</b> 10 · 6 = 60, half of that is <b>30</b> – exactly 5 · 6.','quiz.q9':'−3 °C is colder than +2 °C.','quiz.e9':'<b class="ok">True!</b> −3 °C lies left of +2 °C on the number line – left is always colder (and smaller).','quiz.q10':'−8 is bigger than −2 because 8 is bigger than 2.','quiz.e10':'<b class="no">False!</b> On the number line −8 lies left of −2. Further left means smaller: −8 &lt; −2.',
 'lang.ok':'✓ Language pack “{name}” installed!','lang.err':'✗ Invalid JSON – please check the format (keys like in the template).','lang.installed':'Installed packs','lang.del':'Remove',
 'confirm.reset':'Really reset everything? Progress, badges and quick check will be lost.','confirm.del':'Remove pack “{name}”?','export.done':'✓ Progress exported.',
 'blitz.h2':'./blitz --times-tables',
@@ -641,7 +701,7 @@ const PRESET_LANGS=[
 {code:'de',name:'Deutsch',builtin:true},
 {code:'en',name:'English',builtin:true},
 {code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
-{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`},
 {code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
 {code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
 ];
@@ -658,7 +718,7 @@ document.documentElement.lang=LANG;
 document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute('data-i18n'));if(v!=null)el.innerHTML=v});
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=t(el.getAttribute('data-i18n-ph'));if(v!=null)el.placeholder=v});
 renderLangButtons();
-renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderBlitzSetup();if(TASK)renderTask();
+renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderNumberline();renderBlitzSetup();if(TASK)renderTask();
 }
 /* ================= Language packs ================= */
 function getPacks(){try{return JSON.parse(localStorage.getItem(PACKKEY))||{}}catch(e){return{}}}
@@ -741,8 +801,28 @@ else eq.textContent=CANDY+' : '+KIDS+' = ?';
 $('btnCandy').disabled=left===0;
 }
 function candyInit(){$('btnCandy').addEventListener('click',()=>{candy[(candy[0]+candy[1]+candy[2])%KIDS]++;renderCandy()});
-$('btnCandyReset').addEventListener('click',()=>{candy=[0,0,0];renderCandy()});renderCandy()}/* ================= Schnellcheck ================= */
-const QDEF=[['quiz.q1',1,'quiz.e1'],['quiz.q2',0,'quiz.e2'],['quiz.q3',0,'quiz.e3'],['quiz.q4',0,'quiz.e4'],['quiz.q5',1,'quiz.e5'],['quiz.q6',1,'quiz.e6'],['quiz.q7',0,'quiz.e7'],['quiz.q8',1,'quiz.e8']];
+$('btnCandyReset').addEventListener('click',()=>{candy=[0,0,0];renderCandy()});renderCandy()}
+/* ================= Zahlengerade-Widget ================= */
+const sn=n=>n<0?'−'+Math.abs(n):'+'+n;
+function renderNumberline(){
+const svg=$('nlSvg');if(!svg)return;
+const a=+$('nlA').value,s=+$('nlS').value,tgt=a+s;
+$('nlAV').textContent=sn(a);$('nlSV').textContent=sn(s);
+$('nlEq').textContent=sn(a)+' '+(s<0?'−':'+')+' '+Math.abs(s)+' = '+sn(tgt);
+const W=620,pad=30,x0=n=>pad+(n+10)*(W-2*pad)/20,y=88;
+let h='<defs><marker id="nlArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="'+(s<0?'var(--orange)':'var(--teal)')+'"/></marker></defs>';
+h+='<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" stroke="var(--border)" stroke-width="3"/>';
+for(let n=-10;n<=10;n++){const x=x0(n),zero=n===0;
+h+='<line x1="'+x+'" y1="'+(y-(zero?10:6))+'" x2="'+x+'" y2="'+(y+(zero?10:6))+'" stroke="'+(zero?'var(--gold)':'var(--dim)')+'" stroke-width="'+(zero?3:1.5)+'"/>';
+h+='<text x="'+x+'" y="'+(y+26)+'" text-anchor="middle" font-size="12" fill="'+(zero?'var(--gold)':(n<0?'var(--pink)':'var(--dim)'))+'" font-family="inherit">'+(zero?'0':(n<0?'−'+Math.abs(n):'+'+n))+'</text>';}
+if(s!==0){const x1=x0(a),x2=x0(tgt),up=s>0,mx=(x1+x2)/2,my=up?42:132;
+h+='<path d="M '+x1+' '+(y-14)+' Q '+mx+' '+my+' '+x2+' '+(y-14)+'" fill="none" stroke="'+(up?'var(--teal)':'var(--orange)')+'" stroke-width="2.5" marker-end="url(#nlArr)"/>';}
+h+='<circle cx="'+x0(a)+'" cy="'+(y-14)+'" r="7" fill="var(--blue)"/>';
+h+='<circle cx="'+x0(tgt)+'" cy="'+(y-14)+'" r="7" fill="var(--green2)"/>';
+svg.innerHTML=h;}
+function nlInit(){$('nlA').addEventListener('input',renderNumberline);$('nlS').addEventListener('input',renderNumberline);renderNumberline()}
+/* ================= Schnellcheck ================= */
+const QDEF=[['quiz.q1',1,'quiz.e1'],['quiz.q2',0,'quiz.e2'],['quiz.q3',0,'quiz.e3'],['quiz.q4',0,'quiz.e4'],['quiz.q5',1,'quiz.e5'],['quiz.q6',1,'quiz.e6'],['quiz.q7',0,'quiz.e7'],['quiz.q8',1,'quiz.e8'],['quiz.q9',1,'quiz.e9'],['quiz.q10',0,'quiz.e10']];
 function renderQuiz(){
 $('quizList').innerHTML=QDEF.map((q,i)=>{const done=DB.quiz[i]!=null;
 let btns='';for(const a of[1,0]){let cls='qopt';
@@ -750,8 +830,8 @@ if(done){if(a===q[1])cls+=' right';else if(a===DB.quiz[i])cls+=' wrong'}
 btns+='<button class="'+cls+'" data-q="'+i+'" data-a="'+a+'"'+(done?' disabled':'')+'>'+t(a?'quiz.true':'quiz.false')+'</button>'}
 return '<div class="quiz-item'+(done?' solved':'')+'"><div class="qt"><b>'+(i+1)+'.</b> '+t(q[0])+'</div><div class="btns">'+btns+'</div><div class="expl">'+t(q[2])+'</div></div>'}).join('');
 let n=0,done=0;QDEF.forEach((q,i)=>{if(DB.quiz[i]!=null){done++;if(DB.quiz[i]===q[1])n++}});
-const msg=n>=8?t('quiz.score1'):n>=6?t('quiz.score2'):t('quiz.score3');
-$('quizScore').innerHTML=fmt(t('quiz.score'),{n:n,msg:done<8?'…':msg});
+const msg=n>=10?t('quiz.score1'):n>=8?t('quiz.score2'):t('quiz.score3');
+$('quizScore').innerHTML=fmt(t('quiz.score'),{n:n,msg:done<10?'…':msg});
 }
 function quizInit(){
 $('quizList').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(!b||b.disabled)return;
@@ -759,11 +839,13 @@ const i=+b.dataset.q;if(DB.quiz[i]!=null)return;DB.quiz[i]=+b.dataset.a;saveDB()
 $('btnQuizReset').addEventListener('click',()=>{DB.quiz={};saveDB();renderQuiz()});
 }/* ================= Task generators ================= */
 function genL1(){
-const r=ri(0,2);
+const r=ri(0,3);
 if(r===0){const a=ri(0,6)*10,b=a+10;
 return{type:'tens',a:a,b:b,ans:b+10,prompt:fmt(t('q.tens'),{a:a,b:b})+' = ?',hints:['h1.tens','h2.tens','h3.tens'],hm:{step:10}};}
 if(r===1){const h=ri(1,9),z=ri(0,9),e=ri(0,9),ans=h*100+z*10+e;
 return{type:'decomp',a:ans,ans:ans,prompt:t('q.decomp').replace('{h}',h).replace('{z}',z).replace('{e}',e),hints:['h1.decomp','h2.decomp','h3.decomp'],hm:{h:h,hh:h*100,z:z,zz:z*10,e:e}};}
+if(r===2){const a=ri(1,9),b=ri(1,9);while(b===a)b=ri(1,9);
+return{type:'negCmp',a:-a,b:-b,ans:Math.max(-a,-b),prompt:fmt(t('q.cmp'),{a:-a,b:-b}),hints:['h1.negCmp','h2.negCmp','h3.negCmp'],hm:{}};}
 let a=ri(11,99),b=ri(11,99);while(b===a)b=ri(11,99);
 const ans=Math.max(a,b),ta=Math.floor(a/10),tb=Math.floor(b/10);
 let why;if(ta!==tb)why=(ta>tb?ta+' > '+tb:tb+' > '+ta);
@@ -807,7 +889,7 @@ return{type:'missDiv',a:a,c:c,ans:ans,prompt:fmt(t('q.missDiv'),{a:a,c:c}),hints
 const name=pick(names),b=ri(2,4),q=ri(2,6),a=b*q;
 return{type:'word',a:a,b:b,ans:q,op:':',prompt:fmt(t('q.word3'),{name:name,a:a,b:b}),hints:['h1.word','h2.word','h3.word'],hm:{op:':'}};
 }function genL5(){
-const r=ri(0,3),names=t('q.names').split(',');
+const r=ri(0,4),names=t('q.names').split(',');
 if(r===0){const a=ri(2,9),b=ri(2,9),c=ri(2,9);
 const lhs=a+' + '+b+' · '+c,ans=a+b*c;
 return{type:'pps',a:a,b:b,c:c,ans:ans,prompt:lhs+' = ?',hints:['h1.pps','h2.pps','h3.pps'],hm:{op1:'·',x:b,y:c,prod:b*c,op2:'+',lhs:lhs}};}
@@ -816,6 +898,10 @@ const lhs=a+' − '+b+' · '+c,ans=a-b*c;
 return{type:'pps',a:a,b:b,c:c,ans:ans,prompt:lhs+' = ?',hints:['h1.pps','h2.pps','h3.pps'],hm:{op1:'·',x:b,y:c,prod:b*c,op2:'−',lhs:lhs}};}
 if(r===2){const name=pick(names),a=ri(3,9),b=ri(2,6);
 return{type:'word',a:a,b:b,ans:a*b,op:'·',prompt:fmt(t('q.word4'),{name:name,a:a,b:b}),hints:['h1.word','h2.word','h3.word'],hm:{op:'·'}};}
+if(r===3){let a=ri(1,9);if(ri(0,1))a=-a;const b=ri(1,9),warm=ri(0,1),th=ri(0,1);
+const ans=a+(warm?b:-b),op=warm?'+':'−',dir=t(warm?'dir.right':'dir.left');
+if(th)return{type:warm?'tempWarm':'tempCold',a:a,b:b,ans:ans,op:op,prompt:fmt(t(warm?'q.tempWarm':'q.tempCold'),{a:a,b:b}),hints:['h1.temp','h2.temp','h3.temp'],hm:{op:op,dir:dir}};
+return{type:'negCalc',a:a,b:b,ans:ans,op:op,prompt:fmt(t(warm?'q.negAdd':'q.negSub'),{a:a,b:b}),hints:['h1.negCalc','h2.negCalc','h3.negCalc'],hm:{op:op,dir:dir}};}
 const gens=[genL1,genL2,genL3,genL4];
 return pick(gens)();
 }
@@ -834,12 +920,13 @@ function renderTask(){
 if(!TASK)return;
 $('taskPrompt').innerHTML='<span class="tag">Stufe '+TASK.lvl+'</span> '+TASK.prompt;
 const pin=$('ansInput');
-pin.inputMode=TASK.type==='divRest'?'text':'numeric';
+const textTypes=['divRest','negCmp','negCalc','tempWarm','tempCold'];
+pin.inputMode=textTypes.indexOf(TASK.type)>=0?'text':'numeric';
 pin.placeholder=TASK.type==='divRest'?t('ans.hint'):t('ans.ph');
 $('progInner').style.width=Math.min(100,DB.streak/5*100)+'%';
 }/* ================= Check & hints ================= */
 function parseNum(s){
-s=String(s).trim();
+s=String(s).trim().replace(/−/g,'-').replace(/^\+/,'');
 const parts=s.split(/[^\d-]+/).filter(x=>x!=='').map(x=>parseInt(x,10));
 if(!parts.length||parts.some(isNaN))return null;
 if(parts.length===1)return parts[0];
@@ -1052,7 +1139,7 @@ $('btnCheck').addEventListener('click',check);
 $('btnNew').addEventListener('click',newTask);
 $('btnHint').addEventListener('click',showHint);
 $('ansInput').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
-pvInit();dotsInit();candyInit();quizInit();blitzInit();
+pvInit();dotsInit();candyInit();nlInit();quizInit();blitzInit();
 applyLang();
 if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 newTask();

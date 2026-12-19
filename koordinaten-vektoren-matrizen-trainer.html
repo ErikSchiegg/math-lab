@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Koordinaten, Vektoren &amp; Matrizen-Trainer – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}
+.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:150px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+.vec-widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}.vec-widget label{display:block;font-size:12px;color:var(--dim);margin:8px 0 2px}.vec-widget input[type=range]{width:100%;accent-color:var(--teal)}.vec-widget .vw-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center}.vec-widget svg{background:var(--bg2);border:1px solid var(--border);border-radius:8px;max-width:100%;height:auto}.svgwrap{overflow-x:auto}.vec-readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.vec-readout .stat{flex:1 1 110px;padding:10px}.vec-readout .stat .v{font-size:20px}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:120px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head>
+<body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Koordinaten, Vektoren &amp; Matrizen</h1><div class="sub" data-i18n="app.sub">Koordinaten · Vektoren · Matrizen · Offline · v1.0</div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Koordinaten-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Training von Koordinatensystemen, Vektoren und Matrizen (2D &amp; 3D, Quadranten, Verbindungsvektoren, Skalarprodukt, Determinanten) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit stufenweisen Tipps und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – 2D-Koordinaten &amp; Quadranten</option>
+<option value="2" data-i18n="lvl.2">2 – 2D-Vektoren: Verbindungsvektor, Addition, Länge</option>
+<option value="3" data-i18n="lvl.3">3 – 3D-Punkte &amp; Vektoren, Skalarprodukt</option>
+<option value="4" data-i18n="lvl.4">4 – Matrizen-Grundlagen (2×2): Addition &amp; Determinante</option>
+<option value="5" data-i18n="lvl.5">5 – Matrix-Vektor-Multiplikation &amp; Gemischt (Profi)</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section>
+<section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Das 2D- und 3D-Koordinatensystem, Vektoren als Pfeile mit Richtung &amp; Länge, Grundlagen der Matrizenrechnung und typische Stolperfallen – mit anschaulichen Skizzen und einem interaktiven Vektor-Widget zum Nachschlagen vor dem Training.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Das 2D-Koordinatensystem (xy-Ebene)</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1"><b>Jeder Punkt in der Ebene hat genau zwei Koordinaten:</b> Der <b>Ursprung O(0 | 0)</b> liegt dort, wo sich die beiden Achsen treffen. Die <b>x-Achse</b> ist waagerecht (die Abszisse), die <b>y-Achse</b> senkrecht (die Ordinate). Sie teilen die Ebene in <b>4 Quadranten</b>:</p>
+<table class="cmp-table">
+<tr><th data-i18n="acc1.th1">Quadrant</th><th data-i18n="acc1.th2">x-Vorzeichen</th><th data-i18n="acc1.th3">y-Vorzeichen</th><th data-i18n="acc1.th4">Beispiel</th></tr>
+<tr><td><b>I</b></td><td>+ (rechts)</td><td>+ (oben)</td><td>P(2 | 3)</td></tr>
+<tr><td><b>II</b></td><td>− (links)</td><td>+ (oben)</td><td>P(−3 | 1)</td></tr>
+<tr><td><b>III</b></td><td>− (links)</td><td>− (unten)</td><td>P(−2 | −4)</td></tr>
+<tr><td><b>IV</b></td><td>+ (rechts)</td><td>− (unten)</td><td>P(3 | −2)</td></tr>
+</table>
+<p data-i18n="acc1.read"><b>Ablesen &amp; Eintragen – in zwei Schritten:</b> Erst <b>waagerecht</b> zum x-Wert (rechts = positiv, links = negativ), dann <b>senkrecht</b> zum y-Wert (oben = positiv, unten = negativ). Beispiel: P(2 | 3) = 2 nach rechts, dann 3 nach oben. Die Reihenfolge ist wichtig: <b>P(2 | 3) ≠ P(3 | 2)</b>!</p>
+<div class="svgwrap" style="text-align:center;margin-top:12px">
+<svg viewBox="-215 -215 430 430" width="100%" style="max-width:400px;background:var(--bg2);border:1px solid var(--border);border-radius:8px" role="img" aria-label="2D-Koordinatensystem mit Quadranten und den Punkten A(2 | 3) und B(−3 | 1)">
+<defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8b98b8"></path></marker></defs>
+<g stroke="#2e3a52" stroke-width="1">
+<line x1="-200" y1="-150" x2="200" y2="-150"></line><line x1="-200" y1="-100" x2="200" y2="-100"></line><line x1="-200" y1="-50" x2="200" y2="-50"></line><line x1="-200" y1="50" x2="200" y2="50"></line><line x1="-200" y1="100" x2="200" y2="100"></line><line x1="-200" y1="150" x2="200" y2="150"></line><line x1="-200" y1="200" x2="200" y2="200"></line>
+<line x1="-150" y1="-200" x2="-150" y2="200"></line><line x1="-100" y1="-200" x2="-100" y2="200"></line><line x1="-50" y1="-200" x2="-50" y2="200"></line><line x1="50" y1="-200" x2="50" y2="200"></line><line x1="100" y1="-200" x2="100" y2="200"></line><line x1="150" y1="-200" x2="150" y2="200"></line><line x1="200" y1="-200" x2="200" y2="200"></line>
+</g>
+<line x1="-205" y1="0" x2="205" y2="0" stroke="#8b98b8" stroke-width="1.6" marker-end="url(#ar1)"></line>
+<line x1="0" y1="205" x2="0" y2="-205" stroke="#8b98b8" stroke-width="1.6" marker-end="url(#ar1)"></line>
+<text x="196" y="18" fill="#8b98b8" font-size="14" font-family="inherit">x</text>
+<text x="10" y="-192" fill="#8b98b8" font-size="14" font-family="inherit">y</text>
+<text x="-14" y="18" fill="#8b98b8" font-size="13" font-family="inherit">O</text>
+<text x="112" y="-112" fill="#3fb950" font-size="15" font-family="inherit">I</text>
+<text x="-124" y="-112" fill="#58a6ff" font-size="15" font-family="inherit">II</text>
+<text x="-124" y="122" fill="#bc8cff" font-size="15" font-family="inherit">III</text>
+<text x="112" y="122" fill="#f0883e" font-size="15" font-family="inherit">IV</text>
+<g stroke="#e3b341" stroke-width="1.4" stroke-dasharray="5 4"><line x1="100" y1="0" x2="100" y2="-150"></line><line x1="0" y1="-150" x2="100" y2="-150"></line><line x1="-150" y1="0" x2="-150" y2="-50"></line><line x1="0" y1="-50" x2="-150" y2="-50"></line></g>
+<circle cx="100" cy="-150" r="5" fill="#e3b341"></circle>
+<circle cx="-150" cy="-50" r="5" fill="#39d2c0"></circle>
+<text x="110" y="-158" fill="#e3b341" font-size="14" font-family="inherit">A(2 | 3)</text>
+<text x="-146" y="-60" fill="#39d2c0" font-size="14" font-family="inherit">B(−3 | 1)</text>
+</svg>
+</div>
+<p class="muted" style="text-align:center;margin-top:8px" data-i18n="acc1.svg">Das xy-System von −4 bis +4 mit den Quadranten I–IV sowie den Beispielpunkten A(2 | 3) (gelb) und B(−3 | 1) (blau). Die gestrichelten Linien zeigen den Weg: erst x, dann y.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Das 3D-Koordinatensystem (xyz-Raum)</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1"><b>Im Raum brauchst du drei Koordinaten:</b> Drei Achsen stehen <b>senkrecht aufeinander</b>: die <b>x-Achse</b> zeigt (in Zeichnen schematisch) nach vorne/schräg, die <b>y-Achse</b> nach rechts und die <b>z-Achse</b> nach oben. Welche Richtung „wohin“ zeigt, legt die <b>Rechte-Hand-Regel</b> fest: Daumen = x, Zeigefinger = y, Mittelfinger = z – ausgestreckt bildet die rechte Hand genau dieses Achsensystem.</p>
+<p data-i18n="acc2.write"><b>Schreibweise:</b> Ein Punkt im Raum heisst <b>P(x | y | z)</b> – zum Beispiel P(2 | 3 | 2): 2 Schritte in x-Richtung, 3 in y-Richtung, 2 nach oben in z-Richtung.</p>
+<p data-i18n="acc2.dist"><b>Abstand zweier Punkte</b> ist die Erweiterung von Pythagoras in den Raum – für P(x₁ | y₁ | z₁) und Q(x₂ | y₂ | z₂):</p>
+<span class="formula">|PQ| = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)</span>
+<p class="muted" data-i18n="acc2.distx">Beispiel: P(1 | 2 | 2) und Q(4 | 6 | 4): |PQ| = √(3² + 4² + 2²) = √(9 + 16 + 4) = √29 ≈ 5,39.</p>
+<div class="svgwrap" style="text-align:center;margin-top:12px">
+<svg viewBox="0 0 430 370" width="100%" style="max-width:430px;background:var(--bg2);border:1px solid var(--border);border-radius:8px" role="img" aria-label="Schrägbild eines 3D-Koordinatensystems mit Koordinatenquader und Punkt P(2 | 3 | 2)">
+<defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8b98b8"></path></marker></defs>
+<g stroke="#8b98b8" stroke-width="1.6">
+<line x1="200" y1="270" x2="392" y2="270" marker-end="url(#ar2)"></line>
+<line x1="200" y1="270" x2="200" y2="52" marker-end="url(#ar2)"></line>
+<line x1="200" y1="270" x2="100" y2="330" marker-end="url(#ar2)"></line>
+</g>
+<text x="384" y="290" fill="#8b98b8" font-size="14" font-family="inherit">y</text>
+<text x="210" y="64" fill="#8b98b8" font-size="14" font-family="inherit">z</text>
+<text x="82" y="348" fill="#8b98b8" font-size="14" font-family="inherit">x</text>
+<text x="186" y="288" fill="#8b98b8" font-size="13" font-family="inherit">O</text>
+<g stroke="#2e3a52" stroke-width="1" stroke-dasharray="3 4">
+<line x1="200" y1="270" x2="200" y2="330"></line><line x1="200" y1="330" x2="330" y2="330"></line><line x1="330" y1="330" x2="330" y2="270"></line><line x1="330" y1="270" x2="200" y2="270"></line>
+<line x1="200" y1="270" x2="200" y2="210"></line><line x1="330" y1="330" x2="330" y2="270"></line><line x1="330" y1="270" x2="330" y2="210"></line><line x1="200" y1="210" x2="330" y2="210"></line>
+<line x1="200" y1="270" x2="135" y2="300"></line><line x1="135" y1="300" x2="135" y2="240"></line><line x1="135" y1="240" x2="200" y2="210"></line><line x1="200" y1="270" x2="200" y2="210"></line>
+</g>
+<g stroke="#39d2c0" stroke-width="1.6" stroke-dasharray="6 5">
+<line x1="200" y1="270" x2="167.5" y2="285"></line>
+<line x1="167.5" y1="285" x2="297.5" y2="285"></line>
+<line x1="297.5" y1="285" x2="297.5" y2="225"></line>
+</g>
+<circle cx="297.5" cy="225" r="5" fill="#f85149"></circle>
+<text x="306" y="218" fill="#f85149" font-size="14" font-family="inherit">P(2 | 3 | 2)</text>
+<text x="150" y="308" fill="#39d2c0" font-size="12" font-family="inherit">2</text>
+<text x="228" y="300" fill="#39d2c0" font-size="12" font-family="inherit">3</text>
+<text x="304" y="258" fill="#39d2c0" font-size="12" font-family="inherit">2</text>
+</svg>
+</div>
+<p class="muted" style="text-align:center;margin-top:8px" data-i18n="acc2.svg">Schrägbild: Der gestrichelte Weg vom Ursprung O folgt den Koordinaten von P(2 | 3 | 2) – erst x (schräg nach vorne), dann y (nach rechts), dann z (nach oben). Der graue Koordinatenquader zeigt die drei achsengeraden Ebenen.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc3.title">3. Vektoren – Pfeile mit Richtung &amp; Länge</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1"><b>Ein Vektor ist eine Verschiebung:</b> Er hat eine <b>Richtung</b> und eine <b>Länge</b>, aber keine feste Position. Man schreibt ihn in <b>Spaltenschreibweise</b> – für die Ebene:</p>
+<span class="formula">v = (v_x ; v_y)&nbsp;&nbsp;&nbsp;im Raum: v = (v_x ; v_y ; v_z)</span>
+<p data-i18n="acc3.ab"><b>Verbindungsvektor:</b> Der Vektor von A nach B ist immer <b>Spitze minus Schaft</b>:</p>
+<span class="formula">AB = B − A&nbsp;&nbsp;(also: Endpunkt − Anfangspunkt, komponentenweise)</span>
+<p class="muted" data-i18n="acc3.abx">Beispiel: A(1 | 2), B(4 | 6) → AB = (4 − 1 ; 6 − 2) = (3 ; 4).</p>
+<p data-i18n="acc3.rules"><b>Die Rechenregeln:</b> Zwei Vektoren werden <b>komponentenweise addiert</b>, ein Vektor mal eine Zahl <b>komponentenweise multipliziert</b>, die <b>Länge</b> (der Betrag) folgt Pythagoras – und das <b>Skalarprodukt</b> multipliziert passende Komponenten und addiert sie:</p>
+<span class="formula">a + b = (a_x + b_x ; a_y + b_y)&nbsp;&nbsp;·&nbsp;&nbsp;k · a = (k·a_x ; k·a_y)</span>
+<span class="formula">|a| = √(a_x² + a_y²)&nbsp;&nbsp;(im Raum: + a_z²)</span>
+<span class="formula">a · b = a_x·b_x + a_y·b_y (+ a_z·b_z)</span>
+<div class="rule-example" data-i18n="acc3.dot"><b>Warum das Skalarprodukt nützlich ist:</b> Es prüft ob zwei Vektoren <b>senkrecht</b> (orthogonal) zueinander stehen: Ist <b>a · b = 0</b>, dann gilt a ⊥ b. Beispiel: a = (2 ; 3), b = (3 ; −2) → a · b = 6 − 6 = 0 → sie stehen senkrecht!</div>
+<p data-i18n="acc3.widget"><b>Interaktiv: Der 2D-Vektor-Visualizer.</b> Schiebe die Regler für die Komponenten von v (blau) und w (lila) und beobachte live den Summenvektor v + w (gold, Kräfteparallelogramm) sowie die Längen und das Skalarprodukt:</p>
+<div class="vec-widget">
+<div class="vw-flex">
+<div class="svgwrap"><svg id="vecSvg" width="360" height="360" viewBox="0 0 360 360" role="img" aria-label="Interaktives 2D-Koordinatensystem mit den Vektoren v, w und v + w"></svg></div>
+<div style="flex:1 1 200px;min-width:190px">
+<label for="vxA">v_x = <b id="valVx">3</b></label>
+<input type="range" id="vxA" min="-4" max="4" step="1" value="3" aria-label="v_x">
+<label for="vyA">v_y = <b id="valVy">2</b></label>
+<input type="range" id="vyA" min="-4" max="4" step="1" value="2" aria-label="v_y">
+<label for="wxA">w_x = <b id="valWx">-1</b></label>
+<input type="range" id="wxA" min="-4" max="4" step="1" value="-1" aria-label="w_x">
+<label for="wyA">w_y = <b id="valWy">3</b></label>
+<input type="range" id="wyA" min="-4" max="4" step="1" value="3" aria-label="w_y">
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" id="wOn" checked style="accent-color:var(--purple);width:16px;height:16px"><span data-i18n="acc3.won">zweiten Vektor w einblenden</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="acc3.grid">Jedes Kästchen im Raster ist 1 × 1. Das goldene Parallelogramm zeigt: v + w ist unabhängig davon, ob du zuerst v oder zuerst w zeichnest.</p>
+</div>
+</div>
+<div class="vec-readout">
+<div class="stat"><div class="v" id="rdV">–</div><div class="l" data-i18n="acc3.rv">Länge |v|</div></div>
+<div class="stat"><div class="v" id="rdW">–</div><div class="l" data-i18n="acc3.rw">Länge |w|</div></div>
+<div class="stat"><div class="v" id="rdDot">–</div><div class="l" data-i18n="acc3.rdot">Skalarprodukt v · w</div></div>
+</div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc4.title">4. Grundlagen der Matrizenrechnung (2×2-Matrizen)</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1"><b>Eine Matrix ist ein Zahlenschema</b> aus Zeilen und Spalten – zum Beispiel eine <b>2×2-Matrix</b> mit 2 Zeilen und 2 Spalten:</p>
+<span class="formula">A = (a b ; c d)&nbsp;&nbsp;(gelesen: Zeile 1: a b · Zeile 2: c d)</span>
+<p data-i18n="acc4.add"><b>Addition &amp; Skalarmultiplikation – ganz elementweise:</b> Zwei Matrizen gleicher Grösse werden Addition für Addition zusammengelegt, und eine Zahl multipliziert jedes Element:</p>
+<span class="formula">A + B = (a+e  b+f ; c+g  d+h)&nbsp;&nbsp;·&nbsp;&nbsp;k · A = (k·a  k·b ; k·c  k·d)</span>
+<p data-i18n="acc4.mv"><b>Matrix-Vektor-Multiplikation – „Zeile mal Spalte“:</b> Jede Zeile der Matrix wird mit dem Vektor „innerlich multipliziert“ (Paarweise malnehmen, dann addieren):</p>
+<span class="formula">A · v = (a·x + b·y ; c·x + d·y)&nbsp;&nbsp;für v = (x ; y)</span>
+<p class="muted" data-i18n="acc4.mvx">Beispiel: A = (1 2 ; 3 1), v = (4 ; 5) → A · v = (1·4 + 2·5 ; 3·4 + 1·5) = (14 ; 17).</p>
+<p data-i18n="acc4.det"><b>Determinante einer 2×2-Matrix:</b> Mal die Hauptdiagonale, minus Mal die Nebendiagonale. Geometrische Bedeutung: <b>|det(A)| ist der Flächenfaktor</b> – so vielmal grösser (oder kleiner) wird jede Fläche durch die Matrix verzerrt:</p>
+<span class="formula">det(A) = a·d − b·c</span>
+<p data-i18n="acc4.eye"><b>Die Einheitsmatrix</b> ist die „1“ der Matrizen – sie lässt jeden Vektor unverändert:</p>
+<span class="formula">I = (1 0 ; 0 1)&nbsp;&nbsp;→&nbsp;&nbsp;I · v = v</span>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc5.title">5. Typische Stolperfallen</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc5.t1">x und y vertauscht</h3><span class="formula trap" data-i18n="acc5.t1x">P(2 | 3) ≠ P(3 | 2)</span><p data-i18n="acc5.t1y">Erst <b>x</b> (waagerecht), dann <b>y</b> (senkrecht) – immer in dieser Reihenfolge! P(2 | 3) liegt 2 rechts, 3 oben; P(3 | 2) liegt 3 rechts, 2 oben. Das sind zwei völlig verschiedene Punkte.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t2">Schaft minus Spitze</h3><span class="formula trap" data-i18n="acc5.t2x">AB = B − A, nie A − B</span><p data-i18n="acc5.t2y">Der Verbindungsvektor von A nach B ist immer <b>Spitze minus Schaft</b> (Endpunkt minus Anfangspunkt). A − B ergibt genau den entgegengesetzten Vektor – falsche Richtung, gleiche Länge!</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t3">Matrix-Vektor „elementweise“</h3><span class="formula trap" data-i18n="acc5.t3x">A · v ≠ (a·x ; b·y)</span><p data-i18n="acc5.t3y">Bei A · v wird <b>nicht</b> elementweise multipliziert, sondern <b>Zeile mal Spalte</b>: Jede Zeile wird komplett mit dem Vektor verrechnet (Paarweise malnehmen, dann addieren). Aus (1 2 ; 3 1) · (4 ; 5) wird (14 ; 17), nie (4 ; 10).</p></div>
+</div>
+<div class="rule-example" data-i18n="acc5.note">Merksatz: Koordinaten haben eine <b>Reihenfolge</b> (erst x, dann y), Verbindungsvektoren eine <b>Richtung</b> (B − A) und Matrix-Vektor-Produkte eine <b>Rechnungsart</b> (Zeile mal Spalte).</div>
+</div>
+</details>
+<div class="card">
+<h3 data-i18n="quiz.title">6. Interaktiver Schnellcheck: Koordinaten-Fallen</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --koordinaten --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="train.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 3 oder -2 oder 5,6"></div>
+<div class="hintbar"><button class="ui" id="hintBtn1">💡 <span data-i18n="hint.label1">Formel &amp; Idee</span></button><button class="ui" id="hintBtn2">💡 <span data-i18n="hint.label2">Ansatz</span></button><button class="ui" id="hintBtn3">💡 <span data-i18n="hint.label3">Lösungsweg</span></button></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button><button class="ui" id="btnReveal" data-i18n="train.reveal">💡 Lösung anzeigen</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Koordinaten-, Vektoren- &amp; Matrizen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: 2D-Koordinaten → 2D-Vektoren → 3D &amp; Skalarprodukt → Matrizen → Matrix-Vektor &amp; gemischt</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'').replace(/[%€$]/g,'');if(!s)return null;s=s.replace(/−/g,'-');if(s[0]==='+')s=s.slice(1);if(s.indexOf(',')>=0&&s.indexOf('.')<0)s=s.replace(',','.');else s=s.replace(/,/g,'');if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('kvmTrainerExternalLangs')||'{}');
+let LANG=localStorage.getItem('kvmTrainerLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='koordinaten-vektoren-matrizen';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('kvmTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updateVecWidget()}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('kvmTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();if(PAGE==='train'&&CUR)newQuestion()}
+/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='kvmTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+/* ---------- training engine ---------- */
+let CUR=null,hintOpen=[false,false,false],hintCounted=[false,false,false];
+const TRIP2=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25],[20,21,29]];
+const TRIP3=[[2,3,6],[1,4,8],[2,6,9],[4,4,7],[6,6,7],[2,2,1],[4,3,12],[6,2,9],[3,4,12],[2,5,14]];
+function sgn(){return Math.random()<.5?-1:1}
+function sstr(n){return n<0?'−'+(-n):'+'+n}
+function mS(a,b,c,d){return '('+a+' '+b+' ; '+c+' '+d+')'}
+/* Stufe 1: 2D-Koordinaten & Quadranten */
+function gL1quad(){const x=sgn()*randi(1,4),y=sgn()*randi(1,4);const q=x>0?(y>0?1:4):(y>0?2:3);return{key:'l1quad',prompt:t('q.quad',{x,y}),ans:q,tol:1e-9,h1:t('h.quad1'),h2:t('h.quad2',{x:sstr(x),y:sstr(y)}),h3:t('h.quad3',{q})}}
+function gL1dist(){const tr=rnd(TRIP2),x=sgn()*tr[0],y=sgn()*tr[1],s=tr[0]*tr[0]+tr[1]*tr[1];return{key:'l1dist',prompt:t('q.dist',{x,y}),ans:tr[2],tol:1e-9,h1:t('h.dist1'),h2:t('h.dist2',{x,y}),h3:t('h.dist3',{a:tr[0],b:tr[1],s,ans:tr[2]})}}
+function gL1coord(){const x1=randi(-6,6),x2=x1+2*randi(-4,4),y1=randi(-6,6),y2=y1+2*randi(-4,4);const ax=rnd(['x','y']);const a1=ax==='x'?x1:y1,b1=ax==='x'?x2:y2,ans=(a1+b1)/2;return{key:'l1coord',prompt:t('q.mid',{x1,y1,x2,y2,axis:ax}),ans,tol:1e-9,h1:t('h.mid1'),h2:t('h.mid2',{x1,x2,y1,y2,axis}),h3:t('h.mid3',{a:a1,b:b1,ans,axis})}}
+/* Stufe 2: 2D-Vektoren */
+function gL2ab(){const x1=randi(-5,5),y1=randi(-5,5),x2=randi(-5,5),y2=randi(-5,5);if(x1===x2&&y1===y2){x2+=2;y2-=1}const ax=rnd(['x','y']);const ans=ax==='x'?x2-x1:y2-y1;return{key:'l2ab',prompt:t('q.ab',{x1,y1,x2,y2,axis:ax}),ans,tol:1e-9,h1:t('h.ab1'),h2:t('h.ab2',{x1,x2,y1,y2,axis}),h3:t('h.ab3',{axis,ans})}}
+function gL2add(){const ax=randi(-4,4),ay=randi(-4,4),bx=randi(-4,4),by=randi(-4,4);const c=rnd(['x','y']);const ans=c==='x'?ax+bx:ay+by,a1=c==='x'?ax:ay,b1=c==='x'?bx:by;return{key:'l2add',prompt:t('q.vadd',{ax,ay,bx,by,axis:c}),ans,tol:1e-9,h1:t('h.add1'),h2:t('h.add2',{a1,b1,axis:c}),h3:t('h.add3',{axis:c,ans})}}
+function gL2k(){const k=randi(2,5)*sgn(),ax=randi(-4,4),ay=randi(-4,4);const c=rnd(['x','y']);const ans=k*(c==='x'?ax:ay);return{key:'l2k',prompt:t('q.vsca',{k,ax,ay,axis:c}),ans,tol:1e-9,h1:t('h.sca1'),h2:t('h.sca2',{k,ax,ay}),h3:t('h.sca3',{axis:c,k,comp:(c==='x'?ax:ay),ans})}}
+function gL2len(){const tr=rnd(TRIP2);return{key:'l2len',prompt:t('q.len',{x:tr[0],y:tr[1]}),ans:tr[2],tol:1e-9,h1:t('h.len1'),h2:t('h.len2',{x:tr[0],y:tr[1]}),h3:t('h.len3',{x:tr[0],y:tr[1],ans:tr[2]})}}
+function newQuestion(){CUR=GENS[DB.level]();hintOpen=[false,false,false];hintCounted=[false,false,false];$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnReveal').style.display='';$('btnNext').style.display='none';renderPrompt()}
+function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
+function hintHTML(i){const txt=[CUR.h1,CUR.h2,CUR.h3][i];return (i===0?'💡 '+t('hint.label1')+' · ':i===1?'💡 '+t('hint.label2')+' · ':'🧭 '+t('hint.label3')+' · ')+txt}
+function renderHints(){$('hintArea').innerHTML='';hintOpen.forEach((o,i)=>{if(!o)return;const d=document.createElement('div');d.className='hint';d.innerHTML=hintHTML(i);$('hintArea').appendChild(d)})}
+function toggleHint(i){if(hintOpen[i]){hintOpen[i]=false}else{hintOpen[i]=true;if(!hintCounted[i]){hintCounted[i]=true;DB.hints++;saveDB();renderMinibar()}}renderHints()}
+function openNextHint(){const i=hintOpen.findIndex(o=>!o);if(i>=0)toggleHint(i)}
+function check(reveal){if(!CUR)return;const inp=$('ansMain'),u=parseNum(inp.value);const fb=$('trainFeedback');if(u===null){fb.className='feedback info';fb.innerHTML='⚠ '+t('fb.nan');return}const ok=reveal||numEq(u,CUR.ans,CUR.tol);const au=CUR.unit?' '+CUR.unit:'';inp.disabled=true;$('btnCheck').style.display='none';$('btnReveal').style.display='none';$('btnNext').style.display='';fb.className='feedback '+(ok?'ok':'no');fb.innerHTML=ok?('✅ '+t('fb.ok')+fmt(CUR.ans)+au):('❌ '+t('fb.no')+'<b>'+t('fb.ans')+'</b> '+fmt(CUR.ans)+au);if(!ok)openNextHint();record(CUR.key,ok);renderStats()}
+/* Stufe 3: 3D-Punkte & Vektoren, Skalarprodukt */
+function gL3coord(){const x=sgn()*randi(1,4),y=sgn()*randi(1,4),z=sgn()*randi(1,4);return{key:'l3coord',prompt:t('q.c3',{x,y,z}),ans:z,tol:1e-9,h1:t('h.c31'),h2:t('h.c32',{z}),h3:t('h.c33',{x,y,z})}}
+function gL3len(){const tr=rnd(TRIP3),s=tr[0]*tr[0]+tr[1]*tr[1]+tr[2]*tr[2];return{key:'l3len',prompt:t('q.len3',{x:tr[0],y:tr[1],z:tr[2]}),ans:Math.round(Math.sqrt(s)*100)/100,tol:0.02,h1:t('h.len31'),h2:t('h.len32',{x:tr[0],y:tr[1],z:tr[2]}),h3:t('h.len33',{s,ans:Math.round(Math.sqrt(s)*100)/100})}}
+function gL3dot(){const a=rnd(TRIP3),b=rnd(TRIP3),dot=a[0]*b[0]+a[1]*b[1]+a[2]*b[2],as='('+a.join(' ; ')+')',bs='('+b.join(' ; ')+')';return{key:'l3dot',prompt:t('q.dot',{a:as,b:bs}),ans:dot,tol:1e-9,h1:t('h.dot1'),h2:t('h.dot2',{a:as,b:bs}),h3:t('h.dot3',{dot})}}
+function gL3perp(){const ax=randi(1,4),ay=randi(1,4);let bx,by;if(Math.random()<.5){bx=-ay;by=ax;}else{do{bx=sgn()*randi(1,4);by=sgn()*randi(1,4);}while(ax*bx+ay*by===0);}const dot=ax*bx+ay*by;if(Math.random()<.5){const ans=dot===0?1:0;return{key:'l3perp',prompt:t('q.perp0',{ax,ay,bx,by}),ans,tol:1e-9,h1:t('h.perp1'),h2:t('h.perp2',{ax,ay,bx,by}),h3:dot===0?t('h.perp3'):t('h.perp5',{dot})};}return{key:'l3perp',prompt:t('q.perp',{ax,ay,bx,by}),ans:dot,tol:1e-9,h1:t('h.perp1'),h2:t('h.perp2',{ax,ay,bx,by}),h3:dot===0?t('h.perp3'):t('h.perp4',{dot})}}
+/* Stufe 4: Matrizen-Grundlagen (2×2) */
+function gL4add(){const a=randi(1,6),b=randi(1,6),c=randi(1,6),d=randi(1,6),e=randi(1,6),f=randi(1,6),g=randi(1,6),h=randi(1,6);const pos=rnd(['a','b','c','d']),v={a:a+e,b:b+f,c:c+g,d:d+h};return{key:'l4add',prompt:t('q.madd',{A:mS(a,b,c,d),B:mS(e,f,g,h),pos}),ans:v[pos],tol:1e-9,h1:t('h.madd1'),h2:t('h.madd2',{A:mS(a,b,c,d),B:mS(e,f,g,h)}),h3:t('h.madd3',{v:mS(v.a,v.b,v.c,v.d),pos})}}
+function gL4ks(){const k=randi(2,5)*sgn(),a=randi(1,6),b=randi(1,6),c=randi(1,6),d=randi(1,6);const pos=rnd(['a','b','c','d']),v={a:k*a,b:k*b,c:k*c,d:k*d};return{key:'l4ks',prompt:t('q.mks',{k,A:mS(a,b,c,d),pos}),ans:v[pos],tol:1e-9,h1:t('h.mks1'),h2:t('h.mks2',{k,A:mS(a,b,c,d)}),h3:t('h.mks3',{v:mS(v.a,v.b,v.c,v.d),pos})}}
+function gL4det(){const a=randi(1,6),b=randi(1,6),c=randi(1,6),d=randi(1,6);return{key:'l4det',prompt:t('q.mdet',{A:mS(a,b,c,d)}),ans:a*d-b*c,tol:1e-9,h1:t('h.mdet1'),h2:t('h.mdet2',{a,b,c,d}),h3:t('h.mdet3',{a,b,c,d,ans:a*d-b*c})}}
+/* Stufe 5: Matrix-Vektor-Multiplikation & Gemischt */
+function gL5av(){const a=randi(1,5),b=randi(1,5),c=randi(1,5),d=randi(1,5),x=randi(1,6),y=randi(1,6);const r=rnd([1,2]),u=r===1?a*x+b*y:c*x+d*y;return{key:'l5av',prompt:t('q.mv',{A:mS(a,b,c,d),x,y,row:r}),ans:u,tol:1e-9,h1:t('h.mv1'),h2:t('h.mv2',{A:mS(a,b,c,d),x,y,row:r}),h3:t('h.mv3',{x,y,u})}}
+function gL5mix(){const k=randi(2,4),a=randi(1,5),b=randi(1,5),c=randi(1,5),d=randi(1,5);const det=a*d-b*c,sd=k*k*det;return{key:'l5mix',prompt:t('q.mmix',{k,A:mS(a,b,c,d),sd}),ans:det,tol:1e-9,h1:t('h.mmix1'),h2:t('h.mmix2',{k}),h3:t('h.mmix3',{k,det,sd})}}
+const GENS={1:()=>rnd([gL1quad,gL1dist,gL1coord])(),2:()=>rnd([gL2ab,gL2add,gL2k,gL2len])(),3:()=>rnd([gL3coord,gL3len,gL3dot,gL3perp])(),4:()=>rnd([gL4add,gL4ks,gL4det])(),5:()=>rnd([gL5av,gL5mix])()};
+/* ---------- quiz (Wahr/Falsch) ---------- */
+const QUIZ=[
+{q:'quiz.q1',a:true,w:'quiz.e1'},
+{q:'quiz.q2',a:false,w:'quiz.e2'},
+{q:'quiz.q3',a:true,w:'quiz.e3'},
+{q:'quiz.q4',a:false,w:'quiz.e4'},
+{q:'quiz.q5',a:false,w:'quiz.e5'},
+{q:'quiz.q6',a:true,w:'quiz.e6'},
+{q:'quiz.q7',a:false,w:'quiz.e7'},
+{q:'quiz.q8',a:true,w:'quiz.e8'}
+];
+let QANS=[];
+try{QANS=JSON.parse(localStorage.getItem('kvmTrainerQuiz')||'[]')}catch(e){}
+function renderQuiz(){const box=$('quizList');box.innerHTML='';QUIZ.forEach((item,i)=>{const d=document.createElement('div');d.className='quiz-item';const given=QANS[i];d.innerHTML='<div class="qt"><b>'+(i+1)+'.</b> '+t(item.q)+'</div><div class="btns"><button class="qopt" data-i="'+i+'" data-v="1">✔ '+t('quiz.true')+'</button><button class="qopt" data-i="'+i+'" data-v="0">✘ '+t('quiz.false')+'</button></div>';const exp=document.createElement('div');exp.className='expl';d.appendChild(exp);if(given!==undefined){exp.style.display='block';exp.innerHTML=(given===item.a?'<b class="ok">✅</b> ':'<b class="no">❌</b> ')+t(item.w);d.classList.add('solved');d.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;if(+b.dataset.v===item.a)b.classList.add('right');else if(+b.dataset.v===given)b.classList.add('wrong')})}d.querySelectorAll('.qopt').forEach(b=>{b.addEventListener('click',()=>{QANS[i]=+b.dataset.v;try{localStorage.setItem('kvmTrainerQuiz',JSON.stringify(QANS))}catch(e){}renderQuiz()})});box.appendChild(d)});renderQuizScore()}
+function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const n=QANS.filter((v,i)=>v===QUIZ[i].a).length;$('quizScore').textContent=t('quiz.score',{n,done,total:QUIZ.length})}
+/* ---------- vector widget ---------- */
+function updateVecWidget(){const s=$('vxA');if(!s)return;const vx=+s.value,vy=+$('vyA').value,wx=+$('wxA').value,wy=+$('wyA').value,wOn=$('wOn').checked;const S=20,cx=180,cy=180;const X=x=>cx+x*S,Y=y=>cy-y*S;let g='';
+for(let i=-8;i<=8;i++){g+='<line x1="'+X(i)+'" y1="'+Y(-8)+'" x2="'+X(i)+'" y2="'+Y(8)+'" stroke="#1c2536" stroke-width="1"/>';g+='<line x1="'+X(-8)+'" y1="'+Y(i)+'" x2="'+X(8)+'" y2="'+Y(i)+'" stroke="#1c2536" stroke-width="1"/>';}
+g+='<defs><marker id="mv" markerWidth="9" markerHeight="9" refX="6" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#58a6ff"/></marker><marker id="mw" markerWidth="9" markerHeight="9" refX="6" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#bc8cff"/></marker><marker id="ms" markerWidth="9" markerHeight="9" refX="6" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#e3b341"/></marker><marker id="max" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8b98b8"/></marker></defs>';
+g+='<line x1="'+X(-8)+'" y1="'+Y(0)+'" x2="'+X(8)+'" y2="'+Y(0)+'" stroke="#8b98b8" stroke-width="1.4" marker-end="url(#max)"/>';
+g+='<line x1="'+X(0)+'" y1="'+Y(-8)+'" x2="'+X(0)+'" y2="'+Y(8)+'" stroke="#8b98b8" stroke-width="1.4" marker-end="url(#max)"/>';
+g+='<text x="'+(X(8)-2)+'" y="'+(Y(0)+16)+'" fill="#8b98b8" font-size="13" font-family="inherit">x</text>';
+g+='<text x="'+(X(0)+8)+'" y="'+(Y(8)+12)+'" fill="#8b98b8" font-size="13" font-family="inherit">y</text>';
+const sx=+wx,sy=+wy;
+if(wOn){g+='<line x1="'+X(vx)+'" y1="'+Y(vy)+'" x2="'+X(vx+sx)+'" y2="'+Y(vy+sy)+'" stroke="#e3b341" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/>';g+='<line x1="'+X(sx)+'" y1="'+Y(sy)+'" x2="'+X(vx+sx)+'" y2="'+Y(vy+sy)+'" stroke="#e3b341" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/>';g+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(vx+sx)+'" y2="'+Y(vy+sy)+'" stroke="#e3b341" stroke-width="2.4" marker-end="url(#ms)"/>';}
+g+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(vx)+'" y2="'+Y(vy)+'" stroke="#58a6ff" stroke-width="2.4" marker-end="url(#mv)"/>';
+if(wOn)g+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(sx)+'" y2="'+Y(sy)+'" stroke="#bc8cff" stroke-width="2.4" marker-end="url(#mw)"/>';
+g+='<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="3" fill="#8b98b8"/>';
+$('vecSvg').innerHTML=g;
+$('valVx').textContent=vx;$('valVy').textContent=vy;$('valWx').textContent=sx;$('valWy').textContent=sy;
+const lv=Math.sqrt(vx*vx+vy*vy),lw=Math.sqrt(sx*sx+sy*sy),dot=vx*sx+vy*sy;
+$('rdV').textContent=(Math.round(lv*100)/100).toLocaleString('de-CH');
+$('rdW').textContent=wOn?(Math.round(lw*100)/100).toLocaleString('de-CH'):'–';
+$('rdDot').textContent=wOn?dot:'–';}
+/* ---------- stats & export ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function langStatus(msg,cls){let el=$('langStatus');if(!el){el=document.createElement('div');el.id='langStatus';document.querySelector('.lang-panel').appendChild(el)}el.className='muted '+(cls||'');el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}
+/* ---------- navigation & init ---------- */
+let PAGE='start';
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');PAGE=b.dataset.page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+PAGE).classList.add('active');if(PAGE==='train'&&!CUR)newQuestion();if(PAGE==='train'){renderPrompt();renderMinibar()}if(PAGE==='start')renderStats();if(window.innerWidth<=760)$('sidebar').classList.add('hidden')})});
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+$('btnStartTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="train"]').click());
+$('btnQuitTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="start"]').click());
+$('btnCheck').addEventListener('click',()=>check(false));
+$('btnReveal').addEventListener('click',()=>check(true));
+$('btnNext').addEventListener('click',()=>newQuestion());
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
+['hintBtn1','hintBtn2','hintBtn3'].forEach((id,i)=>$(id).addEventListener('click',()=>toggleHint(i)));
+['vxA','vyA','wxA','wyA'].forEach(id=>$(id).addEventListener('input',updateVecWidget));
+$('wOn').addEventListener('change',updateVecWidget);
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats();renderMinibar();if(PAGE==='train')newQuestion()});
+$('btnExport').addEventListener('click',()=>download('koordinaten-vektoren-matrizen-fortschritt.json',JSON.stringify(DB,null,2)));
+$('btnReset').addEventListener('click',()=>{if(confirm(t('reset.confirm'))){DB=defaultDB();QANS=[];try{localStorage.removeItem(DBKEY);localStorage.removeItem('kvmTrainerQuiz')}catch(e){}saveDB();$('levelSelect').value=1;renderStats();renderMinibar();renderQuiz();if(CUR)newQuestion()}});
+$('btnQuizReset').addEventListener('click',()=>{QANS=[];try{localStorage.removeItem('kvmTrainerQuiz')}catch(e){}renderQuiz()});
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.code||!p.name||typeof p.messages!=='object')throw 0;EXTERNAL_LANGS[p.code]=p;try{localStorage.setItem('kvmTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();renderLangButtons();langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',()=>download('koordinaten-vektoren-matrizen-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
+window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});
+/* ---------- i18n: Deutsch ---------- */
+Object.assign(I18N.de,{
+'app.title':'Koordinaten, Vektoren &amp; Matrizen','app.sub':'Koordinaten · Vektoren · Matrizen · Offline · v1.0',
+'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Koordinaten-Trainer','nav.info':'📐 Architektur &amp; Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Koordinatensystemen, Vektoren und Matrizen (2D &amp; 3D, Quadranten, Verbindungsvektoren, Skalarprodukt, Determinanten) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit stufenweisen Tipps und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'start.levels':'Level-Auswahl (gezieltes Training)',
+'lvl.1':'1 – 2D-Koordinaten &amp; Quadranten','lvl.2':'2 – 2D-Vektoren: Verbindungsvektor, Addition, Länge','lvl.3':'3 – 3D-Punkte &amp; Vektoren, Skalarprodukt','lvl.4':'4 – Matrizen-Grundlagen (2×2): Addition &amp; Determinante','lvl.5':'5 – Matrix-Vektor-Multiplikation &amp; Gemischt (Profi)',
+'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
+'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
+'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Das 2D- und 3D-Koordinatensystem, Vektoren als Pfeile mit Richtung &amp; Länge, Grundlagen der Matrizenrechnung und typische Stolperfallen – mit anschaulichen Skizzen und einem interaktiven Vektor-Widget zum Nachschlagen vor dem Training.'
+});
+Object.assign(I18N.de,{
+'acc1.title':'1. Das 2D-Koordinatensystem (xy-Ebene)',
+'acc1.p1':'<b>Jeder Punkt in der Ebene hat genau zwei Koordinaten:</b> Der <b>Ursprung O(0 | 0)</b> liegt dort, wo sich die beiden Achsen treffen. Die <b>x-Achse</b> ist waagerecht (die Abszisse), die <b>y-Achse</b> senkrecht (die Ordinate). Sie teilen die Ebene in <b>4 Quadranten</b>:',
+'acc1.th1':'Quadrant','acc1.th2':'x-Vorzeichen','acc1.th3':'y-Vorzeichen','acc1.th4':'Beispiel',
+'acc1.read':'<b>Ablesen &amp; Eintragen – in zwei Schritten:</b> Erst <b>waagerecht</b> zum x-Wert (rechts = positiv, links = negativ), dann <b>senkrecht</b> zum y-Wert (oben = positiv, unten = negativ). Beispiel: P(2 | 3) = 2 nach rechts, dann 3 nach oben. Die Reihenfolge ist wichtig: <b>P(2 | 3) ≠ P(3 | 2)</b>!',
+'acc1.svg':'Das xy-System von −4 bis +4 mit den Quadranten I–IV sowie den Beispielpunkten A(2 | 3) (gelb) und B(−3 | 1) (blau). Die gestrichelten Linien zeigen den Weg: erst x, dann y.',
+'acc2.title':'2. Das 3D-Koordinatensystem (xyz-Raum)',
+'acc2.p1':'<b>Im Raum brauchst du drei Koordinaten:</b> Drei Achsen stehen <b>senkrecht aufeinander</b>: die <b>x-Achse</b> zeigt (in Zeichnen schematisch) nach vorne/schräg, die <b>y-Achse</b> nach rechts und die <b>z-Achse</b> nach oben. Welche Richtung „wohin“ zeigt, legt die <b>Rechte-Hand-Regel</b> fest: Daumen = x, Zeigefinger = y, Mittelfinger = z – ausgestreckt bildet die rechte Hand genau dieses Achsensystem.',
+'acc2.write':'<b>Schreibweise:</b> Ein Punkt im Raum heisst <b>P(x | y | z)</b> – zum Beispiel P(2 | 3 | 2): 2 Schritte in x-Richtung, 3 in y-Richtung, 2 nach oben in z-Richtung.',
+'acc2.dist':'<b>Abstand zweier Punkte</b> ist die Erweiterung von Pythagoras in den Raum – für P(x₁ | y₁ | z₁) und Q(x₂ | y₂ | z₂):',
+'acc2.distx':'Beispiel: P(1 | 2 | 2) und Q(4 | 6 | 4): |PQ| = √(3² + 4² + 2²) = √(9 + 16 + 4) = √29 ≈ 5,39.',
+'acc2.svg':'Schrägbild: Der gestrichelte Weg vom Ursprung O folgt den Koordinaten von P(2 | 3 | 2) – erst x (schräg nach vorne), dann y (nach rechts), dann z (nach oben). Der graue Koordinatenquader zeigt die drei achsengeraden Ebenen.'
+});
+Object.assign(I18N.de,{
+'acc3.title':'3. Vektoren – Pfeile mit Richtung &amp; Länge',
+'acc3.p1':'<b>Ein Vektor ist eine Verschiebung:</b> Er hat eine <b>Richtung</b> und eine <b>Länge</b>, aber keine feste Position. Man schreibt ihn in <b>Spaltenschreibweise</b> – für die Ebene:',
+'acc3.ab':'<b>Verbindungsvektor:</b> Der Vektor von A nach B ist immer <b>Spitze minus Schaft</b>:',
+'acc3.abx':'Beispiel: A(1 | 2), B(4 | 6) → AB = (4 − 1 ; 6 − 2) = (3 ; 4).',
+'acc3.rules':'<b>Die Rechenregeln:</b> Zwei Vektoren werden <b>komponentenweise addiert</b>, ein Vektor mal eine Zahl <b>komponentenweise multipliziert</b>, die <b>Länge</b> (der Betrag) folgt Pythagoras – und das <b>Skalarprodukt</b> multipliziert passende Komponenten und addiert sie:',
+'acc3.dot':'<b>Warum das Skalarprodukt nützlich ist:</b> Es prüft ob zwei Vektoren <b>senkrecht</b> (orthogonal) zueinander stehen: Ist <b>a · b = 0</b>, dann gilt a ⊥ b. Beispiel: a = (2 ; 3), b = (3 ; −2) → a · b = 6 − 6 = 0 → sie stehen senkrecht!',
+'acc3.widget':'<b>Interaktiv: Der 2D-Vektor-Visualizer.</b> Schiebe die Regler für die Komponenten von v (blau) und w (lila) und beobachte live den Summenvektor v + w (gold, Kräfteparallelogramm) sowie die Längen und das Skalarprodukt:',
+'acc3.won':'zweiten Vektor w einblenden','acc3.grid':'Jedes Kästchen im Raster ist 1 × 1. Das goldene Parallelogramm zeigt: v + w ist unabhängig davon, ob du zuerst v oder zuerst w zeichnest.',
+'acc3.rv':'Länge |v|','acc3.rw':'Länge |w|','acc3.rdot':'Skalarprodukt v · w',
+'acc4.title':'4. Grundlagen der Matrizenrechnung (2×2-Matrizen)',
+'acc4.p1':'<b>Eine Matrix ist ein Zahlenschema</b> aus Zeilen und Spalten – zum Beispiel eine <b>2×2-Matrix</b> mit 2 Zeilen und 2 Spalten:',
+'acc4.add':'<b>Addition &amp; Skalarmultiplikation – ganz elementweise:</b> Zwei Matrizen gleicher Grösse werden Addition für Addition zusammengelegt, und eine Zahl multipliziert jedes Element:',
+'acc4.mv':'<b>Matrix-Vektor-Multiplikation – „Zeile mal Spalte“:</b> Jede Zeile der Matrix wird mit dem Vektor „innerlich multipliziert“ (Paarweise malnehmen, dann addieren):',
+'acc4.mvx':'Beispiel: A = (1 2 ; 3 1), v = (4 ; 5) → A · v = (1·4 + 2·5 ; 3·4 + 1·5) = (14 ; 17).',
+'acc4.det':'<b>Determinante einer 2×2-Matrix:</b> Mal die Hauptdiagonale, minus Mal die Nebendiagonale. Geometrische Bedeutung: <b>|det(A)| ist der Flächenfaktor</b> – so vielmal grösser (oder kleiner) wird jede Fläche durch die Matrix verzerrt:',
+'acc4.eye':'<b>Die Einheitsmatrix</b> ist die „1“ der Matrizen – sie lässt jeden Vektor unverändert:',
+'acc5.title':'5. Typische Stolperfallen',
+'acc5.t1':'x und y vertauscht','acc5.t1x':'P(2 | 3) ≠ P(3 | 2)','acc5.t1y':'Erst <b>x</b> (waagerecht), dann <b>y</b> (senkrecht) – immer in dieser Reihenfolge! P(2 | 3) liegt 2 rechts, 3 oben; P(3 | 2) liegt 3 rechts, 2 oben. Das sind zwei völlig verschiedene Punkte.',
+'acc5.t2':'Schaft minus Spitze','acc5.t2x':'AB = B − A, nie A − B','acc5.t2y':'Der Verbindungsvektor von A nach B ist immer <b>Spitze minus Schaft</b> (Endpunkt minus Anfangspunkt). A − B ergibt genau den entgegengesetzten Vektor – falsche Richtung, gleiche Länge!',
+'acc5.t3':'Matrix-Vektor „elementweise“','acc5.t3x':'A · v ≠ (a·x ; b·y)','acc5.t3y':'Bei A · v wird <b>nicht</b> elementweise multipliziert, sondern <b>Zeile mal Spalte</b>: Jede Zeile wird komplett mit dem Vektor verrechnet (Paarweise malnehmen, dann addieren). Aus (1 2 ; 3 1) · (4 ; 5) wird (14 ; 17), nie (4 ; 10).',
+'acc5.note':'Merksatz: Koordinaten haben eine <b>Reihenfolge</b> (erst x, dann y), Verbindungsvektoren eine <b>Richtung</b> (B − A) und Matrix-Vektor-Produkte eine <b>Rechnungsart</b> (Zeile mal Spalte).'
+});
+Object.assign(I18N.de,{
+'quiz.title':'6. Interaktiver Schnellcheck: Koordinaten-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
+'quiz.q1':'In P(2 | 3) ist die Zahl 2 die x-Koordinate.','quiz.q2':'Der Verbindungsvektor von A nach B ist A − B.','quiz.q3':'Wenn a · b = 0, dann stehen a und b senkrecht aufeinander.',
+'quiz.q4':'Bei A · v multiplizierst du elementweise (a·x ; b·y).','quiz.q5':'Der Punkt P(−3 | 2) liegt im III. Quadranten.','quiz.q6':'Für A = (a b ; c d) gilt det(A) = a·d − b·c.',
+'quiz.q7':'k · v vergrössert die Länge eines Vektors immer um den Faktor k.','quiz.q8':'Der Vektor (3 ; 4) hat die Länge 5.',
+'quiz.e1':'Richtig – in P(x | y) ist die erste Zahl immer die x-Koordinate (waagerecht), die zweite die y-Koordinate (senkrecht).',
+'quiz.e2':'Falsch – es gilt Spitze minus Schaft: AB = B − A. A − B wäre der entgegengesetzte Vektor.',
+'quiz.e3':'Richtig – ein Skalarprodukt von 0 bedeutet, dass die beiden Vektoren senkrecht (orthogonal) stehen.',
+'quiz.e4':'Falsch – A · v ist Zeile mal Spalte: Jede Zeile von A wird mit dem Vektor verrechnet und die Produkte addiert.',
+'quiz.e5':'Falsch – x negativ, y positiv: das ist der II. Quadranten (oben links).',
+'quiz.e6':'Richtig – Hauptdiagonale mal minus Nebendiagonale: a·d − b·c.',
+'quiz.e7':'Falsch – die Länge wird mit |k| malgenommen. Bei negativem k dreht sich zudem die Richtung um.',
+'quiz.e8':'Richtig – 3² + 4² = 9 + 16 = 25, und √25 = 5 (das 3-4-5-Dreieck).'
+});
+Object.assign(I18N.de,{
+'train.h2':'train --koordinaten --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden',
+'train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Prüfen','train.next':'Weiter →','train.reveal':'💡 Lösung anzeigen',
+'ans.label':'Ergebnis','ans.ph':'z. B. 3 oder −2 oder 5,6',
+'fb.ok':'Richtig! Die Antwort ist: ','fb.no':'Leider falsch. ','fb.ans':'Richtig wäre: ','fb.nan':'Bitte eine Zahl eingeben (z. B. 3 oder −2 oder 5,6).',
+'hint.label1':'Formel &amp; Idee','hint.label2':'Ansatz','hint.label3':'Lösungsweg',
+'level.up':'⬆ Stufe aufgestiegen! Willkommen auf Stufe {level}.','level.down':'⬇ Stufe zurückgegangen. Kein Problem – übe die Stufe {level} weiter, bis sie sich wieder sicher anfühlt.',
+'reset.confirm':'Wirklich allen Fortschritt zurücksetzen?',
+'lang.installed':'Sprache installiert ✓','lang.invalid':'Ungültiges Sprachpaket (erwartet {code, name, messages}).',
+'stats.weak':'Schwerpunkte zum Üben: {types}',
+'info.h2':'architektur --info','info.lead':'Koordinaten-, Vektoren- &amp; Matrizen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.',
+'info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)',
+'info.gen':'Generatoren','info.gen.t':'5 Stufen: 2D-Koordinaten → 2D-Vektoren → 3D &amp; Skalarprodukt → Matrizen → Matrix-Vektor &amp; gemischt',
+'info.hint':'Tipp-System','info.hint.t':'3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg',
+'info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung',
+'info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.'
+});
+Object.assign(I18N.de,{
+'task.l1quad':'Quadranten bestimmen','task.l1dist':'Abstand vom Ursprung','task.l1coord':'Mittelpunkt einer Strecke',
+'task.l2ab':'Verbindungsvektor AB','task.l2add':'Vektoren addieren','task.l2k':'Vektor mal Skalar','task.l2len':'Vektorlänge (2D)',
+'task.l3coord':'3D-Koordinate ablesen','task.l3len':'Vektorlänge (3D)','task.l3dot':'Skalarprodukt','task.l3perp':'Senkrecht? Skalarprodukt',
+'task.l4add':'Matrizen addieren','task.l4ks':'Matrix mal Skalar','task.l4det':'Determinante 2×2',
+'task.l5av':'Matrix · Vektor','task.l5mix':'Det &amp; Skalar (Profi)'
+});
+Object.assign(I18N.de,{
+'q.quad':'In welchem Quadranten liegt der Punkt P({x} | {y})? (Gib 1, 2, 3 oder 4 ein.)',
+'q.dist':'Wie gross ist die Entfernung des Punkts P({x} | {y}) vom Ursprung O(0 | 0)?',
+'q.mid':'Die Strecke verläuft von A({x1} | {y1}) nach B({x2} | {y2}). Wie gross ist die {axis}-Koordinate des Mittelpunkts M?',
+'q.ab':'Gegeben sind A({x1} | {y1}) und B({x2} | {y2}). Wie gross ist die {axis}-Komponente des Verbindungsvektors AB = B − A?',
+'q.vadd':'Gegeben sind a = ({ax} ; {ay}) und b = ({bx} ; {by}). Wie gross ist die {axis}-Komponente von a + b?',
+'q.vsca':'Gegeben sind a = ({ax} ; {ay}) und k = {k}. Wie gross ist die {axis}-Komponente von k · a?',
+'q.len':'Wie gross ist die Länge |a| des Vektors a = ({x} ; {y})?'
+});
+Object.assign(I18N.de,{
+'q.c3':'Für den Punkt P({x} | {y} | {z}): Wie gross ist die z-Koordinate?',
+'q.len3':'Wie gross ist die Länge des Vektors a = ({x} ; {y} ; {z})? (Auf 2 Nachkommastellen gerundet.)',
+'q.dot':'Gegeben sind a = {a} und b = {b}. Berechne das Skalarprodukt a · b.',
+'q.perp0':'Gegeben sind a = ({ax} ; {ay}) und b = ({bx} ; {by}). Stehen a und b senkrecht aufeinander? (Gib 1 für ja, 0 für nein ein.)',
+'q.perp':'Gegeben sind a = ({ax} ; {ay}) und b = ({bx} ; {by}). Berechne das Skalarprodukt a · b. (Ergebnis 0 → sie stehen senkrecht.)',
+'q.madd':'A = {A} und B = {B}, gelesen als (a b ; c d) mit a oben-links, b oben-rechts, c unten-links, d unten-rechts. Wie gross ist der Eintrag an Position {pos} von A + B?',
+'q.mks':'A = {A} (gelesen als (a b ; c d)) und k = {k}. Wie gross ist der Eintrag an Position {pos} von k · A?',
+'q.mdet':'Berechne die Determinante von A = {A}.  (det = a·d − b·c)',
+'q.mv':'A = {A} und v = ({x} ; {y}). Wie gross ist die {row}-Komponente (1 = oben, 2 = unten) von A · v?',
+'q.mmix':'Es gilt det(k · A) = {sd} für die Matrix A = {A} und eine Zahl k. Wie gross ist det(A)?'
+});
+Object.assign(I18N.de,{
+'h.quad1':'Die Quadranten zählen gegen den Uhrzeigersinn: I oben-rechts (+/+), II oben-links (−/+), III unten-links (−/−), IV unten-rechts (+/−).',
+'h.quad2':'Notiere die Vorzeichen beider Koordinaten: x = {x}, y = {y}.',
+'h.quad3':'Aus den Vorzeichen lies den Quadranten ab – hier ist es Quadrant {q}.',
+'h.dist1':'Der Abstand vom Ursprung ist die Länge von OP nach Pythagoras: |OP| = √(x² + y²).',
+'h.dist2':'Setze die Koordinaten ein und quadriere sie (das Minus verschwindet beim Quadrieren).',
+'h.dist3':'|OP| = √({a}² + {b}²) = √{s} = {ans}.',
+'h.mid1':'Der Mittelpunkt halbiert beide Koordinaten: M = ((x₁+x₂)/2 ; (y₁+y₂)/2).',
+'h.mid2':'Addiere die {axis}-Werte von A und B: {x1} und {x2} bzw. {y1} und {y2}.',
+'h.mid3':'Die {axis}-Koordinate von M ist ({a}+{b})/2 = {ans}.',
+'h.ab1':'Verbindungsvektor = Spitze minus Schaft: AB = B − A (komponentenweise).',
+'h.ab2':'Berechne die {axis}-Differenz: Endpunkt minus Anfangspunkt.',
+'h.ab3':'AB, {axis}-Komponente = {ans}.',
+'h.add1':'Vektoren werden komponentenweise addiert: a + b = (a_x+b_x ; a_y+b_y).',
+'h.add2':'Addiere die {axis}-Komponenten: {a1} + {b1}.',
+'h.add3':'Die {axis}-Komponente von a + b ist {ans}.',
+'h.sca1':'Ein Vektor mal eine Zahl: jede Komponente wird mit k multipliziert: k·a = (k·a_x ; k·a_y).',
+'h.sca2':'Multipliziere k = {k} mit jeder Komponente von a = ({ax} ; {ay}).',
+'h.sca3':'Die {axis}-Komponente von k·a ist k · {comp} = {ans}.',
+'h.len1':'Die Länge folgt Pythagoras: |a| = √(a_x² + a_y²).',
+'h.len2':'Quadriere beide Komponenten und addiere sie, dann zieh die Wurzel.',
+'h.len3':'|a| = √({x}² + {y}²) = {ans}.'
+});
+Object.assign(I18N.de,{
+'h.c31':'In P(x | y | z) ist z die dritte Zahl – die Höhe über der xy-Ebene.',
+'h.c32':'Die z-Koordinate ist die dritte Zahl: hier {z}.',
+'h.c33':'P({x} | {y} | {z}) → die z-Koordinate ist {z}.',
+'h.len31':'Im Raum gilt Pythagoras dreimal: |a| = √(a_x² + a_y² + a_z²).',
+'h.len32':'Quadriere alle drei Komponenten ({x}, {y}, {z}), addiere sie und zieh die Wurzel.',
+'h.len33':'|a| = √{s} ≈ {ans}.',
+'h.dot1':'Skalarprodukt: passende Komponenten multiplizieren und addieren: a · b = a_x·b_x + a_y·b_y + a_z·b_z.',
+'h.dot2':'Multipliziere die entsprechenden Komponenten von a = {a} und b = {b} und addiere die Produkte.',
+'h.dot3':'a · b = {dot}.',
+'h.perp1':'Zwei Vektoren stehen senkrecht (a ⊥ b), wenn ihr Skalarprodukt 0 ist. Skalarprodukt: a · b = a_x·b_x + a_y·b_y.',
+'h.perp2':'Berechne a · b = ({ax})·({bx}) + ({ay})·({by}).',
+'h.perp3':'a · b = 0 → die Vektoren stehen senkrecht aufeinander.',
+'h.perp4':'a · b = {dot} (nicht 0 → keine Senkrechtstehung).',
+'h.perp5':'a · b = {dot} ≠ 0 → die Vektoren stehen nicht senkrecht. Antwort: 0 (nein).',
+'h.madd1':'Matrizen gleicher Grösse werden elementweise addiert: A + B = (a+e  b+f ; c+g  d+h).',
+'h.madd2':'Addiere die entsprechenden Einträge: A = {A}, B = {B}.',
+'h.madd3':'A + B = {v}. Lies den Eintrag an Position {pos} ab.',
+'h.mks1':'Eine Zahl multipliziert jedes Element der Matrix: k · A = (k·a  k·b ; k·c  k·d).',
+'h.mks2':'Multipliziere k = {k} mit jedem Eintrag von A = {A}.',
+'h.mks3':'k · A = {v}. Lies den Eintrag an Position {pos} ab.',
+'h.mdet1':'Determinante einer 2×2-Matrix: det(A) = a·d − b·c (Hauptdiagonale minus Nebendiagonale).',
+'h.mdet2':'Mit a = {a}, b = {b}, c = {c}, d = {d} berechnest du a·d und b·c.',
+'h.mdet3':'det(A) = a·d − b·c = {a}·{d} − {b}·{c} = {ans}.',
+'h.mv1':'Matrix-Vektor = Zeile mal Spalte: jede Zeile von A wird mit v multipliziert und die Produkte addiert.',
+'h.mv2':'Die {row}. Zeile von A = {A} mal v = ({x} ; {y}): paarweise multiplizieren und addieren.',
+'h.mv3':'Mit x = {x} und y = {y} ergibt sich die Komponente {u}.',
+'h.mmix1':'Beim Skalarprodukt gilt: det(k · A) = k² · det(A), denn jede der 2 Zeilen wird mit k multipliziert.',
+'h.mmix2':'Det(k·A) = k²·det(A). Also ist det(A) = det(k·A) / k².',
+'h.mmix3':'det(A) = {sd} / {k}² = {det}.'
+});
+/* ---------- i18n: English ---------- */
+Object.assign(I18N.en,{
+'app.title':'Coordinates, Vectors &amp; Matrices','app.sub':'Coordinates · Vectors · Matrices · Offline · v1.0',
+'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Coordinates Trainer','nav.info':'📐 Architecture &amp; Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'start.h2':'./start --progress','start.lead':'Progressive training of coordinate systems, vectors and matrices (2D &amp; 3D, quadrants, connection vectors, dot product, determinants) following the Swiss secondary-school reference (DMK/DPK „Formulas and Tables“) – with step-by-step hints and adaptive leveling.',
+'start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'start.levels':'Level selection (targeted training)',
+'lvl.1':'1 – 2D coordinates &amp; quadrants','lvl.2':'2 – 2D vectors: connection vector, addition, length','lvl.3':'3 – 3D points &amp; vectors, dot product','lvl.4':'4 – Matrix basics (2×2): addition &amp; determinant','lvl.5':'5 – Matrix-vector multiplication &amp; mixed (expert)',
+'start.progmode':'Adaptive leveling: automatically up &amp; down','start.auto':'5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).',
+'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
+'basics.h2':'basics --theory','basics.lead':'Quick reference following DMK/DPK „Formulas and Tables“: the 2D and 3D coordinate system, vectors as arrows with direction &amp; length, basics of matrix arithmetic and typical pitfalls – with illustrative sketches and an interactive vector widget for lookup before training.'
+});
+Object.assign(I18N.en,{
+'acc1.title':'1. The 2D coordinate system (xy-plane)',
+'acc1.p1':'<b>Every point in the plane has exactly two coordinates:</b> The <b>origin O(0 | 0)</b> lies where the two axes meet. The <b>x-axis</b> is horizontal (the abscissa), the <b>y-axis</b> vertical (the ordinate). They divide the plane into <b>4 quadrants</b>:',
+'acc1.th1':'Quadrant','acc1.th2':'x sign','acc1.th3':'y sign','acc1.th4':'Example',
+'acc1.read':'<b>Reading &amp; plotting – in two steps:</b> First <b>horizontally</b> to the x-value (right = positive, left = negative), then <b>vertically</b> to the y-value (up = positive, down = negative). Example: P(2 | 3) = 2 to the right, then 3 up. The order matters: <b>P(2 | 3) ≠ P(3 | 2)</b>!',
+'acc1.svg':'The xy-system from −4 to +4 with quadrants I–IV and the example points A(2 | 3) (yellow) and B(−3 | 1) (blue). The dashed lines show the way: first x, then y.',
+'acc2.title':'2. The 3D coordinate system (xyz-space)',
+'acc2.p1':'<b>In space you need three coordinates:</b> Three axes stand <b>mutually perpendicular</b>: the <b>x-axis</b> points (in drawings, schematically) forward/diagonally, the <b>y-axis</b> to the right and the <b>z-axis</b> upward. Which direction points "where" is fixed by the <b>right-hand rule</b>: thumb = x, index finger = y, middle finger = z – stretched out, the right hand forms exactly this axis system.',
+'acc2.write':'<b>Notation:</b> A point in space is written <b>P(x | y | z)</b> – for example P(2 | 3 | 2): 2 steps in the x-direction, 3 in the y-direction, 2 upward in the z-direction.',
+'acc2.dist':'<b>The distance between two points</b> is the extension of Pythagoras into space – for P(x₁ | y₁ | z₁) and Q(x₂ | y₂ | z₂):',
+'acc2.distx':'Example: P(1 | 2 | 2) and Q(4 | 6 | 4): |PQ| = √(3² + 4² + 2²) = √(9 + 16 + 4) = √29 ≈ 5.39.',
+'acc2.svg':'Oblique view: the dashed path from the origin O follows the coordinates of P(2 | 3 | 2) – first x (diagonally forward), then y (to the right), then z (upward). The grey coordinate box shows the three axis-aligned planes.'
+});
+Object.assign(I18N.en,{
+'acc3.title':'3. Vectors – arrows with direction &amp; length',
+'acc3.p1':'<b>A vector is a displacement:</b> It has a <b>direction</b> and a <b>length</b>, but no fixed position. It is written in <b>column notation</b> – for the plane:',
+'acc3.ab':'<b>Connection vector:</b> The vector from A to B is always <b>tip minus tail</b>:',
+'acc3.abx':'Example: A(1 | 2), B(4 | 6) → AB = (4 − 1 ; 6 − 2) = (3 ; 4).',
+'acc3.rules':'<b>The rules of computation:</b> Two vectors are <b>added component-wise</b>, a vector times a number is <b>multiplied component-wise</b>, the <b>length</b> (magnitude) follows Pythagoras – and the <b>dot product</b> multiplies matching components and adds them:',
+'acc3.dot':'<b>Why the dot product is useful:</b> It checks whether two vectors are <b>perpendicular</b> (orthogonal) to each other: If <b>a · b = 0</b>, then a ⊥ b. Example: a = (2 ; 3), b = (3 ; −2) → a · b = 6 − 6 = 0 → they are perpendicular!',
+'acc3.widget':'<b>Interactive: the 2D vector visualizer.</b> Move the sliders for the components of v (blue) and w (purple) and watch the sum vector v + w (gold, parallelogram of forces) together with the lengths and the dot product live:',
+'acc3.won':'show second vector w','acc3.grid':'Each cell in the grid is 1 × 1. The golden parallelogram shows: v + w does not depend on whether you draw v or w first.',
+'acc3.rv':'Length |v|','acc3.rw':'Length |w|','acc3.rdot':'Dot product v · w',
+'acc4.title':'4. Basics of matrix arithmetic (2×2 matrices)',
+'acc4.p1':'<b>A matrix is a number scheme</b> of rows and columns – for example a <b>2×2 matrix</b> with 2 rows and 2 columns:',
+'acc4.add':'<b>Addition &amp; scalar multiplication – entirely element-wise:</b> Two matrices of the same size are merged addition by addition, and a number multiplies every element:',
+'acc4.mv':'<b>Matrix-vector multiplication – "row times column":</b> Each row of the matrix is "inner-multiplied" with the vector (multiply pair by pair, then add):',
+'acc4.mvx':'Example: A = (1 2 ; 3 1), v = (4 ; 5) → A · v = (1·4 + 2·5 ; 3·4 + 1·5) = (14 ; 17).',
+'acc4.det':'<b>Determinant of a 2×2 matrix:</b> Times the main diagonal, minus times the anti-diagonal. Geometric meaning: <b>|det(A)| is the area factor</b> – by that much a shape\'s area is stretched (or shrunk) by the matrix:',
+'acc4.eye':'<b>The identity matrix</b> is the "1" of matrices – it leaves every vector unchanged:',
+'acc5.title':'5. Typical pitfalls',
+'acc5.t1':'x and y swapped','acc5.t1x':'P(2 | 3) ≠ P(3 | 2)','acc5.t1y':'First <b>x</b> (horizontal), then <b>y</b> (vertical) – always in this order! P(2 | 3) lies 2 right, 3 up; P(3 | 2) lies 3 right, 2 up. These are two completely different points.',
+'acc5.t2':'Tail minus tip','acc5.t2x':'AB = B − A, never A − B','acc5.t2y':'The connection vector from A to B is always <b>tip minus tail</b> (endpoint minus start point). A − B gives exactly the opposite vector – wrong direction, same length!',
+'acc5.t3':'Matrix-vector "element-wise"','acc5.t3x':'A · v ≠ (a·x ; b·y)','acc5.t3y':'In A · v you do <b>not</b> multiply element-wise, but <b>row times column</b>: each row is computed completely with the vector (multiply pair by pair, then add). (1 2 ; 3 1) · (4 ; 5) becomes (14 ; 17), never (4 ; 10).',
+'acc5.note':'Remember: coordinates have an <b>order</b> (first x, then y), connection vectors a <b>direction</b> (B − A) and matrix-vector products a <b>method</b> (row times column).'
+});
+Object.assign(I18N.en,{
+'quiz.title':'6. Interactive quick check: coordinate traps','quiz.lead':'Eight short questions – each answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
+'quiz.q1':'In P(2 | 3), the number 2 is the x-coordinate.','quiz.q2':'The connection vector from A to B is A − B.','quiz.q3':'If a · b = 0, then a and b are perpendicular to each other.',
+'quiz.q4':'For A · v you multiply element-wise (a·x ; b·y).','quiz.q5':'The point P(−3 | 2) lies in quadrant III.','quiz.q6':'For A = (a b ; c d), det(A) = a·d − b·c holds.',
+'quiz.q7':'k · v always increases the length of a vector by the factor k.','quiz.q8':'The vector (3 ; 4) has length 5.',
+'quiz.e1':'Correct – in P(x | y) the first number is always the x-coordinate (horizontal), the second the y-coordinate (vertical).',
+'quiz.e2':'False – it is tip minus tail: AB = B − A. A − B would be the opposite vector.',
+'quiz.e3':'Correct – a dot product of 0 means the two vectors are perpendicular (orthogonal).',
+'quiz.e4':'False – A · v is row times column: each row of A is computed with the vector and the products are added.',
+'quiz.e5':'False – x negative, y positive: that is quadrant II (top left).',
+'quiz.e6':'Correct – main diagonal times minus anti-diagonal: a·d − b·c.',
+'quiz.e7':'False – the length is multiplied by |k|. With negative k the direction also flips.',
+'quiz.e8':'Correct – 3² + 4² = 9 + 16 = 25, and √25 = 5 (the 3-4-5 triangle).'
+});
+Object.assign(I18N.en,{
+'train.h2':'train --coordinates --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit',
+'train.streak':'Streak','train.acc':'Hit rate','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →','train.reveal':'💡 Show solution',
+'ans.label':'Result','ans.ph':'e.g. 3 or −2 or 5.6',
+'fb.ok':'Correct! The answer is: ','fb.no':'Unfortunately wrong. ','fb.ans':'The correct answer is: ','fb.nan':'Please enter a number (e.g. 3 or −2 or 5.6).',
+'hint.label1':'Formula &amp; idea','hint.label2':'Approach','hint.label3':'Solution path',
+'level.up':'⬆ Level up! Welcome to level {level}.','level.down':'⬇ Level down. No problem – keep practicing level {level} until it feels safe again.',
+'reset.confirm':'Really reset all progress?',
+'lang.installed':'Language installed ✓','lang.invalid':'Invalid language pack (expected {code, name, messages}).',
+'stats.weak':'Focus areas for practice: {types}',
+'info.h2':'architecture --info','info.lead':'Coordinates, Vectors &amp; Matrices Trainer: A single HTML file, no dependencies, fully offline.',
+'info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)',
+'info.gen':'Generators','info.gen.t':'5 levels: 2D coordinates → 2D vectors → 3D &amp; dot product → matrices → matrix-vector &amp; mixed',
+'info.hint':'Hint system','info.hint.t':'3 levels: Formula &amp; idea → Approach → Solution path',
+'info.prog':'Progress','info.prog.t':'localStorage + adaptive leveling',
+'info.i18n':'i18n layer','info.i18n.t':'DE/EN built-in + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.'
+});
+Object.assign(I18N.en,{
+'task.l1quad':'Determine the quadrant','task.l1dist':'Distance from the origin','task.l1coord':'Midpoint of a segment',
+'task.l2ab':'Connection vector AB','task.l2add':'Add vectors','task.l2k':'Vector times scalar','task.l2len':'Vector length (2D)',
+'task.l3coord':'Read off 3D coordinate','task.l3len':'Vector length (3D)','task.l3dot':'Dot product','task.l3perp':'Perpendicular? Dot product',
+'task.l4add':'Add matrices','task.l4ks':'Matrix times scalar','task.l4det':'Determinant 2×2',
+'task.l5av':'Matrix · vector','task.l5mix':'Det &amp; scalar (expert)'
+});
+Object.assign(I18N.en,{
+'q.quad':'In which quadrant does the point P({x} | {y}) lie? (Enter 1, 2, 3 or 4.)',
+'q.dist':'How far is the point P({x} | {y}) from the origin O(0 | 0)?',
+'q.mid':'The segment runs from A({x1} | {y1}) to B({x2} | {y2}). What is the {axis}-coordinate of the midpoint M?',
+'q.ab':'Given A({x1} | {y1}) and B({x2} | {y2}). What is the {axis}-component of the connection vector AB = B − A?',
+'q.vadd':'Given a = ({ax} ; {ay}) and b = ({bx} ; {by}). What is the {axis}-component of a + b?',
+'q.vsca':'Given a = ({ax} ; {ay}) and k = {k}. What is the {axis}-component of k · a?',
+'q.len':'What is the length |a| of the vector a = ({x} ; {y})?'
+});
+Object.assign(I18N.en,{
+'q.c3':'For the point P({x} | {y} | {z}): what is the z-coordinate?',
+'q.len3':'What is the length of the vector a = ({x} ; {y} ; {z})? (Rounded to 2 decimal places.)',
+'q.dot':'Given a = {a} and b = {b}. Calculate the dot product a · b.',
+'q.perp0':'Given a = ({ax} ; {ay}) and b = ({bx} ; {by}). Are a and b perpendicular to each other? (Enter 1 for yes, 0 for no.)',
+'q.perp':'Given a = ({ax} ; {ay}) and b = ({bx} ; {by}). Calculate the dot product a · b. (Result 0 → they are perpendicular.)',
+'q.madd':'A = {A} and B = {B}, read as (a b ; c d) with a top-left, b top-right, c bottom-left, d bottom-right. What is the entry at position {pos} of A + B?',
+'q.mks':'A = {A} (read as (a b ; c d)) and k = {k}. What is the entry at position {pos} of k · A?',
+'q.mdet':'Calculate the determinant of A = {A}.  (det = a·d − b·c)',
+'q.mv':'A = {A} and v = ({x} ; {y}). What is the {row}-component (1 = top, 2 = bottom) of A · v?',
+'q.mmix':'It holds det(k · A) = {sd} for the matrix A = {A} and a number k. What is det(A)?'
+});
+Object.assign(I18N.en,{
+'h.quad1':'The quadrants are counted counterclockwise: I top-right (+/+), II top-left (−/+), III bottom-left (−/−), IV bottom-right (+/−).',
+'h.quad2':'Note the signs of both coordinates: x = {x}, y = {y}.',
+'h.quad3':'Read the quadrant from the signs – here it is quadrant {q}.',
+'h.dist1':'The distance from the origin is the length of OP by Pythagoras: |OP| = √(x² + y²).',
+'h.dist2':'Substitute the coordinates and square them (the minus disappears when squaring).',
+'h.dist3':'|OP| = √({a}² + {b}²) = √{s} = {ans}.',
+'h.mid1':'The midpoint halves both coordinates: M = ((x₁+x₂)/2 ; (y₁+y₂)/2).',
+'h.mid2':'Add the {axis}-values of A and B: {x1} and {x2} or {y1} and {y2}.',
+'h.mid3':'The {axis}-coordinate of M is ({a}+{b})/2 = {ans}.',
+'h.ab1':'Connection vector = tip minus tail: AB = B − A (component-wise).',
+'h.ab2':'Calculate the {axis}-difference: endpoint minus start point.',
+'h.ab3':'AB, {axis}-component = {ans}.',
+'h.add1':'Vectors are added component-wise: a + b = (a_x+b_x ; a_y+b_y).',
+'h.add2':'Add the {axis}-components: {a1} + {b1}.',
+'h.add3':'The {axis}-component of a + b is {ans}.',
+'h.sca1':'A vector times a number: every component is multiplied by k: k·a = (k·a_x ; k·a_y).',
+'h.sca2':'Multiply k = {k} with every component of a = ({ax} ; {ay}).',
+'h.sca3':'The {axis}-component of k·a is k · {comp} = {ans}.',
+'h.len1':'The length follows Pythagoras: |a| = √(a_x² + a_y²).',
+'h.len2':'Square both components and add them, then take the square root.',
+'h.len3':'|a| = √({x}² + {y}²) = {ans}.'
+});
+Object.assign(I18N.en,{
+'h.c31':'In P(x | y | z), z is the third number – the height above the xy-plane.',
+'h.c32':'The z-coordinate is the third number: here {z}.',
+'h.c33':'P({x} | {y} | {z}) → the z-coordinate is {z}.',
+'h.len31':'In space Pythagoras applies three times: |a| = √(a_x² + a_y² + a_z²).',
+'h.len32':'Square all three components ({x}, {y}, {z}), add them and take the square root.',
+'h.len33':'|a| = √{s} ≈ {ans}.',
+'h.dot1':'Dot product: multiply matching components and add them: a · b = a_x·b_x + a_y·b_y + a_z·b_z.',
+'h.dot2':'Multiply the corresponding components of a = {a} and b = {b} and add the products.',
+'h.dot3':'a · b = {dot}.',
+'h.perp1':'Two vectors are perpendicular (a ⊥ b) if their dot product is 0. Dot product: a · b = a_x·b_x + a_y·b_y.',
+'h.perp2':'Calculate a · b = ({ax})·({bx}) + ({ay})·({by}).',
+'h.perp3':'a · b = 0 → the vectors are perpendicular to each other.',
+'h.perp4':'a · b = {dot} (not 0 → not perpendicular).',
+'h.perp5':'a · b = {dot} ≠ 0 → the vectors are not perpendicular. Answer: 0 (no).',
+'h.madd1':'Matrices of the same size are added element-wise: A + B = (a+e  b+f ; c+g  d+h).',
+'h.madd2':'Add the corresponding entries: A = {A}, B = {B}.',
+'h.madd3':'A + B = {v}. Read off the entry at position {pos}.',
+'h.mks1':'A number multiplies every element of the matrix: k · A = (k·a  k·b ; k·c  k·d).',
+'h.mks2':'Multiply k = {k} with every entry of A = {A}.',
+'h.mks3':'k · A = {v}. Read off the entry at position {pos}.',
+'h.mdet1':'Determinant of a 2×2 matrix: det(A) = a·d − b·c (main diagonal minus anti-diagonal).',
+'h.mdet2':'With a = {a}, b = {b}, c = {c}, d = {d} you calculate a·d and b·c.',
+'h.mdet3':'det(A) = a·d − b·c = {a}·{d} − {b}·{c} = {ans}.',
+'h.mv1':'Matrix-vector = row times column: each row of A is multiplied with v and the products are added.',
+'h.mv2':'The {row}. row of A = {A} times v = ({x} ; {y}): multiply pair by pair and add.',
+'h.mv3':'With x = {x} and y = {y} the component {u} results.',
+'h.mmix1':'For the scalar product: det(k · A) = k² · det(A), because each of the 2 rows is multiplied by k.',
+'h.mmix2':'Det(k·A) = k²·det(A). So det(A) = det(k·A) / k².',
+'h.mmix3':'det(A) = {sd} / {k}² = {det}.'
+});
+/* ---------- boot ---------- */
+$('levelSelect').value=DB.level;
+$('chkProg').checked=DB.prog;
+refreshLangOptions();
+applyI18n();
+renderStats();
+renderMinibar();
+renderQuiz();
+updateVecWidget();
+</script>
+</body>
+</html>

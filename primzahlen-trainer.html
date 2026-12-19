@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Primzahlen-Trainer – Offline</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--gold);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(227,179,65,.08),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(57,210,192,.08),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--gold)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--green)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--gold),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--gold)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--green)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--gold);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--gold));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}
+.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:150px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}
+.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+.sieve-widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}.sieve-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px;margin:12px auto}.sieve-cell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:13px;color:var(--fg);transition:background .25s,color .25s,border-color .25s,opacity .25s}.sieve-cell.one{color:var(--dim);text-decoration:line-through;opacity:.55}.sieve-cell.c2{background:rgba(88,166,255,.14);border-color:var(--blue);color:var(--dim);text-decoration:line-through}.sieve-cell.c3{background:rgba(188,140,255,.14);border-color:var(--purple);color:var(--dim);text-decoration:line-through}.sieve-cell.c5{background:rgba(240,136,62,.14);border-color:var(--orange);color:var(--dim);text-decoration:line-through}.sieve-cell.c7{background:rgba(255,123,156,.14);border-color:var(--pink);color:var(--dim);text-decoration:line-through}.sieve-cell.prime{background:linear-gradient(135deg,#1a2a12,#152418);border-color:var(--gold);color:var(--gold);font-weight:bold;box-shadow:0 0 6px rgba(227,179,65,.35)}.sieve-status{font-size:13px;color:var(--teal);text-align:center;margin-top:10px;min-height:20px}
+.svgwrap{overflow-x:auto}
+.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}.ui:hover{border-color:var(--blue);transform:translateY(-1px)}select.ui{appearance:none}input.ui{background:#080c14;border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);padding:10px}.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}.ui.primary:hover{border-color:var(--green2)}.ui.big{font-size:15px;padding:12px 18px}.ui:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:120px}.sieve-cell{font-size:11px;border-radius:4px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+</style>
+</head><body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Primzahlen-Trainer</h1><div class="sub" data-i18n="app.sub">Primzahlen · Sieb des Eratosthenes · RSA · Offline · v1.0</div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten / Sound: on – click to mute">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Primzahlen-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main><section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Training der Primzahlen (Teilbarkeit, Primfaktorzerlegung, ggT &amp; kgV, Sieb des Eratosthenes, Modulo und RSA-Verschlüsselung) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit 3-stufigen Tipps und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Primzahl oder nicht? (1 bis 30)</option>
+<option value="2" data-i18n="lvl.2">2 – Kleinster Primteiler (31 bis 100)</option>
+<option value="3" data-i18n="lvl.3">3 – Primfaktorzerlegung: fehlender Faktor &amp; Anzahl</option>
+<option value="4" data-i18n="lvl.4">4 – ggT &amp; kgV mithilfe der Primfaktoren</option>
+<option value="5" data-i18n="lvl.5">5 – Modulo &amp; Mini-Verschlüsselung (RSA-Gefühl)</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section><section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz: Was Primzahlen sind und warum sie die „Atome“ der Mathematik sind, das interaktive Sieb des Eratosthenes, das Einweg-Prinzip hinter RSA, typische Stolperfallen und ein Schnellcheck-Quiz – zum Selbst-Ausprobieren vor dem Training.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Was sind Primzahlen – und warum sind sie die „Atome“ der Mathematik?</summary>
+<div class="acc-body">
+<p data-i18n="acc1.def"><b>Definition:</b> Eine Primzahl ist eine natürliche Zahl <b>grösser als 1</b>, die nur durch <b>1</b> und <b>sich selbst</b> ohne Rest teilbar ist. Sie hat also <b>genau zwei</b> Teiler – nicht mehr, nicht weniger.</p>
+<p data-i18n="acc1.special"><b>Wichtigster Sonderfall:</b> <b>1 ist KEINE Primzahl</b> (sie hat nur einen einzigen Teiler – sonst wäre die Primfaktorzerlegung nicht eindeutig!). <b>2 ist die einzige gerade Primzahl</b> – alle anderen Primzahlen sind ungerade.</p>
+<p data-i18n="acc1.fund"><b>Fundamentalsatz der Arithmetik:</b> Jede natürliche Zahl grösser als 1 lässt sich <b>eindeutig</b> als Produkt von Primzahlen schreiben – bis auf die Reihenfolge der Faktoren. Beispiel: <b>60 = 2² · 3 · 5</b>. Primzahlen sind daher die <b>„Atome“</b> (Bausteine) aller Zahlen – so wie Moleküle aus Atomen aufgebaut sind.</p>
+<span class="formula">60 = 2 · 2 · 3 · 5 = 2² · 3 · 5</span>
+<p data-i18n="acc1.euclid"><b>Unendlich viele Primzahlen (Euklid, um 300 v. Chr.):</b> Angenommen, es gäbe nur endlich viele: p₁, p₂, …, pₙ. Bildet dann das Produkt <b>p₁ · p₂ · … · pₙ + 1</b>. Diese Zahl ist grösser als alle pᵢ – und bei der Division durch eine der pᵢ bleibt immer der Rest 1. Also muss sie einen <b>neuen</b> Primteiler besitzen. Widerspruch! → Es gibt <b>unendlich viele</b> Primzahlen.</p>
+<svg viewBox="0 0 360 210" width="100%" style="max-width:360px;display:block;margin:12px auto" role="img" aria-label="Primfaktor-Baum von 60: 60 = 6 · 10, 6 = 2 · 3, 10 = 2 · 5">
+<g stroke="#39d2c0" stroke-width="1.5" fill="none">
+<line x1="180" y1="42" x2="110" y2="88"></line><line x1="180" y1="42" x2="250" y2="88"></line>
+<line x1="110" y1="112" x2="70" y2="158"></line><line x1="110" y1="112" x2="150" y2="158"></line>
+<line x1="250" y1="112" x2="210" y2="158"></line><line x1="250" y1="112" x2="290" y2="158"></line>
+</g>
+<g font-family="inherit" font-size="15" text-anchor="middle">
+<rect x="150" y="14" width="60" height="30" rx="8" fill="#1c2536" stroke="#e3b341"></rect><text x="180" y="34" fill="#e3b341" font-weight="bold">60</text>
+<rect x="80" y="86" width="60" height="30" rx="8" fill="#1c2536" stroke="#58a6ff"></rect><text x="110" y="106" fill="#58a6ff">6</text>
+<rect x="220" y="86" width="60" height="30" rx="8" fill="#1c2536" stroke="#58a6ff"></rect><text x="250" y="106" fill="#58a6ff">10</text>
+<rect x="40" y="156" width="60" height="30" rx="8" fill="#12261a" stroke="#3fb950"></rect><text x="70" y="176" fill="#3fb950" font-weight="bold">2</text>
+<rect x="120" y="156" width="60" height="30" rx="8" fill="#12261a" stroke="#3fb950"></rect><text x="150" y="176" fill="#3fb950" font-weight="bold">3</text>
+<rect x="180" y="156" width="60" height="30" rx="8" fill="#12261a" stroke="#3fb950"></rect><text x="210" y="176" fill="#3fb950" font-weight="bold">2</text>
+<rect x="260" y="156" width="60" height="30" rx="8" fill="#12261a" stroke="#3fb950"></rect><text x="290" y="176" fill="#3fb950" font-weight="bold">5</text>
+</g>
+</svg>
+<p class="muted" style="text-align:center" data-i18n="acc1.tree">Der Primfaktor-Baum von 60: zerlege schrittweise in Faktorpaare, bis nur noch Primzahlen (grün) übrig sind – das Ergebnis ist immer dasselbe: 2 · 2 · 3 · 5.</p>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc2.title">2. Interaktives Sieb des Eratosthenes (1 bis 100)</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1">Schon vor über 2200 Jahren erfand Eratosthenes diese geniale Methode, um Primzahlen systematisch herauszusieben – <b>ohne eine einzige Division!</b> Starte bei 2, streiche alle Vielfachen von 2, dann alle Vielfachen von 3, dann von 5 und schliesslich von 7. Was übrig bleibt, sind Primzahlen.</p>
+<div class="sieve-widget">
+<div class="sieve-grid" id="sieveGrid" role="group" aria-label="Zahlenfeld 1 bis 100"></div>
+<div class="row" style="justify-content:center">
+<button class="ui" id="btnSieveStep" data-i18n="acc2.btnStep">▶ Schritt für Schritt sieben</button>
+<button class="ui" id="btnSieveAll" data-i18n="acc2.btnAll">⏭ Alle sieben</button>
+<button class="ui" id="btnSieveReset" data-i18n="acc2.btnReset">↺ Zurücksetzen</button>
+</div>
+<div class="sieve-status" id="sieveStatus" aria-live="polite"></div>
+</div>
+<p class="muted" style="margin-top:10px" data-i18n="acc2.note">Tipp: Zum Sieben bis 100 reichen die Primzahlen 2, 3, 5 und 7 – denn ab dem Quadrat einer Primzahl (z. B. 11² = 121 &gt; 100) sind alle Vielfachen schon früher gestrichen worden. Bis √100 = 10 genügt also!</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc3.title">3. Die Wichtigkeit der Primzahlen – von der Zahlentheorie bis zur Verschlüsselung (RSA)</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1"><b>Das Einweg-Prinzip – das Geheimnis der Internetsicherheit:</b> Zwei Primzahlen zu <b>multiplizieren</b> ist ein Kinderspiel. Das Produkt aber wieder in seine Primfaktoren zu <b>zerlegen</b>, ist extrem schwer – je grösser die Zahlen, desto aussichtsloser.</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc3.easy">✅ Leicht: 11 · 13 = 143</h3><p data-i18n="acc3.easyx">Zwei kleine Primzahlen multiplizieren geht im Kopf in einer Sekunde.</p></div>
+<div class="rule-card"><h3 data-i18n="acc3.hard">🔒 Schwer: 143 → 11 · 13</h3><p data-i18n="acc3.hardx">143 zurückzufaktorisieren dauert noch Sekunden – bei echten RSA-Schlüsseln haben die Primzahlen aber über 300 Stellen! Das dauert dann Millionen von Jahren.</p></div>
+</div>
+<p data-i18n="acc3.rsa"><b>Mini-RSA im Überblick:</b> Wähle zwei geheime Primzahlen p und q. <b>Öffentlicher Schlüssel</b> (für alle lesbar): das Produkt N = p · q plus ein Exponent e. <b>Privater Schlüssel</b> (nur für dich): p, q und der entgegengesetzte Exponent d. Wer N kennt, kann ohne p und q nicht entschlüsseln.</p><div class="diagram" style="margin:12px 0">
+<div class="drow">
+<div class="dnode small"><b data-i18n="acc3.pub">🔓 Öffentlicher Schlüssel</b><br><span data-i18n="acc3.pubx">N = p · q und e – darf ins Internet</span></div>
+<div class="dnode small" style="border-color:var(--gold)"><b data-i18n="acc3.priv">🔐 Privater Schlüssel</b><br><span data-i18n="acc3.privx">p, q und d – streng geheim</span></div>
+</div>
+<div class="darrow">↕</div>
+<div class="dnode"><span data-i18n="acc3.lock">Nachricht verschlüsseln mit N und e · entschlüsseln nur mit d – ohne p und q unmöglich</span></div>
+</div>
+<p data-i18n="acc3.daily"><b>Alltagsbezug:</b> Das HTTPS-Schloss im Browser, E-Banking und verschlüsselte Messenger (Signal, WhatsApp) setzen auf genau dieses Prinzip – jeden Tag, millionenfach.</p>
+<svg viewBox="0 0 400 120" width="100%" style="max-width:400px;display:block;margin:12px auto" role="img" aria-label="Einwegfunktion: p mal q ergibt N leicht, N zurück zu p und q ist extrem schwer">
+<defs><marker id="arz1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#3fb950"></path></marker><marker id="arz2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f85149"></path></marker></defs>
+<rect x="16" y="20" width="110" height="36" rx="8" fill="#12261a" stroke="#3fb950"></rect><text x="71" y="43" fill="#3fb950" font-size="14" text-anchor="middle" font-family="inherit">p · q</text>
+<rect x="274" y="20" width="110" height="36" rx="8" fill="#1c2536" stroke="#58a6ff"></rect><text x="329" y="43" fill="#58a6ff" font-size="14" text-anchor="middle" font-family="inherit">N = 143</text>
+<line x1="130" y1="32" x2="268" y2="32" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arz1)"></line>
+<text x="200" y="24" fill="#3fb950" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc3.svgEasy">leicht (1 Sekunde)</text>
+<line x1="268" y1="52" x2="130" y2="52" stroke="#f85149" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arz2)"></line>
+<text x="200" y="70" fill="#f85149" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc3.svgHard">extrem schwer (Millionen Jahre)</text>
+<text x="200" y="100" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc3.svgCap">Die Einwegfunktion hinter RSA</text>
+</svg>
+<p data-i18n="acc3.chart"><b>Verteilung:</b> Im Balkendiagramm siehst du die Anzahl Primzahlen pro Zehnerbereich (1–10, 11–20, …, 91–100). Nach oben hin werden sie seltener – zwischen 1 und 100 gibt es insgesamt genau <b>25</b> Primzahlen.</p>
+<svg viewBox="0 0 400 150" width="100%" style="max-width:400px;display:block;margin:8px auto" role="img" aria-label="Balkendiagramm der Primzahlen in den Zehnerbereichen 1-10 bis 91-100">
+<g fill="#e3b341">
+<rect x="14" y="30" width="26" height="80"></rect><rect x="52" y="30" width="26" height="80"></rect><rect x="90" y="70" width="26" height="40"></rect><rect x="128" y="70" width="26" height="40"></rect><rect x="166" y="50" width="26" height="60"></rect><rect x="204" y="70" width="26" height="40"></rect><rect x="242" y="70" width="26" height="40"></rect><rect x="280" y="50" width="26" height="60"></rect><rect x="318" y="70" width="26" height="40"></rect><rect x="356" y="90" width="26" height="20"></rect>
+</g>
+<g fill="#8b98b8" font-size="10" text-anchor="middle" font-family="inherit">
+<text x="27" y="24">4</text><text x="65" y="24">4</text><text x="103" y="64">2</text><text x="141" y="64">2</text><text x="179" y="44">3</text><text x="217" y="64">2</text><text x="255" y="64">2</text><text x="293" y="44">3</text><text x="331" y="64">2</text><text x="369" y="84">1</text>
+<text x="27" y="124">1–10</text><text x="65" y="124">11–20</text><text x="103" y="124">21–30</text><text x="141" y="124">31–40</text><text x="179" y="124">41–50</text><text x="217" y="124">51–60</text><text x="255" y="124">61–70</text><text x="293" y="124">71–80</text><text x="331" y="124">81–90</text><text x="369" y="124">91–100</text>
+</g>
+<line x1="8" y1="110" x2="392" y2="110" stroke="#2e3a52" stroke-width="1"></line>
+</svg>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc4.title">4. Typische Primzahl-Stolperfallen (Falsch vs. Richtig)</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc4.t1">🚫 Die 1-Falle</h3><p data-i18n="acc4.t1x">Falsch: 1 ist eine Primzahl · Richtig: 1 ist keine Primzahl</p><p style="margin-top:6px" data-i18n="acc4.t1y">1 hat nur <b>einen einzigen</b> Teiler (nämlich 1 selbst), nicht genau zwei. Deshalb ist 1 per Definition keine Primzahl – sonst wäre die Primfaktorzerlegung nicht eindeutig (z. B. 6 = 2·3 = 1·2·3 = 1²·2·3 …).</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.t2">🤔 Ungerade = prim?</h3><p data-i18n="acc4.t2x">Falsch: alle ungeraden Zahlen sind Primzahlen · Richtig: 9, 15, 21, 25, 27, 49, 51, 91 sind keine</p><p style="margin-top:6px" data-i18n="acc4.t2y"><b>51 = 3 · 17</b> (Quersumme 6 → durch 3 teilbar!) und <b>91 = 7 · 13</b> – ungerade sein heißt noch nicht prim. Auch 9 = 3², 25 = 5² und 49 = 7² sind Quadrate und damit niemals Primzahlen.</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.t3">🚫 Die 2-Falle</h3><p data-i18n="acc4.t3x">Falsch: 2 ist keine Primzahl, weil es gerade ist · Richtig: 2 ist eine Primzahl</p><p style="margin-top:6px" data-i18n="acc4.t3y">2 ist durch 1 und 2 teilbar – also <b>genau</b> durch zwei Zahlen. 2 ist die <b>einzige gerade Primzahl</b> und die kleinste Primzahl überhaupt. Jede gerade Zahl &gt; 2 ist jedoch durch 2 teilbar und daher nicht prim.</p></div>
+</div>
+<p class="muted" style="margin-top:10px" data-i18n="acc4.note"><b>Merksatz:</b> Prim = genau zwei Teiler · 1 fällt raus · 2 ist prim (einzige gerade!) · ungerade ≠ automatisch prim.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc5.title">5. Interaktiver Schnellcheck: Primzahlen-Fallen</summary>
+<div class="acc-body">
+<p data-i18n="acc5.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between;margin-top:10px">
+<span class="muted" id="quizScore"></span>
+<button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button>
+</div>
+</div>
+</details>
+</section><section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --primzahlen --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="train.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 1, 0 oder 7"></div>
+<div class="hintbar"><button class="ui" id="hintBtn1">💡 <span data-i18n="hint.label1">Regel &amp; Idee</span></button><button class="ui" id="hintBtn2">💡 <span data-i18n="hint.label2">Ansatz</span></button><button class="ui" id="hintBtn3">💡 <span data-i18n="hint.label3">Lösungsweg</span></button></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button><button class="ui" id="btnReveal" data-i18n="train.reveal">💡 Lösung anzeigen</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Primzahlen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Primzahl-Test → kleinster Primteiler → Primfaktorzerlegung → ggT &amp; kgV → Modulo &amp; RSA</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Regel &amp; Idee → Ansatz → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls.t">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'').replace(/[%€$]/g,'');if(!s)return null;s=s.replace(/−/g,'-');if(s[0]==='+')s=s.slice(1);if(s.indexOf(',')>=0&&s.indexOf('.')<0)s=s.replace(',','.');else s=s.replace(/,/g,'');if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+/* ---------- primes & number theory ---------- */
+const PRIMES=[];for(let n=2;n<=100;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break}if(p)PRIMES.push(n)}
+function isPrime(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true}
+function spf(n){for(const p of PRIMES){if(p*p>n)return n;if(n%p===0)return p}return n}
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function lcm(a,b){return a/gcd(a,b)*b}
+function powmod(b,e,m){let r=1;b%=m;while(e>0){if(e&1)r=r*b%m;b=b*b%m;e>>=1}return r}
+function factorize(n){const f=[];let m=n;for(const p of PRIMES){if(p*p>m)break;while(m%p===0){f.push(p);m/=p}}if(m>1)f.push(m);return f}
+function divCount(n){let c=1;for(const p of new Set(factorize(n)))c*=factorize(n).filter(x=>x===p).length+1;return c}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('primTrainerExternalLangs')||'{}');
+let LANG=localStorage.getItem('primTrainerLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='primzahlen';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',file:`./lang/${LANG_PREFIX}-pt.json`}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('primTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();renderSieve()}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('primTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();if(PAGE==='train'&&CUR)newQuestion()}
+/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='primTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}/* ---------- training engine ---------- */
+let CUR=null,hintOpen=[false,false,false],hintCounted=[false,false,false];
+/* Stufe 1: Primzahl oder nicht? (1 bis 30) */
+function gL1prime(){const n=randi(1,30);const ok=isPrime(n)?1:0;return{key:'l1prime',prompt:t('q.p1',{n}),ans:ok,tol:1e-9,h1:t('h.p11'),h2:t('h.p12',{n}),h3:t('h.p13',{n,ans:ok?t('word.yes'):t('word.no')})}}
+function gL1trap(){const pool=[[1,0],[2,1],[9,0],[15,0],[21,0],[25,0],[27,0],[29,1],[30,0],[4,0]];const p=rnd(pool);return{key:'l1trap',prompt:t('q.p1',{n:p[0]}),ans:p[1],tol:1e-9,h1:t('h.p11'),h2:t('h.p12',{n:p[0]}),h3:t('h.p13',{n:p[0],ans:p[1]?t('word.yes'):t('word.no')})}}
+/* Stufe 2: Kleinster Primteiler (31 bis 100) */
+function gL2spf(){let n;do{n=randi(31,100)}while(isPrime(n));const p=spf(n);return{key:'l2spf',prompt:t('q.spf',{n}),ans:p,tol:1e-9,h1:t('h.spf1'),h2:t('h.spf2',{n}),h3:t('h.spf3',{n,p})}}
+function gL2semi(){const ps=[3,5,7,11,13];let p,q,n;do{p=rnd(ps);q=rnd(ps.filter(x=>x>p));n=p*q}while(n<31||n>100);return{key:'l2semi',prompt:t('q.semi',{n,p,q}),ans:p,tol:1e-9,h1:t('h.semi1'),h2:t('h.semi2',{n}),h3:t('h.semi3',{n,p,q})}}
+/* Stufe 3: Primfaktorzerlegung – fehlender Faktor & Anzahl */
+function gL3miss(){let n,f;do{n=randi(12,99);f=factorize(n)}while(f.length<2);const i=randi(0,f.length-1);const shown=f.filter((_,j)=>j!==i).join(' · ');const miss=f[i];return{key:'l3miss',prompt:t('q.miss',{n,shown}),ans:miss,tol:1e-9,h1:t('h.miss1'),h2:t('h.miss2',{n}),h3:t('h.miss3',{n,f:f.join(' · '),miss})}}
+function gL3anz(){let n,f;do{n=randi(12,99);f=factorize(n)}while(f.length<2||f.length>4);const an=f.length;return{key:'l3anz',prompt:t('q.anz',{n}),ans:an,tol:1e-9,h1:t('h.anz1'),h2:t('h.anz2',{n}),h3:t('h.anz3',{n,f:f.join(' · '),an})}}
+/* Stufe 4: ggT & kgV mithilfe der Primfaktoren */
+function gL4ggT(){const a=randi(12,60),b=randi(12,60);if(a===b)return gL4ggT();const g=gcd(a,b);return{key:'l4gt',prompt:t('q.ggt',{a,b}),ans:g,tol:1e-9,h1:t('h.ggt1'),h2:t('h.ggt2',{a,b}),h3:t('h.ggt3',{a,b,fa:factorize(a).join(' · '),fb:factorize(b).join(' · '),g})}}
+function gL4kgV(){const a=randi(4,24),b=randi(4,24);if(a===b)return gL4kgV();const l=lcm(a,b);return{key:'l4kv',prompt:t('q.kgv',{a,b}),ans:l,tol:1e-9,h1:t('h.kgv1'),h2:t('h.kgv2',{a,b}),h3:t('h.kgv3',{a,b,fa:factorize(a).join(' · '),fb:factorize(b).join(' · '),l})}}
+/* Stufe 5: Modulo & Mini-Verschlüsselung (RSA-Gefühl) */
+function gL5mod(){const n=randi(20,99),m=randi(3,9);return{key:'l5mod',prompt:t('q.mod',{n,m}),ans:n%m,tol:1e-9,h1:t('h.mod1'),h2:t('h.mod2',{n,m}),h3:t('h.mod3',{n,m,ans:n%m})}}
+function gL5pow(){const a=randi(2,9),b=randi(2,4);const last=Math.pow(a,b)%10;return{key:'l5pow',prompt:t('q.pow',{a,b}),ans:last,tol:1e-9,h1:t('h.pow1'),h2:t('h.pow2',{a,b}),h3:t('h.pow3',{a,b,last})}}
+function gL5rsa(){const ps=[3,5,7,11,13];const p=rnd(ps),q=rnd(ps.filter(x=>x>p));const N=p*q;const m=randi(2,N-1);const e=3;const c=powmod(m,e,N);return{key:'l5rsa',prompt:t('q.rsa',{p,q,N,m,e,c}),ans:c,tol:1e-9,h1:t('h.rsa1'),h2:t('h.rsa2',{N,m,e}),h3:t('h.rsa3',{N,m,e,c})}}
+const GENS={1:()=>rnd([gL1prime,gL1trap])(),2:()=>rnd([gL2spf,gL2semi])(),3:()=>rnd([gL3miss,gL3anz])(),4:()=>rnd([gL4ggT,gL4kgV])(),5:()=>rnd([gL5mod,gL5pow,gL5rsa])()};
+function newQuestion(){CUR=GENS[DB.level]();hintOpen=[false,false,false];hintCounted=[false,false,false];$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnReveal').style.display='';$('btnNext').style.display='none';renderPrompt()}
+function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
+function hintHTML(i){const txt=[CUR.h1,CUR.h2,CUR.h3][i];return (i===0?'💡 '+t('hint.label1')+' · ':i===1?'💡 '+t('hint.label2')+' · ':'🧭 '+t('hint.label3')+' · ')+txt}
+function renderHints(){$('hintArea').innerHTML='';hintOpen.forEach((o,i)=>{if(!o)return;const d=document.createElement('div');d.className='hint';d.innerHTML=hintHTML(i);$('hintArea').appendChild(d)})}
+function toggleHint(i){if(hintOpen[i]){hintOpen[i]=false}else{hintOpen[i]=true;if(!hintCounted[i]){hintCounted[i]=true;DB.hints++;saveDB();renderMinibar()}}renderHints()}
+function openNextHint(){const i=hintOpen.findIndex(o=>!o);if(i>=0)toggleHint(i)}
+function check(reveal){if(!CUR)return;const inp=$('ansMain'),u=parseNum(inp.value);const fb=$('trainFeedback');if(u===null){fb.className='feedback info';fb.innerHTML='⚠ '+t('fb.nan');return}const ok=reveal||numEq(u,CUR.ans,CUR.tol);inp.disabled=true;$('btnCheck').style.display='none';$('btnReveal').style.display='none';$('btnNext').style.display='';fb.className='feedback '+(ok?'ok':'no');fb.innerHTML=ok?('✅ '+t('fb.ok')+'<b>'+fmt(CUR.ans)+'</b>'):('❌ '+t('fb.no')+'<b>'+t('fb.ans')+'</b> '+fmt(CUR.ans));if(!ok)openNextHint();playSound(ok);record(CUR.key,ok);renderStats()}/* ---------- Sieb des Eratosthenes (1..100) ---------- */
+const SIEVE_STEPS=[2,3,5,7];
+let sieveStep=-1,sieveTimer=null;
+function buildSieve(){const g=$('sieveGrid');if(!g)return;g.innerHTML='';for(let n=1;n<=100;n++){const c=document.createElement('div');c.className='sieve-cell';c.dataset.n=n;c.textContent=n;g.appendChild(c)}paintSieve()}
+function paintSieve(){const g=$('sieveGrid');if(!g)return;g.querySelectorAll('.sieve-cell').forEach(c=>{const n=+c.dataset.n;c.className='sieve-cell';if(n===1){c.classList.add('one');return}if(sieveStep<0)return;for(let s=0;s<SIEVE_STEPS.length;s++){const p=SIEVE_STEPS[s];if(n>p&&n%p===0){c.classList.add('c'+p);break}}if(sieveStep>=SIEVE_STEPS.length-1&&isPrime(n))c.className='sieve-cell prime'})}
+function sieveStatusText(){if(sieveStep<0)return t('sieve.idle');if(sieveStep<SIEVE_STEPS.length-1){const p=SIEVE_STEPS[sieveStep];return t('sieve.step',{p})}return t('sieve.done')}
+function renderSieve(){const st=$('sieveStatus');if(st)st.textContent=sieveStatusText();paintSieve()}
+function sieveAdvance(){if(sieveStep>=SIEVE_STEPS.length-1)return false;sieveStep++;renderSieve();return sieveStep<SIEVE_STEPS.length-1}
+function stopSieveAnim(){if(sieveTimer){clearInterval(sieveTimer);sieveTimer=null}$('btnSieveAll').disabled=false}
+function sieveStepClick(){stopSieveAnim();sieveStep=-1;sieveAdvance()}
+function sieveAllClick(){stopSieveAnim();sieveStep=-1;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){sieveStep=SIEVE_STEPS.length-1;renderSieve();return}$('btnSieveAll').disabled=true;sieveTimer=setInterval(()=>{if(!sieveAdvance())stopSieveAnim()},650)}
+function sieveReset(){stopSieveAnim();sieveStep=-1;renderSieve()}
+/* ---------- quiz (Wahr/Falsch) ---------- */
+const QUIZ=[
+{q:'quiz.q1',a:false,w:'quiz.e1'},
+{q:'quiz.q2',a:true,w:'quiz.e2'},
+{q:'quiz.q3',a:false,w:'quiz.e3'},
+{q:'quiz.q4',a:true,w:'quiz.e4'},
+{q:'quiz.q5',a:false,w:'quiz.e5'},
+{q:'quiz.q6',a:true,w:'quiz.e6'},
+{q:'quiz.q7',a:false,w:'quiz.e7'},
+{q:'quiz.q8',a:true,w:'quiz.e8'}
+];
+let QANS=[];
+try{QANS=JSON.parse(localStorage.getItem('primTrainerQuiz')||'[]')}catch(e){}
+function renderQuiz(){const box=$('quizList');box.innerHTML='';QUIZ.forEach((item,i)=>{const d=document.createElement('div');d.className='quiz-item';const given=QANS[i];d.innerHTML='<div class="qt"><b>'+(i+1)+'.</b> '+t(item.q)+'</div><div class="btns"><button class="qopt" data-i="'+i+'" data-v="1">✔ '+t('quiz.true')+'</button><button class="qopt" data-i="'+i+'" data-v="0">✘ '+t('quiz.false')+'</button></div>';const exp=document.createElement('div');exp.className='expl';d.appendChild(exp);if(given!==undefined){exp.style.display='block';exp.innerHTML=(given===item.a?'<b class="ok">✅</b> ':'<b class="no">❌</b> ')+t(item.w);d.classList.add('solved');d.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;if(+b.dataset.v===item.a)b.classList.add('right');else if(+b.dataset.v===given)b.classList.add('wrong')})}d.querySelectorAll('.qopt').forEach(b=>{b.addEventListener('click',()=>{playSound((+b.dataset.v===1)===item.a);QANS[i]=+b.dataset.v;try{localStorage.setItem('primTrainerQuiz',JSON.stringify(QANS))}catch(e){}renderQuiz()})});box.appendChild(d)});renderQuizScore()}
+function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const n=QANS.filter((v,i)=>v===QUIZ[i].a).length;$('quizScore').textContent=t('quiz.score',{n,done,total:QUIZ.length})}/* ---------- I18N: Deutsch (1/2) ---------- */
+Object.assign(I18N.de,{
+'app.title':'🔢 Primzahlen-Trainer',
+'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
+'ui.language':'Sprache',
+'ui.install':'📥 Sprachdatei installieren',
+'ui.exportLang':'📤 Vorlage exportieren',
+'nav.home':'🏠 Übersicht',
+'nav.start':'🎯 Start',
+'nav.basics':'📖 Grundlagen',
+'nav.train':'✏️ Training',
+'nav.info':'ℹ️ Info',
+'start.h2':'Womit möchtest du üben?',
+'start.lead':'Wähle ein Niveau, starte durch und lass dich vom adaptiven Modus hoch- oder runterführen.',
+'start.progress':'Dein Fortschritt',
+'stat.solved':'Aufgaben gelöst',
+'stat.acc':'Trefferquote',
+'stat.streak':'Aktuelle Serie',
+'stat.best':'Beste Serie',
+'stat.level':'Aktuelles Niveau',
+'stat.hints':'Hinweise genutzt',
+'start.levels':'Niveau wählen',
+'lvl.1':'1 – Primzahl oder nicht? (1 bis 30)',
+'lvl.2':'2 – Kleinster Primteiler (31 bis 100)',
+'lvl.3':'3 – Primfaktorzerlegung: fehlender Faktor & Anzahl',
+'lvl.4':'4 – ggT & kgV mithilfe der Primfaktoren',
+'lvl.5':'5 – Modulo & Mini-Verschlüsselung (RSA-Gefühl)',
+'start.progmode':'Adaptiver Modus',
+'start.auto':'Nach 5 richtigen Aufgaben in Folge steigt das Niveau automatisch; nach 3 falschen fällt es eines.',
+'start.manage':'Verwaltung',
+'btn.start':'▶ Los geht\'s',
+'btn.export':'⬇ Fortschritt exportieren',
+'btn.reset':'↺ Alles zurücksetzen',
+'basics.h2':'Grundlagen – von der Definition bis zum RSA',
+'basics.lead':'Fünf Kapitel: Was ist eine Primzahl? Wie funktioniert das Sieb des Eratosthenes? Und wie versteckt sich Mathe in deinem Handy?',
+'acc1.title':'🧩 Was ist eine Primzahl?',
+'acc1.def':'Eine <b>Primzahl</b> ist eine natürliche Zahl größer als 1, die genau <b>zwei</b> Teiler hat: die 1 und sich selbst. 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 … Die Zahl <b>1</b> ist keine Primzahl (nur ein Teiler), die <b>2</b> ist die einzige gerade Primzahl.',
+'acc1.special':'Sonderfälle: <b>1</b> ist weder prim noch zusammengesetzt. <b>2</b> ist gerade. <b>9 = 3·3</b> und <b>25 = 5·5</b> sind quadratisch – aber nicht prim. <b>51 = 3·17</b> und <b>91 = 7·13</b> sehen prim aus, sind aber nicht prim.',
+'acc1.fund':'<b>Primfaktorzerlegung:</b> Jede Zahl größer als 1 lässt sich eindeutig als Produkt von Primzahlen schreiben – der <b>Satz von der eindeutigen Primfaktorzerlegung</b> (Grundlage der Kryptografie!). Beispiel: 60 = 2² · 3 · 5.',
+'acc1.euclid':'<b>Primzahltest bis n:</b> Um zu prüfen, ob n prim ist, musst du nur bis √n probieren. Hat n einen Teiler ≤ √n, hat es auch einen solchen Teiler. Beispiel: 97 – teste 2, 3, 5, 7 (7² = 49 < 97, 11² = 121 > 97) → 97 ist prim.',
+'acc1.tree':'<b>Faktorbaum:</b> 60 → 6 · 10 → (2·3) · (2·5) → 2² · 3 · 5. Jeder Baum endet bei Primzahlen.',
+'acc2.title':'🕸️ Das Sieb des Eratosthenes',
+'acc2.p1':'Streiche systematisch alle Vielfachen von 2, dann von 3, dann von 5 und 7 – was übrig bleibt, ist prim. Klicke dich durch die Schritte durch!',
+'acc2.btnStep':'⏭ Nächster Schritt',
+'acc2.btnAll':'▶ Alle Schritte animieren',
+'acc2.btnReset':'↺ Zurücksetzen',
+'acc2.note':'Nach dem letzten Schritt bleiben genau <b>25 Primzahlen</b> zwischen 1 und 100 übrig: 2, 3, 5, 7, 11, …, 97.'
+});/* ---------- I18N: Deutsch (2/2) ---------- */
+Object.assign(I18N.de,{
+'acc3.title':'🔐 RSA: Primzahlen im Handy',
+'acc3.p1':'Deine Nachrichten werden mit <b>Primzahlen</b> verschlüsselt. So grob funktioniert RSA:',
+'acc3.easy':'<b>1. Schlüsselpaar erzeugen:</b> Wähle zwei große Primzahlen p und q (im echten RSA: je ~150 Ziffern!). Berechne N = p · q.',
+'acc3.easyx':'Beispiel mit kleinen Zahlen: p = 3, q = 11 → N = 33. Wähle e, das teilerfremd zu (p−1)(q−1) = 20 ist, z. B. e = 3.',
+'acc3.hard':'<b>2. Verschlüsseln:</b> Die Nachricht m wird zu c = m<sup>e</sup> mod N. Beispiel: m = 5, e = 3 → c = 5³ mod 33 = 125 mod 33 = 26.',
+'acc3.hardx':'Der Schlüssel (N, e) ist öffentlich. Wer c entschlüsseln will, braucht den geheimen Schlüssel d – und der lässt sich nur finden, weil man N = p · q <b>primfaktorzerlegen</b> muss. Genau das ist bei 300-stelligen Zahlen kaum machbar.',
+'acc3.rsa':'<b>3. Entschlüsseln:</b> m = c<sup>d</sup> mod N, wobei d · e ≡ 1 mod (p−1)(q−1) gilt.',
+'acc3.pub':'Öffentlich: N und e – damit kann jeder verschlüsseln.',
+'acc3.pubx':'N = p·q wird veröffentlicht; e wird oft fest gewählt (z. B. 65537).',
+'acc3.priv':'Geheim: p, q und daraus d.',
+'acc3.privx':'d = e⁻¹ mod (p−1)(q−1). Wer p und q kennt, kann d berechnen – darum bleiben sie geheim.',
+'acc3.lock':'Sicherheit von RSA = Schwierigkeit der Primfaktorzerlegung großer Zahlen.',
+'acc3.daily':'<b>Alltag:</b> Jedes WLAN-Passwort (WPA2), jede HTTPS-Verbindung im Browser und jede Kartenprüfung nutzen Primzahlmathematik im Hintergrund.',
+'acc3.svgEasy':'Wie das Schlüsselpaar entsteht',
+'acc3.svgHard':'Wie das Chiffrieren funktioniert',
+'acc3.svgCap':'Links: p und q werden zu N = p·q und (N, e) öffentlich. Rechts: m wird mit c = m<sup>e</sup> mod N verschlüsselt; nur d (aus p, q) macht daraus wieder m.',
+'acc3.chart':'<b>Merksatz:</b> Große Primzahlen sind der Bauplan moderner Sicherheit – vom Handy bis zur Bank.',
+'acc4.title':'⚠️ Typische Fehler',
+'acc4.t1':'„1 ist die kleinste Primzahl.“',
+'acc4.t1x':'Falsch! 1 hat nur <b>einen</b> Teiler. Primzahlen haben genau zwei. Die kleinste Primzahl ist <b>2</b>.',
+'acc4.t1y':'Merke: 2, 3, 5, 7, 11, … sind die ersten Primzahlen.',
+'acc4.t2':'„91 ist prim, weil es durch keine kleine Zahl teilbar ist.“',
+'acc4.t2x':'Falsch! 91 = 7 · 13. Auch 51 = 3 · 17 und 57 = 3 · 19 sind zusammengesetzt. Teste immer bis √n – bei 91 reicht bis 9 (teste 2, 3, 5, 7).',
+'acc4.t2y':'Merke: 51, 57, 87, 91 und 93 sind klassische „Scheinprimzahlen“.',
+'acc4.t3':'„60 = 2 · 30 ist die Primfaktorzerlegung.“',
+'acc4.t3x':'Falsch! 30 ist keine Primzahl. Richtig: 60 = 2² · 3 · 5. Jeder Faktor muss <b>prim</b> sein.',
+'acc4.t3y':'Merke: Teiler von 60 sind 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60 – aber nur 2, 3, 5 sind Primfaktoren.',
+'acc4.note':'Übung: Prufe 1, 2, 9, 25, 27, 29, 51, 57, 87, 91, 93 – welche davon sind Primzahlen?',
+'acc5.title':'✅ Schnellcheck: 8 Fragen',
+'acc5.lead':'Wahr oder falsch? Antworte und sofort erklärt – der Fortschritt wird gespeichert.',
+'quiz.reset':'↺ Quiz zurücksetzen',
+'train.h2':'Training',
+'train.level':'Niveau',
+'train.task':'Aufgabe',
+'train.quit':'↺ Zurück zum Start',
+'train.streak':'Serie',
+'train.acc':'Treffer',
+'train.hints':'Hinweise',
+'ans.label':'Deine Antwort',
+'ans.ph':'Zahl eingeben …',
+'hint.label1':'Denkansatz',
+'hint.label2':'Rechnung',
+'hint.label3':'Lösungsweg',
+'train.check':'✔ Prüfen',
+'train.next':'➜ Nächste Aufgabe',
+'train.reveal':'👁 Lösung zeigen',
+'info.h2':'Info & Hinweise',
+'info.lead':'Dieses Tool ist Teil des Math-Lab und läuft komplett offline im Browser.',
+'info.module':'Modul',
+'info.ui':'Bedienung',
+'info.ui.t':'Wähle oben ein Niveau oder lass den adaptiven Modus arbeiten. Tippe auf 💡 für Hinweise (bis zur Lösung), dann ein und prüfe mit ✔. Mit ➜ geht\'s weiter.',
+'info.gen':'Aufgabentypen',
+'info.gen.t':'Stufe 1: Primzahl ja/nein. Stufe 2: kleinster Primteiler. Stufe 3: Primfaktorzerlegung (fehlender Faktor, Anzahl). Stufe 4: ggT & kgV. Stufe 5: Modulo, Restclasses und Mini-RSA.',
+'info.hint':'Hinweise',
+'info.hint.t':'Drei Hinweise pro Aufgabe: Denkanstoß, Teilrechnung, kompletter Lösungsweg. Jeder Hinweis wird gezählt.',
+'info.prog':'Fortschritt',
+'info.prog.t':'Adaptiv: 5 richtige in Folge → Niveau rauf; 3 falsche → Niveau runter. Alles bleibt lokal im Browser (localStorage).',
+'info.i18n':'Sprachen',
+'info.i18n.t':'DE und EN sind eingebaut; FR, IT, ES, UK und PT werden per Sprachdatei nachgeladen. Über „Sprachdatei installieren“ lässt sich jede Sprache auch offline ergänzen.',
+'info.ls':'Datenschutz',
+'info.ls.t':'Alle Daten (Fortschritt, Sprache, Quiz) liegen nur in deinem Browser (localStorage). Es werden keine Daten übertragen.'
+});/* ---------- I18N DE: Runtime-Texte ---------- */
+Object.assign(I18N.de,{
+'task.l1prime':'Primzahl ja/nein (1–30)',
+'task.l1trap':'Scheinprimzahlen (1–30)',
+'task.l2spf':'Kleinster Primteiler (31–100)',
+'task.l2semi':'Zwei Primfaktoren (31–100)',
+'task.l3miss':'Fehlender Primfaktor',
+'task.l3anz':'Anzahl Primfaktoren',
+'task.l4gt':'ggT mit Primfaktoren',
+'task.l4kv':'kgV mit Primfaktoren',
+'task.l5mod':'Modulo-Rechnung',
+'task.l5pow':'Letzte Ziffer (Modulo 10)',
+'task.l5rsa':'Mini-RSA (Chiffrieren)',
+'word.yes':'eine Primzahl',
+'word.no':'keine Primzahl',
+'q.p1':'Ist <b>{n}</b> eine Primzahl? (1 = ja, 0 = nein)',
+'h.p11':'Eine Primzahl hat genau zwei Teiler: 1 und sich selbst. Die 1 ist keine Primzahl.',
+'h.p12':'Prufe, ob {n} durch eine der Primzahlen 2, 3, 5, 7 (bis √{n}) teilbar ist.',
+'h.p13':'{n} ist {ans}. Prüfweg: Teilerprobe bis √{n}.',
+'q.spf':'Was ist der <b>kleinste Primteiler</b> von {n}?',
+'h.spf1':'Der kleinste Primteiler ist die kleinste Primzahl, die {n} ohne Rest teilt.',
+'h.spf2':'Teste der Reihe nach 2, 3, 5, 7: Teilt {n} durch 2? Durch 3? Durch 5? Durch 7?',
+'h.spf3':'{n} ist durch {p} teilbar, und keine kleinere Primzahl teilt {n} → Antwort: {p}.',
+'q.semi':'{n} = ? · {q} mit zwei Primzahlen. Was ist der fehlende (kleinere) Primfaktor?',
+'h.semi1':'p ist der kleinste Primteiler von {n} – teste 2, 3, 5, 7.',
+'h.semi2':'Welche dieser Primzahlen teilt {n} ohne Rest?',
+'h.semi3':'{n} = {p} · {q} → der kleinere Primfaktor ist {p}.',
+'q.miss':'Primfaktorzerlegung von {n}: {shown} · ? – Welche Primzahl fehlt?',
+'h.miss1':'Die Primfaktorzerlegung ist eindeutig: multipliziere die sichtbaren Faktoren und vergleiche mit {n}.',
+'h.miss2':'Probe: {shown} · ? muss {n} ergeben – teste kleine Primzahlen.',
+'h.miss3':'{n} = {f}. Das fehlende Glied ist {miss}.',
+'q.anz':'Wie viele Primfaktoren (mit Vielfachheit) hat <b>{n}</b>?',
+'h.anz1':'Zähle die Primzahlen in der Zerlegung – Mehrfachzähler mitgezählt.',
+'h.anz2':'Teile {n} schrittweise durch kleine Primzahlen und notiere jeden Teilschritt.',
+'h.anz3':'{n} = {f} → das sind {an} Primfaktoren.',
+'q.ggt':'Berechne <b>ggT({a}, {b})</b>.',
+'h.ggt1':'Der ggT ist der größte gemeinsame Teiler – am schnellsten mit der Primfaktorzerlegung.',
+'h.ggt2':'Zerlege {a} und {b} in Primzahlen und vergleiche die gemeinsamen Potenzen.',
+'h.ggt3':'{a} = {fa}, {b} = {fb} → ggT = {g}.',
+'q.kgv':'Berechne <b>kgV({a}, {b})</b>.',
+'h.kgv1':'Es gilt kgV · ggT = a · b – oder nutze die Primfaktorzerlegung (höchste Potenzen).',
+'h.kgv2':'kgV({a},{b}) = {a} · {b} ÷ ggT({a},{b}).',
+'h.kgv3':'{a} = {fa}, {b} = {fb} → kgV = {l}.',
+'q.mod':'Berechne <b>{n} mod {m}</b> (Rest bei Division mit {m}).',
+'h.mod1':'Teile {n} durch {m} und gib den Rest an.',
+'h.mod2':'Wie oft passt {m} maximal in {n}? Der Rest ist die Antwort.',
+'h.mod3':'{n} ÷ {m} ergibt Rest {ans} → {n} mod {m} = {ans}.',
+'q.pow':'Wie endet <b>{a}<sup>{b}</sup></b>? (Nur die letzte Ziffer)',
+'h.pow1':'Die letzte Ziffer von a<sup>b</sup> hängt nur von der letzten Ziffer von a ab.',
+'h.pow2':'Berechne {a}², {a}³, {a}⁴ … und beobachte die letzte Ziffer.',
+'h.pow3':'Die letzte Ziffer von {a}<sup>{b}</sup> ist {last}.',
+'q.rsa':'Mini-RSA: p = {p}, q = {q}, N = {N}. Chiffriere die Nachricht m = {m} mit dem öffentlichen Exponenten e = {e}: c = m<sup>e</sup> mod {N} = ?',
+'h.rsa1':'c ist der Rest von m<sup>e</sup> bei Division durch N.',
+'h.rsa2':'Berechne m<sup>e</sup> = {m} · {m} · {m} und teile das Ergebnis durch {N}.',
+'h.rsa3':'m<sup>{e}</sup> mod {N} = {c} → die chiffrierte Nachricht ist {c}.',
+'sieve.idle':'Bereit. Klicke „Nächster Schritt“, um das Sieb zu starten.',
+'sieve.step':'Schritt: Streiche alle Vielfachen von {p} (außer {p} selbst).',
+'sieve.done':'Fertig! Übrig geblieben sind genau 25 Primzahlen zwischen 1 und 100.',
+'quiz.q1':'1 ist eine Primzahl.',
+'quiz.q2':'2 ist die einzige gerade Primzahl.',
+'quiz.q3':'91 ist eine Primzahl.',
+'quiz.q4':'Jede Zahl größer als 1 hat eine Primfaktorzerlegung.',
+'quiz.q5':'9 ist eine Primzahl, weil 9 = 3 · 3 ist.',
+'quiz.q6':'Zwischen 1 und 100 gibt es genau 25 Primzahlen.',
+'quiz.q7':'Wenn n durch 2 nicht teilbar ist, dann ist n prim.',
+'quiz.q8':'Die Primfaktorzerlegung ist bis auf die Reihenfolge eindeutig.',
+'quiz.e1':'Falsch: 1 hat nur einen Teiler (nämlich 1). Primzahlen brauchen genau zwei Teiler.',
+'quiz.e2':'Wahr: 2 ist prim und die einzige gerade Primzahl – alle anderen Geraden sind gerade und damit durch 2 teilbar.',
+'quiz.e3':'Falsch: 91 = 7 · 13. Eine „Scheinprimzahl“, die oft erwischt.',
+'quiz.e4':'Wahr: Das ist der Satz von der eindeutigen Primfaktorzerlegung (grundlegend für RSA).',
+'quiz.e5':'Falsch: 9 = 3 · 3 hat drei Teiler (1, 3, 9) und ist damit zusammengesetzt.',
+'quiz.e6':'Wahr: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 – genau 25.',
+'quiz.e7':'Falsch: 9, 15, 21, 25 … sind nicht durch 2 teilbar, aber trotzdem nicht prim.',
+'quiz.e8':'Wahr: 60 = 2² · 3 · 5 – die Reihenfolge der Faktoren ist egal, die Potenzen sind fest.'
+});/* ---------- I18N DE: Feedback & System ---------- */
+Object.assign(I18N.de,{
+'fb.ok':'Richtig! Die Antwort war ',
+'fb.no':'Leider falsch. Die richtige Antwort war ',
+'fb.ans':'Richtige Antwort: ',
+'fb.nan':'Bitte gib eine Zahl ein (z. B. 7 oder 0).',
+'level.up':'🎉 Geschafft! Niveau {level} freigeschaltet.',
+'level.down':'💪 Keine Sorge – zurück auf Niveau {level}. Da draussen gibt es noch etwas zu üben.',
+'lang.installed':'✅ Sprachdatei installiert.',
+'lang.invalid':'⚠ Gültige Datei nötig: JSON mit den Feldern code, name und messages.',
+'reset.confirm':'Wirklich alles zurücksetzen? Fortschritt und Quiz werden gelöscht.',
+'quiz.true':'Wahr',
+'quiz.false':'Falsch',
+'quiz.score':'Quiz: {done} von {total} beantwortet – {n} richtig.',
+'stats.weak':'Schwerpunkt: {types}'
+});/* ---------- I18N: English (1/2) ---------- */
+Object.assign(I18N.en,{
+'app.title':'🔢 Prime Numbers Trainer',
+'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
+'ui.language':'Language',
+'ui.install':'📥 Install language file',
+'ui.exportLang':'📤 Export template',
+'nav.home':'🏠 Overview',
+'nav.start':'🎯 Start',
+'nav.basics':'📖 Basics',
+'nav.train':'✏️ Training',
+'nav.info':'ℹ️ Info',
+'start.h2':'What do you want to practise?',
+'start.lead':'Pick a level, dive in, and let the adaptive mode move you up or down.',
+'start.progress':'Your progress',
+'stat.solved':'Tasks solved',
+'stat.acc':'Hit rate',
+'stat.streak':'Current streak',
+'stat.best':'Best streak',
+'stat.level':'Current level',
+'stat.hints':'Hints used',
+'start.levels':'Choose level',
+'lvl.1':'1 – Prime or not? (1 to 30)',
+'lvl.2':'2 – Smallest prime factor (31 to 100)',
+'lvl.3':'3 – Prime factorisation: missing factor & count',
+'lvl.4':'4 – GCD & LCM using prime factors',
+'lvl.5':'5 – Modulo & mini encryption (RSA feel)',
+'start.progmode':'Adaptive mode',
+'start.auto':'After 5 correct answers in a row the level rises automatically; after 3 wrong answers it drops by one.',
+'start.manage':'Management',
+'btn.start':"▶ Let's go",
+'btn.export':'⬇ Export progress',
+'btn.reset':'↺ Reset everything',
+'basics.h2':'Basics – from the definition to RSA',
+'basics.lead':'Five chapters: What is a prime? How does the sieve of Eratosthenes work? And where does math hide in your phone?',
+'acc1.title':'🧩 What is a prime number?',
+'acc1.def':'A <b>prime number</b> is a natural number greater than 1 with exactly <b>two</b> divisors: 1 and itself. 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 … The number <b>1</b> is not prime (only one divisor), and <b>2</b> is the only even prime.',
+'acc1.special':'Special cases: <b>1</b> is neither prime nor composite. <b>2</b> is even. <b>9 = 3·3</b> and <b>25 = 5·5</b> are square – but not prime. <b>51 = 3·17</b> and <b>91 = 7·13</b> look prime but are not.',
+'acc1.fund':'<b>Prime factorisation:</b> Every number greater than 1 can be written uniquely as a product of primes – the <b>fundamental theorem of arithmetic</b> (the foundation of cryptography!). Example: 60 = 2² · 3 · 5.',
+'acc1.euclid':'<b>Prime test up to n:</b> To check whether n is prime, you only need to test up to √n. If n has a divisor ≤ √n, it has one there too. Example: 97 – test 2, 3, 5, 7 (7² = 49 < 97, 11² = 121 > 97) → 97 is prime.',
+'acc1.tree':'<b>Factor tree:</b> 60 → 6 · 10 → (2·3) · (2·5) → 2² · 3 · 5. Every tree ends at primes.',
+'acc2.title':'🕸️ The sieve of Eratosthenes',
+'acc2.p1':'Systematically strike out all multiples of 2, then of 3, then of 5 and 7 – whatever remains is prime. Click through the steps!',
+'acc2.btnStep':'⏭ Next step',
+'acc2.btnAll':'▶ Animate all steps',
+'acc2.btnReset':'↺ Reset',
+'acc2.note':'After the last step exactly <b>25 primes</b> remain between 1 and 100: 2, 3, 5, 7, 11, …, 97.'
+});/* ---------- I18N: English (2/2) ---------- */
+Object.assign(I18N.en,{
+'acc3.title':'🔐 RSA: primes in your phone',
+'acc3.p1':'Your messages are encrypted with <b>prime numbers</b>. Here is how RSA works in broad strokes:',
+'acc3.easy':'<b>1. Create a key pair:</b> Choose two big primes p and q (in real RSA: ~150 digits each!). Compute N = p · q.',
+'acc3.easyx':'Small-number example: p = 3, q = 11 → N = 33. Choose e that is coprime to (p−1)(q−1) = 20, e.g. e = 3.',
+'acc3.hard':'<b>2. Encrypt:</b> The message m becomes c = m<sup>e</sup> mod N. Example: m = 5, e = 3 → c = 5³ mod 33 = 125 mod 33 = 26.',
+'acc3.hardx':'The public key is (N, e). To decrypt c you need the private key d – which can only be found by <b>factorising</b> N = p · q. With 300-digit numbers that is practically impossible.',
+'acc3.rsa':'<b>3. Decrypt:</b> m = c<sup>d</sup> mod N, where d · e ≡ 1 mod (p−1)(q−1).',
+'acc3.pub':'Public: N and e – anyone can encrypt with these.',
+'acc3.pubx':'N = p·q is published; e is often fixed (e.g. 65537).',
+'acc3.priv':'Secret: p, q and the derived d.',
+'acc3.privx':'d = e⁻¹ mod (p−1)(q−1). Whoever knows p and q can compute d – that is why they stay secret.',
+'acc3.lock':'RSA security = difficulty of factorising large numbers.',
+'acc3.daily':'<b>Everyday:</b> Every Wi-Fi password (WPA2), every HTTPS connection in your browser and every card check uses prime-number maths in the background.',
+'acc3.svgEasy':'How the key pair is created',
+'acc3.svgHard':'How encryption works',
+'acc3.svgCap':'Left: p and q become N = p·q and (N, e), both public. Right: m is encrypted as c = m<sup>e</sup> mod N; only d (from p, q) turns it back into m.',
+'acc3.chart':'<b>Take-away:</b> Large primes are the blueprint of modern security – from your phone to the bank.',
+'acc4.title':'⚠️ Typical mistakes',
+'acc4.t1':'“1 is the smallest prime number.”',
+'acc4.t1x':'Wrong! 1 has only <b>one</b> divisor. Primes have exactly two. The smallest prime is <b>2</b>.',
+'acc4.t1y':'Remember: 2, 3, 5, 7, 11, … are the first primes.',
+'acc4.t2':'“91 is prime because no small number divides it.”',
+'acc4.t2x':'Wrong! 91 = 7 · 13. Also 51 = 3 · 17 and 57 = 3 · 19 are composite. Always test up to √n – for 91 up to 9 (test 2, 3, 5, 7).',
+'acc4.t2y':'Remember: 51, 57, 87, 91 and 93 are classic “fake primes”.',
+'acc4.t3':'“60 = 2 · 30 is the prime factorisation.”',
+'acc4.t3x':'Wrong! 30 is not prime. Correct: 60 = 2² · 3 · 5. Every factor must be <b>prime</b>.',
+'acc4.t3y':'Remember: the divisors of 60 are 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60 – but only 2, 3, 5 are prime factors.',
+'acc4.note':'Exercise: check 1, 2, 9, 25, 27, 29, 51, 57, 87, 91, 93 – which of these are prime?',
+'acc5.title':'✅ Quick check: 8 questions',
+'acc5.lead':'True or false? Answer and get an instant explanation – your progress is saved.',
+'quiz.reset':'↺ Reset quiz',
+'train.h2':'Training',
+'train.level':'Level',
+'train.task':'Task',
+'train.quit':'↺ Back to start',
+'train.streak':'Streak',
+'train.acc':'Hits',
+'train.hints':'Hints',
+'ans.label':'Your answer',
+'ans.ph':'Enter a number …',
+'hint.label1':'Idea',
+'hint.label2':'Calculation',
+'hint.label3':'Solution path',
+'train.check':'✔ Check',
+'train.next':'➜ Next task',
+'train.reveal':'👁 Show solution',
+'info.h2':'Info & tips',
+'info.lead':'This tool is part of Math-Lab and runs completely offline in your browser.',
+'info.module':'Module',
+'info.ui':'Controls',
+'info.ui.t':'Pick a level above or let the adaptive mode work. Tap 💡 for hints (up to the full solution), type your answer and press ✔. Use ➜ to continue.',
+'info.gen':'Task types',
+'info.gen.t':'Level 1: prime yes/no. Level 2: smallest prime factor. Level 3: prime factorisation (missing factor, count). Level 4: GCD & LCM. Level 5: modulo, remainders and mini-RSA.',
+'info.hint':'Hints',
+'info.hint.t':'Three hints per task: a nudge, a partial calculation, and the full solution path. Every hint is counted.',
+'info.prog':'Progress',
+'info.prog.t':'Adaptive: 5 correct in a row → level up; 3 wrong → level down. Everything stays local in your browser (localStorage).',
+'info.i18n':'Languages',
+'info.i18n.t':'DE and EN are built in; FR, IT, ES, UK and PT are loaded from language files. Use “Install language file” to add any language offline.',
+'info.ls':'Privacy',
+'info.ls.t':'All data (progress, language, quiz) lives only in your browser (localStorage). No data is transmitted.'
+});/* ---------- I18N EN: Runtime texts ---------- */
+Object.assign(I18N.en,{
+'task.l1prime':'Prime yes/no (1–30)',
+'task.l1trap':'Fake primes (1–30)',
+'task.l2spf':'Smallest prime factor (31–100)',
+'task.l2semi':'Two prime factors (31–100)',
+'task.l3miss':'Missing prime factor',
+'task.l3anz':'Number of prime factors',
+'task.l4gt':'GCD with prime factors',
+'task.l4kv':'LCM with prime factors',
+'task.l5mod':'Modulo calculation',
+'task.l5pow':'Last digit (modulo 10)',
+'task.l5rsa':'Mini-RSA (encrypting)',
+'word.yes':'a prime number',
+'word.no':'not a prime number',
+'q.p1':'Is <b>{n}</b> a prime number? (1 = yes, 0 = no)',
+'h.p11':'A prime has exactly two divisors: 1 and itself. The number 1 is not prime.',
+'h.p12':'Check whether {n} is divisible by any of the primes 2, 3, 5, 7 (up to √{n}).',
+'h.p13':'{n} is {ans}. Test path: check divisors up to √{n}.',
+'q.spf':'What is the <b>smallest prime factor</b> of {n}?',
+'h.spf1':'The smallest prime factor is the smallest prime that divides {n} without remainder.',
+'h.spf2':'Test 2, 3, 5, 7 in order: does {n} divide by 2? By 3? By 5? By 7?',
+'h.spf3':'{n} is divisible by {p}, and no smaller prime divides {n} → answer: {p}.',
+'q.semi':'{n} = ? · {q} with two primes. What is the missing (smaller) prime factor?',
+'h.semi1':'p is the smallest prime factor of {n} – test 2, 3, 5, 7.',
+'h.semi2':'Which of these primes divides {n} without remainder?',
+'h.semi3':'{n} = {p} · {q} → the smaller prime factor is {p}.',
+'q.miss':'Prime factorisation of {n}: {shown} · ? – Which prime is missing?',
+'h.miss1':'Prime factorisation is unique: multiply the visible factors and compare with {n}.',
+'h.miss2':'Check: {shown} · ? must give {n} – test small primes.',
+'h.miss3':'{n} = {f}. The missing factor is {miss}.',
+'q.anz':'How many prime factors (with multiplicity) does <b>{n}</b> have?',
+'h.anz1':'Count the primes in the factorisation – count repeats too.',
+'h.anz2':'Divide {n} step by step by small primes and note each step.',
+'h.anz3':'{n} = {f} → that is {an} prime factors.',
+'q.ggt':'Calculate <b>gcd({a}, {b})</b>.',
+'h.ggt1':'The gcd is the greatest common divisor – fastest via prime factorisation.',
+'h.ggt2':'Factorise {a} and {b} into primes and compare the shared powers.',
+'h.ggt3':'{a} = {fa}, {b} = {fb} → gcd = {g}.',
+'q.kgv':'Calculate <b>lcm({a}, {b})</b>.',
+'h.kgv1':'Note that lcm · gcd = a · b – or use prime factorisation (highest powers).',
+'h.kgv2':'lcm({a},{b}) = {a} · {b} ÷ gcd({a},{b}).',
+'h.kgv3':'{a} = {fa}, {b} = {fb} → lcm = {l}.',
+'q.mod':'Calculate <b>{n} mod {m}</b> (remainder of the division by {m}).',
+'h.mod1':'Divide {n} by {m} and give the remainder.',
+'h.mod2':'How many times does {m} fit into {n} at most? The remainder is the answer.',
+'h.mod3':'{n} ÷ {m} leaves remainder {ans} → {n} mod {m} = {ans}.',
+'q.pow':'What is the last digit of <b>{a}<sup>{b}</sup></b>? (Last digit only)',
+'h.pow1':'The last digit of a<sup>b</sup> depends only on the last digit of a.',
+'h.pow2':'Compute {a}², {a}³, {a}⁴ … and watch the last digit.',
+'h.pow3':'The last digit of {a}<sup>{b}</sup> is {last}.',
+'q.rsa':'Mini-RSA: p = {p}, q = {q}, N = {N}. Encrypt the message m = {m} with public exponent e = {e}: c = m<sup>e</sup> mod {N} = ?',
+'h.rsa1':'c is the remainder of m<sup>e</sup> divided by N.',
+'h.rsa2':'Compute m<sup>e</sup> = {m} · {m} · {m} and divide the result by {N}.',
+'h.rsa3':'m<sup>{e}</sup> mod {N} = {c} → the encrypted message is {c}.',
+'sieve.idle':'Ready. Click “Next step” to start the sieve.',
+'sieve.step':'Step: strike out all multiples of {p} (except {p} itself).',
+'sieve.done':'Done! Exactly 25 primes remain between 1 and 100.',
+'quiz.q1':'1 is a prime number.',
+'quiz.q2':'2 is the only even prime number.',
+'quiz.q3':'91 is a prime number.',
+'quiz.q4':'Every number greater than 1 has a prime factorisation.',
+'quiz.q5':'9 is a prime number because 9 = 3 · 3.',
+'quiz.q6':'There are exactly 25 prime numbers between 1 and 100.',
+'quiz.q7':'If n is not divisible by 2, then n is prime.',
+'quiz.q8':'The prime factorisation is unique up to the order of the factors.',
+'quiz.e1':'False: 1 has only one divisor (namely 1). Primes need exactly two divisors.',
+'quiz.e2':'True: 2 is prime and the only even prime – all other even numbers are divisible by 2.',
+'quiz.e3':'False: 91 = 7 · 13. A classic “fake prime”.',
+'quiz.e4':'True: this is the fundamental theorem of arithmetic (the basis of RSA).',
+'quiz.e5':'False: 9 = 3 · 3 has three divisors (1, 3, 9), so it is composite.',
+'quiz.e6':'True: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 – exactly 25.',
+'quiz.e7':'False: 9, 15, 21, 25 … are not divisible by 2 but still not prime.',
+'quiz.e8':'True: 60 = 2² · 3 · 5 – the order of factors does not matter, the powers are fixed.'
+});/* ---------- I18N EN: Feedback & system ---------- */
+Object.assign(I18N.en,{
+'fb.ok':'Correct! The answer was ',
+'fb.no':'Sorry, wrong. The correct answer was ',
+'fb.ans':'Correct answer: ',
+'fb.nan':'Please enter a number (e.g. 7 or 0).',
+'level.up':'🎉 Well done! Level {level} unlocked.',
+'level.down':'💪 No worries – back to level {level}. There is still something to practise out there.',
+'lang.installed':'✅ Language file installed.',
+'lang.invalid':'⚠ A valid file is needed: JSON with the fields code, name and messages.',
+'reset.confirm':'Really reset everything? Progress and quiz will be deleted.',
+'quiz.true':'True',
+'quiz.false':'False',
+'quiz.score':'Quiz: {done} of {total} answered – {n} correct.',
+'stats.weak':'Focus: {types}'
+});/* ---------- stats, export, lang status ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function langStatus(msg,cls){let el=$('langStatus');if(!el){el=document.createElement('div');el.id='langStatus';const lp=document.querySelector('.lang-panel');if(lp)lp.appendChild(el)}el.className='muted '+(cls||'');el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}
+/* ---------- navigation & events ---------- */
+let PAGE='start';
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');PAGE=b.dataset.page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+PAGE).classList.add('active');if(PAGE==='train'&&!CUR)newQuestion();if(PAGE==='train'){renderPrompt();renderMinibar()}if(PAGE==='start')renderStats();if(window.innerWidth<=760)$('sidebar').classList.add('hidden')})});
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+$('btnStartTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="train"]').click());
+$('btnQuitTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="start"]').click());
+$('btnCheck').addEventListener('click',()=>check(false));
+$('btnReveal').addEventListener('click',()=>check(true));
+$('btnNext').addEventListener('click',()=>newQuestion());
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
+['hintBtn1','hintBtn2','hintBtn3'].forEach((id,i)=>$(id).addEventListener('click',()=>toggleHint(i)));
+$('btnSieveStep').addEventListener('click',sieveStepClick);
+$('btnSieveAll').addEventListener('click',sieveAllClick);
+$('btnSieveReset').addEventListener('click',sieveReset);
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats();renderMinibar();if(PAGE==='train')newQuestion()});
+$('btnExport').addEventListener('click',()=>download('primzahlen-fortschritt.json',JSON.stringify(DB,null,2)));
+$('btnReset').addEventListener('click',()=>{if(confirm(t('reset.confirm'))){DB=defaultDB();QANS=[];try{localStorage.removeItem(DBKEY);localStorage.removeItem('primTrainerQuiz')}catch(e){}saveDB();$('levelSelect').value=1;renderStats();renderMinibar();renderQuiz();if(CUR)newQuestion()}});
+$('btnQuizReset').addEventListener('click',()=>{QANS=[];try{localStorage.removeItem('primTrainerQuiz')}catch(e){}renderQuiz()});
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.code||!p.name||typeof p.messages!=='object')throw 0;EXTERNAL_LANGS[p.code]=p;try{localStorage.setItem('primTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();renderLangButtons();langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',()=>download('primzahlen-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
+window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});
+/* ---------- boot ---------- */
+$('levelSelect').value=DB.level;
+$('chkProg').checked=DB.prog;
+refreshLangOptions();
+applyI18n();
+buildSieve();
+renderSieve();
+renderQuiz();
+renderStats();
+renderMinibar();
+newQuestion();
+</script>
+</body>
+</html>

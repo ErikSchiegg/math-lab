@@ -16,6 +16,7 @@
         "nav.zahlen": "ℕ Conjuntos numéricos e inducción",
         "nav.ffinder": "🐞 Caza errores",
         "nav.kvm": "🧭 Coordenadas, vectores y matrices",
+        "nav.prim": "𝔓 Números primos",
         "main.h2": "./math-lab --resumen",
         "main.lead": "Entrenadores interactivos y gratuitos de matemáticas sin conexión al estilo de la referencia escolar suiza (DMK/DPK «Fórmulas y tablas») – con fundamentos comprensibles, cuestionarios rápidos, un sistema de pistas de 3 niveles y niveles adaptativos.",
         "c1.title": "Fundamentos",
@@ -116,6 +117,8 @@
         "nav.trig": "∠ Trigonometría",
         "c13.title": "Trigonometría",
         "c13.desc": "Cateto opuesto, adyacente & hipotenusa, sin/cos/tan, círculo unitario y topografía de triángulos – con explorador interactivo de ángulos, prueba rápida y 5 niveles adaptativos.",
+        "c14.title": "Números primos",
+        "c14.desc": "Prueba de primalidad, criba de Eratóstenes, descomposición en factores primos, MCD & mcm, módulo y mini-RSA – con criba interactiva, prueba rápida y 5 niveles adaptativos.",
         "search.ph": "Busca un tema o término (p. ej. valor absoluto, módulo, n!, Pitágoras …)",
         "search.none": "Sin resultados – prueba con otro término o símbolo.",
         "search.open": "Abrir →"

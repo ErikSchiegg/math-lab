@@ -16,6 +16,7 @@
         "nav.zahlen": "ℕ Insiemi numerici e induzione",
         "nav.ffinder": "🐞 Trova gli errori",
         "nav.kvm": "🧭 Coordinate, vettori e matrici",
+        "nav.prim": "𝔓 Numeri primi",
         "main.h2": "./math-lab --panoramica",
         "main.lead": "Trainer di matematica interattivi, gratuiti e offline nello stile del riferimento scolastico svizzero (DMK/DPK «Formeln und Tafeln») – con fondamenti chiari, quiz di verifica rapida, sistema di suggerimenti a 3 livelli e livelli adattivi.",
         "c1.title": "Fondamenti",
@@ -116,6 +117,8 @@
         "nav.trig": "∠ Trigonometria",
         "c13.title": "Trigonometria",
         "c13.desc": "Cateto opposto, adiacente & ipotenusa, sin/cos/tan, cerchio unitario e rilevamento triangolare – con esploratore interattivo degli angoli, quiz veloce e 5 livelli adattivi.",
+        "c14.title": "Numeri primi",
+        "c14.desc": "Test di primalità, crivello di Eratostene, fattorizzazione in numeri primi, MCD & mcm, modulo e mini-RSA – con crivello interattivo, quiz veloce e 5 livelli adattivi.",
         "search.ph": "Cerca un argomento o un termine (es. valore assoluto, modulo, n!, Pitagora …)",
         "search.none": "Nessun risultato – prova con un altro termine o simbolo.",
         "search.open": "Apri →"

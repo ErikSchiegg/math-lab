@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Trigonometrie – Trainer</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#111827;--bg3:#1a2332;--fg:#e6edf3;--dim:#8b98b8;--border:#2e3a52;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--teal:#39d2c0;--red:#f85149;--gold:#d29922;--orange:#e3873c;--pink:#e05c99;--purple:#a371f7;--yellow:#e3c03c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{display:flex;min-height:100vh;min-height:100dvh;background:var(--bg);background-image:radial-gradient(1200px 600px at 80% -10%,rgba(57,210,192,.07),transparent),radial-gradient(900px 500px at -10% 110%,rgba(88,166,255,.06),transparent);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55}
+main{flex:1;padding:26px 30px 60px;max-width:1000px;transition:margin-left .2s}
+button,a,.qopt{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:var(--blue)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--teal)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--green)}#page-info{--pa:var(--gold)}
+#sidebar{position:sticky;top:0;width:250px;min-width:250px;height:100vh;height:100dvh;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--border);padding:18px 14px;transition:margin-left .2s}
+#sidebar.hidden{margin-left:-250px}
+#sidebar h1{font-size:16px;color:var(--teal);margin-bottom:4px}
+#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-size:12px;padding:7px 4px;border-radius:8px;cursor:pointer;transition:all .15s}
+.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}
+.lang-toggle button.active{background:linear-gradient(135deg,#16283f,#151d2c);color:var(--blue);border-color:var(--blue)}
+.lang-toggle button.soon{opacity:.5}
+.lang-panel{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:14px}
+.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}
+.lang-panel select{width:100%;margin-bottom:8px}
+.lang-panel .row{display:flex;gap:6px}
+.lang-panel button{flex:1;padding:8px 6px}
+.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-left:3px solid var(--border);color:var(--dim);font-size:13px;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:4px;transition:all .15s}
+.nav-btn:hover{background:var(--bg3);color:var(--fg)}
+.nav-btn.active{background:var(--bg3);color:var(--pa,var(--blue));border-left-color:var(--pa,var(--blue))}
+.nav-btn.home-link{color:var(--green2);border-color:var(--border);border-left-color:var(--green);background:var(--bg3);text-decoration:none;margin-bottom:14px}
+.nav-btn.home-link:hover{color:var(--green2)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-size:18px;width:42px;height:42px;border-radius:8px;cursor:pointer;display:none}
+.page{display:none}
+.page.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:20px;color:var(--pa,var(--blue));margin-bottom:8px}
+h2::before{content:"$ ";color:var(--dim)}
+.lead{color:var(--dim);font-size:13px;line-height:1.6;margin-bottom:18px;max-width:760px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h3{font-size:15px;color:var(--pa,var(--blue));margin-bottom:12px}
+.muted{color:var(--dim);font-size:12px;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat .v{font-size:22px;color:var(--teal)}
+.stat .l{font-size:11px;color:var(--dim);margin-top:4px}
+.banner{display:none;background:#12261a;border:1px solid var(--green);color:var(--green2);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:12px}
+.banner.down{background:#2d1416;border-color:var(--red);color:var(--red)}
+.banner.show{display:block}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--dim)}
+.chip b{color:var(--fg)}
+.progress-outer{background:var(--bg3);border:1px solid var(--border);border-radius:999px;height:8px;margin-bottom:14px;overflow:hidden}
+.progress-inner{background:linear-gradient(90deg,var(--teal),var(--green));height:100%;width:0%;transition:width .3s}.qbox{border-color:var(--pa,var(--blue))}
+.prompt{font-size:15px;line-height:1.7;margin-bottom:14px}
+.answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.answer-row label{font-size:12px;color:var(--dim)}
+.answer-row input{width:150px;text-align:center;font-size:18px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hint{background:var(--bg3);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;margin-bottom:8px;color:var(--fg)}
+.feedback{border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;margin-top:10px;display:none}
+.feedback.ok{display:block;background:#12261a;border:1px solid var(--green);color:var(--green2)}
+.feedback.no{display:block;background:#2d1416;border:1px solid var(--red);color:var(--red)}
+.feedback.info{display:block;background:var(--bg3);border:1px solid var(--border);color:var(--dim)}
+.feedback b{color:var(--fg)}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.quiz-item .qt{flex:1;min-width:200px}
+.quiz-item .btns{display:flex;gap:8px}
+.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}
+.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}
+.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}
+.quiz-item.solved{opacity:.75}
+.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}
+.quiz-item.solved .expl{display:block}
+.quiz-item .expl b.ok{color:var(--green2)}
+.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+details.acc summary{cursor:pointer;padding:14px 16px;font-size:14px;color:var(--fg);background:var(--bg3);list-style:none;transition:color .15s}
+details.acc summary:hover{color:var(--blue)}
+details.acc summary::before{content:"▸ ";color:var(--teal)}
+details.acc[open] summary::before{content:"▾ "}
+details.acc[open] summary{border-bottom:1px solid var(--border)}
+.acc-body{padding:16px;font-size:13px;line-height:1.7;color:var(--fg)}
+.acc-body p{margin-bottom:10px}
+.formula{display:inline-block;background:#080c14;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--teal);margin:6px 0}
+.formula.trap{color:var(--red);border-color:var(--red)}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px}
+.rule-card h3{font-size:13px;color:var(--gold);margin-bottom:8px}
+.rule-card p{font-size:12px;color:var(--dim);margin:0}
+.rule-example{background:var(--bg3);border-left:3px solid var(--blue);border-radius:8px;padding:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.cmp-table th{background:var(--bg3);color:var(--teal)}
+.cmp-table td b{color:var(--teal)}
+.linkbox{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:8px;padding:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.linkbox a{color:var(--orange)}
+.tri-widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}
+.tri-widget label{display:block;font-size:12px;color:var(--dim);margin:8px 0 2px}
+.tri-widget input[type=range]{width:100%;accent-color:var(--teal)}
+.tri-widget .tw-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center}
+.tri-widget svg{background:var(--bg2);border:1px solid var(--border);border-radius:8px;max-width:100%;height:auto}
+.tri-readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;flex:1 1 220px}
+.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}
+.ui:hover{border-color:var(--blue);transform:translateY(-1px)}
+select.ui{appearance:none}
+input.ui{background:#080c14;border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);padding:10px}
+.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}
+.ui.primary:hover{border-color:var(--green2)}
+.ui.big{font-size:15px;padding:12px 18px}
+.ui:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:760px){
+#sidebar{position:fixed;left:0;top:0;z-index:40;box-shadow:4px 0 24px rgba(0,0,0,.5)}
+main{margin-left:0;padding:60px 16px 40px}
+#hamburger{display:block}
+button.ui{min-height:44px}
+.qopt{min-height:44px}
+.answer-row input{width:120px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}.sidebar-logo img:hover{opacity:1}
+</style>
+</head><body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Trigonometrie – Trainer</h1><div class="sub" data-i18n="app.sub">Trigonometrie · Sinus · Kosinus · Tangens · 5 Stufen · Offline · v1.0</div><div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten / Sound: on – click to mute">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Trigonometrie-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Training der Trigonometrie im rechtwinkligen Dreieck (Gegenkathete, Ankathete, Hypotenuse, sin/cos/tan, Einheitskreis, Dreiecksvermessung) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit 3-stufigen Tipps und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Seiten &amp; Begriffe: sin, cos, tan als Verhältnis</option>
+<option value="2" data-i18n="lvl.2">2 – Besondere Winkel ohne Taschenrechner (30°, 45°, 60°)</option>
+<option value="3" data-i18n="lvl.3">3 – Seitenlänge berechnen (1 Seite + 1 Winkel)</option>
+<option value="4" data-i18n="lvl.4">4 – Winkel berechnen (sin⁻¹, cos⁻¹, tan⁻¹)</option>
+<option value="5" data-i18n="lvl.5">5 – Dreiecksvermessung: Turm, Fluss, Rampe, Leiter</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section><section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Trigonometrie überhaupt misst, die drei Seiten Namen (Hypotenuse, Gegenkathete, Ankathete), sin/cos/tan mit SOH-CAH-TOA, besondere Winkel &amp; Einheitskreis, typische Stolperfallen und ein Schnellcheck-Quiz – mit interaktivem Live-Dreieck zum Selbst-Ausprobieren.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Das grosse Problem: Was man nicht direkt messen kann</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1"><b>Wortbedeutung:</b> Das Wort kommt aus dem Griechischen: <b>trigonon</b> („Dreieck“) + <b>metron</b> („Mass“) – wörtlich also <b>„Dreiecksvermessung“</b>. Genauso alt ist die Frage: Wie misst man Dinge, die man nicht direkt angreifen kann?</p>
+<p data-i18n="acc1.why"><b>Warum Pythagoras allein nicht reicht:</b> Bei einem rechtwinkligen Dreieck braucht Pythagoras (a² + b² = c²) <b>zwei Seiten</b>, um die dritte zu finden. In der Wirklichkeit kennt man aber oft nur <b>eine Seite und einen Winkel</b> – etwa die Entfernung bis zum Fuss eines Turms und den Höhenwinkel nach oben. Genau dafür wurden Sinus, Kosinus und Tangens erfunden.</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc1.ex1">🏔 Wie hoch ist der Berg / Kirchturm?</h3><p data-i18n="acc1.ex1x">Man misst am Boden die Entfernung zum Fuss (z. B. 50 m) und peilt die Spitze mit einem Höhenwinkel (z. B. 35°) – ohne hinaufzuklettern. tan(35°) · 50 m verrät die Höhe.</p></div>
+<div class="rule-card"><h3 data-i18n="acc1.ex2">🌊 Wie breit ist der Fluss?</h3><p data-i18n="acc1.ex2x">Man steht an einem Ufer, misst eine Strecke entlang des Ufers ab und peilt einen Baum am anderen Ufer an – ohne durchs Wasser zu schwimmen. Der Winkel liefert die Breite.</p></div>
+<div class="rule-card"><h3 data-i18n="acc1.ex3">📐 Steigung einer Strasse / Rampe</h3><p data-i18n="acc1.ex3x">Wie steil ist eine Strasse bei 12 % Steigung? Das entspricht einem Steigungswinkel: tan(α) = 12/100 – und arctan verrät ihn sofort (≈ 6,8°).</p></div>
+</div>
+<svg viewBox="0 0 360 200" width="100%" style="max-width:360px;display:block;margin:12px auto" role="img" aria-label="Drei Alltagsbeispiele der Dreiecksvermessung: Berg, Fluss und Rampe">
+<polygon points="15,150 105,150 105,55" fill="rgba(57,210,192,.10)" stroke="#39d2c0" stroke-width="1.5"></polygon>
+<rect x="105" y="142" width="8" height="8" fill="none" stroke="#39d2c0" stroke-width="1"></rect>
+<line x1="15" y1="150" x2="105" y2="55" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<text x="58" y="166" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit">50 m</text>
+<text x="30" y="140" fill="#d29922" font-size="11" font-family="inherit">35°</text>
+<text x="115" y="100" fill="#8b98b8" font-size="12" font-family="inherit">h ?</text>
+<text x="60" y="190" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc1.s1">Berg / Kirchturm</text>
+<rect x="140" y="60" width="45" height="35" rx="4" fill="rgba(88,166,255,.15)" stroke="#58a6ff"></rect>
+<line x1="145" y1="95" x2="180" y2="95" stroke="#58a6ff" stroke-width="3"></line>
+<line x1="205" y1="70" x2="330" y2="70" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="4 3"></line>
+<line x1="180" y1="95" x2="205" y2="70" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<line x1="180" y1="95" x2="260" y2="95" stroke="#8b98b8" stroke-width="1.5"></line>
+<circle cx="205" cy="70" r="3" fill="#3fb950"></circle>
+<text x="215" y="88" fill="#8b98b8" font-size="11" font-family="inherit">α</text>
+<text x="218" y="110" fill="#8b98b8" font-size="11" font-family="inherit">d</text>
+<text x="160" y="190" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc1.s2">Flussbreite</text>
+<polygon points="255,195 350,195 350,150" fill="rgba(224,92,153,.10)" stroke="#e05c99" stroke-width="1.5"></polygon>
+<rect x="342" y="187" width="8" height="8" fill="none" stroke="#e05c99" stroke-width="1"></rect>
+<text x="300" y="188" fill="#d29922" font-size="11" font-family="inherit">α</text>
+<text x="298" y="200" fill="#8b98b8" font-size="10" text-anchor="middle" font-family="inherit" data-i18n="acc1.s3">Rampe / Strasse</text>
+</svg>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc2.title">2. Die drei Namen: Hypotenuse, Gegenkathete &amp; Ankathete</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1"><b>Das Wichtigste zuerst:</b> Die Namen der Seiten hängen immer vom <b>gewählten Winkel α</b> ab – nicht vom Dreieck allein!</p>
+<p data-i18n="acc2.p2"><b>Hypotenuse (H):</b> Liegt immer dem rechten Winkel (90°) gegenüber. Sie ist die längste Seite und ändert sich nie, welchen Winkel man gerade wählt.<br><b>Gegenkathete (G):</b> Die Seite, die dem gewählten Winkel α <b>gegenüber</b> liegt.<br><b>Ankathete (A):</b> Die Seite, die <b>an</b> dem Winkel α <b>anliegt</b> (aber nie die Hypotenuse ist).</p>
+<svg viewBox="0 0 320 200" width="100%" style="max-width:320px;display:block;margin:12px auto" role="img" aria-label="Rechtwinkliges Dreieck mit markiertem Winkel α und den Seiten Gegenkathete, Ankathete und Hypotenuse">
+<polygon points="70,40 70,160 260,160" fill="rgba(57,210,192,.08)" stroke="#e6edf3" stroke-width="1.5"></polygon>
+<rect x="70" y="152" width="8" height="8" fill="none" stroke="#8b98b8" stroke-width="1"></rect>
+<path d="M 110 160 A 40 40 0 0 0 96.9 128.7" fill="none" stroke="#d29922" stroke-width="1.6"></path>
+<text x="118" y="150" fill="#d29922" font-size="13" font-family="inherit">α</text>
+<text x="45" y="105" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit" data-i18n="acc2.g">Gegenkathete</text>
+<text x="165" y="178" fill="#3fb950" font-size="12" text-anchor="middle" font-family="inherit" data-i18n="acc2.a">Ankathete</text>
+<text x="185" y="90" fill="#e05c99" font-size="12" text-anchor="middle" font-family="inherit" data-i18n="acc2.h">Hypotenuse</text>
+<text x="80" y="30" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit">90°</text>
+</svg>
+<p data-i18n="acc2.p3"><b>Wichtig:</b> Wechselt man zum anderen spitzen Winkel β (oben), dann <b>tauschen Gegen- und Ankathete die Rollen</b>: Was für α die Gegenkathete war, ist für β die Ankathete – und umgekehrt. Die Hypotenuse bleibt immer dieselbe.</p>
+<p class="muted" data-i18n="acc2.p4">Merksatz: Erst den Winkel α einzeichnen, dann fragen – welche Seite liegt ihm gegenüber (G)? Welche liegt an ihm (A)? Und die schrägste Seite ist immer H.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc3.title">3. Sinus, Kosinus &amp; Tangens (SOH · CAH · TOA)</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1">Die drei trigonometrischen Funktionen sind <b>nur Seitenverhältnisse</b> – sie hängen allein vom Winkel ab, nicht von der Grösse des Dreiecks:</p>
+<span class="formula" data-i18n="acc3.f1">sin(α) = Gegenkathete / Hypotenuse = G / H</span><br>
+<span class="formula" data-i18n="acc3.f2">cos(α) = Ankathete / Hypotenuse = A / H</span><br>
+<span class="formula" data-i18n="acc3.f3">tan(α) = Gegenkathete / Ankathete = G / A</span>
+<p data-i18n="acc3.mn"><b>Merkhilfe:</b> Deutsch <b>G-A-G-A / H-H-A-G</b> oder englisch <b>SOH-CAH-TOA</b>:</p>
+<table class="cmp-table">
+<tr><th>SOH</th><th>CAH</th><th>TOA</th></tr>
+<tr><td><b>S</b>in = <b>O</b>pposite / <b>H</b>ypotenuse<br><span class="muted" data-i18n="acc3.m1">Gegenkathete / Hypotenuse</span></td><td><b>C</b>os = <b>A</b>djacent / <b>H</b>ypotenuse<br><span class="muted" data-i18n="acc3.m2">Ankathete / Hypotenuse</span></td><td><b>T</b>an = <b>O</b>pposite / <b>A</b>djacent<br><span class="muted" data-i18n="acc3.m3">Gegenkathete / Ankathete</span></td></tr>
+</table>
+<p data-i18n="acc3.inv"><b>Umkehrfunktionen (Winkel gesucht):</b> Kennst du ein Verhältnis, suchst du den Winkel mit <b>arcsin</b> (sin⁻¹), <b>arccos</b> (cos⁻¹) oder <b>arctan</b> (tan⁻¹). Achtung: Der Taschenrechner muss im <b>DEG-Modus</b> stehen!</p>
+<p data-i18n="acc3.widget"><b>Interaktiv: Live-Dreieck &amp; Winkel-Explorer.</b> Schiebe den Regler für α (5° bis 85°) bei fester Hypotenuse (H = 1) und lies live ab, wie sich die Seiten und die drei Verhältnisse verändern:</p>
+<div class="tri-widget">
+<div class="tw-flex">
+<svg id="angSvg" width="300" height="220" viewBox="0 0 300 220" role="img" aria-label="Rechtwinkliges Dreieck mit einstellbarem Winkel α"></svg>
+<div style="flex:1 1 200px;min-width:180px">
+<label for="slAng"><span data-i18n="acc3.wa">Winkel α</span> = <b id="valAng">35</b>°</label>
+<input type="range" id="slAng" min="5" max="85" step="1" value="35" aria-label="alpha">
+<p class="muted" style="margin-top:10px" data-i18n="acc3.note">Die Hypotenuse ist fest auf H = 1 normiert. Beobachte: cos(α) = A, sin(α) = G – und tan(α) = G/A wird bei kleinen Winkeln fast 0, bei grossen schnell gross.</p>
+</div>
+</div>
+<div class="tri-readout">
+<div class="stat"><div class="v" id="roSin">0.574</div><div class="l" data-i18n="acc3.ro">sin(α) = G/H</div></div>
+<div class="stat"><div class="v" id="roCos">0.819</div><div class="l" data-i18n="acc3.rc">cos(α) = A/H</div></div>
+<div class="stat"><div class="v" id="roTan">0.700</div><div class="l" data-i18n="acc3.rt">tan(α) = G/A</div></div>
+</div>
+</div>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc4.title">4. Einheitskreis &amp; besondere Winkel (Ausblick DMK/DPK)</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1"><b>Die fünf wichtigsten Winkel</b> solltest du mit ihren exakten Werten auswendig kennen – sie kommen in DMK/DPK-Prüfungen immer wieder vor (30-60-90- und 45-45-90-Dreieck):</p>
+<table class="cmp-table">
+<tr><th data-i18n="acc4.th1">Winkel</th><th data-i18n="acc4.th2">sin</th><th data-i18n="acc4.th3">cos</th><th data-i18n="acc4.th4">tan</th></tr>
+<tr><td><b>0°</b></td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><b>30°</b></td><td>1/2</td><td>√3/2</td><td>√3/3</td></tr>
+<tr><td><b>45°</b></td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+<tr><td><b>60°</b></td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+<tr><td><b>90°</b></td><td>1</td><td>0</td><td>– (nicht definiert)</td></tr>
+</table>
+<p class="muted" data-i18n="acc4.deg"><b>DEG vs. RAD am Taschenrechner:</b> Der Modus entscheidet alles! sin(30) = 0,5 nur im <b>DEG-Modus</b> (Grad); im RAD-Modus (Bogenmass) rechnet der Rechner mit 30 <b>Radians</b> und liefert −0,988. In der Sek I gilt immer: <b>DEG!</b></p>
+<div class="linkbox" data-i18n="acc4.link"><b>💡 Erst die Basis wiederholen?</b> Trigonometrie baut direkt auf rechtwinkligen Dreiecken auf – im <a href="./dreiecke-pythagoras-trainer.html">Dreiecke-&amp;-Pythagoras-Trainer</a> übst du Katheten, Hypotenuse &amp; Pythagoras zuerst.</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc5.title">5. Typische Trigonometrie-Stolperfallen (Falsch vs. Richtig)</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc5.t1">Fall 1: DEG vs. RAD am Taschenrechner</h3><span class="formula trap" data-i18n="acc5.t1x">Falsch: sin(30) = −0,988 (RAD) · Richtig: sin(30°) = 0,5 (DEG)</span><p data-i18n="acc5.t1y">Im RAD-Modus rechnet dein Taschenrechner mit Bogenmass: sin(30 RAD) = −0,988. Willst du sin(30°), schalte zuerst auf DEG – sonst ist jedes Ergebnis Müll.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t2">Fall 2: Gegenkathete &amp; Ankathete vertauscht</h3><span class="formula trap" data-i18n="acc5.t2x">Falsch: tan(α) = A/G · Richtig: tan(α) = G/A</span><p data-i18n="acc5.t2y">Erst den <b>Winkel α markieren</b>, dann schauen, welche Seite ihm gegenüberliegt (G) und welche an ihm liegt (A). Wer das versäumt, dreht sin/cos/tan gern um – und erhält den Kehrwert.</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t3">Fall 3: sin statt sin⁻¹</h3><span class="formula trap" data-i18n="acc5.t3x">Falsch: α = sin(0,5) · Richtig: α = sin⁻¹(0,5) = 30°</span><p data-i18n="acc5.t3y"><b>sin(α)</b> braucht einen <b>Winkel</b> und liefert ein <b>Verhältnis</b>. <b>sin⁻¹(0,5)</b> braucht ein <b>Verhältnis</b> (zwischen −1 und 1) und liefert den <b>Winkel</b>. Nicht verwechseln!</p></div>
+</div>
+<div class="rule-example" data-i18n="acc5.note"><b>Merksatz:</b> Seite gesucht → sin/cos/tan multiplizieren · Winkel gesucht → sin⁻¹/cos⁻¹/tan⁻¹ · Und immer zuerst prüfen: DEG-Modus aktiv?</div>
+</div>
+</details>
+<div class="card">
+<h3 data-i18n="quiz.title">6. Interaktiver Schnellcheck: Trigonometrie-Fallen</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</section><section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --trigonometrie --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="train.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 0,5 oder 3,2 oder 35°"></div>
+<div class="hintbar"><button class="ui" id="hintBtn1">💡 <span data-i18n="hint.label1">Formel &amp; Idee</span></button><button class="ui" id="hintBtn2">💡 <span data-i18n="hint.label2">Ansatz</span></button><button class="ui" id="hintBtn3">💡 <span data-i18n="hint.label3">Lösungsweg</span></button></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button><button class="ui" id="btnReveal" data-i18n="train.reveal">💡 Lösung anzeigen</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Trigonometrie-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Verhältnisse → besondere Winkel → Seitenlänge → Winkel → Dreiecksvermessung</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Funktion wählen → Formel mit Zahlen → kompletter Rechenweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main><script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const D2R=Math.PI/180;
+function round2(x){return Math.round(x*100)/100}
+function fmt(x){let r=Math.round(x*100)/100;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG!=='en'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:cm²|cm|m²|m|°|grad|zoll)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('trigTrainerExternalLangs')||'{}');
+let LANG=localStorage.getItem('trigTrainerLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='trigonometrie';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',file:`./lang/${LANG_PREFIX}-pt.json`}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('trigTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updateAngWidget()}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('trigTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();if(PAGE==='train'&&CUR)newQuestion()}/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='trigTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+/* ---------- training engine ---------- */
+let CUR=null,hintOpen=[false,false,false],hintCounted=[false,false,false];
+function newQuestion(){CUR=GENS[DB.level]();hintOpen=[false,false,false];hintCounted=[false,false,false];$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnReveal').style.display='';$('btnNext').style.display='none';renderPrompt()}
+function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
+function hintHTML(i){const txt=[CUR.h1,CUR.h2,CUR.h3][i];return (i===0?'💡 '+t('hint.label1')+' · ':i===1?'💡 '+t('hint.label2')+' · ':'🧭 '+t('hint.label3')+' · ')+txt}
+function renderHints(){$('hintArea').innerHTML='';hintOpen.forEach((o,i)=>{if(!o)return;const d=document.createElement('div');d.className='hint';d.innerHTML=hintHTML(i);$('hintArea').appendChild(d)})}
+function toggleHint(i){if(hintOpen[i]){hintOpen[i]=false}else{hintOpen[i]=true;if(!hintCounted[i]){hintCounted[i]=true;DB.hints++;saveDB();renderMinibar()}}renderHints()}
+function openNextHint(){const i=hintOpen.findIndex(o=>!o);if(i>=0)toggleHint(i)}
+function check(reveal){if(!CUR)return;const inp=$('ansMain'),u=parseNum(inp.value);const fb=$('trainFeedback');if(u===null){fb.className='feedback info';fb.innerHTML='⚠ '+t('fb.nan');return}const ok=reveal||numEq(u,CUR.ans,CUR.tol);const au=CUR.unit?' '+CUR.unit:'';inp.disabled=true;$('btnCheck').style.display='none';$('btnReveal').style.display='none';$('btnNext').style.display='';fb.className='feedback '+(ok?'ok':'no');fb.innerHTML=ok?('✅ '+t('fb.ok')+fmt(CUR.ans)+au):('❌ '+t('fb.no')+'<b>'+t('fb.ans')+'</b> '+fmt(CUR.ans)+au);if(!ok)openNextHint();playSound(ok);record(CUR.key,ok);renderStats()}/* ---------- generators ---------- */
+const TRIPLES=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]];
+function gL1(){const tr=rnd(TRIPLES),a=tr[0],b=tr[1],c=tr[2],fn=rnd(['sin','cos','tan']);let ans,frac;
+if(fn==='sin'){ans=a/c;frac=t('frac.a')+' / '+t('frac.c')}
+else if(fn==='cos'){ans=b/c;frac=t('frac.b')+' / '+t('frac.c')}
+else{ans=a/b;frac=t('frac.a')+' / '+t('frac.b')}
+return{key:'l1',prompt:t('q.l1',{a,b,c,fn}),ans,tol:0.001,unit:'',h1:t('h.l11',{a,b,c}),h2:t('h.l12',{fn}),h3:t('h.l13',{fn,frac,ans:fmt(ans)})}}
+const SPECIALS=[
+{ang:30,fn:'sin',v:0.5,ex:'1/2'},{ang:30,fn:'cos',v:Math.cos(30*D2R),ex:'√3/2 ≈ 0,87'},{ang:30,fn:'tan',v:Math.tan(30*D2R),ex:'√3/3 ≈ 0,58'},
+{ang:45,fn:'sin',v:Math.sin(45*D2R),ex:'√2/2 ≈ 0,71'},{ang:45,fn:'cos',v:Math.cos(45*D2R),ex:'√2/2 ≈ 0,71'},{ang:45,fn:'tan',v:1,ex:'1'},
+{ang:60,fn:'sin',v:Math.sin(60*D2R),ex:'√3/2 ≈ 0,87'},{ang:60,fn:'cos',v:0.5,ex:'1/2'},{ang:60,fn:'tan',v:Math.tan(60*D2R),ex:'√3 ≈ 1,73'},
+{ang:0,fn:'sin',v:0,ex:'0'},{ang:0,fn:'cos',v:1,ex:'1'},{ang:90,fn:'sin',v:1,ex:'1'},{ang:90,fn:'cos',v:0,ex:'0'}];
+function gL2(){const s=rnd(SPECIALS);return{key:'l2',prompt:t('q.l2',{fn:s.fn,ang:s.ang}),ans:s.v,tol:0.01,unit:'',h1:t('h.l21'),h2:t('h.l22',{fn:s.fn,ang:s.ang}),h3:t('h.l23',{fn:s.fn,ang:s.ang,ex:s.ex})}}
+function gL3(){const kind=rnd(['sin','cos','tan']);
+if(kind==='sin'){const c=randi(5,40),ang=randi(15,75),ans=round2(c*Math.sin(ang*D2R));return{key:'l3s',prompt:t('q.l3s',{c,ang}),ans,tol:0.05,unit:'cm',h1:t('h.l3s1',{c}),h2:t('h.l3s2',{c,ang}),h3:t('h.l3s3',{ans})}}
+if(kind==='cos'){const c=randi(5,40),ang=randi(15,75),ans=round2(c*Math.cos(ang*D2R));return{key:'l3c',prompt:t('q.l3c',{c,ang}),ans,tol:0.05,unit:'cm',h1:t('h.l3c1',{c}),h2:t('h.l3c2',{c,ang}),h3:t('h.l3c3',{ans})}}
+const b=randi(5,30),ang=randi(20,60),ans=round2(b*Math.tan(ang*D2R));return{key:'l3t',prompt:t('q.l3t',{b,ang}),ans,tol:0.05,unit:'cm',h1:t('h.l3t1',{b}),h2:t('h.l3t2',{b,ang}),h3:t('h.l3t3',{ans})}}
+function gL4(){const tr=rnd(TRIPLES),a=tr[0],b=tr[1],c=tr[2],kind=rnd(['sin','cos','tan']);let ans,ratio,inv,key,p1,p2;
+if(kind==='sin'){ratio=a/c;inv='sin⁻¹';key='l4s';p1=t('h.l4s1',{a,c,ratio:fmt(ratio)});p2=t('h.l4s2',{inv,ratio:fmt(ratio)})}
+else if(kind==='cos'){ratio=b/c;inv='cos⁻¹';key='l4c';p1=t('h.l4c1',{b,c,ratio:fmt(ratio)});p2=t('h.l4c2',{inv,ratio:fmt(ratio)})}
+else{ratio=a/b;inv='tan⁻¹';key='l4t';p1=t('h.l4t1',{a,b,ratio:fmt(ratio)});p2=t('h.l4t2',{inv,ratio:fmt(ratio)})}
+if(kind==='sin')ans=Math.asin(ratio)/D2R;else if(kind==='cos')ans=Math.acos(ratio)/D2R;else ans=Math.atan(ratio)/D2R;
+ans=Math.round(ans*10)/10;
+return{key,prompt:t('q.'+key,{a,b,c}),ans,tol:0.5,unit:'°',h1:p1,h2:p2,h3:t('h.'+key+'3',{ans})}}
+function gL5(){const kind=rnd(['tower','river','ramp','ladder']);
+if(kind==='tower'){const d=randi(20,80),ang=randi(25,60),ans=round2(d*Math.tan(ang*D2R));return{key:'l5t',prompt:t('q.l5t',{d,ang}),ans,tol:0.05,unit:'m',h1:t('h.l5t1',{d,ang}),h2:t('h.l5t2',{d,ang}),h3:t('h.l5t3',{ans})}}
+if(kind==='river'){const d=randi(10,40),ang=randi(30,70),ans=round2(d*Math.tan(ang*D2R));return{key:'l5r',prompt:t('q.l5r',{d,ang}),ans,tol:0.05,unit:'m',h1:t('h.l5r1',{d,ang}),h2:t('h.l5r2',{d,ang}),h3:t('h.l5r3',{ans})}}
+if(kind==='ramp'){const p=rnd([6,8,10,12,15,20]),ans=Math.round(Math.atan(p/100)/D2R*10)/10;return{key:'l5g',prompt:t('q.l5g',{p}),ans,tol:0.5,unit:'°',h1:t('h.l5g1',{p}),h2:t('h.l5g2',{p}),h3:t('h.l5g3',{ans})}}
+const tr=rnd(TRIPLES),L=tr[2],adj=tr[1],ang=Math.round(Math.acos(adj/L)/D2R*10)/10;return{key:'l5l',prompt:t('q.l5l',{L,adj}),ans:ang,tol:0.5,unit:'°',h1:t('h.l5l1',{L,adj}),h2:t('h.l5l2',{L,adj}),h3:t('h.l5l3',{ang})}}
+const GENS={1:gL1,2:gL2,3:gL3,4:gL4,5:gL5};/* ---------- quiz (Wahr/Falsch) ---------- */
+const QUIZ=[
+{q:'quiz.q1',a:true,w:'quiz.e1'},
+{q:'quiz.q2',a:true,w:'quiz.e2'},
+{q:'quiz.q3',a:false,w:'quiz.e3'},
+{q:'quiz.q4',a:false,w:'quiz.e4'},
+{q:'quiz.q5',a:false,w:'quiz.e5'},
+{q:'quiz.q6',a:false,w:'quiz.e6'},
+{q:'quiz.q7',a:true,w:'quiz.e7'},
+{q:'quiz.q8',a:true,w:'quiz.e8'}
+];
+let QANS=[];
+try{QANS=JSON.parse(localStorage.getItem('trigTrainerQuiz')||'[]')}catch(e){}
+function renderQuiz(){const box=$('quizList');box.innerHTML='';QUIZ.forEach((item,i)=>{const d=document.createElement('div');d.className='quiz-item';const given=QANS[i];d.innerHTML='<div class="qt"><b>'+(i+1)+'.</b> '+t(item.q)+'</div><div class="btns"><button class="qopt" data-i="'+i+'" data-v="1">✔ '+t('quiz.true')+'</button><button class="qopt" data-i="'+i+'" data-v="0">✘ '+t('quiz.false')+'</button></div>';const exp=document.createElement('div');exp.className='expl';exp.innerHTML=(given===undefined?'':(given===item.a?'<b class="ok">✔</b> ':'<b class="no">✘</b> '))+t(item.w);d.appendChild(exp);if(given!==undefined){d.classList.add('solved');d.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;if(+b.dataset.v===item.a)b.classList.add('right');else if(+b.dataset.v===given)b.classList.add('wrong')})}d.querySelectorAll('.qopt').forEach(b=>{b.addEventListener('click',()=>{playSound((+b.dataset.v===1)===item.a);QANS[i]=+b.dataset.v;try{localStorage.setItem('trigTrainerQuiz',JSON.stringify(QANS))}catch(e){}renderQuiz()})});box.appendChild(d)});renderQuizScore()}
+function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const n=QANS.filter((v,i)=>v===QUIZ[i].a).length;$('quizScore').textContent=t('quiz.score',{n,done,total:QUIZ.length})}
+/* ---------- live triangle & angle explorer ---------- */
+function updateAngWidget(){const s=$('slAng');if(!s)return;const ang=+s.value;$('valAng').textContent=ang;const r=ang*D2R,sin=Math.sin(r),cos=Math.cos(r),tan=Math.tan(r);
+$('roSin').textContent=sin.toFixed(3).replace('.',LANG!=='en'?',':'.');
+$('roCos').textContent=cos.toFixed(3).replace('.',LANG!=='en'?',':'.');
+$('roTan').textContent=tan.toFixed(3).replace('.',LANG!=='en'?',':'.');
+const O=[40,180],Bx=40+180*cos,By=180-180*sin;
+const arcR=34,ax1=O[0]+arcR,ay1=O[1],ax2=O[0]+arcR*cos,ay2=O[1]-arcR*sin;
+let g='';
+g+='<line x1="25" y1="180" x2="285" y2="180" stroke="#2e3a52" stroke-width="1"/>';
+g+='<polygon points="40,180 '+Bx.toFixed(1)+','+By.toFixed(1)+' '+Bx.toFixed(1)+',180" fill="rgba(57,210,192,.10)" stroke="#e6edf3" stroke-width="1.5"/>';
+g+='<rect x="'+Bx.toFixed(1)+'" y="172" width="8" height="8" fill="none" stroke="#8b98b8" stroke-width="1"/>';
+g+='<path d="M '+ax1+' '+ay1+' A '+arcR+' '+arcR+' 0 0 0 '+ax2.toFixed(1)+' '+ay2.toFixed(1)+'" fill="none" stroke="#d29922" stroke-width="1.6"/>';
+g+='<text x="'+(O[0]+arcR+8)+'" y="'+(O[1]-10)+'" fill="#d29922" font-size="13" font-family="inherit">α</text>';
+g+='<text x="'+((40+Bx)/2).toFixed(1)+'" y="198" fill="#3fb950" font-size="12" text-anchor="middle" font-family="inherit">A</text>';
+g+='<text x="'+(Bx-10).toFixed(1)+'" y="'+((180+By)/2).toFixed(1)+'" fill="#39d2c0" font-size="12" text-anchor="end" font-family="inherit">G</text>';
+g+='<text x="'+((40+Bx)/2+14).toFixed(1)+'" y="'+((180+By)/2-8).toFixed(1)+'" fill="#e05c99" font-size="12" text-anchor="middle" font-family="inherit">H = 1</text>';
+$('angSvg').innerHTML=g;}
+/* ---------- stats & misc ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function langStatus(msg,cls){let el=$('langStatus');if(!el){el=document.createElement('div');el.id='langStatus';document.querySelector('.lang-panel').appendChild(el)}el.className='muted '+(cls||'');el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}/* ---------- navigation & init ---------- */
+let PAGE='start';
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');PAGE=b.dataset.page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+PAGE).classList.add('active');if(PAGE==='train'&&!CUR)newQuestion();if(PAGE==='train'){renderPrompt();renderMinibar()}if(PAGE==='start')renderStats();if(window.innerWidth<=760)$('sidebar').classList.add('hidden')})});
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+$('btnStartTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="train"]').click());
+$('btnQuitTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="start"]').click());
+$('btnCheck').addEventListener('click',()=>check(false));
+$('btnReveal').addEventListener('click',()=>check(true));
+$('btnNext').addEventListener('click',()=>newQuestion());
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
+['hintBtn1','hintBtn2','hintBtn3'].forEach((id,i)=>$(id).addEventListener('click',()=>toggleHint(i)));
+$('slAng').addEventListener('input',updateAngWidget);
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats();renderMinibar();if(PAGE==='train')newQuestion()});
+$('btnExport').addEventListener('click',()=>download('trigonometrie-fortschritt.json',JSON.stringify(DB,null,2)));
+$('btnReset').addEventListener('click',()=>{if(confirm(t('reset.confirm'))){DB=defaultDB();QANS=[];try{localStorage.removeItem(DBKEY);localStorage.removeItem('trigTrainerQuiz')}catch(e){}saveDB();$('levelSelect').value=1;renderStats();renderMinibar();renderQuiz();if(CUR)newQuestion()}});
+$('btnQuizReset').addEventListener('click',()=>{QANS=[];try{localStorage.removeItem('trigTrainerQuiz')}catch(e){}renderQuiz()});
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.code||!p.name||typeof p.messages!=='object')throw 0;EXTERNAL_LANGS[p.code]=p;try{localStorage.setItem('trigTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();renderLangButtons();langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',()=>download('trigonometrie-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
+window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});Object.assign(I18N.de,{
+'app.title':'Trigonometrie – Trainer','app.sub':'Trigonometrie · Sinus · Kosinus · Tangens · 5 Stufen · Offline · v1.0',
+'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Trigonometrie-Trainer','nav.info':'📐 Architektur &amp; Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Training der Trigonometrie im rechtwinkligen Dreieck (Gegenkathete, Ankathete, Hypotenuse, sin/cos/tan, Einheitskreis, Dreiecksvermessung) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit 3-stufigen Tipps und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'start.levels':'Level-Auswahl (gezieltes Training)',
+'lvl.1':'1 – Seiten &amp; Begriffe: sin, cos, tan als Verhältnis','lvl.2':'2 – Besondere Winkel ohne Taschenrechner (30°, 45°, 60°)','lvl.3':'3 – Seitenlänge berechnen (1 Seite + 1 Winkel)','lvl.4':'4 – Winkel berechnen (sin⁻¹, cos⁻¹, tan⁻¹)','lvl.5':'5 – Dreiecksvermessung: Turm, Fluss, Rampe, Leiter',
+'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
+'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
+'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Trigonometrie überhaupt misst, die drei Seiten-Namen (Hypotenuse, Gegenkathete, Ankathete), sin/cos/tan mit SOH-CAH-TOA, besondere Winkel &amp; Einheitskreis, typische Stolperfallen und ein Schnellcheck-Quiz – mit interaktivem Live-Dreieck zum Selbst-Ausprobieren.',
+'acc1.title':'1. Das grosse Problem: Was man nicht direkt messen kann',
+'acc1.p1':'<b>Wortbedeutung:</b> Das Wort kommt aus dem Griechischen: <b>trigonon</b> („Dreieck“) + <b>metron</b> („Mass“) – wörtlich also <b>„Dreiecksvermessung“</b>. Genauso alt ist die Frage: Wie misst man Dinge, die man nicht direkt angreifen kann?',
+'acc1.why':'<b>Warum Pythagoras allein nicht reicht:</b> Bei einem rechtwinkligen Dreieck braucht Pythagoras (a² + b² = c²) <b>zwei Seiten</b>, um die dritte zu finden. In der Wirklichkeit kennt man aber oft nur <b>eine Seite und einen Winkel</b> – etwa die Entfernung bis zum Fuss eines Turms und den Höhenwinkel nach oben. Genau dafür wurden Sinus, Kosinus und Tangens erfunden.',
+'acc1.ex1':'🏔 Wie hoch ist der Berg / Kirchturm?','acc1.ex1x':'Man misst am Boden die Entfernung zum Fuss (z. B. 50 m) und peilt die Spitze mit einem Höhenwinkel (z. B. 35°) – ohne hinaufzuklettern. tan(35°) · 50 m verrät die Höhe.',
+'acc1.ex2':'🌊 Wie breit ist der Fluss?','acc1.ex2x':'Man steht an einem Ufer, misst eine Strecke entlang des Ufers ab und peilt einen Baum am anderen Ufer an – ohne durchs Wasser zu schwimmen. Der Winkel liefert die Breite.',
+'acc1.ex3':'📐 Steigung einer Strasse / Rampe','acc1.ex3x':'Wie steil ist eine Strasse bei 12 % Steigung? Das entspricht einem Steigungswinkel: tan(α) = 12/100 – und arctan verrät ihn sofort (≈ 6,8°).',
+'acc1.s1':'Berg / Kirchturm','acc1.s2':'Flussbreite','acc1.s3':'Rampe / Strasse',
+'acc2.title':'2. Die drei Namen: Hypotenuse, Gegenkathete &amp; Ankathete',
+'acc2.p1':'<b>Das Wichtigste zuerst:</b> Die Namen der Seiten hängen immer vom <b>gewählten Winkel α</b> ab – nicht vom Dreieck allein!',
+'acc2.p2':'<b>Hypotenuse (H):</b> Liegt immer dem rechten Winkel (90°) gegenüber. Sie ist die längste Seite und ändert sich nie, welchen Winkel man gerade wählt.<br><b>Gegenkathete (G):</b> Die Seite, die dem gewählten Winkel α <b>gegenüber</b> liegt.<br><b>Ankathete (A):</b> Die Seite, die <b>an</b> dem Winkel α <b>anliegt</b> (aber nie die Hypotenuse ist).',
+'acc2.g':'Gegenkathete','acc2.a':'Ankathete','acc2.h':'Hypotenuse',
+'acc2.p3':'<b>Wichtig:</b> Wechselt man zum anderen spitzen Winkel β (oben), dann <b>tauschen Gegen- und Ankathete die Rollen</b>: Was für α die Gegenkathete war, ist für β die Ankathete – und umgekehrt. Die Hypotenuse bleibt immer dieselbe.',
+'acc2.p4':'Merksatz: Erst den Winkel α einzeichnen, dann fragen – welche Seite liegt ihm gegenüber (G)? Welche liegt an ihm (A)? Und die schrägste Seite ist immer H.'
+});Object.assign(I18N.de,{
+'acc3.title':'3. Sinus, Kosinus &amp; Tangens (SOH · CAH · TOA)',
+'acc3.p1':'Die drei trigonometrischen Funktionen sind <b>nur Seitenverhältnisse</b> – sie hängen allein vom Winkel ab, nicht von der Grösse des Dreiecks:',
+'acc3.f1':'sin(α) = Gegenkathete / Hypotenuse = G / H','acc3.f2':'cos(α) = Ankathete / Hypotenuse = A / H','acc3.f3':'tan(α) = Gegenkathete / Ankathete = G / A',
+'acc3.mn':'<b>Merkhilfe:</b> Deutsch <b>G-A-G-A / H-H-A-G</b> oder englisch <b>SOH-CAH-TOA</b>:',
+'acc3.m1':'Gegenkathete / Hypotenuse','acc3.m2':'Ankathete / Hypotenuse','acc3.m3':'Gegenkathete / Ankathete',
+'acc3.inv':'<b>Umkehrfunktionen (Winkel gesucht):</b> Kennst du ein Verhältnis, suchst du den Winkel mit <b>arcsin</b> (sin⁻¹), <b>arccos</b> (cos⁻¹) oder <b>arctan</b> (tan⁻¹). Achtung: Der Taschenrechner muss im <b>DEG-Modus</b> stehen!',
+'acc3.widget':'<b>Interaktiv: Live-Dreieck &amp; Winkel-Explorer.</b> Schiebe den Regler für α (5° bis 85°) bei fester Hypotenuse (H = 1) und lies live ab, wie sich die Seiten und die drei Verhältnisse verändern:',
+'acc3.wa':'Winkel α','acc3.note':'Die Hypotenuse ist fest auf H = 1 normiert. Beobachte: cos(α) = A, sin(α) = G – und tan(α) = G/A wird bei kleinen Winkeln fast 0, bei grossen schnell gross.',
+'acc3.ro':'sin(α) = G/H','acc3.rc':'cos(α) = A/H','acc3.rt':'tan(α) = G/A',
+'acc4.title':'4. Einheitskreis &amp; besondere Winkel (Ausblick DMK/DPK)',
+'acc4.p1':'<b>Die fünf wichtigsten Winkel</b> solltest du mit ihren exakten Werten auswendig kennen – sie kommen in DMK/DPK-Prüfungen immer wieder vor (30-60-90- und 45-45-90-Dreieck):',
+'acc4.th1':'Winkel','acc4.th2':'sin','acc4.th3':'cos','acc4.th4':'tan',
+'acc4.deg':'<b>DEG vs. RAD am Taschenrechner:</b> Der Modus entscheidet alles! sin(30) = 0,5 nur im <b>DEG-Modus</b> (Grad); im RAD-Modus (Bogenmass) rechnet der Rechner mit 30 <b>Radians</b> und liefert −0,988. In der Sek I gilt immer: <b>DEG!</b>',
+'acc4.link':'<b>💡 Erst die Basis wiederholen?</b> Trigonometrie baut direkt auf rechtwinkligen Dreiecken auf – im <a href="./dreiecke-pythagoras-trainer.html">Dreiecke-&amp;-Pythagoras-Trainer</a> übst du Katheten, Hypotenuse &amp; Pythagoras zuerst.',
+'acc5.title':'5. Typische Trigonometrie-Stolperfallen (Falsch vs. Richtig)',
+'acc5.t1':'Fall 1: DEG vs. RAD am Taschenrechner','acc5.t1x':'Falsch: sin(30) = −0,988 (RAD) · Richtig: sin(30°) = 0,5 (DEG)','acc5.t1y':'Im RAD-Modus rechnet dein Taschenrechner mit Bogenmass: sin(30 RAD) = −0,988. Willst du sin(30°), schalte zuerst auf DEG – sonst ist jedes Ergebnis Müll.',
+'acc5.t2':'Fall 2: Gegenkathete &amp; Ankathete vertauscht','acc5.t2x':'Falsch: tan(α) = A/G · Richtig: tan(α) = G/A','acc5.t2y':'Erst den <b>Winkel α markieren</b>, dann schauen, welche Seite ihm gegenüberliegt (G) und welche an ihm liegt (A). Wer das versäumt, dreht sin/cos/tan gern um – und erhält den Kehrwert.',
+'acc5.t3':'Fall 3: sin statt sin⁻¹','acc5.t3x':'Falsch: α = sin(0,5) · Richtig: α = sin⁻¹(0,5) = 30°','acc5.t3y':'<b>sin(α)</b> braucht einen <b>Winkel</b> und liefert ein <b>Verhältnis</b>. <b>sin⁻¹(0,5)</b> braucht ein <b>Verhältnis</b> (zwischen −1 und 1) und liefert den <b>Winkel</b>. Nicht verwechseln!',
+'acc5.note':'<b>Merksatz:</b> Seite gesucht → sin/cos/tan multiplizieren · Winkel gesucht → sin⁻¹/cos⁻¹/tan⁻¹ · Und immer zuerst prüfen: DEG-Modus aktiv?',
+'quiz.title':'6. Interaktiver Schnellcheck: Trigonometrie-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
+'quiz.q1':'In einem rechtwinkligen Dreieck liegt die Gegenkathete dem gewählten Winkel α gegenüber.','quiz.q2':'sin(α) = Gegenkathete / Hypotenuse.','quiz.q3':'sin(30°) = 1.',
+'quiz.q4':'tan(45°) = 0.','quiz.q5':'sin(α) kann für einen spitzen Winkel α gross sein, z. B. 1,3.','quiz.q6':'Im rechtwinkligen Dreieck gilt sin²(α) + cos²(α) = 1 (Pythagoras).',
+'quiz.q7':'cos(60°) = 1/2.','quiz.q8':'Für sin(30°) braucht der Taschenrechner den DEG-Modus.',
+'quiz.e1':'Richtig – die Gegenkathete liegt dem Winkel α genau gegenüber; die Ankathete liegt an ihm an.',
+'quiz.e2':'Richtig – SOH: Sinus ist das Verhältnis Gegenkathete zu Hypotenuse.',
+'quiz.e3':'Falsch – sin(30°) = 1/2 = 0,5. Erst sin(90°) = 1.',
+'quiz.e4':'Falsch – bei 45° sind Gegen- und Ankathete gleich lang, also tan(45°) = 1.',
+'quiz.e5':'Falsch – sin und cos sind immer zwischen −1 und 1 (für spitze Winkel zwischen 0 und 1): Die Gegenkathete ist nie länger als die Hypotenuse.',
+'quiz.e6':'Richtig – sin²(α) + cos²(α) = 1 ist genau der Satz des Pythagoras, dividiert durch c².',
+'quiz.e7':'Richtig – cos(60°) = sin(30°) = 1/2 (die Rollen von sin und cos tauschen sich bei den Ergänzwinkeln).',
+'quiz.e8':'Richtig – im RAD-Modus wäre sin(30) = −0,988; nur im DEG-Modus rechnet er mit Grad.'
+});Object.assign(I18N.de,{
+'train.h2':'train --trigonometrie --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden',
+'train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Prüfen','train.next':'Weiter →','train.reveal':'💡 Lösung anzeigen',
+'ans.label':'Ergebnis','ans.ph':'z. B. 0,5 oder 3,2 oder 35°',
+'fb.ok':'Richtig! Die Antwort ist: ','fb.no':'Leider falsch. ','fb.ans':'Richtig wäre: ','fb.nan':'Bitte eine Zahl eingeben (z. B. 0,5 oder 3,2 oder 35°).',
+'hint.label1':'Formel &amp; Idee','hint.label2':'Ansatz','hint.label3':'Lösungsweg',
+'level.up':'⬆ Stufe aufgestiegen! Willkommen auf Stufe {level}.','level.down':'⬇ Stufe zurückgegangen. Kein Problem – übe die Stufe {level} weiter, bis sie sich wieder sicher anfühlt.',
+'reset.confirm':'Wirklich allen Fortschritt zurücksetzen?',
+'lang.installed':'Sprache installiert ✓','lang.invalid':'Ungültiges Sprachpaket (erwartet {code, name, messages}).',
+'stats.weak':'Schwerpunkte zum Üben: {types}',
+'task.l1':'Verhältnisse sin/cos/tan','task.l2':'Besondere Winkel','task.l3s':'Seite über sin','task.l3c':'Seite über cos','task.l3t':'Seite über tan',
+'task.l4s':'Winkel über sin⁻¹','task.l4c':'Winkel über cos⁻¹','task.l4t':'Winkel über tan⁻¹','task.l5t':'Turmhöhe','task.l5r':'Flussbreite','task.l5g':'Steigungswinkel','task.l5l':'Leiterwinkel',
+'frac.a':'Gegenkathete','frac.b':'Ankathete','frac.c':'Hypotenuse',
+'info.h2':'architektur --info','info.lead':'Trigonometrie-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.',
+'info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)',
+'info.gen':'Generatoren','info.gen.t':'5 Stufen: Verhältnisse → besondere Winkel → Seitenlänge → Winkel → Dreiecksvermessung',
+'info.hint':'Tipp-System','info.hint.t':'3 Stufen: Funktion wählen → Formel mit Zahlen → kompletter Rechenweg',
+'info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung',
+'info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.'
+});Object.assign(I18N.de,{
+'q.l1':'Ein rechtwinkliges Dreieck hat die Gegenkathete a = {a} cm, die Ankathete b = {b} cm und die Hypotenuse c = {c} cm. Der Winkel α liegt der Seite a gegenüber. Berechne {fn}(α).',
+'q.l2':'Ohne Taschenrechner: Wie gross ist {fn}({ang}°)? (Gib einen genauen Wert, einen Bruch wie 1/2 oder eine Dezimalzahl mit 2 Nachkommastellen ein.)',
+'q.l3s':'Ein rechtwinkliges Dreieck hat die Hypotenuse c = {c} cm und den Winkel α = {ang}°. Wie lang ist die Gegenkathete? (Auf 2 Nachkommastellen runden.)',
+'q.l3c':'Ein rechtwinkliges Dreieck hat die Hypotenuse c = {c} cm und den Winkel α = {ang}°. Wie lang ist die Ankathete? (Auf 2 Nachkommastellen runden.)',
+'q.l3t':'Ein rechtwinkliges Dreieck hat die Ankathete b = {b} cm und den Winkel α = {ang}°. Wie lang ist die Gegenkathete? (Auf 2 Nachkommastellen runden.)',
+'q.l4s':'Ein rechtwinkliges Dreieck hat die Gegenkathete a = {a} cm und die Hypotenuse c = {c} cm. Wie gross ist der Winkel α? (In Grad, auf 1 Nachkommastelle runden.)',
+'q.l4c':'Ein rechtwinkliges Dreieck hat die Ankathete b = {b} cm und die Hypotenuse c = {c} cm. Wie gross ist der Winkel α? (In Grad, auf 1 Nachkommastelle runden.)',
+'q.l4t':'Ein rechtwinkliges Dreieck hat die Gegenkathete a = {a} cm und die Ankathete b = {b} cm. Wie gross ist der Winkel α? (In Grad, auf 1 Nachkommastelle runden.)',
+'q.l5t':'Ein Turm steht senkrecht. Von einem Punkt {d} m entfernt wird die Spitze unter dem Höhenwinkel α = {ang}° peilbar. Wie hoch ist der Turm? (Auf 2 Nachkommastellen runden.)',
+'q.l5r':'Um die Breite eines Flusses zu messen, misst man entlang des Ufers eine Strecke d = {d} m ab und peilt einen Baum am anderen Ufer unter dem Winkel α = {ang}° an. Wie breit ist der Fluss? (Auf 2 Nachkommastellen runden.)',
+'q.l5g':'Eine Strasse hat eine Steigung von {p} %. Wie gross ist der Steigungswinkel α? (In Grad, auf 1 Nachkommastelle runden.)',
+'q.l5l':'Eine Leiter der Länge L = {L} m lehnt an einer Wand, ihr Fuss steht {adj} m von der Wand entfernt. In welchem Winkel lehnt die Leiter an der Wand? (In Grad, auf 1 Nachkommastelle runden.)'
+});Object.assign(I18N.de,{
+'h.l11':'Markiere α und nenne die Seiten: Gegenkathete = {a}, Ankathete = {b}, Hypotenuse = {c}.',
+'h.l12':'{fn}(α) ist ein Verhältnis: sin = G/H, cos = A/H, tan = G/A.',
+'h.l13':'{fn}(α) = {frac} = {ans}.',
+'h.l21':'Die Sonderwinkel 30°, 45°, 60° stammen aus dem 30-60-90- und dem 45-45-90-Dreieck.',
+'h.l22':'Schau dir diese Dreiecke an: {fn}({ang}°) ist ein Seitenverhältnis daraus.',
+'h.l23':'{fn}({ang}°) = {ex}.',
+'h.l3s1':'Hypotenuse H = {c} und α = {ang}° bekannt → Gegenkathete = H · sin(α).',
+'h.l3s2':'Einsetzen: G = {c} · sin({ang}°).',
+'h.l3s3':'G = {ans} cm.',
+'h.l3c1':'Hypotenuse H = {c} und α = {ang}° bekannt → Ankathete = H · cos(α).',
+'h.l3c2':'Einsetzen: A = {c} · cos({ang}°).',
+'h.l3c3':'A = {ans} cm.',
+'h.l3t1':'Ankathete A = {b} und α = {ang}° bekannt → Gegenkathete = A · tan(α).',
+'h.l3t2':'Einsetzen: G = {b} · tan({ang}°).',
+'h.l3t3':'G = {ans} cm.'
+});Object.assign(I18N.de,{
+'h.l4s1':'Gegenkathete = {a}, Hypotenuse = {c} → sin(α) = {a}/{c} = {ratio}.',
+'h.l4s2':'Die Umkehrfunktion liefert den Winkel: α = {inv}({ratio}) – Taschenrechner im DEG-Modus!',
+'h.l4s3':'α = {ans}°.',
+'h.l4c1':'Ankathete = {b}, Hypotenuse = {c} → cos(α) = {b}/{c} = {ratio}.',
+'h.l4c2':'Die Umkehrfunktion liefert den Winkel: α = {inv}({ratio}) – Taschenrechner im DEG-Modus!',
+'h.l4c3':'α = {ans}°.',
+'h.l4t1':'Gegenkathete = {a}, Ankathete = {b} → tan(α) = {a}/{b} = {ratio}.',
+'h.l4t2':'Die Umkehrfunktion liefert den Winkel: α = {inv}({ratio}) – Taschenrechner im DEG-Modus!',
+'h.l4t3':'α = {ans}°.',
+'h.l5t1':'Turmhöhe h, Abstand d = {d} m, Höhenwinkel α = {ang}°: tan(α) = h/d → h = d · tan(α).',
+'h.l5t2':'Einsetzen: h = {d} · tan({ang}°).',
+'h.l5t3':'h = {ans} m.',
+'h.l5r1':'Flussbreite w, Uferstrecke d = {d} m, Anpeilwinkel α = {ang}°: w = d · tan(α).',
+'h.l5r2':'Einsetzen: w = {d} · tan({ang}°).',
+'h.l5r3':'w = {ans} m.',
+'h.l5g1':'{p} % Steigung heisst: Auf 100 m horizontale Strecke kommen {p} m Höhenunterschied → tan(α) = {p}/100.',
+'h.l5g2':'Die Umkehrfunktion liefert den Winkel: α = tan⁻¹({p}/100) – Taschenrechner im DEG-Modus!',
+'h.l5g3':'α = {ans}°.',
+'h.l5l1':'Die Leiter ist die Hypotenuse: L = {L} m. Der Wandabstand ist die Ankathete: {adj} m → cos(α) = {adj}/{L}.',
+'h.l5l2':'Die Umkehrfunktion liefert den Winkel: α = cos⁻¹({adj}/{L}) – Taschenrechner im DEG-Modus!',
+'h.l5l3':'α = {ans}°.'
+});Object.assign(I18N.en,{
+'app.title':'Trigonometry – Trainer','app.sub':'Trigonometry · Sine · Cosine · Tangent · 5 levels · Offline · v1.0',
+'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Trigonometry Trainer','nav.info':'📐 Architecture &amp; Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'start.h2':'./start --progress','start.lead':'Progressive training of trigonometry in right-angled triangles (opposite, adjacent, hypotenuse, sin/cos/tan, unit circle, triangle surveying) based on Swiss secondary-school reference (DMK/DPK "Formulas and Tables") – with 3-step hints and adaptive leveling.',
+'start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'start.levels':'Level selection (targeted practice)',
+'lvl.1':'1 – Sides &amp; terms: sin, cos, tan as ratios','lvl.2':'2 – Special angles without calculator (30°, 45°, 60°)','lvl.3':'3 – Calculate side length (1 side + 1 angle)','lvl.4':'4 – Calculate angle (sin⁻¹, cos⁻¹, tan⁻¹)','lvl.5':'5 – Triangle surveying: tower, river, ramp, ladder',
+'start.progmode':'Adaptive leveling: automatically up &amp; down','start.auto':'5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).',
+'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
+'basics.h2':'basics --theory','basics.lead':'Quick reference based on DMK/DPK "Formulas and Tables": what trigonometry actually measures, the three side names (hypotenuse, opposite, adjacent), sin/cos/tan with SOH-CAH-TOA, special angles &amp; unit circle, typical pitfalls and a quick-check quiz – with an interactive live triangle to try things out yourself.',
+'acc1.title':'1. The big problem: what you cannot measure directly',
+'acc1.p1':'<b>Word meaning:</b> The word comes from Greek: <b>trigonon</b> ("triangle") + <b>metron</b> ("measure") – literally <b>"triangle surveying"</b>. The question itself is just as old: how do you measure things you cannot reach directly?',
+'acc1.why':'<b>Why Pythagoras alone is not enough:</b> In a right-angled triangle, Pythagoras (a² + b² = c²) needs <b>two sides</b> to find the third. In real life, however, you often only know <b>one side and one angle</b> – e.g. the distance to the foot of a tower and the angle of elevation. Sine, cosine and tangent were invented precisely for this.',
+'acc1.ex1':'🏔 How high is the mountain / church tower?','acc1.ex1x':'You measure the distance on the ground to the foot (e.g. 50 m) and sight the top with an angle of elevation (e.g. 35°) – without climbing up. tan(35°) · 50 m reveals the height.',
+'acc1.ex2':'🌊 How wide is the river?','acc1.ex2x':'You stand on one bank, measure a distance along the bank and sight a tree on the other bank – without swimming across. The angle reveals the width.',
+'acc1.ex3':'📐 Gradient of a road / ramp','acc1.ex3x':'How steep is a road with a 12 % gradient? That corresponds to an inclination angle: tan(α) = 12/100 – and arctan reveals it instantly (≈ 6.8°).',
+'acc1.s1':'Mountain / church tower','acc1.s2':'River width','acc1.s3':'Ramp / road',
+'acc2.title':'2. The three names: hypotenuse, opposite &amp; adjacent',
+'acc2.p1':'<b>Most important first:</b> The names of the sides always depend on the <b>chosen angle α</b> – not on the triangle alone!',
+'acc2.p2':'<b>Hypotenuse (H):</b> Always lies opposite the right angle (90°). It is the longest side and never changes, whichever angle you choose.<br><b>Opposite (G):</b> The side that lies <b>opposite</b> the chosen angle α.<br><b>Adjacent (A):</b> The side that lies <b>next to</b> angle α (but is never the hypotenuse).',
+'acc2.g':'Opposite','acc2.a':'Adjacent','acc2.h':'Hypotenuse',
+'acc2.p3':'<b>Important:</b> If you switch to the other acute angle β (at the top), opposite and adjacent <b>swap roles</b>: what was the opposite for α becomes the adjacent for β – and vice versa. The hypotenuse always stays the same.',
+'acc2.p4':'Rule of thumb: draw angle α first, then ask – which side lies opposite to it (G)? Which lies next to it (A)? And the slanted side is always H.'
+});Object.assign(I18N.en,{
+'acc3.title':'3. Sine, cosine &amp; tangent (SOH · CAH · TOA)',
+'acc3.p1':'The three trigonometric functions are <b>just side ratios</b> – they depend only on the angle, not on the size of the triangle:',
+'acc3.f1':'sin(α) = opposite / hypotenuse = G / H','acc3.f2':'cos(α) = adjacent / hypotenuse = A / H','acc3.f3':'tan(α) = opposite / adjacent = G / A',
+'acc3.mn':'<b>Mnemonic:</b> English <b>SOH-CAH-TOA</b>:',
+'acc3.m1':'Opposite / Hypotenuse','acc3.m2':'Adjacent / Hypotenuse','acc3.m3':'Opposite / Adjacent',
+'acc3.inv':'<b>Inverse functions (finding the angle):</b> If you know a ratio, you find the angle with <b>arcsin</b> (sin⁻¹), <b>arccos</b> (cos⁻¹) or <b>arctan</b> (tan⁻¹). Careful: your calculator must be in <b>DEG mode</b>!',
+'acc3.widget':'<b>Interactive: live triangle &amp; angle explorer.</b> Move the slider for α (5° to 85°) with a fixed hypotenuse (H = 1) and read live how the sides and the three ratios change:',
+'acc3.wa':'Angle α','acc3.note':'The hypotenuse is normalised to H = 1. Notice: cos(α) = A, sin(α) = G – and tan(α) = G/A becomes nearly 0 at small angles and grows fast at large ones.',
+'acc3.ro':'sin(α) = G/H','acc3.rc':'cos(α) = A/H','acc3.rt':'tan(α) = G/A',
+'acc4.title':'4. Unit circle &amp; special angles (outlook DMK/DPK)',
+'acc4.p1':'<b>The five most important angles</b> you should know by heart with their exact values – they keep coming up in DMK/DPK exams (30-60-90 and 45-45-90 triangles):',
+'acc4.th1':'Angle','acc4.th2':'sin','acc4.th3':'cos','acc4.th4':'tan',
+'acc4.deg':'<b>DEG vs. RAD on the calculator:</b> The mode decides everything! sin(30) = 0.5 only in <b>DEG mode</b> (degrees); in RAD mode (radians) the calculator uses 30 <b>radians</b> and gives −0.988. In secondary school always: <b>DEG!</b>',
+'acc4.link':'<b>💡 Want to revisit the basics?</b> Trigonometry builds directly on right-angled triangles – practise sides &amp; Pythagoras first in the <a href="./dreiecke-pythagoras-trainer.html">Triangles &amp; Pythagoras trainer</a>.',
+'acc5.title':'5. Typical trigonometry pitfalls (wrong vs. right)',
+'acc5.t1':'Case 1: DEG vs. RAD on the calculator','acc5.t1x':'Wrong: sin(30) = −0.988 (RAD) · Right: sin(30°) = 0.5 (DEG)','acc5.t1y':'In RAD mode your calculator works with radians: sin(30 RAD) = −0.988. If you want sin(30°), switch to DEG first – otherwise every result is garbage.',
+'acc5.t2':'Case 2: opposite &amp; adjacent swapped','acc5.t2x':'Wrong: tan(α) = A/G · Right: tan(α) = G/A','acc5.t2y':'<b>Mark angle α first</b>, then look which side lies opposite to it (G) and which lies next to it (A). Anyone who skips this happily flips sin/cos/tan – and gets the reciprocal.',
+'acc5.t3':'Case 3: sin instead of sin⁻¹','acc5.t3x':'Wrong: α = sin(0.5) · Right: α = sin⁻¹(0.5) = 30°','acc5.t3y':'<b>sin(α)</b> needs an <b>angle</b> and gives a <b>ratio</b>. <b>sin⁻¹(0.5)</b> needs a <b>ratio</b> (between −1 and 1) and gives the <b>angle</b>. Do not mix them up!',
+'acc5.note':'<b>Rule of thumb:</b> Side unknown → multiply by sin/cos/tan · Angle unknown → use sin⁻¹/cos⁻¹/tan⁻¹ · And always check first: is DEG mode on?',
+'quiz.title':'6. Interactive quick check: trigonometry pitfalls','quiz.lead':'Eight short questions – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
+'quiz.q1':'In a right-angled triangle, the opposite side lies opposite the chosen angle α.','quiz.q2':'sin(α) = opposite / hypotenuse.','quiz.q3':'sin(30°) = 1.',
+'quiz.q4':'tan(45°) = 0.','quiz.q5':'For an acute angle α, sin(α) can be greater than 1, e.g. 1.3.','quiz.q6':'In a right-angled triangle, sin²(α) + cos²(α) = 1 holds (Pythagoras).',
+'quiz.q7':'cos(60°) = 1/2.','quiz.q8':'For sin(30°), the calculator must be in DEG mode.',
+'quiz.e1':'Correct – the opposite side lies exactly opposite angle α; the adjacent side lies next to it.',
+'quiz.e2':'Correct – SOH: sine is the ratio opposite over hypotenuse.',
+'quiz.e3':'Wrong – sin(30°) = 1/2 = 0.5. Only sin(90°) = 1.',
+'quiz.e4':'Wrong – at 45° opposite and adjacent are equal, so tan(45°) = 1.',
+'quiz.e5':'Wrong – sin and cos are always between −1 and 1 (for acute angles between 0 and 1): the opposite side is never longer than the hypotenuse.',
+'quiz.e6':'Correct – sin²(α) + cos²(α) = 1 is exactly Pythagoras\' theorem divided by c².',
+'quiz.e7':'Correct – cos(60°) = sin(30°) = 1/2 (sin and cos swap roles for complementary angles).',
+'quiz.e8':'Correct – in RAD mode sin(30) = −0.988; only in DEG mode does it work with degrees.'
+});Object.assign(I18N.en,{
+'train.h2':'train --trigonometry --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit',
+'train.streak':'Streak','train.acc':'Hit rate','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →','train.reveal':'💡 Show solution',
+'ans.label':'Result','ans.ph':'e.g. 0.5 or 3.2 or 35°',
+'fb.ok':'Correct! The answer is: ','fb.no':'Sorry, wrong. ','fb.ans':'The correct answer would be: ','fb.nan':'Please enter a number (e.g. 0.5 or 3.2 or 35°).',
+'hint.label1':'Formula &amp; idea','hint.label2':'Approach','hint.label3':'Solution path',
+'level.up':'⬆ Level up! Welcome to level {level}.','level.down':'⬇ Level down. No problem – keep practising level {level} until it feels secure again.',
+'reset.confirm':'Really reset all progress?',
+'lang.installed':'Language installed ✓','lang.invalid':'Invalid language pack (expected {code, name, messages}).',
+'stats.weak':'Focus areas to practise: {types}',
+'task.l1':'Ratios sin/cos/tan','task.l2':'Special angles','task.l3s':'Side via sin','task.l3c':'Side via cos','task.l3t':'Side via tan',
+'task.l4s':'Angle via sin⁻¹','task.l4c':'Angle via cos⁻¹','task.l4t':'Angle via tan⁻¹','task.l5t':'Tower height','task.l5r':'River width','task.l5g':'Inclination angle','task.l5l':'Ladder angle',
+'frac.a':'opposite','frac.b':'adjacent','frac.c':'hypotenuse',
+'info.h2':'architecture --info','info.lead':'Trigonometry trainer: a single HTML file, no dependencies, fully offline.',
+'info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)',
+'info.gen':'Generators','info.gen.t':'5 levels: ratios → special angles → side length → angle → triangle surveying',
+'info.hint':'Hint system','info.hint.t':'3 steps: choose function → formula with numbers → complete solution path',
+'info.prog':'Progress','info.prog.t':'localStorage + adaptive leveling',
+'info.i18n':'i18n layer','info.i18n.t':'DE/EN built-in + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.'
+});Object.assign(I18N.en,{
+'q.l1':'A right-angled triangle has opposite side a = {a} cm, adjacent side b = {b} cm and hypotenuse c = {c} cm. Angle α lies opposite side a. Calculate {fn}(α).',
+'q.l2':'Without a calculator: what is {fn}({ang}°)? (Enter an exact value, a fraction like 1/2, or a decimal with 2 decimal places.)',
+'q.l3s':'A right-angled triangle has hypotenuse c = {c} cm and angle α = {ang}°. How long is the opposite side? (Round to 2 decimal places.)',
+'q.l3c':'A right-angled triangle has hypotenuse c = {c} cm and angle α = {ang}°. How long is the adjacent side? (Round to 2 decimal places.)',
+'q.l3t':'A right-angled triangle has adjacent side b = {b} cm and angle α = {ang}°. How long is the opposite side? (Round to 2 decimal places.)',
+'q.l4s':'A right-angled triangle has opposite side a = {a} cm and hypotenuse c = {c} cm. What is the size of angle α? (In degrees, rounded to 1 decimal place.)',
+'q.l4c':'A right-angled triangle has adjacent side b = {b} cm and hypotenuse c = {c} cm. What is the size of angle α? (In degrees, rounded to 1 decimal place.)',
+'q.l4t':'A right-angled triangle has opposite side a = {a} cm and adjacent side b = {b} cm. What is the size of angle α? (In degrees, rounded to 1 decimal place.)',
+'q.l5t':'A tower stands vertically. From a point {d} m away, the top is sighted at an angle of elevation α = {ang}°. How tall is the tower? (Round to 2 decimal places.)',
+'q.l5r':'To measure the width of a river, a distance d = {d} m is measured along the bank and a tree on the other bank is sighted at angle α = {ang}°. How wide is the river? (Round to 2 decimal places.)',
+'q.l5g':'A road has a gradient of {p} %. What is the inclination angle α? (In degrees, rounded to 1 decimal place.)',
+'q.l5l':'A ladder of length L = {L} m leans against a wall, its foot standing {adj} m from the wall. At what angle does the ladder lean against the wall? (In degrees, rounded to 1 decimal place.)'
+});Object.assign(I18N.en,{
+'h.l11':'Mark α and name the sides: opposite = {a}, adjacent = {b}, hypotenuse = {c}.',
+'h.l12':'{fn}(α) is a ratio: sin = G/H, cos = A/H, tan = G/A.',
+'h.l13':'{fn}(α) = {frac} = {ans}.',
+'h.l21':'The special angles 30°, 45°, 60° come from the 30-60-90 and the 45-45-90 triangle.',
+'h.l22':'Look at these triangles: {fn}({ang}°) is a side ratio from them.',
+'h.l23':'{fn}({ang}°) = {ex}.',
+'h.l3s1':'Hypotenuse H = {c} and α = {ang}° known → opposite = H · sin(α).',
+'h.l3s2':'Substitute: G = {c} · sin({ang}°).',
+'h.l3s3':'G = {ans} cm.',
+'h.l3c1':'Hypotenuse H = {c} and α = {ang}° known → adjacent = H · cos(α).',
+'h.l3c2':'Substitute: A = {c} · cos({ang}°).',
+'h.l3c3':'A = {ans} cm.',
+'h.l3t1':'Adjacent A = {b} and α = {ang}° known → opposite = A · tan(α).',
+'h.l3t2':'Substitute: G = {b} · tan({ang}°).',
+'h.l3t3':'G = {ans} cm.',
+'h.l4s1':'Opposite = {a}, hypotenuse = {c} → sin(α) = {a}/{c} = {ratio}.',
+'h.l4s2':'The inverse function gives the angle: α = {inv}({ratio}) – calculator in DEG mode!',
+'h.l4s3':'α = {ans}°.',
+'h.l4c1':'Adjacent = {b}, hypotenuse = {c} → cos(α) = {b}/{c} = {ratio}.',
+'h.l4c2':'The inverse function gives the angle: α = {inv}({ratio}) – calculator in DEG mode!',
+'h.l4c3':'α = {ans}°.',
+'h.l4t1':'Opposite = {a}, adjacent = {b} → tan(α) = {a}/{b} = {ratio}.',
+'h.l4t2':'The inverse function gives the angle: α = {inv}({ratio}) – calculator in DEG mode!',
+'h.l4t3':'α = {ans}°.',
+'h.l5t1':'Tower height h, distance d = {d} m, elevation angle α = {ang}°: tan(α) = h/d → h = d · tan(α).',
+'h.l5t2':'Substitute: h = {d} · tan({ang}°).',
+'h.l5t3':'h = {ans} m.',
+'h.l5r1':'River width w, bank distance d = {d} m, sighting angle α = {ang}°: w = d · tan(α).',
+'h.l5r2':'Substitute: w = {d} · tan({ang}°).',
+'h.l5r3':'w = {ans} m.',
+'h.l5g1':'A gradient of {p} % means: for every 100 m horizontal there are {p} m of vertical rise → tan(α) = {p}/100.',
+'h.l5g2':'The inverse function gives the angle: α = tan⁻¹({p}/100) – calculator in DEG mode!',
+'h.l5g3':'α = {ans}°.',
+'h.l5l1':'The ladder is the hypotenuse: L = {L} m. The wall distance is the adjacent: {adj} m → cos(α) = {adj}/{L}.',
+'h.l5l2':'The inverse function gives the angle: α = cos⁻¹({adj}/{L}) – calculator in DEG mode!',
+'h.l5l3':'α = {ans}°.'
+});
+/* ---------- init ---------- */
+renderLangButtons();
+$('chkProg').checked=DB.prog;
+$('levelSelect').value=DB.level;
+if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
+applyI18n();
+refreshLangOptions();
+renderStats();
+renderMinibar();
+renderQuiz();
+updateAngWidget();
+newQuestion();
+renderPrompt();
+renderHints();
+</script>
+</body>
+</html>

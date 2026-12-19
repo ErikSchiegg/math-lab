@@ -73,6 +73,30 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 #blitzQBox.fno{background:rgba(248,81,73,.16)}
 .br-err{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:8px;padding:6px 12px;margin:6px 0;font-size:14px}
 .br-err b{color:var(--red)}
+.br-err.clk{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;transition:all .15s}
+.br-err.clk:hover{border-color:var(--teal);transform:translateY(-1px)}
+/* ---------- Interaktive Einmaleins-Tabelle ---------- */
+.mt-scroll{overflow-x:auto;padding-bottom:6px;margin-top:12px}
+.mt-grid{display:inline-grid;grid-template-columns:repeat(11,minmax(42px,auto));gap:4px;min-width:max-content;margin:0 auto}
+.mt-row{display:contents}
+.mt-cell{min-height:42px;min-width:42px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;border-radius:8px}
+.mt-h{color:var(--dim);font-size:13px}
+.mt-corner{color:var(--teal);font-weight:bold}
+button.mt-f{background:var(--bg3);border:1px solid var(--border);color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+button.mt-f:hover{border-color:var(--teal)}
+.mt-cell.on{background:linear-gradient(135deg,#122a28,#101f1e);border-color:var(--teal);color:var(--teal);animation:mtPulse .45s ease}
+.mt-cell.fin{background:linear-gradient(135deg,#1a2a12,#152418);border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 2px rgba(227,179,65,.25);animation:mtWin .45s ease}
+@keyframes mtPulse{from{transform:scale(.92)}to{transform:scale(1)}}
+@keyframes mtWin{0%{transform:scale(.92)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.mt-out{margin-top:14px;text-align:center}
+.mt-sum{font-size:22px;letter-spacing:1px;color:var(--fg)}
+.mt-decomp{font-size:17px;color:var(--dim);margin-top:6px;min-height:26px}
+.mt-decomp b{color:var(--teal)}
+.mt-decomp .fin{color:var(--gold);font-weight:bold}
+.mt-decomp .ph{color:var(--dim);font-size:13px}
+.mt-swap{margin-top:8px;text-align:center}
+@media(max-width:760px){.mt-cell{min-height:44px;min-width:44px}}
+@media(prefers-reduced-motion:reduce){.mt-cell.on,.mt-cell.fin{animation:none}}
 @media(max-width:760px){#blitzTask{font-size:32px}#blitzInput{width:160px;font-size:22px}}
 </style>
 </head><body>
@@ -300,6 +324,22 @@ updateSoundButton();
 <span class="muted" id="blitzSetupWarn"></span>
 </div>
 </div>
+<details class="acc" id="mtCard">
+<summary data-i18n="mt.title">🧮 Interaktive Einmaleins-Tabelle (Animation)</summary>
+<div class="acc-body">
+<p class="muted" style="margin-top:12px" data-i18n="mt.lead">Tippe auf ein Feld der Tabelle – die Animation zeigt Schritt für Schritt, wie die Mal-Aufgabe als Addition entsteht.</p>
+<div class="mt-scroll"><div class="mt-grid" id="mtGrid" role="group" aria-label="1×1 bis 10×10"></div></div>
+<div class="mt-out" id="mtOut" style="display:none">
+<div class="mt-sum" id="mtSum"></div>
+<div class="mt-decomp" id="mtDecomp"></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:12px">
+<button class="ui" id="btnMtReplay" data-i18n="mt.replay">▶ Nochmal abspielen</button>
+<button class="ui" id="btnMtSwap" data-i18n="mt.swap">⇄ Tauschen</button>
+</div>
+<p class="muted mt-swap" id="mtSwapHint" style="display:none"></p>
+</div>
+</details>
 <div class="card" id="blitzPlay" style="display:none">
 <div class="minibar">
 <span class="chip"><span data-i18n="blitz.time">Zeit</span> <b id="blitzTime">60</b></span>
@@ -327,6 +367,7 @@ updateSoundButton();
 <p class="muted" id="brBest" style="margin-top:12px"></p>
 <h3 data-i18n="blitz.errTitle" style="margin-top:16px">🔍 Diese Aufgaben noch mal anschauen:</h3>
 <div id="brErrors"></div>
+<p class="muted" id="brErrHint" style="display:none;margin-top:6px" data-i18n="mt.errClick">💡 Tipp: Klicke auf eine Aufgabe – die Tabelle zeigt sie als Addition.</p>
 <div class="row" style="margin-top:16px">
 <button class="ui primary" id="btnBlitzAgain" data-i18n="blitz.again">↻ Nochmal spielen</button>
 <button class="ui" id="btnBlitzSetup" data-i18n="blitz.backsetup">⚙ Einstellungen</button>
@@ -546,6 +587,12 @@ de:{
 'blitz.noRecords':'Noch kein Rekord – starte deine erste Runde!',
 'blitz.newRecord':'🎉 Neuer Rekord!','blitz.bestNow':'Aktueller Rekord: {n}',
 'blitz.fbOk':'✓ Richtig','blitz.fbNo':'✗ Richtig wäre:',
+'mt.title':'🧮 Interaktive Einmaleins-Tabelle (Animation)',
+'mt.lead':'Tippe auf ein Feld der Tabelle – die Animation zeigt Schritt für Schritt, wie die Mal-Aufgabe als Addition entsteht.',
+'mt.click':'Tippe auf ein Feld in der Tabelle …',
+'mt.replay':'▶ Nochmal abspielen','mt.swap':'⇄ Tauschen',
+'mt.swapHint':'Tauschaufgabe: {a} · {b} = {b} · {a} = {p}',
+'mt.errClick':'💡 Tipp: Klicke auf eine Aufgabe – die Tabelle zeigt sie als Addition.',
 },en:{
 'app.title':'Basics Trainer',
 'app.sub':'Add · Subtract · Multiply · Divide · Place Value · Offline · v1.0',
@@ -708,6 +755,12 @@ de:{
 'blitz.noRecords':'No record yet – start your first round!',
 'blitz.newRecord':'🎉 New record!','blitz.bestNow':'Current record: {n}',
 'blitz.fbOk':'✓ Correct','blitz.fbNo':'✗ Answer:',
+'mt.title':'🧮 Interactive Times Table (Animation)',
+'mt.lead':'Tap a cell of the table – the animation shows step by step how the multiplication builds up as addition.',
+'mt.click':'Tap a cell in the table …',
+'mt.replay':'▶ Replay','mt.swap':'⇄ Swap',
+'mt.swapHint':'Swap task: {a} · {b} = {b} · {a} = {p}',
+'mt.errClick':'💡 Tip: Click a task – the table shows it as addition.',
 }
 };/* ================= State & Storage ================= */
 const DBKEY='glt-db',LANGKEY='glt-lang',PACKKEY='glt-packs';
@@ -735,7 +788,7 @@ document.documentElement.lang=LANG;
 document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute('data-i18n'));if(v!=null)el.innerHTML=v});
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=t(el.getAttribute('data-i18n-ph'));if(v!=null)el.placeholder=v});
 renderLangButtons();
-renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderNumberline();renderBlitzSetup();if(TASK)renderTask();
+renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderNumberline();renderBlitzSetup();if(MT.a)mtRender(MT.a,MT.b);if(TASK)renderTask();
 }
 /* ================= Language packs ================= */
 function getPacks(){try{return JSON.parse(localStorage.getItem(PACKKEY))||{}}catch(e){return{}}}
@@ -1040,10 +1093,10 @@ function blitzNewTask(){
   const rows=BLZ.rows.length?BLZ.rows:BLITZ_ROWS;
   const a=pick(rows);
   const ty=BLZ.type==='mix'?pick(['mul','div']):BLZ.type;
-  let ans,txt;
-  if(ty==='mul'){const b=ri(2,10);ans=a*b;txt=a+' · '+b+' = ?'}
-  else{const q=ri(2,10),c=a*q;ans=q;txt=c+' : '+a+' = ?'}
-  BLZ.task={ans:ans,txt:txt,sol:txt.replace('= ?','= '+ans),digits:String(ans).length};
+  let ans,txt,ma,mb;
+  if(ty==='mul'){const b=ri(2,10);ans=a*b;ma=a;mb=b;txt=a+' · '+b+' = ?'}
+  else{const q=ri(2,10),c=a*q;ans=q;ma=a;mb=q;txt=c+' : '+a+' = ?'}
+  BLZ.task={ans:ans,txt:txt,sol:txt.replace('= ?','= '+ans),digits:String(ans).length,ma:ma,mb:mb};
   $('blitzTask').textContent=txt;
 }
 function blitzFb(ok){
@@ -1088,7 +1141,7 @@ function blitzCheck(){
   BLZ.lock=true;
   const val=parseInt(raw,10);
   const ok=val===BLZ.task.ans;
-  if(ok){BLZ.ok++;BLZ.streak++}else{BLZ.no++;BLZ.streak=0;BLZ.errors.push({sol:BLZ.task.sol,given:raw})}
+  if(ok){BLZ.ok++;BLZ.streak++}else{BLZ.no++;BLZ.streak=0;BLZ.errors.push({sol:BLZ.task.sol,given:raw,a:BLZ.task.ma,b:BLZ.task.mb})}
   playSound(ok);blitzFb(ok);blitzRenderStats();
   if(BLZ.mode==='20'&&BLZ.ok+BLZ.no>=20){blitzEnd(true);return}
   setTimeout(blitzNext,ok?120:420);
@@ -1111,11 +1164,13 @@ function blitzEnd(auto){
   $('brBest').textContent=note.length?note.join(' '):(BLZ.mode==='60'?(BLITZDB.bestSprint!=null?t('blitz.bestNow').replace('{n}',BLITZDB.bestSprint):''):(BLITZDB.best20!=null?t('blitz.bestNow').replace('{n}',BLITZDB.best20.toFixed(1)+'s'):''));
   const eb=$('brErrors');
   if(BLZ.errors.length){
-    eb.innerHTML=BLZ.errors.map(e=>'<div class="br-err"><b>'+e.sol+'</b> <span class="muted">('+t('blitz.given')+': '+e.given+')</span></div>').join('');
+    eb.innerHTML=BLZ.errors.map((e,i)=>'<button type="button" class="br-err clk" data-e="'+i+'" title="'+t('mt.errClick')+'"><b>'+e.sol+'</b> <span class="muted">('+t('blitz.given')+': '+e.given+')</span></button>').join('');
     eb.previousElementSibling.style.display='';
+    $('brErrHint').style.display='';
   }else{
     eb.innerHTML='<div class="muted">'+t('blitz.noErr')+'</div>';
     eb.previousElementSibling.style.display='none';
+    $('brErrHint').style.display='none';
   }
   $('blitzAuto').disabled=false;
   blitzShow('result');renderBlitzBest();
@@ -1134,6 +1189,76 @@ function blitzInit(){
     const raw=$('blitzInput').value.trim();
     if(raw.length===BLZ.task.digits)blitzCheck();
   });
+  $('brErrors').addEventListener('click',e=>{
+    const b=e.target.closest('.br-err.clk');if(!b)return;
+    const er=BLZ.errors[+b.dataset.e];if(!er||!er.a)return;
+    $('mtCard').open=true;
+    mtRender(er.a,er.b);
+    $('mtCard').scrollIntoView({behavior:mtReduced()?'auto':'smooth',block:'start'});
+  });
+}
+/* ================= Widget: Interaktive Einmaleins-Tabelle ================= */
+const MT_MS=450;
+let MT={a:0,b:0,timer:null};
+function mtReduced(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function mtBuild(){
+  let h='<div class="mt-row"><span class="mt-cell mt-corner">×</span>';
+  for(let c=1;c<=10;c++)h+='<span class="mt-cell mt-h">'+c+'</span>';
+  h+='</div>';
+  for(let r=1;r<=10;r++){
+    h+='<div class="mt-row"><span class="mt-cell mt-h">'+r+'</span>';
+    for(let c=1;c<=10;c++)h+='<button type="button" class="mt-cell mt-f" data-a="'+r+'" data-b="'+c+'" aria-label="'+r+' · '+c+'">'+(r*c)+'</button>';
+    h+='</div>';
+  }
+  $('mtGrid').innerHTML=h;
+}
+function mtClear(){
+  if(MT.timer){clearInterval(MT.timer);MT.timer=null}
+  document.querySelectorAll('#mtGrid .on,#mtGrid .fin').forEach(el=>el.classList.remove('on','fin'));
+}
+function mtRender(a,b){
+  MT.a=a;MT.b=b;
+  $('mtOut').style.display='';
+  $('mtSum').textContent=a+' · '+b+' = ?';
+  $('mtDecomp').innerHTML='<span class="ph">'+t('mt.click')+'</span>';
+  $('mtSwapHint').style.display='';
+  $('mtSwapHint').textContent=fmt(t('mt.swapHint'),{a:a,b:b,p:a*b});
+  mtClear();
+  const cells=[];
+  for(let c=1;c<=b;c++){
+    const el=document.querySelector('#mtGrid .mt-f[data-a="'+a+'"][data-b="'+c+'"]');
+    if(el)cells.push(el);
+  }
+  const sum=$('mtSum'),dec=$('mtDecomp');
+  const reduced=mtReduced();
+  const delay=reduced?0:MT_MS;
+  let k=0,total=0;
+  const step=()=>{
+    total+=b;
+    if(k>0)dec.innerHTML+='<span> + </span><b>'+b+'</b>';
+    else dec.innerHTML='<b>'+b+'</b>';
+    if(cells[k])cells[k].classList.add('on');
+    k++;
+    if(k>=a){
+      clearInterval(MT.timer);MT.timer=null;
+      sum.textContent=a+' · '+b+' = '+total;
+      dec.innerHTML+='<span> = </span><span class="fin">'+total+'</span>';
+      if(cells[a-1])cells[a-1].classList.add('fin');
+      playSound(true);
+    }else sum.textContent=a+' · '+b+' = ?';
+  };
+  if(reduced){for(let i=0;i<a;i++)step();return}
+  step();
+  MT.timer=setInterval(step,delay);
+}
+function mtInit(){
+  mtBuild();
+  $('mtGrid').addEventListener('click',e=>{
+    const b=e.target.closest('.mt-f');if(!b)return;
+    mtRender(+b.dataset.a,+b.dataset.b);
+  });
+  $('btnMtReplay').addEventListener('click',()=>{if(MT.a)mtRender(MT.a,MT.b)});
+  $('btnMtSwap').addEventListener('click',()=>{if(MT.a)mtRender(MT.b,MT.a)});
 }
 /* ================= Wiring ================= */
 function init(){
@@ -1156,7 +1281,7 @@ $('btnCheck').addEventListener('click',check);
 $('btnNew').addEventListener('click',newTask);
 $('btnHint').addEventListener('click',showHint);
 $('ansInput').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
-pvInit();dotsInit();candyInit();nlInit();quizInit();blitzInit();
+pvInit();dotsInit();candyInit();nlInit();quizInit();blitzInit();mtInit();
 applyLang();
 if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 newTask();

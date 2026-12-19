@@ -319,6 +319,13 @@
   "blitz.newRecord": "🎉 ¡Nuevo récord!",
   "blitz.bestNow": "Récord actual: {n}",
   "blitz.fbOk": "✓ Correcto",
-  "blitz.fbNo": "✗ Respuesta:"
+  "blitz.fbNo": "✗ Respuesta:",
+  "mt.title": "🧮 Tabla de multiplicar interactiva (animación)",
+  "mt.lead": "Toca una casilla de la tabla – la animación muestra paso a paso cómo la multiplicación se construye como sumas.",
+  "mt.click": "Toca una casilla de la tabla …",
+  "mt.replay": "▶ Reproducir de nuevo",
+  "mt.swap": "⇄ Intercambiar",
+  "mt.swapHint": "Ejercicio inverso: {a} · {b} = {b} · {a} = {p}",
+  "mt.errClick": "💡 Consejo: haz clic en un ejercicio – la tabla lo muestra como sumas."
  }
 }

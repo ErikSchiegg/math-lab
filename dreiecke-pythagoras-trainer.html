@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreiecke &amp; Pythagoras – Trainer</title>
+<style>
+:root{--bg:#0b0f17;--bg2:#111827;--bg3:#1a2332;--fg:#e6edf3;--dim:#8b98b8;--border:#2e3a52;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--teal:#39d2c0;--red:#f85149;--gold:#d29922;--orange:#e3873c;--pink:#e05c99;--purple:#a371f7;--yellow:#e3c03c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(1200px 600px at 80% -10%,rgba(57,210,192,.07),transparent),radial-gradient(900px 500px at -10% 110%,rgba(88,166,255,.06),transparent);color:var(--fg);font-family:var(--mono);min-height:100vh}
+button,a,.qopt{font-family:inherit}
+#page-start{--pa:var(--teal)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--green)}#page-info{--pa:var(--gold)}
+#sidebar{position:sticky;top:0;width:250px;min-width:250px;height:100vh;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--border);padding:18px 14px;transition:margin-left .2s}
+#sidebar.hidden{margin-left:-250px}
+#sidebar h1{font-size:16px;color:var(--teal);margin-bottom:4px}
+#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.lang-toggle button{flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-size:12px;padding:7px 4px;border-radius:8px;cursor:pointer;transition:all .15s}
+.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}
+.lang-toggle button.active{background:linear-gradient(135deg,#16283f,#151d2c);color:var(--blue);border-color:var(--blue)}
+.lang-toggle button.soon{opacity:.5}
+.lang-panel{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:14px}
+.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}
+.lang-panel select{width:100%;margin-bottom:8px}
+.lang-panel .row{display:flex;gap:6px}
+.lang-panel button{flex:1;padding:8px 6px}
+.lang-panel input{display:none}
+.nav-btn{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-left:3px solid var(--border);color:var(--dim);font-size:13px;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:4px;transition:all .15s}
+.nav-btn:hover{background:var(--bg3);color:var(--fg)}
+.nav-btn.active{background:var(--bg3);color:var(--pa,var(--blue));border-left-color:var(--pa,var(--blue))}
+.nav-btn.home-link{color:var(--green2);border-color:var(--border);border-left-color:var(--green);background:var(--bg3);text-decoration:none;margin-bottom:14px}
+.nav-btn.home-link:hover{color:var(--green2)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-size:18px;width:42px;height:42px;border-radius:8px;cursor:pointer;display:none}
+main{margin-left:250px;padding:26px 30px 60px;max-width:1000px;transition:margin-left .2s}
+#sidebar.hidden+main{margin-left:0}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:20px;color:var(--pa,var(--blue));margin-bottom:8px}
+.lead{color:var(--dim);font-size:13px;line-height:1.6;margin-bottom:18px;max-width:760px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h3{font-size:15px;color:var(--fg);margin-bottom:12px}
+.muted{color:var(--dim);font-size:12px;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat .v{font-size:22px;color:var(--teal)}
+.stat .l{font-size:11px;color:var(--dim);margin-top:4px}
+.banner{display:none;background:#12261a;border:1px solid var(--green);color:var(--green2);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:12px}
+.banner.down{background:#2d1416;border-color:var(--red);color:var(--red)}
+.banner.show{display:block}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--dim)}
+.chip b{color:var(--fg)}
+.progress-outer{background:var(--bg3);border:1px solid var(--border);border-radius:999px;height:8px;margin-bottom:14px;overflow:hidden}
+.progress-inner{background:linear-gradient(90deg,var(--teal),var(--green));height:100%;width:0%;transition:width .3s}
+.qbox{border-color:var(--pa,var(--blue))}
+.prompt{font-size:15px;line-height:1.7;margin-bottom:14px}
+.answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.answer-row label{font-size:12px;color:var(--dim)}
+.answer-row input{width:150px;text-align:center;font-size:18px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hint{background:var(--bg3);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;margin-bottom:8px;color:var(--fg)}
+.feedback{border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;margin-top:10px;display:none}
+.feedback.ok{display:block;background:#12261a;border:1px solid var(--green);color:var(--green2)}
+.feedback.no{display:block;background:#2d1416;border:1px solid var(--red);color:var(--red)}
+.feedback.info{display:block;background:var(--bg3);border:1px solid var(--border);color:var(--dim)}
+.feedback b{color:var(--fg)}.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.quiz-item .qt{flex:1;min-width:200px}
+.quiz-item .btns{display:flex;gap:8px}
+.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}
+.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}
+.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}
+.quiz-item.solved{opacity:.75}
+.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}
+.quiz-item.solved .expl{display:block}
+.quiz-item .expl b.ok{color:var(--green2)}
+.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+details.acc summary{cursor:pointer;padding:14px 16px;font-size:14px;color:var(--fg);background:var(--bg3);list-style:none;transition:color .15s}
+details.acc summary:hover{color:var(--blue)}
+details.acc summary::before{content:"▸ ";color:var(--teal)}
+details.acc[open] summary::before{content:"▾ "}
+details.acc[open] summary{border-bottom:1px solid var(--border)}
+.acc-body{padding:16px;font-size:13px;line-height:1.7;color:var(--fg)}
+.acc-body p{margin-bottom:10px}
+.formula{display:inline-block;background:#080c14;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--teal);margin:6px 0}
+.formula.trap{color:var(--red);border-color:var(--red)}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px}
+.rule-card h3{font-size:13px;color:var(--gold);margin-bottom:8px}
+.rule-card p{font-size:12px;color:var(--dim);margin:0}
+.rule-example{background:var(--bg3);border-left:3px solid var(--blue);border-radius:8px;padding:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.cmp-table th{background:var(--bg3);color:var(--teal)}
+.diagram{display:flex;flex-direction:column;gap:8px;align-items:center;margin:12px 0}
+.drow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.dnode{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13px;text-align:center;flex:1;min-width:160px}
+.dnode.small{font-size:12px;min-width:140px}
+.dnode b{color:var(--teal)}
+.darrow{color:var(--dim);font-size:16px}
+.tri-widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}
+.tri-widget label{display:block;font-size:12px;color:var(--dim);margin:8px 0 2px}
+.tri-widget input[type=range]{width:100%;accent-color:var(--teal)}
+.tri-widget .tw-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center}
+.tri-widget svg{background:var(--bg2);border:1px solid var(--border);border-radius:8px}
+.tri-readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;flex:1 1 220px}
+.linkbox{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:8px;padding:12px;font-size:13px;line-height:1.6;margin:10px 0}
+.linkbox a{color:var(--orange)}
+.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}
+.ui:hover{border-color:var(--blue);transform:translateY(-1px)}
+select.ui{appearance:none}
+input.ui{background:#080c14;border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);padding:10px}
+.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}
+.ui.primary:hover{border-color:var(--green2)}
+.ui.big{font-size:15px;padding:12px 18px}
+.ui:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:760px){
+#sidebar{position:fixed;left:0;top:0;z-index:40;box-shadow:4px 0 24px rgba(0,0,0,.5)}
+main{margin-left:0;padding:60px 16px 40px}
+#hamburger{display:block}
+button.ui{min-height:44px}
+}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}.sidebar-logo img:hover{opacity:1}
+</style>
+</head><body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Dreiecke &amp; Pythagoras – Trainer</h1><div class="sub" data-i18n="app.sub">Dreiecke · Höhensatz · Pythagoras · 5 Stufen · Offline · v1.0</div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Dreiecke &amp; Pythagoras</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Progressives Training von Dreiecken und dem Satz des Pythagoras (Winkelsumme, Katheten, Hypotenuse, Höhensatz &amp; Kathetensatz, Textaufgaben) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit 3-stufigen Tipps und adaptiver Stufung.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card" id="pwRec" style="display:none"></div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Winkelsumme &amp; Dreiecksgrade: fehlender Winkel, Umfang, Fläche</option>
+<option value="2" data-i18n="lvl.2">2 – Rechtwinkliges Dreieck: Katheten, Höhe &amp; Winkel</option>
+<option value="3" data-i18n="lvl.3">3 – Hypotenuse c: c = √(a² + b²) mit Pythagoras</option>
+<option value="4" data-i18n="lvl.4">4 – Kathete a oder b &amp; Höhensatz: Formel umstellen</option>
+<option value="5" data-i18n="lvl.5">5 – Kathetensatz &amp; Textaufgaben (Leiter, Bildschirm, Abkürzung)</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section><section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">grundlagen --theorie</h2>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Dreiecksarten &amp; Winkelsumme, Höhen im Dreieck, Satz des Pythagoras, Höhensatz &amp; Kathetensatz, Potenzen &amp; Wurzeln als Brücke, typische Fallen und ein Schnellcheck-Quiz – mit interaktivem Pythagoras-Widget vor dem Training.</p>
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Dreiecksarten &amp; Winkelsumme</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1"><b>Die Winkelsumme in jedem Dreieck beträgt immer 180°.</b> Nach den Seiten unterscheidet man gleichseitig, gleichschenklig und ungleichseitig; nach den Winkeln spitzwinklig, rechtwinklig und stumpfwinklig. Das kleinste Rechtwinkligkeitszeichen markiert den rechten Winkel (90°):</p>
+<table class="cmp-table">
+<tr><th data-i18n="acc1.th1">Dreiecksart</th><th data-i18n="acc1.th2">Merkmale</th><th data-i18n="acc1.th3">Beispiel-Winkel</th></tr>
+<tr><td data-i18n="acc1.f1">gleichseitig</td><td data-i18n="acc1.f1x">3 gleiche Seiten, 3 gleiche Winkel</td><td>60°, 60°, 60°</td></tr>
+<tr><td data-i18n="acc1.f2">gleichschenklig</td><td data-i18n="acc1.f2x">2 gleiche Seiten, 2 gleiche Winkel</td><td>70°, 70°, 40°</td></tr>
+<tr><td data-i18n="acc1.f3">ungleichseitig</td><td data-i18n="acc1.f3x">3 verschiedene Seiten</td><td>50°, 60°, 70°</td></tr>
+<tr><td data-i18n="acc1.f4">spitzwinklig</td><td data-i18n="acc1.f4x">alle Winkel &lt; 90°</td><td>50°, 60°, 70°</td></tr>
+<tr><td data-i18n="acc1.f5">rechtwinklig</td><td data-i18n="acc1.f5x">ein Winkel = 90° (kleines Quadrat)</td><td>90°, 50°, 40°</td></tr>
+<tr><td data-i18n="acc1.f6">stumpfwinklig</td><td data-i18n="acc1.f6x">ein Winkel &gt; 90°</td><td>120°, 30°, 30°</td></tr>
+</table>
+<p data-i18n="acc1.p2"><b>Fehlender Winkel:</b> α + β + γ = 180°, also γ = 180° − α − β. Beispiel: α = 65°, β = 55° → γ = 180° − 65° − 55° = <b>60°</b>.</p>
+<p data-i18n="acc1.p3"><b>Umfang &amp; Fläche:</b> Der Umfang ist die Summe aller drei Seiten u = a + b + c. Die Fläche ist A = g · h / 2 (Grundlinie g mal zugehörige Höhe h, halbiert – ein Dreieck ist halb so gross wie das passende Parallelogramm).</p>
+<svg viewBox="0 0 340 170" width="100%" style="max-width:340px;display:block;margin:12px auto" role="img" aria-label="Drei Dreiecksarten">
+<polygon points="20,140 100,140 60,60" fill="rgba(57,210,192,.12)" stroke="#39d2c0" stroke-width="1.5"></polygon>
+<text x="60" y="158" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc1.s1">gleichseitig</text>
+<polygon points="130,140 210,140 170,50" fill="rgba(88,166,255,.12)" stroke="#58a6ff" stroke-width="1.5"></polygon>
+<text x="170" y="158" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc1.s2">gleichschenklig</text>
+<polygon points="240,140 330,140 250,70" fill="rgba(210,153,34,.12)" stroke="#d29922" stroke-width="1.5"></polygon>
+<text x="285" y="158" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc1.s3">ungleichseitig</text>
+</svg>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Höhen im Dreieck</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1"><b>Die Höhe h steht senkrecht auf der Grundlinie g</b> (oder deren Verlängerung). Jede Dreiecksart hat drei Höhen – beim rechtwinkligen Dreieck sind zwei der Seiten selbst Höhen:</p>
+<svg viewBox="0 0 360 160" width="100%" style="max-width:360px;display:block;margin:12px auto" role="img" aria-label="Höhen in stumpfwinkligem, rechtwinkligem und spitzwinkligem Dreieck">
+<polygon points="15,130 95,130 60,45" fill="rgba(57,210,192,.10)" stroke="#39d2c0" stroke-width="1.5"></polygon>
+<line x1="60" y1="45" x2="60" y2="130" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<rect x="60" y="122" width="8" height="8" fill="none" stroke="#d29922" stroke-width="1"></rect>
+<text x="60" y="152" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc2.s1">spitzwinklig: h liegt innen</text>
+<polygon points="140,130 220,130 220,55" fill="rgba(63,185,80,.10)" stroke="#3fb950" stroke-width="1.5"></polygon>
+<rect x="212" y="122" width="8" height="8" fill="none" stroke="#3fb950" stroke-width="1"></rect>
+<text x="180" y="152" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc2.s2">rechtwinklig: 2 Seiten sind Höhen</text>
+<polygon points="250,130 340,130 230,60" fill="rgba(210,153,34,.10)" stroke="#d29922" stroke-width="1.5"></polygon>
+<line x1="230" y1="60" x2="230" y2="130" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<line x1="212" y1="130" x2="250" y2="130" stroke="#f85149" stroke-width="1" stroke-dasharray="3 4"></line>
+<rect x="230" y="122" width="8" height="8" fill="none" stroke="#f85149" stroke-width="1"></rect>
+<text x="298" y="152" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit" data-i18n="acc2.s3">stumpfwinklig: h liegt aussen</text>
+</svg>
+<p class="muted" data-i18n="acc2.note">Merke: g und h müssen senkrecht zueinander stehen. Nur mit g · h / 2 rechnen, wenn h wirklich auf g steht – sonst liegt die Höhe ausserhalb oder man misst die falsche Strecke.</p>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc3.title">3. Rechtwinkliges Dreieck: Pythagoras, Höhensatz &amp; Kathetensatz</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1"><b>Im rechtwinkligen Dreieck</b> nennt man die beiden Seiten am rechten Winkel <b>Katheten</b> (a und b) und die schrägste Seite <b>Hypotenuse</b> (c). Der Satz des Pythagoras verbindet alle drei:</p>
+<span class="formula">a² + b² = c²</span>
+<svg viewBox="0 0 320 210" width="100%" style="max-width:320px;display:block;margin:12px auto" role="img" aria-label="Rechtwinkliges Dreieck mit Höhe auf der Hypotenuse">
+<polygon points="60,40 60,170 250,170" fill="rgba(57,210,192,.10)" stroke="#39d2c0" stroke-width="1.5"></polygon>
+<rect x="60" y="162" width="8" height="8" fill="none" stroke="#39d2c0" stroke-width="1"></rect>
+<line x1="60" y1="170" x2="120.6" y2="81.5" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<rect x="116.6" y="77.5" width="8" height="8" fill="none" stroke="#d29922" stroke-width="1" transform="rotate(34.4 120.6 81.5)"></rect>
+<text x="46" y="110" fill="#58a6ff" font-size="14" text-anchor="middle" font-family="inherit">a</text>
+<text x="155" y="192" fill="#58a6ff" font-size="14" text-anchor="middle" font-family="inherit">b</text>
+<text x="176" y="94" fill="#e05c99" font-size="14" text-anchor="middle" font-family="inherit">c</text>
+<text x="76" y="136" fill="#d29922" font-size="12" text-anchor="end" font-family="inherit" data-i18n="acc3.hc">Höhe h_c</text>
+<text x="78" y="52" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit">p</text>
+<text x="198" y="116" fill="#8b98b8" font-size="11" text-anchor="middle" font-family="inherit">q</text>
+</svg>
+<p data-i18n="acc3.p2"><b>Höhensatz:</b> Die Höhe h_c auf der Hypotenuse teilt sie in p und q. Es gilt <b>h_c² = p · q</b>. <b>Kathetensatz:</b> Jede Kathete ist die „mittlere proportionale“ zwischen der Hypotenuse und ihrem Hypotenusenabschnitt: <b>a² = c · p</b> und <b>b² = c · q</b>.</p>
+<p data-i18n="acc3.p3"><b>Die pythagoreischen Zahlen</b> (griech. „Pythagoreisch“): Tripel mit ganzen Seiten, bei denen a² + b² = c² genau aufgeht – z. B. <b>(3, 4, 5)</b>, (5, 12, 13), (8, 15, 17) und ihre Vielfachen (6, 8, 10).</p>
+<p data-i18n="acc3.widget"><b>Interaktiv: Der Pythagoras-Flächenbeweis.</b> Über jeder Seite entsteht ein Quadrat mit Fläche = Seite². Schiebe die Regler für a und b (1–12) und prüfe: <b>Fläche(a²) + Fläche(b²) = Fläche(c²)</b> – immer!</p>
+<div class="tri-widget">
+<div class="tw-flex">
+<svg id="pySvg" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Pythagoras-Quadrat-Diagramm"></svg>
+<div style="flex:1 1 200px;min-width:180px">
+<label for="slA"><span data-i18n="acc3.wa">Kathete a</span> = <b id="valA">3</b> cm</label>
+<input type="range" id="slA" min="1" max="12" step="1" value="3" aria-label="a">
+<label for="slB"><span data-i18n="acc3.wb">Kathete b</span> = <b id="valB">4</b> cm</label>
+<input type="range" id="slB" min="1" max="12" step="1" value="4" aria-label="b">
+<p class="muted" style="margin-top:10px" data-i18n="acc3.grid">c ist die Hypotenuse – sie ist nicht ganzzahlig, aber c² ist genau a² + b².</p>
+</div>
+</div>
+<div class="tri-readout">
+<div class="stat"><div class="v" id="rwA2">9</div><div class="l" data-i18n="acc3.r1">a²</div></div>
+<div class="stat"><div class="v" id="rwB2">16</div><div class="l" data-i18n="acc3.r2">b²</div></div>
+<div class="stat"><div class="v" id="rwC2">25</div><div class="l" data-i18n="acc3.r3">c² = a² + b²</div></div>
+<div class="stat"><div class="v" id="rwC">5</div><div class="l" data-i18n="acc3.r4">Hypotenuse c = √(a²+b²)</div></div>
+</div>
+</div>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc4.title">4. Brücke: Potenzen &amp; Wurzeln</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1"><b>Ohne Potenzen und Wurzeln geht Pythagoras nicht:</b> Aus a² + b² = c² folgst du erst c² und dann <b>c = √(c²)</b>. Umgekehrt gilt für eine Kathete a² = c² − b² und <b>a = √(c² − b²)</b>.</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc4.r1">Quadrieren</h3><span class="formula">5² = 5 · 5 = 25</span><p data-i18n="acc4.r1x">Eine Zahl mit sich selbst multiplizieren. Wichtig: 5² ist nicht 5 · 2 = 10!</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.r2">Wurzelziehen</h3><span class="formula">√25 = 5</span><p data-i18n="acc4.r2x">Die umgekehrte Operation: Gesucht ist die positive Zahl, deren Quadrat 25 ist. √ und das Quadrieren heben sich auf.</p></div>
+<div class="rule-card"><h3 data-i18n="acc4.r3">Kleine Quadratzahlen</h3><span class="formula">1²=1 · 2²=4 · 3²=9 · 4²=16 · 5²=25 · 6²=36 · 7²=49 · 8²=64 · 9²=81 · 10²=100 · 12²=144</span><p data-i18n="acc4.r3x">Diese Quadratzahlen solltest du sicher kennen – sie beschleunigen jedes Pythagoras-Rechnen enorm.</p></div>
+</div>
+<div class="linkbox" data-i18n="acc4.link"><b>💡 Weiter im Training:</b> Wurzeln partial ziehen (z. B. √72 = 6√2), Nenner rational machen und negative Exponenten übst du im <a href="./potenzen-wurzeln-trainer.html">Potenzen-&amp;-Wurzeln-Trainer</a> – dort gibt es extra Stufe 3 („Wurzeln strukturiert ziehen“).</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc5.title">5. Falsch vs. Richtig: die drei grössten Pythagoras-Fallen</summary>
+<div class="acc-body">
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc5.t1">Fall 1: Wurzel vergessen</h3><span class="formula trap" data-i18n="acc5.t1x">Falsch: c² = 25 → c = 25 · Richtig: c = √25 = 5</span><p data-i18n="acc5.t1y">Nach „a² + b² = c²“ hast du c² berechnet – aber gesucht ist c! Immer den letzten Schritt machen: die Wurzel ziehen. Probe: 5² = 25 ✓ (nicht 25² = 625 ✗).</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t2">Fall 2: a + b statt √(a² + b²)</h3><span class="formula trap" data-i18n="acc5.t2x">Falsch: c = a + b · Richtig: c = √(a² + b²)</span><p data-i18n="acc5.t2y">Bei a = 3, b = 4 ist c ≠ 7, sondern c = √(9 + 16) = √25 = 5. Die Seiten werden <b>quadriert</b>, addiert und dann die Wurzel gezogen – niemals einfach addieren. (Genauso falsch: c² = a² + b² vertauschen zu c = a² + b².)</p></div>
+<div class="rule-card"><h3 data-i18n="acc5.t3">Fall 3: Höhe verwechseln</h3><span class="formula trap" data-i18n="acc5.t3x">Falsch: h_c = (a + b)/2 · Richtig: h_c² = p · q bzw. h_c = a·b/c</span><p data-i18n="acc5.t3y">Die Höhe auf der Hypotenuse ist weder der Mittelwert noch die Hälfte von etwas Einfachem. Im rechtwinkligen Dreieck gilt h_c² = p · q (Höhensatz) – und über die Fläche: a · b = c · h_c, also h_c = a · b / c.</p></div>
+</div>
+<div class="rule-example" data-i18n="acc5.note"><b>Merksatz:</b> Pythagoras funktioniert nur im <b>rechtwinkligen</b> Dreieck, und nur mit den <b>zwei Katheten</b> auf der einen Seite. Zuerst markieren (welche Seite ist die Hypotenuse? – sie liegt dem rechten Winkel gegenüber und ist immer die längste!), dann quadrieren, addieren/subtrahieren, zuletzt wurzeln.</div>
+</div>
+</details>
+<div class="card">
+<h3 data-i18n="quiz.title">6. Interaktiver Schnellcheck: Dreiecks-Fallen</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</section><section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --dreiecke --pythagoras --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="train.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 24 oder 3,2 oder 12 cm²"></div>
+<div class="hintbar"><button class="ui" id="hintBtn1">💡 <span data-i18n="hint.label1">Formel &amp; Idee</span></button><button class="ui" id="hintBtn2">💡 <span data-i18n="hint.label2">Ansatz</span></button><button class="ui" id="hintBtn3">💡 <span data-i18n="hint.label3">Lösungsweg</span></button></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button><button class="ui" id="btnReveal" data-i18n="train.reveal">💡 Lösung anzeigen</button></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Dreiecke-&amp;-Pythagoras-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Winkelsumme → Rechtwinkliges Dreieck → Hypotenuse → Kathete → Höhensatz &amp; Textaufgaben</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung + Fehler-Analyse</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main><script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function round2(x){return Math.round(x*100)/100}
+function fmt(x){let r=Math.round(x*100)/100;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function distTri(p1,p2){return Math.hypot(p1[0]-p2[0],p1[1]-p2[1])}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:cm²|cm|m²|m|°|grad|zoll)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+/* ---------- i18n ---------- */
+const I18N={de:{},en:{}};
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('dreieckePythagorasTrainerExternalLangs')||'{}');
+let LANG=localStorage.getItem('dreieckePythagorasTrainerLang');
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='dreiecke-pythagoras';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',builtin:true},
+{code:'en',name:'English',builtin:true},
+{code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
+];
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('dreieckePythagorasTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updatePyWidget();renderRecommendation()}
+function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('dreieckePythagorasTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderRecommendation();if(PAGE==='train'&&CUR)newQuestion()}/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='dreieckePythagorasTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,tasks:{},pwErrors:{rootMissed:0,rootTrap:0}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats();renderRecommendation()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+/* ---------- training engine ---------- */
+let CUR=null,hintOpen=[false,false,false],hintCounted=[false,false,false];
+function newQuestion(){CUR=GENS[DB.level]();hintOpen=[false,false,false];hintCounted=[false,false,false];$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnReveal').style.display='';$('btnNext').style.display='none';renderPrompt()}
+function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
+function hintHTML(i){const txt=[CUR.h1,CUR.h2,CUR.h3][i];return (i===0?'💡 '+t('hint.label1')+' · ':i===1?'💡 '+t('hint.label2')+' · ':'🧭 '+t('hint.label3')+' · ')+txt}
+function renderHints(){$('hintArea').innerHTML='';hintOpen.forEach((o,i)=>{if(!o)return;const d=document.createElement('div');d.className='hint';d.innerHTML=hintHTML(i);$('hintArea').appendChild(d)})}
+function toggleHint(i){if(hintOpen[i]){hintOpen[i]=false}else{hintOpen[i]=true;if(!hintCounted[i]){hintCounted[i]=true;DB.hints++;saveDB();renderMinibar()}}renderHints()}
+function openNextHint(){const i=hintOpen.findIndex(o=>!o);if(i>=0)toggleHint(i)}
+function check(reveal){if(!CUR)return;const inp=$('ansMain'),u=parseNum(inp.value);const fb=$('trainFeedback');if(u===null){fb.className='feedback info';fb.innerHTML='⚠ '+t('fb.nan');return}const ok=reveal||numEq(u,CUR.ans,CUR.tol);const au=CUR.unit?' '+CUR.unit:'';inp.disabled=true;$('btnCheck').style.display='none';$('btnReveal').style.display='none';$('btnNext').style.display='';fb.className='feedback '+(ok?'ok':'no');fb.innerHTML=ok?('✅ '+t('fb.ok')+fmt(CUR.ans)+au):('❌ '+t('fb.no')+'<b>'+t('fb.ans')+'</b> '+fmt(CUR.ans)+au);if(!ok){analyzeError(u);openNextHint()}record(CUR.key,ok);renderStats()}
+function analyzeError(u){if(CUR.err&&CUR.err.indexOf(u)>=0){DB.pwErrors[CUR.errType]++;saveDB();renderRecommendation()}}
+function renderRecommendation(){const box=$('pwRec');if(!box)return;const r=DB.pwErrors.rootMissed||0,tt=DB.pwErrors.rootTrap||0;if(r>=2||tt>=2||r+tt>=3){box.style.display='block';box.innerHTML='🎯 '+t('rec.text',{r,tt})}else{box.style.display='none'}}/* ---------- generators ---------- */
+const TRIPLES=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25],[20,21,29],[9,40,41],[12,35,37]];
+function gL1a(){const a=randi(25,95),b=randi(25,140-a),g=180-a-b;return{key:'l1a',prompt:t('q.angSum',{a,b}),ans:g,tol:1e-9,unit:'°',h1:t('h.angSum1'),h2:t('h.angSum2',{a,b}),h3:t('h.angSum3',{g})}}
+function gL1b(){const g=randi(10,50)*2,base=(180-g)/2;return{key:'l1b',prompt:t('q.isos',{g}),ans:base,tol:1e-9,unit:'°',h1:t('h.isos1'),h2:t('h.isos2',{g}),h3:t('h.isos3',{base})}}
+function gL1c(){const a=randi(3,15),b=randi(3,15),c=randi(3,15),u=a+b+c;return{key:'l1c',prompt:t('q.perim',{a,b,c}),ans:u,tol:1e-9,unit:'cm',h1:t('h.perim1'),h2:t('h.perim2',{a,b,c}),h3:t('h.perim3',{u})}}
+function gL1d(){let g=randi(4,16),h=randi(3,12);if((g*h)%2)g++;const A=g*h/2;return{key:'l1d',prompt:t('q.triA',{g,h}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.triA1'),h2:t('h.triA2',{g,h}),h3:t('h.triA3',{A})}}
+function gL1e(){const r=rnd([[1,2,3],[1,1,2],[1,2,2],[2,3,4],[1,3,5],[1,1,4]]),s=r[0]+r[1]+r[2],mx=Math.max(r[0],r[1],r[2]),big=180*mx/s;return{key:'l1e',prompt:t('q.ratio',{r:r.join(':')}),ans:big,tol:1e-9,unit:'°',h1:t('h.ratio1',{s}),h2:t('h.ratio2',{r:r.join(':'),mx,s}),h3:t('h.ratio3',{mx,s,big})}}
+function gL2a(){const a=randi(4,14),b=randi(4,14),A=a*b/2;return{key:'l2a',prompt:t('q.legA',{a,b}),ans:A,tol:1e-9,unit:'cm²',h1:t('h.legA1'),h2:t('h.legA2',{a,b}),h3:t('h.legA3',{A})}}
+function gL2b(){const tr=rnd(TRIPLES.slice(0,6)),a=tr[0],b=tr[1],c=tr[2],h=a*b/c;return{key:'l2b',prompt:t('q.hc',{a,b,c}),ans:round2(h),tol:0.05,unit:'cm',h1:t('h.hc1'),h2:t('h.hc2',{a,b,c}),h3:t('h.hc3',{h:round2(h)})}}
+function gL2c(){const tr=rnd(TRIPLES),a=tr[0],b=tr[1],c=tr[2],u=a+b+c;return{key:'l2c',prompt:t('q.triPerim',{a,b,c}),ans:u,tol:1e-9,unit:'cm',h1:t('h.triPerim1'),h2:t('h.triPerim2',{a,b,c}),h3:t('h.triPerim3',{u})}}
+function gL2d(){const a=randi(15,75),b=90-a;return{key:'l2d',prompt:t('q.rtAng',{a}),ans:b,tol:1e-9,unit:'°',h1:t('h.rtAng1'),h2:t('h.rtAng2',{a}),h3:t('h.rtAng3',{b})}}function gL3a(){const tr=rnd(TRIPLES),a=tr[0],b=tr[1],c=tr[2],s=a*a+b*b;return{key:'l3a',prompt:t('q.hyp',{a,b}),ans:c,tol:0.05,unit:'cm',err:[a+b,s],errType:'rootMissed',h1:t('h.hyp1'),h2:t('h.hyp2',{a,b,s}),h3:t('h.hyp3',{c})}}
+function gL3b(){const tr=rnd(TRIPLES),a=tr[0],b=tr[1],c=tr[2],s=a*a+b*b;return{key:'l3b',prompt:t('q.hypStory',{a,b}),ans:c,tol:0.05,unit:'m',err:[a+b,s],errType:'rootMissed',h1:t('h.hyp1'),h2:t('h.hyp2',{a,b,s}),h3:t('h.hyp3',{c})}}
+function gL3c(){const s=randi(2,10),d=round2(Math.sqrt(2*s*s));return{key:'l3c',prompt:t('q.hypRect',{s}),ans:d,tol:0.05,unit:'cm',err:[2*s,s*2*s],errType:'rootTrap',h1:t('h.hypRect1'),h2:t('h.hypRect2',{s,d2:2*s*s}),h3:t('h.hypRect3',{d})}}
+function gL4a(){const tr=rnd(TRIPLES),c=tr[2],a=tr[0],b=tr[1],s=c*c-a*a;return{key:'l4a',prompt:t('q.leg',{c,a}),ans:b,tol:0.05,unit:'cm',err:[c-a,c+a,a+b,s],errType:'rootMissed',h1:t('h.leg1'),h2:t('h.leg2',{c,a,s}),h3:t('h.leg3',{b})}}
+function gL4b(){const tr=rnd(TRIPLES),c=tr[2],b=tr[1],a=tr[0],s=c*c-b*b;return{key:'l4b',prompt:t('q.leg',{c,a:b}),ans:a,tol:0.05,unit:'cm',err:[c-b,c+b,s],errType:'rootMissed',h1:t('h.leg1'),h2:t('h.leg2',{c,a:b,s}),h3:t('h.leg3',{a})}}
+function gL4c(){const tr=rnd(TRIPLES),c=tr[2],a=tr[0],b=tr[1],s=c*c-a*a;return{key:'l4c',prompt:t('q.legStory',{c,a}),ans:b,tol:0.05,unit:'m',err:[c-a,c+a,s],errType:'rootMissed',h1:t('h.leg1'),h2:t('h.leg2',{c,a,s}),h3:t('h.leg3',{b})}}
+function gL4d(){const p=randi(2,9)*2,q=randi(2,9)*2,h=Math.sqrt(p*q);return{key:'l4d',prompt:t('q.hoeh',{p,q}),ans:round2(h),tol:0.05,unit:'cm',err:[p+q,(p+q)/2],errType:'rootTrap',h1:t('h.hoeh1'),h2:t('h.hoeh2',{p,q,pq:p*q}),h3:t('h.hoeh3',{h:round2(h)})}}
+function gL5a(){const L=randi(5,12),b=randi(3,L-1),h=Math.sqrt(L*L-b*b);return{key:'l5a',prompt:t('q.ladder',{L,b}),ans:round2(h),tol:0.05,unit:'m',err:[L+b,L-b],errType:'rootMissed',h1:t('h.ladder1'),h2:t('h.ladder2',{L,b,s:L*L-b*b}),h3:t('h.ladder3',{h:round2(h)})}}
+function gL5b(){const w=randi(16,40),hgt=randi(12,30),d=Math.sqrt(w*w+hgt*hgt),z=round2(d/2.54);return{key:'l5b',prompt:t('q.screen',{w,h:hgt}),ans:z,tol:0.05,unit:'Zoll',err:[w+hgt,round2(w+hgt)],errType:'rootTrap',h1:t('h.screen1'),h2:t('h.screen2',{w,h:hgt,s:w*w+hgt*hgt}),h3:t('h.screen3',{d:round2(d),z})}}
+function gL5c(){const tr=rnd(TRIPLES.slice(0,5)),k=randi(3,8),a=tr[0]*k,b=tr[1]*k,c=tr[2]*k,diff=a+b-c;return{key:'l5c',prompt:t('q.shortcut',{a,b}),ans:diff,tol:1e-9,unit:'m',h1:t('h.shortcut1'),h2:t('h.shortcut2',{a,b,c,s:a*a+b*b,ab:a+b}),h3:t('h.shortcut3',{diff})}}
+function gL5d(){const tr=rnd(TRIPLES),c=tr[2],a=tr[0],p=round2(a*a/c);return{key:'l5d',prompt:t('q.kath',{a,c}),ans:p,tol:0.05,unit:'cm',h1:t('h.kath1'),h2:t('h.kath2',{a,c,aa:a*a}),h3:t('h.kath3',{p})}}
+const GENS={1:()=>rnd([gL1a,gL1b,gL1c,gL1d,gL1e])(),2:()=>rnd([gL2a,gL2b,gL2c,gL2d])(),3:()=>rnd([gL3a,gL3b,gL3c])(),4:()=>rnd([gL4a,gL4b,gL4c,gL4d])(),5:()=>rnd([gL5a,gL5b,gL5c,gL5d])()};/* ---------- quiz (Wahr/Falsch) ---------- */
+const QUIZ=[
+{q:'quiz.q1',a:false,w:'quiz.e1'},
+{q:'quiz.q2',a:true,w:'quiz.e2'},
+{q:'quiz.q3',a:false,w:'quiz.e3'},
+{q:'quiz.q4',a:false,w:'quiz.e4'},
+{q:'quiz.q5',a:true,w:'quiz.e5'},
+{q:'quiz.q6',a:true,w:'quiz.e6'},
+{q:'quiz.q7',a:false,w:'quiz.e7'},
+{q:'quiz.q8',a:true,w:'quiz.e8'}
+];
+let QANS=[];
+try{QANS=JSON.parse(localStorage.getItem('dreieckePythagorasTrainerQuiz')||'[]')}catch(e){}
+function renderQuiz(){const box=$('quizList');box.innerHTML='';QUIZ.forEach((item,i)=>{const d=document.createElement('div');d.className='quiz-item';const given=QANS[i];d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t(item.q)+'</div><div class="qopts"><button class="qopt" data-i="'+i+'" data-v="1">✔ '+t('quiz.true')+'</button><button class="qopt" data-i="'+i+'" data-v="0">✘ '+t('quiz.false')+'</button></div>';const exp=document.createElement('div');exp.className='muted';exp.style.display=given===undefined?'none':'block';exp.innerHTML=(given===undefined?'':given===item.a?'✅ ':'❌ ')+t(item.w);d.appendChild(exp);if(given!==undefined){d.querySelectorAll('.qopt').forEach(b=>{b.disabled=true;if(+b.dataset.v===item.a)b.classList.add('right');else if(+b.dataset.v===given&&given!==item.a)b.classList.add('wrong')})}d.querySelectorAll('.qopt').forEach(b=>{b.addEventListener('click',()=>{QANS[i]=+b.dataset.v;try{localStorage.setItem('dreieckePythagorasTrainerQuiz',JSON.stringify(QANS))}catch(e){}renderQuiz();renderQuizScore()})});box.appendChild(d)});renderQuizScore()}
+function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const n=QANS.filter((v,i)=>v===QUIZ[i].a).length;$('quizScore').textContent=t('quiz.score',{n,done,total:QUIZ.length})}
+/* ---------- pythagoras widget ---------- */
+function updatePyWidget(){const s=$('slA');if(!s)return;const a=+s.value,b=+$('slB').value;const B=[0,0],A=[0,-a],C=[b,0];const m=Math.min(a,b)*0.18;const sqA=[A,B,[B[0]-a,B[1]],[A[0]-a,A[1]]];const sqB=[B,C,[C[0],C[1]+b],[B[0],B[1]+b]];const sqC=[A,C,[C[0]+a,C[1]-b],[A[0]+a,A[1]-b]];const marker=[B,[m,0],[m,-m],[0,-m]];let xs=[],ys=[];[sqA,sqB,sqC].forEach(sq=>sq.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));const minx=Math.min.apply(null,xs),maxx=Math.max.apply(null,xs),miny=Math.min.apply(null,ys),maxy=Math.max.apply(null,ys);const w=maxx-minx,h=maxy-miny,kk=Math.min(276/w,276/h);const ox=(300-w*kk)/2-minx*kk,oy=(300-h*kk)/2-miny*kk;const P=p=>[p[0]*kk+ox,p[1]*kk+oy];const pts=sq=>sq.map(p=>{const q=P(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');const mid=sq=>{let x=0,y=0;sq.forEach(p=>{x+=p[0];y+=p[1]});return P([x/4,y/4])};const c2=a*a+b*b,c=Math.sqrt(c2);let g='';g+='<polygon points="'+pts(sqA)+'" fill="rgba(57,210,192,.16)" stroke="#39d2c0" stroke-width="1.2"/>';g+='<polygon points="'+pts(sqB)+'" fill="rgba(88,166,255,.16)" stroke="#58a6ff" stroke-width="1.2"/>';g+='<polygon points="'+pts(sqC)+'" fill="rgba(224,92,153,.16)" stroke="#e05c99" stroke-width="1.2"/>';g+='<polygon points="'+pts([A,B,C])+'" fill="rgba(230,237,243,.06)" stroke="#e6edf3" stroke-width="1.5"/>';g+='<polygon points="'+pts(marker)+'" fill="none" stroke="#e6edf3" stroke-width="1"/>';const cA=mid(sqA),cB=mid(sqB),cC=mid(sqC);g+='<text x="'+cA[0].toFixed(1)+'" y="'+cA[1].toFixed(1)+'" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">a² = '+(a*a)+'</text>';g+='<text x="'+cB[0].toFixed(1)+'" y="'+cB[1].toFixed(1)+'" fill="#58a6ff" font-size="12" text-anchor="middle" font-family="inherit">b² = '+(b*b)+'</text>';g+='<text x="'+cC[0].toFixed(1)+'" y="'+cC[1].toFixed(1)+'" fill="#e05c99" font-size="12" text-anchor="middle" font-family="inherit">c² = '+c2+'</text>';const mAB=P([(A[0]+B[0])/2,(A[1]+B[1])/2]),mBC=P([(B[0]+C[0])/2,(B[1]+C[1])/2]),mAC=P([(A[0]+C[0])/2,(A[1]+C[1])/2]);g+='<text x="'+(mAB[0]-10).toFixed(1)+'" y="'+mAB[1].toFixed(1)+'" fill="#8b98b8" font-size="12" text-anchor="end" font-family="inherit">a = '+a+'</text>';g+='<text x="'+mBC[0].toFixed(1)+'" y="'+(mBC[1]+16).toFixed(1)+'" fill="#8b98b8" font-size="12" text-anchor="middle" font-family="inherit">b = '+b+'</text>';g+='<text x="'+(mAC[0]+12).toFixed(1)+'" y="'+(mAC[1]-6).toFixed(1)+'" fill="#8b98b8" font-size="12" text-anchor="start" font-family="inherit">c = '+fmt(round2(c))+'</text>';$('pySvg').innerHTML=g;$('valA').textContent=a;$('valB').textContent=b;$('rwA2').textContent=a*a;$('rwB2').textContent=b*b;$('rwC2').textContent=c2;$('rwC').textContent=fmt(round2(c))}/* ---------- stats & export ---------- */
+function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function langStatus(msg,cls){let el=$('langStatus');if(!el){el=document.createElement('div');el.id='langStatus';document.querySelector('.lang-panel').appendChild(el)}el.className='muted '+(cls||'');el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}
+/* ---------- navigation & init ---------- */
+let PAGE='start';
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');PAGE=b.dataset.page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+PAGE).classList.add('active');if(PAGE==='train'&&!CUR)newQuestion();if(PAGE==='train'){renderPrompt();renderMinibar()}if(PAGE==='start')renderStats();if(window.innerWidth<=760)$('sidebar').classList.add('hidden')})});
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+$('btnStartTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="train"]').click());
+$('btnQuitTrain').addEventListener('click',()=>document.querySelector('.nav-btn[data-page="start"]').click());
+$('btnCheck').addEventListener('click',()=>check(false));
+$('btnReveal').addEventListener('click',()=>check(true));
+$('btnNext').addEventListener('click',()=>newQuestion());
+$('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
+['hintBtn1','hintBtn2','hintBtn3'].forEach((id,i)=>$(id).addEventListener('click',()=>toggleHint(i)));
+$('slA').addEventListener('input',updatePyWidget);
+$('slB').addEventListener('input',updatePyWidget);
+$('langSelect').addEventListener('change',e=>setLang(e.target.value));
+$('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
+$('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats();renderMinibar();if(PAGE==='train')newQuestion()});
+$('btnExport').addEventListener('click',()=>download('dreiecke-pythagoras-fortschritt.json',JSON.stringify(DB,null,2)));
+$('btnReset').addEventListener('click',()=>{if(confirm(t('reset.confirm'))){DB=defaultDB();QANS=[];try{localStorage.removeItem(DBKEY);localStorage.removeItem('dreieckePythagorasTrainerQuiz')}catch(e){}saveDB();$('levelSelect').value=1;renderStats();renderMinibar();renderQuiz();renderRecommendation();if(CUR)newQuestion()}});
+$('btnQuizReset').addEventListener('click',()=>{QANS=[];try{localStorage.removeItem('dreieckePythagorasTrainerQuiz')}catch(e){}renderQuiz()});
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.code||!p.name||typeof p.messages!=='object')throw 0;EXTERNAL_LANGS[p.code]=p;try{localStorage.setItem('dreieckePythagorasTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();renderLangButtons();langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',()=>download('dreiecke-pythagoras-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
+window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});Object.assign(I18N.de,{
+'app.title':'Dreiecke &amp; Pythagoras – Trainer','app.sub':'Dreiecke · Höhensatz · Pythagoras · 5 Stufen · Offline · v1.0',
+'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Dreiecke &amp; Pythagoras','nav.info':'📐 Architektur &amp; Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Dreiecken und dem Satz des Pythagoras (Winkelsumme, Katheten, Hypotenuse, Höhensatz &amp; Kathetensatz, Textaufgaben) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit 3-stufigen Tipps und adaptiver Stufung.',
+'start.progress':'Dein Fortschritt','stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'start.levels':'Level-Auswahl (gezieltes Training)',
+'lvl.1':'1 – Winkelsumme &amp; Dreiecksgrade: fehlender Winkel, Umfang, Fläche','lvl.2':'2 – Rechtwinkliges Dreieck: Katheten, Höhe &amp; Winkel','lvl.3':'3 – Hypotenuse c: c = √(a² + b²) mit Pythagoras','lvl.4':'4 – Kathete a oder b &amp; Höhensatz: Formel umstellen','lvl.5':'5 – Kathetensatz &amp; Textaufgaben (Leiter, Bildschirm, Abkürzung)',
+'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
+'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
+'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Dreiecksarten &amp; Winkelsumme, Höhen im Dreieck, Satz des Pythagoras, Höhensatz &amp; Kathetensatz, Potenzen &amp; Wurzeln als Brücke, typische Fallen und ein Schnellcheck-Quiz – mit interaktivem Pythagoras-Widget vor dem Training.',
+'acc1.title':'1. Dreiecksarten &amp; Winkelsumme',
+'acc1.p1':'<b>Die Winkelsumme in jedem Dreieck beträgt immer 180°.</b> Nach den Seiten unterscheidet man gleichseitig, gleichschenklig und ungleichseitig; nach den Winkeln spitzwinklig, rechtwinklig und stumpfwinklig. Das kleine Quadrat markiert den rechten Winkel (90°):',
+'acc1.th1':'Dreiecksart','acc1.th2':'Merkmale','acc1.th3':'Beispiel-Winkel',
+'acc1.f1':'gleichseitig','acc1.f1x':'3 gleiche Seiten, 3 gleiche Winkel','acc1.f2':'gleichschenklig','acc1.f2x':'2 gleiche Seiten, 2 gleiche Winkel','acc1.f3':'ungleichseitig','acc1.f3x':'3 verschiedene Seiten','acc1.f4':'spitzwinklig','acc1.f4x':'alle Winkel &lt; 90°','acc1.f5':'rechtwinklig','acc1.f5x':'ein Winkel = 90° (kleines Quadrat)','acc1.f6':'stumpfwinklig','acc1.f6x':'ein Winkel &gt; 90°',
+'acc1.p2':'<b>Fehlender Winkel:</b> α + β + γ = 180°, also γ = 180° − α − β. Beispiel: α = 65°, β = 55° → γ = 180° − 65° − 55° = <b>60°</b>.',
+'acc1.p3':'<b>Umfang &amp; Fläche:</b> Der Umfang ist die Summe aller drei Seiten u = a + b + c. Die Fläche ist A = g · h / 2 (Grundlinie g mal zugehörige Höhe h, halbiert – ein Dreieck ist halb so gross wie das passende Parallelogramm).',
+'acc1.s1':'gleichseitig','acc1.s2':'gleichschenklig','acc1.s3':'ungleichseitig',
+'acc2.title':'2. Höhen im Dreieck',
+'acc2.p1':'<b>Die Höhe h steht senkrecht auf der Grundlinie g</b> (oder deren Verlängerung). Jede Dreiecksart hat drei Höhen – beim rechtwinkligen Dreieck sind zwei der Seiten selbst Höhen:',
+'acc2.s1':'spitzwinklig: h liegt innen','acc2.s2':'rechtwinklig: 2 Seiten sind Höhen','acc2.s3':'stumpfwinklig: h liegt aussen',
+'acc2.note':'Merke: g und h müssen senkrecht zueinander stehen. Nur mit g · h / 2 rechnen, wenn h wirklich auf g steht – sonst liegt die Höhe ausserhalb oder man misst die falsche Strecke.',
+'acc3.title':'3. Rechtwinkliges Dreieck: Pythagoras, Höhensatz &amp; Kathetensatz',
+'acc3.p1':'<b>Im rechtwinkligen Dreieck</b> nennt man die beiden Seiten am rechten Winkel <b>Katheten</b> (a und b) und die schrägste Seite <b>Hypotenuse</b> (c). Der Satz des Pythagoras verbindet alle drei:',
+'acc3.hc':'Höhe h_c',
+'acc3.p2':'<b>Höhensatz:</b> Die Höhe h_c auf der Hypotenuse teilt sie in p und q. Es gilt <b>h_c² = p · q</b>. <b>Kathetensatz:</b> Jede Kathete ist die „mittlere proportionale“ zwischen der Hypotenuse und ihrem Hypotenusenabschnitt: <b>a² = c · p</b> und <b>b² = c · q</b>.',
+'acc3.p3':'<b>Pythagoreische Zahlentripel:</b> Paare mit ganzen Seiten, bei denen a² + b² = c² genau aufgeht – z. B. <b>(3, 4, 5)</b>, (5, 12, 13), (8, 15, 17) und ihre Vielfachen (6, 8, 10).',
+'acc3.widget':'<b>Interaktiv: Der Pythagoras-Flächenbeweis.</b> Über jeder Seite entsteht ein Quadrat mit Fläche = Seite². Schiebe die Regler für a und b (1–12) und prüfe: <b>Fläche(a²) + Fläche(b²) = Fläche(c²)</b> – immer!',
+'acc3.wa':'Kathete a','acc3.wb':'Kathete b','acc3.grid':'c ist die Hypotenuse – sie ist nicht ganzzahlig, aber c² ist genau a² + b².',
+'acc3.r1':'a²','acc3.r2':'b²','acc3.r3':'c² = a² + b²','acc3.r4':'Hypotenuse c = √(a²+b²)'
+});Object.assign(I18N.de,{
+'acc4.title':'4. Brücke: Potenzen &amp; Wurzeln',
+'acc4.p1':'<b>Ohne Potenzen und Wurzeln geht Pythagoras nicht:</b> Aus a² + b² = c² folgst du erst c² und dann <b>c = √(c²)</b>. Umgekehrt gilt für eine Kathete a² = c² − b² und <b>a = √(c² − b²)</b>.',
+'acc4.r1':'Quadrieren','acc4.r1x':'Eine Zahl mit sich selbst multiplizieren. Wichtig: 5² ist nicht 5 · 2 = 10!',
+'acc4.r2':'Wurzelziehen','acc4.r2x':'Die umgekehrte Operation: Gesucht ist die positive Zahl, deren Quadrat 25 ist. √ und das Quadrieren heben sich auf.',
+'acc4.r3':'Kleine Quadratzahlen','acc4.r3x':'Diese Quadratzahlen solltest du sicher kennen – sie beschleunigen jedes Pythagoras-Rechnen enorm.',
+'acc4.link':'<b>💡 Weiter im Training:</b> Wurzeln partial ziehen (z. B. √72 = 6√2), Nenner rational machen und negative Exponenten übst du im <a href="./potenzen-wurzeln-trainer.html">Potenzen-&amp;-Wurzeln-Trainer</a> – dort gibt es extra Stufe 3 („Wurzeln strukturiert ziehen“).',
+'acc5.title':'5. Falsch vs. Richtig: die drei grössten Pythagoras-Fallen',
+'acc5.t1':'Fall 1: Wurzel vergessen','acc5.t1x':'Falsch: c² = 25 → c = 25 · Richtig: c = √25 = 5',
+'acc5.t1y':'Nach „a² + b² = c²“ hast du c² berechnet – aber gesucht ist c! Immer den letzten Schritt machen: die Wurzel ziehen. Probe: 5² = 25 ✓ (nicht 25² = 625 ✗).',
+'acc5.t2':'Fall 2: a + b statt √(a² + b²)','acc5.t2x':'Falsch: c = a + b · Richtig: c = √(a² + b²)',
+'acc5.t2y':'Bei a = 3, b = 4 ist c ≠ 7, sondern c = √(9 + 16) = √25 = 5. Die Seiten werden <b>quadriert</b>, addiert und dann die Wurzel gezogen – niemals einfach addieren.',
+'acc5.t3':'Fall 3: Höhe verwechseln','acc5.t3x':'Falsch: h_c = (a + b)/2 · Richtig: h_c² = p · q bzw. h_c = a·b/c',
+'acc5.t3y':'Die Höhe auf der Hypotenuse ist weder der Mittelwert noch die Hälfte von etwas Einfachem. Im rechtwinkligen Dreieck gilt h_c² = p · q (Höhensatz) – und über die Fläche: a · b = c · h_c, also h_c = a · b / c.',
+'acc5.note':'<b>Merksatz:</b> Pythagoras funktioniert nur im <b>rechtwinkligen</b> Dreieck, und nur mit den <b>zwei Katheten</b> auf der einen Seite. Zuerst markieren (welche Seite ist die Hypotenuse? – sie liegt dem rechten Winkel gegenüber und ist immer die längste!), dann quadrieren, addieren/subtrahieren, zuletzt wurzeln.',
+'quiz.title':'6. Interaktiver Schnellcheck: Dreiecks-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
+'quiz.q1':'Die Winkelsumme eines Dreiecks beträgt 360°.','quiz.q2':'In einem rechtwinkligen Dreieck heisst die Seite dem rechten Winkel gegenüber Hypotenuse.','quiz.q3':'Bei den Katheten a = 3 und b = 4 ist die Hypotenuse c = 7.',
+'quiz.q4':'Der Satz des Pythagoras gilt für jedes Dreieck.','quiz.q5':'Ein rechtwinkliges Dreieck mit den Katheten 6 und 8 hat die Hypotenuse 10.','quiz.q6':'Im rechtwinkligen Dreieck gilt für die Höhe h_c auf der Hypotenuse: h_c² = p · q.',
+'quiz.q7':'Die Höhe eines Dreiecks liegt immer innerhalb des Dreiecks.','quiz.q8':'Ein gleichseitiges Dreieck hat alle Winkel gleich 60°.',
+'quiz.e1':'Falsch – die Winkelsumme jedes Dreiecks beträgt genau 180°, nicht 360°.',
+'quiz.e2':'Richtig – die Hypotenuse liegt immer dem rechten Winkel gegenüber und ist die längste Seite.',
+'quiz.e3':'Falsch – erst quadrieren: c² = 3² + 4² = 9 + 16 = 25, dann wurzeln: c = √25 = 5 (nicht 3 + 4 = 7).',
+'quiz.e4':'Falsch – Pythagoras gilt nur im rechtwinkligen Dreieck (ein Winkel = 90°).',
+'quiz.e5':'Richtig – 6² + 8² = 36 + 64 = 100 = 10². Das ist ein pythagoreisches Tripel.',
+'quiz.e6':'Richtig – das ist der Höhensatz: Das Quadrat der Höhe auf der Hypotenuse ist gleich dem Produkt der beiden Hypotenusenabschnitte.',
+'quiz.e7':'Falsch – in einem stumpfwinkligen Dreieck liegt die Höhe auf die Verlängerung der Grundlinie, also ausserhalb des Dreiecks.',
+'quiz.e8':'Richtig – 180° geteilt durch 3 ergibt 60°; alle drei Seiten (und damit alle drei Winkel) sind gleich.'
+});Object.assign(I18N.de,{
+'train.h2':'train --dreiecke --pythagoras --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden',
+'train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Prüfen','train.next':'Weiter →','train.hint':'Tipp','train.reveal':'💡 Lösung anzeigen',
+'ans.label':'Ergebnis','ans.ph':'z. B. 24 oder 3,2 oder 12 cm²',
+'fb.ok':'Richtig! Die Antwort ist: ','fb.no':'Leider falsch. ','fb.ans':'Richtig wäre: ','fb.nan':'Bitte eine Zahl eingeben (z. B. 24, 3,2 oder 12 cm²).',
+'hint.label1':'Formel &amp; Idee','hint.label2':'Ansatz','hint.label3':'Lösungsweg',
+'level.up':'⬆ Stufe aufgestiegen! Willkommen auf Stufe {level}.','level.down':'⬇ Stufe zurückgegangen. Kein Problem – übe die Stufe {level} weiter, bis sie sich wieder sicher anfühlt.',
+'reset.confirm':'Wirklich allen Fortschritt zurücksetzen?',
+'lang.installed':'Sprache installiert ✓','lang.invalid':'Ungültiges Sprachpaket (erwartet {code, name, messages}).',
+'stats.weak':'Schwerpunkte zum Üben: {types}',
+'rec.text':'Du hast bei Pythagoras-Aufgaben wiederholt Wurzeln übersehen ({r}×) oder Seiten einfach addiert ({tt}×). Merksatz: Erst quadrieren und addieren/subtrahieren – <b>ganz am Schluss die Wurzel ziehen</b>. Die Hypotenuse ist niemals einfach a + b!<br><a class="ui" style="display:inline-block;margin-top:8px" href="./potenzen-wurzeln-trainer.html">→ Potenzen &amp; Wurzeln zuerst üben</a>',
+'task.l1a':'Winkelsumme','task.l1b':'Gleichschenkliges Dreieck','task.l1c':'Dreieck: Umfang','task.l1d':'Dreieck: Fläche','task.l1e':'Winkel im Verhältnis',
+'task.l2a':'Rechtwinkliges Dreieck: Fläche','task.l2b':'Höhe auf der Hypotenuse','task.l2c':'Rechtwinkliges Dreieck: Umfang','task.l2d':'Spitze Winkel im 90°-Dreieck',
+'task.l3a':'Hypotenuse c','task.l3b':'Hypotenuse: Textaufgabe','task.l3c':'Quadratdiagonale',
+'task.l4a':'Kathete: gerade Seite','task.l4b':'Kathete: Textaufgabe','task.l4c':'Kathete: Leiter','task.l4d':'Höhensatz h_c',
+'task.l5a':'Leiter: Höhe','task.l5b':'Bildschirmdiagonale','task.l5c':'Abkürzung über diagonales Beet','task.l5d':'Kathetensatz: p',
+'info.h2':'architektur --info','info.lead':'Dreiecke-&amp;-Pythagoras-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.',
+'info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)',
+'info.gen':'Generatoren','info.gen.t':'5 Stufen: Winkelsumme → Rechtwinkliges Dreieck → Hypotenuse → Kathete → Höhensatz &amp; Textaufgaben',
+'info.hint':'Tipp-System','info.hint.t':'3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg',
+'info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung + Fehler-Analyse',
+'info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.'
+});Object.assign(I18N.de,{
+'q.angSum':'Ein Dreieck hat die Winkel α = {a}° und β = {b}°. Wie gross ist der Winkel γ?',
+'q.isos':'Ein gleichschenkliges Dreieck hat den Spitzenwinkel γ = {g}°. Wie gross ist jeder Basiswinkel?',
+'q.perim':'Ein Dreieck hat die Seiten a = {a} cm, b = {b} cm und c = {c} cm. Wie gross ist der Umfang u?',
+'q.triA':'Ein Dreieck hat die Grundlinie g = {g} cm und die Höhe h = {h} cm. Wie gross ist die Fläche A?',
+'q.ratio':'Die drei Winkel eines Dreiecks verhalten sich wie {r}. Wie gross ist der grösste Winkel?',
+'q.legA':'Ein rechtwinkliges Dreieck hat die Katheten a = {a} cm und b = {b} cm. Wie gross ist die Fläche A?',
+'q.hc':'Ein rechtwinkliges Dreieck hat die Katheten a = {a} cm und b = {b} cm sowie die Hypotenuse c = {c} cm. Wie lang ist die Höhe h_c auf der Hypotenuse? (Auf 2 Nachkommastellen runden.)',
+'q.triPerim':'Ein rechtwinkliges Dreieck hat die Katheten a = {a} cm und b = {b} cm sowie die Hypotenuse c = {c} cm. Wie gross ist der Umfang u?',
+'q.rtAng':'In einem rechtwinkligen Dreieck beträgt ein spitzer Winkel α = {a}°. Wie gross ist der andere spitze Winkel β?',
+'q.hyp':'Ein rechtwinkliges Dreieck hat die Katheten a = {a} cm und b = {b} cm. Wie lang ist die Hypotenuse c? (Auf 2 Nachkommastellen runden.)',
+'q.hypStory':'Ein Mast ist {a} m hoch. Ein Spannkabel geht von der Mastspitze zu einem Haken am Boden, {b} m vom Mastfuss entfernt. Wie lang ist das Spannkabel? (Auf 2 Nachkommastellen runden.)',
+'q.hypRect':'Ein Quadrat hat die Seitenlänge s = {s} cm. Wie lang ist seine Diagonale d? (Auf 2 Nachkommastellen runden.)',
+'q.leg':'Ein rechtwinkliges Dreieck hat die Hypotenuse c = {c} cm und die Kathete a = {a} cm. Wie lang ist die andere Kathete b?',
+'q.legStory':'Ein Mast ist senkrecht. Ein {c} m langes Seil wird stramm gespannt, indem sein Ende {a} m vom Mastfuss entfernt am Boden verankert wird. Wie hoch reicht das Seil am Mast? (Auf 2 Nachkommastellen runden.)',
+'q.hoeh':'Die Höhe h_c teilt die Hypotenuse in die Abschnitte p = {p} cm und q = {q} cm. Wie lang ist die Höhe h_c? (Auf 2 Nachkommastellen runden.)',
+'q.ladder':'Eine Leiter lehnt mit ihrem Fuss {b} m von einer Wand entfernt an diese Wand. Die Leiter ist {L} m lang. Wie hoch reicht sie an der Wand? (Auf 2 Nachkommastellen runden.)',
+'q.screen':'Ein Handybildschirm ist {w} cm breit und {h} cm hoch. Wie lang ist die Diagonale in Zoll? (1 Zoll = 2,54 cm; auf 2 Nachkommastellen runden.)',
+'q.shortcut':'Ein rechteckiges Fussballfeld ist a = {a} m lang und b = {b} m breit. Wie viele Meter spart man, wenn man statt über die beiden Seiten (a + b) über die Diagonale quer über das Feld läuft? (Auf 2 Nachkommastellen runden.)',
+'q.kath':'Ein rechtwinkliges Dreieck hat die Hypotenuse c = {c} cm und die Kathete a = {a} cm. Die Höhe h_c teilt die Hypotenuse in p (benachbart zu a) und q. Wie lang ist p? (Auf 2 Nachkommastellen runden.)',
+'h.angSum1':'Die Winkelsumme jedes Dreiecks beträgt 180°: α + β + γ = 180°.',
+'h.angSum2':'Setze ein: γ = 180° − {a}° − {b}°.',
+'h.angSum3':'γ = {g}°.',
+'h.isos1':'Bei einem gleichschenkligen Dreieck sind die beiden Basiswinkel gleich gross.',
+'h.isos2':'Spitzenwinkel und beide Basiswinkel zusammen ergeben 180°: Die Basiswinkel zusammen sind 180° − {g}°.',
+'h.isos3':'Jeder Basiswinkel = (180° − {g}°) / 2 = {base}°.',
+'h.perim1':'Der Umfang ist die Summe aller drei Seiten: u = a + b + c.',
+'h.perim2':'Setze ein: u = {a} + {b} + {c} cm.',
+'h.perim3':'u = {u} cm.',
+'h.triA1':'Die Fläche eines Dreiecks ist A = g · h / 2 – halb so gross wie das passende Parallelogramm.',
+'h.triA2':'Setze ein: A = {g} cm · {h} cm / 2.',
+'h.triA3':'A = {g} · {h} / 2 = {A} cm².',
+'h.ratio1':'Die Winkelsumme von 180° verteilt sich auf {s} gleiche Teile.',
+'h.ratio2':'Der grösste Winkel hat den Anteil {mx} von insgesamt {s} Teilen.',
+'h.ratio3':'Grösster Winkel = 180° · {mx}/{s} = {big}°.',
+'h.legA1':'Im rechtwinkligen Dreieck stehen die beiden Katheten senkrecht aufeinander – sie können als Grundlinie und Höhe dienen: A = a · b / 2.',
+'h.legA2':'Setze ein: A = {a} cm · {b} cm / 2.',
+'h.legA3':'A = {a} · {b} / 2 = {A} cm².',
+'h.hc1':'Der Flächenweg: Die Fläche ist A = a · b / 2, aber auch A = c · h_c / 2 (c als Grundlinie, h_c als Höhe). Also gilt a · b = c · h_c.',
+'h.hc2':'Setze ein: {a} cm · {b} cm = {c} cm · h_c, also h_c = ({a} · {b}) / {c} cm.',
+'h.hc3':'h_c = {h} cm.',
+'h.triPerim1':'Der Umfang ist die Summe aller drei Seiten – auch beim rechtwinkligen Dreieck: u = a + b + c.',
+'h.triPerim2':'Setze ein: u = {a} + {b} + {c} cm.',
+'h.triPerim3':'u = {u} cm.',
+'h.rtAng1':'Die Winkelsumme ist 180°, einer der Winkel ist 90°: Also gilt α + β = 90°.',
+'h.rtAng2':'Setze ein: β = 90° − {a}°.',
+'h.rtAng3':'β = {b}°.'
+});Object.assign(I18N.de,{
+'h.hyp1':'Satz des Pythagoras: a² + b² = c². Gesucht ist c, also c = √(a² + b²).',
+'h.hyp2':'Quadrieren und addieren: c² = {a}² + {b}² = {s}.',
+'h.hyp3':'Wurzel ziehen: c = √{s} = {c} cm. Probe: {c}² = {s} ✓.',
+'h.hypRect1':'Die Diagonale teilt das Quadrat in zwei rechtwinklige Dreiecke mit den Katheten s und s: d² = s² + s² = 2s².',
+'h.hypRect2':'Setze ein: d² = 2 · {s}² = {d2}.',
+'h.hypRect3':'d = √{d2} = {d} cm.',
+'h.leg1':'Pythagoras umstellen: Aus a² + b² = c² folgt b² = c² − a², also b = √(c² − a²).',
+'h.leg2':'Quadrieren und subtrahieren: b² = {c}² − {a}² = {s}.',
+'h.leg3':'Wurzel ziehen: b = √{s} = {b} cm. Probe: {a}² + {b}² = {s} ✓.',
+'h.hoeh1':'Höhensatz: h_c² = p · q – das Quadrat der Höhe ist das Produkt der beiden Hypotenusenabschnitte.',
+'h.hoeh2':'Setze ein: h_c² = {p} · {q} = {pq}.',
+'h.hoeh3':'Wurzel ziehen: h_c = √{pq} = {h} cm.',
+'h.ladder1':'Wand, Fussboden und Leiter bilden ein rechtwinkliges Dreieck: Leiter = Hypotenuse, Wandhöhe = eine Kathete, Abstand = die andere.',
+'h.ladder2':'Pythagoras: h² = {L}² − {b}² = {s}.',
+'h.ladder3':'Wurzel ziehen: h = √{s} = {h} m.',
+'h.screen1':'Bildschirmbreite, -höhe und Diagonale bilden ein rechtwinkliges Dreieck: d² = w² + h². Danach cm in Zoll umrechnen (1 Zoll = 2,54 cm).',
+'h.screen2':'Setze ein: d² = {w}² + {h}² = {s} cm².',
+'h.screen3':'d = √{s} = {d} cm. In Zoll: {d} / 2,54 = {z} Zoll.',
+'h.shortcut1':'Längsseite, Breitseite und Diagonale bilden ein rechtwinkliges Dreieck: d = √(a² + b²). Gespart wird (a + b) − d.',
+'h.shortcut2':'Diagonale: d = √({a}² + {b}²) = √{s} = {c} m. Umweg über die Seiten: {a} + {b} = {ab} m.',
+'h.shortcut3':'Ersparnis = {ab} − {c} = {diff} m.',
+'h.kath1':'Kathetensatz: a² = c · p – das Quadrat einer Kathete ist das Produkt aus Hypotenuse und anliegendem Hypotenusenabschnitt.',
+'h.kath2':'Setze ein: {a}² = {c} · p, also {aa} = {c} · p.',
+'h.kath3':'p = {aa} / {c} = {p} cm.'
+});Object.assign(I18N.en,{
+'app.title':'Triangles &amp; Pythagoras – Trainer','app.sub':'Triangles · altitude theorem · Pythagoras · 5 levels · Offline · v1.0',
+'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Triangles &amp; Pythagoras','nav.info':'📐 Architecture &amp; Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
+'start.h2':'./start --progress','start.lead':'Progressive training in triangles and the Pythagorean theorem (angle sum, legs, hypotenuse, altitude theorem &amp; leg theorem, word problems) following the Swiss secondary-school reference (DMK/DPK „Formeln und Tafeln“) – with 3-step hints and adaptive levels.',
+'start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Accuracy','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'start.levels':'Level selection (targeted training)',
+'lvl.1':'1 – Angle sum &amp; triangle basics: missing angle, perimeter, area','lvl.2':'2 – Right triangle: legs, altitude &amp; angles','lvl.3':'3 – Hypotenuse c: c = √(a² + b²) with Pythagoras','lvl.4':'4 – Leg a or b &amp; altitude theorem: rearranging the formula','lvl.5':'5 – Leg theorem &amp; word problems (ladder, screen, shortcut)',
+'start.progmode':'Adaptive levels: move up &amp; down automatically','start.auto':'5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).',
+'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
+'basics.h2':'basics --theory','basics.lead':'Quick reference following DMK/DPK „Formeln und Tafeln“: triangle types &amp; angle sum, altitudes in triangles, Pythagorean theorem, altitude theorem &amp; leg theorem, powers &amp; roots as a bridge, typical pitfalls and a quick-check quiz – with an interactive Pythagoras widget before the training.',
+'acc1.title':'1. Triangle types &amp; angle sum',
+'acc1.p1':'<b>The angle sum of every triangle is always 180°.</b> By sides: equilateral, isosceles and scalene; by angles: acute, right-angled and obtuse. The small square marks the right angle (90°):',
+'acc1.th1':'Triangle type','acc1.th2':'Properties','acc1.th3':'Example angles',
+'acc1.f1':'equilateral','acc1.f1x':'3 equal sides, 3 equal angles','acc1.f2':'isosceles','acc1.f2x':'2 equal sides, 2 equal angles','acc1.f3':'scalene','acc1.f3x':'3 different sides','acc1.f4':'acute','acc1.f4x':'all angles &lt; 90°','acc1.f5':'right-angled','acc1.f5x':'one angle = 90° (small square)','acc1.f6':'obtuse','acc1.f6x':'one angle &gt; 90°',
+'acc1.p2':'<b>Missing angle:</b> α + β + γ = 180°, so γ = 180° − α − β. Example: α = 65°, β = 55° → γ = 180° − 65° − 55° = <b>60°</b>.',
+'acc1.p3':'<b>Perimeter &amp; area:</b> The perimeter is the sum of all three sides u = a + b + c. The area is A = g · h / 2 (base g times the corresponding height h, halved – a triangle is half the size of the matching parallelogram).',
+'acc1.s1':'equilateral','acc1.s2':'isosceles','acc1.s3':'scalene',
+'acc2.title':'2. Altitudes in triangles',
+'acc2.p1':'<b>The altitude h stands perpendicular to the base g</b> (or its extension). Every triangle type has three altitudes – in a right-angled triangle two of the sides are themselves altitudes:',
+'acc2.s1':'acute: h lies inside','acc2.s2':'right-angled: 2 sides are altitudes','acc2.s3':'obtuse: h lies outside',
+'acc2.note':'Remember: g and h must be perpendicular to each other. Only compute with g · h / 2 when h really stands on g – otherwise the altitude lies outside or you measure the wrong segment.',
+'acc3.title':'3. Right triangle: Pythagoras, altitude theorem &amp; leg theorem',
+'acc3.p1':'<b>In a right-angled triangle</b> the two sides at the right angle are called <b>legs</b> (a and b) and the longest side the <b>hypotenuse</b> (c). The Pythagorean theorem connects all three:',
+'acc3.hc':'altitude h_c',
+'acc3.p2':'<b>Altitude theorem:</b> The altitude h_c to the hypotenuse splits it into p and q. Then <b>h_c² = p · q</b>. <b>Leg theorem:</b> Each leg is the „mean proportional“ between the hypotenuse and its adjacent hypotenuse segment: <b>a² = c · p</b> and <b>b² = c · q</b>.',
+'acc3.p3':'<b>Pythagorean triples:</b> Pairs with whole-number sides where a² + b² = c² holds exactly – e.g. <b>(3, 4, 5)</b>, (5, 12, 13), (8, 15, 17) and their multiples (6, 8, 10).',
+'acc3.widget':'<b>Interactive: the Pythagoras area proof.</b> On every side a square grows with area = side². Move the sliders for a and b (1–12) and check: <b>area(a²) + area(b²) = area(c²)</b> – always!',
+'acc3.wa':'leg a','acc3.wb':'leg b','acc3.grid':'c is the hypotenuse – it is not a whole number, but c² is exactly a² + b².',
+'acc3.r1':'a²','acc3.r2':'b²','acc3.r3':'c² = a² + b²','acc3.r4':'hypotenuse c = √(a²+b²)'
+});Object.assign(I18N.en,{
+'acc4.title':'4. Bridge: powers &amp; roots',
+'acc4.p1':'<b>Without powers and roots, Pythagoras is impossible:</b> From a² + b² = c² you first get c² and then <b>c = √(c²)</b>. Conversely, for a leg: a² = c² − b² and <b>a = √(c² − b²)</b>.',
+'acc4.r1':'Squaring','acc4.r1x':'Multiply a number by itself. Important: 5² is not 5 · 2 = 10!',
+'acc4.r2':'Square roots','acc4.r2x':'The inverse operation: find the positive number whose square is 25. √ and squaring cancel each other.',
+'acc4.r3':'Small number triples','acc4.r3x':'Know these square numbers for sure – they speed up every Pythagoras calculation enormously.',
+'acc4.link':'<b>💡 Continue training:</b> Pulling out partial roots (e.g. √72 = 6√2), rationalising denominators and negative exponents are covered in the <a href="./potenzen-wurzeln-trainer.html">powers-&amp;-roots trainer</a> – it even has a special level 3 („structured root extraction“).',
+'acc5.title':'5. Wrong vs. right: the three biggest Pythagoras traps',
+'acc5.t1':'Trap 1: forgetting the root','acc5.t1x':'Wrong: c² = 25 → c = 25 · Right: c = √25 = 5',
+'acc5.t1y':'After „a² + b² = c²“ you have computed c² – but c is what’s wanted! Always do the last step: take the square root. Check: 5² = 25 ✓ (not 25² = 625 ✗).',
+'acc5.t2':'Trap 2: a + b instead of √(a² + b²)','acc5.t2x':'Wrong: c = a + b · Right: c = √(a² + b²)',
+'acc5.t2y':'With a = 3, b = 4, c ≠ 7, but c = √(9 + 16) = √25 = 5. The sides are <b>squared</b>, added, and only then the root is taken – never simply add them.',
+'acc5.t3':'Trap 3: mixing up the altitude','acc5.t3x':'Wrong: h_c = (a + b)/2 · Right: h_c² = p · q resp. h_c = a·b/c',
+'acc5.t3y':'The altitude to the hypotenuse is neither the mean value nor half of something simple. In a right triangle h_c² = p · q (altitude theorem) – and via the area: a · b = c · h_c, so h_c = a · b / c.',
+'acc5.note':'<b>Key idea:</b> Pythagoras only works in a <b>right-angled</b> triangle, and only with the <b>two legs</b> on one side. First mark (which side is the hypotenuse? – it lies opposite the right angle and is always the longest!), then square, add/subtract, and take the root last.',
+'quiz.title':'6. Interactive quick check: triangle traps','quiz.lead':'Eight short questions – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
+'quiz.q1':'The angle sum of a triangle is 360°.','quiz.q2':'In a right-angled triangle, the side opposite the right angle is called the hypotenuse.','quiz.q3':'With legs a = 3 and b = 4, the hypotenuse is c = 7.',
+'quiz.q4':'The Pythagorean theorem holds for every triangle.','quiz.q5':'A right-angled triangle with legs 6 and 8 has hypotenuse 10.','quiz.q6':'In a right-angled triangle, the altitude h_c to the hypotenuse satisfies: h_c² = p · q.',
+'quiz.q7':'The altitude of a triangle always lies inside the triangle.','quiz.q8':'An equilateral triangle has all angles equal to 60°.',
+'quiz.e1':'False – the angle sum of every triangle is exactly 180°, not 360°.',
+'quiz.e2':'True – the hypotenuse always lies opposite the right angle and is the longest side.',
+'quiz.e3':'False – square first: c² = 3² + 4² = 9 + 16 = 25, then take the root: c = √25 = 5 (not 3 + 4 = 7).',
+'quiz.e4':'False – Pythagoras only holds in right-angled triangles (one angle = 90°).',
+'quiz.e5':'True – 6² + 8² = 36 + 64 = 100 = 10². That is a Pythagorean triple.',
+'quiz.e6':'True – this is the altitude theorem: the square of the altitude to the hypotenuse equals the product of the two hypotenuse segments.',
+'quiz.e7':'False – in an obtuse triangle the altitude falls on the extension of the base, i.e. outside the triangle.',
+'quiz.e8':'True – 180° divided by 3 gives 60°; all three sides (and thus all three angles) are equal.'
+});Object.assign(I18N.en,{
+'train.h2':'train --triangles --pythagoras --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit',
+'train.streak':'Streak','train.acc':'Accuracy','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →','train.hint':'Hint','train.reveal':'💡 Show solution',
+'ans.label':'Result','ans.ph':'e.g. 24 or 3.2 or 12 cm²',
+'fb.ok':'Correct! The answer is: ','fb.no':'Sorry, wrong. ','fb.ans':'The correct answer is: ','fb.nan':'Please enter a number (e.g. 24, 3.2 or 12 cm²).',
+'hint.label1':'Formula &amp; idea','hint.label2':'Approach','hint.label3':'Solution path',
+'level.up':'⬆ Level up! Welcome to level {level}.','level.down':'⬇ Level down. No problem – keep practising level {level} until it feels safe again.',
+'reset.confirm':'Really reset all progress?',
+'lang.installed':'Language installed ✓','lang.invalid':'Invalid language pack (expected {code, name, messages}).',
+'stats.weak':'Focus areas to practise: {types}',
+'rec.text':'You repeatedly forgot the square root in Pythagoras tasks ({r}×) or simply added the sides ({tt}×). Key idea: square and add/subtract first – <b>take the root only at the very end</b>. The hypotenuse is never simply a + b!<br><a class="ui" style="display:inline-block;margin-top:8px" href="./potenzen-wurzeln-trainer.html">→ Practise powers &amp; roots first</a>',
+'task.l1a':'Angle sum','task.l1b':'Isosceles triangle','task.l1c':'Triangle: perimeter','task.l1d':'Triangle: area','task.l1e':'Angles in ratio',
+'task.l2a':'Right triangle: area','task.l2b':'Altitude to the hypotenuse','task.l2c':'Right triangle: perimeter','task.l2d':'Acute angles in a 90° triangle',
+'task.l3a':'Hypotenuse c','task.l3b':'Hypotenuse: word problem','task.l3c':'Square diagonal',
+'task.l4a':'Leg: plain sides','task.l4b':'Leg: word problem','task.l4c':'Leg: ladder','task.l4d':'Altitude theorem h_c',
+'task.l5a':'Ladder: height','task.l5b':'Screen diagonal','task.l5c':'Shortcut across a diagonal path','task.l5d':'Leg theorem: p',
+'info.h2':'architecture --info','info.lead':'Triangles-&amp;-Pythagoras trainer: a single HTML file, no dependencies, fully offline.',
+'info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)',
+'info.gen':'Generators','info.gen.t':'5 levels: angle sum → right triangle → hypotenuse → leg → altitude theorem &amp; word problems',
+'info.hint':'Hint system','info.hint.t':'3 steps: formula &amp; idea → approach → solution path',
+'info.prog':'Progress','info.prog.t':'localStorage + adaptive levels + error analysis',
+'info.i18n':'i18n layer','info.i18n.t':'DE/EN built in + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.'
+});Object.assign(I18N.en,{
+'q.angSum':'A triangle has the angles α = {a}° and β = {b}°. How large is the angle γ?',
+'q.isos':'An isosceles triangle has apex angle γ = {g}°. How large is each base angle?',
+'q.perim':'A triangle has sides a = {a} cm, b = {b} cm and c = {c} cm. What is the perimeter u?',
+'q.triA':'A triangle has base g = {g} cm and height h = {h} cm. What is the area A?',
+'q.ratio':'The three angles of a triangle are in the ratio {r}. How large is the largest angle?',
+'q.legA':'A right-angled triangle has legs a = {a} cm and b = {b} cm. What is the area A?',
+'q.hc':'A right-angled triangle has legs a = {a} cm and b = {b} cm and hypotenuse c = {c} cm. How long is the altitude h_c to the hypotenuse? (Round to 2 decimal places.)',
+'q.triPerim':'A right-angled triangle has legs a = {a} cm and b = {b} cm and hypotenuse c = {c} cm. What is the perimeter u?',
+'q.rtAng':'In a right-angled triangle one acute angle is α = {a}°. How large is the other acute angle β?',
+'q.hyp':'A right-angled triangle has legs a = {a} cm and b = {b} cm. How long is the hypotenuse c? (Round to 2 decimal places.)',
+'q.hypStory':'A mast is {a} m high. A guy wire runs from the top of the mast to a hook in the ground {b} m from the foot of the mast. How long is the guy wire? (Round to 2 decimal places.)',
+'q.hypRect':'A square has side length s = {s} cm. How long is its diagonal d? (Round to 2 decimal places.)',
+'q.leg':'A right-angled triangle has hypotenuse c = {c} cm and leg a = {a} cm. How long is the other leg b?',
+'q.legStory':'A mast stands vertically. A {c} m long rope is stretched tight by anchoring its end {a} m from the foot of the mast. How high up the mast does the rope reach? (Round to 2 decimal places.)',
+'q.hoeh':'The altitude h_c splits the hypotenuse into the segments p = {p} cm and q = {q} cm. How long is the altitude h_c? (Round to 2 decimal places.)',
+'q.ladder':'A ladder leans against a wall with its foot {b} m away from it. The ladder is {L} m long. How high up the wall does it reach? (Round to 2 decimal places.)',
+'q.screen':'A phone screen is {w} cm wide and {h} cm high. How long is the diagonal in inches? (1 inch = 2.54 cm; round to 2 decimal places.)',
+'q.shortcut':'A rectangular football pitch is a = {a} m long and b = {b} m wide. How many metres do you save by crossing the pitch diagonally instead of along the two sides (a + b)? (Round to 2 decimal places.)',
+'q.kath':'A right-angled triangle has hypotenuse c = {c} cm and leg a = {a} cm. The altitude h_c splits the hypotenuse into p (adjacent to a) and q. How long is p? (Round to 2 decimal places.)',
+'h.angSum1':'The angle sum of every triangle is 180°: α + β + γ = 180°.',
+'h.angSum2':'Substitute: γ = 180° − {a}° − {b}°.',
+'h.angSum3':'γ = {g}°.',
+'h.isos1':'In an isosceles triangle the two base angles are equal.',
+'h.isos2':'Apex angle and both base angles add up to 180°: the two base angles together are 180° − {g}°.',
+'h.isos3':'Each base angle = (180° − {g}°) / 2 = {base}°.',
+'h.perim1':'The perimeter is the sum of all three sides: u = a + b + c.',
+'h.perim2':'Substitute: u = {a} + {b} + {c} cm.',
+'h.perim3':'u = {u} cm.',
+'h.triA1':'The area of a triangle is A = g · h / 2 – half the size of the matching parallelogram.',
+'h.triA2':'Substitute: A = {g} cm · {h} cm / 2.',
+'h.triA3':'A = {g} · {h} / 2 = {A} cm².',
+'h.ratio1':'The angle sum of 180° is distributed over {s} equal parts.',
+'h.ratio2':'The largest angle has the share {mx} out of {s} parts in total.',
+'h.ratio3':'Largest angle = 180° · {mx}/{s} = {big}°.',
+'h.legA1':'In a right-angled triangle the two legs are perpendicular to each other – they can serve as base and height: A = a · b / 2.',
+'h.legA2':'Substitute: A = {a} cm · {b} cm / 2.',
+'h.legA3':'A = {a} · {b} / 2 = {A} cm².',
+'h.hc1':'The area route: the area is A = a · b / 2, but also A = c · h_c / 2 (c as base, h_c as height). So a · b = c · h_c.',
+'h.hc2':'Substitute: {a} cm · {b} cm = {c} cm · h_c, so h_c = ({a} · {b}) / {c} cm.',
+'h.hc3':'h_c = {h} cm.',
+'h.triPerim1':'The perimeter is the sum of all three sides – also for a right-angled triangle: u = a + b + c.',
+'h.triPerim2':'Substitute: u = {a} + {b} + {c} cm.',
+'h.triPerim3':'u = {u} cm.',
+'h.rtAng1':'The angle sum is 180°, one angle is 90°: so α + β = 90°.',
+'h.rtAng2':'Substitute: β = 90° − {a}°.',
+'h.rtAng3':'β = {b}°.'
+});Object.assign(I18N.en,{
+'h.hyp1':'Pythagorean theorem: a² + b² = c². We want c, so c = √(a² + b²).',
+'h.hyp2':'Square and add: c² = {a}² + {b}² = {s}.',
+'h.hyp3':'Take the root: c = √{s} = {c} cm. Check: {c}² = {s} ✓.',
+'h.hypRect1':'The diagonal splits the square into two right-angled triangles with legs s and s: d² = s² + s² = 2s².',
+'h.hypRect2':'Substitute: d² = 2 · {s}² = {d2}.',
+'h.hypRect3':'d = √{d2} = {d} cm.',
+'h.leg1':'Rearrange Pythagoras: from a² + b² = c² follows b² = c² − a², so b = √(c² − a²).',
+'h.leg2':'Square and subtract: b² = {c}² − {a}² = {s}.',
+'h.leg3':'Take the root: b = √{s} = {b} cm. Check: {a}² + {b}² = {s} ✓.',
+'h.hoeh1':'Altitude theorem: h_c² = p · q – the square of the altitude equals the product of the two hypotenuse segments.',
+'h.hoeh2':'Substitute: h_c² = {p} · {q} = {pq}.',
+'h.hoeh3':'Take the root: h_c = √{pq} = {h} cm.',
+'h.ladder1':'Wall, floor and ladder form a right-angled triangle: ladder = hypotenuse, wall height = one leg, distance = the other.',
+'h.ladder2':'Pythagoras: h² = {L}² − {b}² = {s}.',
+'h.ladder3':'Take the root: h = √{s} = {h} m.',
+'h.screen1':'Screen width, height and diagonal form a right-angled triangle: d² = w² + h². Then convert cm to inches (1 inch = 2.54 cm).',
+'h.screen2':'Substitute: d² = {w}² + {h}² = {s} cm².',
+'h.screen3':'d = √{s} = {d} cm. In inches: {d} / 2.54 = {z} inches.',
+'h.shortcut1':'Long side, wide side and diagonal form a right-angled triangle: d = √(a² + b²). Saved distance = (a + b) − d.',
+'h.shortcut2':'Diagonal: d = √({a}² + {b}²) = √{s} = {c} m. Detour via the sides: {a} + {b} = {ab} m.',
+'h.shortcut3':'Saving = {ab} − {c} = {diff} m.',
+'h.kath1':'Leg theorem: a² = c · p – the square of a leg equals the product of the hypotenuse and its adjacent hypotenuse segment.',
+'h.kath2':'Substitute: {a}² = {c} · p, so {aa} = {c} · p.',
+'h.kath3':'p = {aa} / {c} = {p} cm.'
+});/* ---------- init ---------- */
+$('chkProg').checked=DB.prog;
+$('levelSelect').value=DB.level;
+refreshLangOptions();
+applyI18n();
+renderStats();
+renderMinibar();
+renderQuiz();
+updatePyWidget();
+renderRecommendation();
+</script>
+</body>
+</html>

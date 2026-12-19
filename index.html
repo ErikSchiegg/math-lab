@@ -225,6 +225,7 @@ h2::before{content:"$ ";color:var(--dim)}
   <a class="nav-link" style="--na:var(--teal)" href="./dreisatz-trainer.html" data-i18n="nav.dreisatz">⚖️ Dreisatz</a>
   <a class="nav-link" style="--na:var(--red)" href="./prozent-trainer.html" data-i18n="nav.prozent">% Prozent</a>
   <a class="nav-link" style="--na:var(--green)" href="./flaechen-volumen-trainer.html" data-i18n="nav.flaechen">📐 Flächen &amp; Volumen</a>
+  <a class="nav-link" style="--na:var(--gold)" href="./dreiecke-pythagoras-trainer.html" data-i18n="nav.dreiecke">🔺 Dreiecke &amp; Pythagoras</a>
   <a class="nav-link" style="--na:var(--blue)" href="./algebra-trainer.html" data-i18n="nav.algebra">𝑥 Algebra</a>
   <a class="nav-link" style="--na:var(--orange)" href="./potenzen-wurzeln-trainer.html" data-i18n="nav.potenzen">√ Potenzen &amp; Wurzeln</a>
   <a class="nav-link" style="--na:var(--gold)" href="./mittelwerte-trainer.html" data-i18n="nav.mittelwerte">📊 Mittelwerte</a>
@@ -337,6 +338,15 @@ h2::before{content:"$ ";color:var(--dim)}
       <div class="progline" id="pg-ff"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
+
+    <a class="tcard" style="--ca:var(--gold)" href="./dreiecke-pythagoras-trainer.html">
+      <div class="icon">🔺</div>
+      <h3 data-i18n="c11.title">Dreiecke &amp; Pythagoras</h3>
+      <p data-i18n="c11.desc">Winkelsumme, Katheten, Hypotenuse, Höhensatz &amp; Kathetensatz – mit interaktivem Flächenbeweis, 3-stufigen Tipps, Schnellcheck-Quiz und 5 adaptiven Stufen.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-dp"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
   </div>
 
   <h3 class="sec-head" style="--sc:var(--purple)"><span data-i18n="sec3.title">Vertiefung / Mittelschule &amp; Gymnasium</span><span class="sec-line"></span></h3>
@@ -398,6 +408,7 @@ const I18N={
     'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
     'nav.home':'🏠 Übersicht','nav.grundlagen':'🔢 Grundlagen','nav.bruch':'🍕 Bruchrechnen','nav.dreisatz':'⚖️ Dreisatz',
     'nav.prozent':'% Prozent','nav.flaechen':'📐 Flächen & Volumen',
+    'nav.dreiecke':'🔺 Dreiecke & Pythagoras',
     'nav.algebra':'𝑥 Algebra','nav.potenzen':'√ Potenzen & Wurzeln',
     'nav.mittelwerte':'📊 Mittelwerte','nav.zahlen':'ℕ Zahlenbereiche & Induktion',
     'nav.ffinder':'🐞 Fehler-Finder',
@@ -413,6 +424,7 @@ const I18N={
     'c6.title':'Mittelwerte','c6.desc':'Arithmetisches, geometrisches, harmonisches und quadratisches Mittel (H ≤ G ≤ A ≤ Q) mit anschaulichen Textaufgaben.',
     'c7.title':'Zahlenbereiche & Induktion','c7.desc':'Vollständige Induktion (Domino-Prinzip), algebraische Eigenschaften von ℕ, ℤ, ℚ, ℝ sowie ein Ausblick auf die komplexen Zahlen ℂ.',
     'c10.title':'Fehler-Finder','c10.desc':'Rechenfehler in Beispiel-Lösungen erkennen, die passende Regel finden und den korrekten Lösungsweg rekonstruieren – in 5 Stufen bis zum gemischten Prüfungs-Debugger.',
+    'c11.title':'Dreiecke & Pythagoras','c11.desc':'Winkelsumme, Katheten, Hypotenuse, Höhensatz & Kathetensatz – mit interaktivem Flächenbeweis, 3-stufigen Tipps, Schnellcheck-Quiz und 5 adaptiven Stufen.',
     'tag.offline':'Offline','tag.hints':'3-Stufen-Tipps','tag.levels5':'5 adaptive Stufen',
     'sec1.title':'Grundschule & Einstieg','sec2.title':'Sekundarstufe I','sec3.title':'Vertiefung / Mittelschule & Gymnasium',
     'daily.title':'🎯 Tages-Challenge','daily.unit':'Aufgaben heute','daily.done':'✓ Tages-Challenge geschafft!',
@@ -449,6 +461,7 @@ const I18N={
     'app.sub':'DMK/DPK · DE/EN · Offline · v1.0',
     'nav.home':'🏠 Overview','nav.grundlagen':'🔢 Basics','nav.bruch':'🍕 Fractions','nav.dreisatz':'⚖️ Rule of Three',
     'nav.prozent':'% Percents','nav.flaechen':'📐 Areas & Volumes',
+    'nav.dreiecke':'🔺 Triangles & Pythagoras',
     'nav.algebra':'𝑥 Algebra','nav.potenzen':'√ Powers & Roots',
     'nav.mittelwerte':'📊 Means','nav.zahlen':'ℕ Number Sets & Induction',
     'nav.ffinder':'🐞 Error Finder',
@@ -464,6 +477,7 @@ const I18N={
     'c6.title':'Means','c6.desc':'Arithmetic, geometric, harmonic and quadratic means (H ≤ G ≤ A ≤ Q) with vivid word problems.',
     'c7.title':'Number Sets & Induction','c7.desc':'Mathematical induction (domino principle), algebraic properties of ℕ, ℤ, ℚ, ℝ and an outlook on complex numbers ℂ.',
     'c10.title':'Error Finder','c10.desc':'Spot calculation mistakes in sample solutions, find the right rule and rebuild the correct solution path – in 5 stages up to a mixed exam debugger.',
+    'c11.title':'Triangles & Pythagoras','c11.desc':'Angle sums, legs, hypotenuse, altitude theorem & leg theorem – with an interactive area proof, 3-step hints, a quick-check quiz and 5 adaptive levels.',
     'tag.offline':'Offline','tag.hints':'3-stage hints','tag.levels5':'5 adaptive levels',
     'sec1.title':'Primary School & Getting Started','sec2.title':'Secondary Level I','sec3.title':'Advanced / Middle & High School',
     'daily.title':'🎯 Daily Challenge','daily.unit':'tasks today','daily.done':'✓ Daily challenge completed!',
@@ -534,8 +548,8 @@ $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('mathLabExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();applyLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
 $('btnExportLang').addEventListener('click',()=>downloadJSON({code:LANG==='de'?'sprache':'language',name:LANG==='de'?'Neue Sprache':'New language',messages:I18N[LANG]},'sprach-vorlage.json'));
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
-const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1'};
-const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang'];
+const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1',dp:'dreieckePythagorasTrainerV1'};
+const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang','dreieckePythagorasTrainerLang'];
 const USED_LANGS_KEY='mathLabUsedLangs';
 function usedLangsGet(){let a=null;try{a=JSON.parse(localStorage.getItem(USED_LANGS_KEY)||'null')}catch(e){}return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x):[]}
 function usedLangsAdd(code){if(!code)return;const a=usedLangsGet();if(a.indexOf(code)<0){a.push(code);try{localStorage.setItem(USED_LANGS_KEY,JSON.stringify(a))}catch(e){}}}

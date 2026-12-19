@@ -7,10 +7,10 @@
 <style>
 :root{--bg:#0b0f17;--bg2:#111827;--bg3:#1a2332;--fg:#e6edf3;--dim:#8b98b8;--border:#2e3a52;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--teal:#39d2c0;--red:#f85149;--gold:#d29922;--orange:#e3873c;--pink:#e05c99;--purple:#a371f7;--yellow:#e3c03c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);background-image:radial-gradient(1200px 600px at 80% -10%,rgba(57,210,192,.07),transparent),radial-gradient(900px 500px at -10% 110%,rgba(88,166,255,.06),transparent);color:var(--fg);font-family:var(--mono);min-height:100vh}
+body{display:flex;background:var(--bg);background-image:radial-gradient(1200px 600px at 80% -10%,rgba(57,210,192,.07),transparent),radial-gradient(900px 500px at -10% 110%,rgba(88,166,255,.06),transparent);color:var(--fg);font-family:var(--mono);min-height:100vh;min-height:100dvh}
 button,a,.qopt{font-family:inherit}
 #page-start{--pa:var(--teal)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--green)}#page-info{--pa:var(--gold)}
-#sidebar{position:sticky;top:0;width:250px;min-width:250px;height:100vh;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--border);padding:18px 14px;transition:margin-left .2s}
+#sidebar{position:sticky;top:0;width:250px;min-width:250px;height:100vh;height:100dvh;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--border);padding:18px 14px;transition:margin-left .2s}
 #sidebar.hidden{margin-left:-250px}
 #sidebar h1{font-size:16px;color:var(--teal);margin-bottom:4px}
 #sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
@@ -31,8 +31,7 @@ button,a,.qopt{font-family:inherit}
 .nav-btn.home-link{color:var(--green2);border-color:var(--border);border-left-color:var(--green);background:var(--bg3);text-decoration:none;margin-bottom:14px}
 .nav-btn.home-link:hover{color:var(--green2)}
 #hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-size:18px;width:42px;height:42px;border-radius:8px;cursor:pointer;display:none}
-main{margin-left:250px;padding:26px 30px 60px;max-width:1000px;transition:margin-left .2s}
-#sidebar.hidden+main{margin-left:0}
+main{flex:1;padding:26px 30px 60px;max-width:1000px;transition:margin-left .2s}
 .page{display:none}
 .page.active{display:block}
 h2{font-size:20px;color:var(--pa,var(--blue));margin-bottom:8px}

@@ -37,6 +37,22 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <nav id="sidebar">
 <h1>Potenzen- &amp; Wurzeltrainer</h1><div class="sub" data-i18n="app.sub">Potenzen · Wurzeln · DMK/DPK · Offline · v1.0</div>
 <div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten / Sound: on – click to mute">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
 <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
 <a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
 <button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
@@ -240,7 +256,8 @@ const PRESET_LANGS=[
 {code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
 {code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
 {code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
-{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',file:`./lang/${LANG_PREFIX}-pt.json`}
 ];
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('pwTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}
@@ -657,7 +674,7 @@ function renderQuiz(){
   [t('quiz.yes'),t('quiz.no')].forEach((lbl,ansIdx)=>{
    const b=document.createElement('button');b.className='qopt';b.type='button';b.textContent=lbl;
    if(st!==undefined){b.disabled=true;if(ansIdx===item.a)b.classList.add('right');if(st===ansIdx&&st!==item.a)b.classList.add('wrong')}
-   b.addEventListener('click',()=>{QS[i]=ansIdx;saveQuiz();renderQuiz()});
+   b.addEventListener('click',()=>{playSound(ansIdx===item.a);QS[i]=ansIdx;saveQuiz();renderQuiz()});
    btns.appendChild(b);
   });
   const ex=document.createElement('div');ex.className='expl';ex.innerHTML=t(item.x);
@@ -721,10 +738,11 @@ function checkAns(){
  const v=parseNum(raw);
  if(v===null||!isFinite(v)){$('trainFeedback').innerHTML=t('feedback.empty');$('trainFeedback').className='feedback info';return}
  if(numEq(v,TASK.ans)){
-  solved=true;record(TASK.type,true);
+  playSound(true);solved=true;record(TASK.type,true);
   $('trainFeedback').innerHTML=t('feedback.right');$('trainFeedback').className='feedback ok';
   $('ansMain').disabled=true;$('btnCheck').style.display='none';$('btnNext').style.display='';
  }else{
+  playSound(false);
   record(TASK.type,false);
   let extra='';
   if(unlocked.length===1){unlocked.push(2);extra=' '+t('feedback.hintauto')}

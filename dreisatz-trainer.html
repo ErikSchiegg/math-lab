@@ -42,6 +42,22 @@ label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-si
 <nav id="sidebar">
 <h1>Dreisatz-Trainer</h1><div class="sub" data-i18n="app.sub">Proportional · Antiproportional · Offline · v1.0</div>
 <div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten / Sound: on – click to mute">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
 <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
 <a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
 <button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
@@ -149,7 +165,8 @@ const PRESET_LANGS=[
 {code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
 {code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
 {code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
-{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',file:`./lang/${LANG_PREFIX}-pt.json`}
 ];
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('dreisatzTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}
@@ -375,9 +392,9 @@ function setFeedback(type,html){fbState={type,html};const f=$('trainFeedback');f
 function newTask(){cur=GEN[DB.level]();taskIdx++;unlocked=[];recorded=false;fbState=null;$('trainPrompt').innerHTML=cur.prompt();$('ansMain').value='';$('tblUnit').value='';$('hintArea').innerHTML='';const f=$('trainFeedback');f.className='feedback';f.innerHTML='';$('btnCheck').style.display='';$('btnNext').style.display='none';$('ansMain').disabled=false;$('tblUnit').disabled=false;$('trainCount').textContent=taskIdx;$('btnHint').style.display='';$('btnHint').disabled=false;renderMinibar()}
 function unlockHint(n){if(unlocked.indexOf(n)>-1)return;unlocked.push(n);DB.hints++;saveDB();renderHints();renderMinibar()}
 function checkAnswer(){if(!cur)return;const u=parseNum($('ansMain').value);if(u===null){setFeedback('info',t('feedback.empty'));return}
-if($('chkTbl').checked){const ut=parseNum($('tblUnit').value);const tol=Math.max(cur.tol||0,Math.abs(cur.unitVal||0)*.005);if(ut===null||Math.abs(ut-cur.unitVal)>tol+1e-9){setFeedback('no',t('feedback.wrong')+' '+t('feedback.retry'));if(!recorded){record(cur.key,false);recorded=true}unlockHint(2);return}}
-if(numEq(u,cur.answer,cur.tol)){if(!recorded){record(cur.key,true);recorded=true}setFeedback('ok',t('feedback.right')+'<br>'+cur.solution());$('ansMain').disabled=true;$('tblUnit').disabled=true;$('btnCheck').style.display='none';$('btnNext').style.display='';$('btnHint').style.display='none'}
-else{setFeedback('no',t('feedback.wrong')+' '+t('feedback.retry'));if(!recorded){record(cur.key,false);recorded=true}unlockHint(unlocked.length<3?unlocked.length+1:3)}}
+if($('chkTbl').checked){const ut=parseNum($('tblUnit').value);const tol=Math.max(cur.tol||0,Math.abs(cur.unitVal||0)*.005);if(ut===null||Math.abs(ut-cur.unitVal)>tol+1e-9){playSound(false);setFeedback('no',t('feedback.wrong')+' '+t('feedback.retry'));if(!recorded){record(cur.key,false);recorded=true}unlockHint(2);return}}
+if(numEq(u,cur.answer,cur.tol)){playSound(true);if(!recorded){record(cur.key,true);recorded=true}setFeedback('ok',t('feedback.right')+'<br>'+cur.solution());$('ansMain').disabled=true;$('tblUnit').disabled=true;$('btnCheck').style.display='none';$('btnNext').style.display='';$('btnHint').style.display='none'}
+else{playSound(false);setFeedback('no',t('feedback.wrong')+' '+t('feedback.retry'));if(!recorded){record(cur.key,false);recorded=true}unlockHint(unlocked.length<3?unlocked.length+1:3)}}
 function renderActive(){if(!cur)return;$('trainPrompt').innerHTML=cur.prompt();renderHints();if(fbState){const f=$('trainFeedback');f.className='feedback '+fbState.type;f.innerHTML=fbState.html}}
 /* ============ Wiring & init ============ */
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
@@ -397,7 +414,7 @@ $('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck')
 $('chkTbl').addEventListener('change',()=>{$('tblInputs').style.display=$('chkTbl').checked?'':'none'});
 $('chkProg').addEventListener('change',()=>{DB.prog=$('chkProg').checked;saveDB();renderMinibar()});
 $('btnQuizReset').addEventListener('click',()=>{quizDone={};renderQuiz()});
-$('quizList').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(!b)return;const i=+b.dataset.q;if(quizDone[i]!==undefined)return;const q=QUIZ[i];quizDone[i]=b.dataset.a===q.a;const item=$('quiz-'+i);item.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(x.dataset.a===q.a)x.classList.add('right')});if(!quizDone[i])b.classList.add('wrong');item.classList.add('solved');$('quizScore').textContent=quizScoreText()});
+$('quizList').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(!b)return;const i=+b.dataset.q;if(quizDone[i]!==undefined)return;const q=QUIZ[i];quizDone[i]=b.dataset.a===q.a;playSound(quizDone[i]);const item=$('quiz-'+i);item.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(x.dataset.a===q.a)x.classList.add('right')});if(!quizDone[i])b.classList.add('wrong');item.classList.add('solved');$('quizScore').textContent=quizScoreText()});
 $('btnExport').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dreisatz-fortschritt.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)});
 $('btnReset').addEventListener('click',()=>{if(!confirm(t('confirm.reset')))return;DB={level:1,total:0,ok:0,streak:0,best:0,win:0,recent:[],hints:0,prog:true,tasks:{}};quizDone={};cur=null;saveDB();$('levelSelect').value=1;$('chkProg').checked=true;renderStats();renderMinibar();renderQuiz()});
 $('levelSelect').addEventListener('change',()=>{DB.level=+$('levelSelect').value;DB.win=0;saveDB();renderMinibar();});

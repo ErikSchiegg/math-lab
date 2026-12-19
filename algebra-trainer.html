@@ -38,6 +38,22 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 <nav id="sidebar">
 <h1>Algebra-Trainer</h1><div class="sub" data-i18n="app.sub">Terme · Gleichungen · LGS · Offline · v1.0</div>
 <div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten / Sound: on – click to mute">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
 <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
 <a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
 <button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
@@ -213,7 +229,8 @@ const PRESET_LANGS=[
 {code:'fr',name:'Français',file:`./lang/${LANG_PREFIX}-fr.json`},
 {code:'it',name:'Italiano',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
 {code:'es',name:'Español',file:`./lang/${LANG_PREFIX}-es.json`},
-{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`}
+{code:'uk',name:'Українська',label:'УКР',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',file:`./lang/${LANG_PREFIX}-pt.json`}
 ];
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('algebraTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}
@@ -403,7 +420,7 @@ const QUIZ=[
 {q:'q7',opts:['quiz.one','quiz.none','quiz.inf'],a:2,e:'expl7'},
 {q:'q8',opts:['quiz.one','quiz.none','quiz.inf'],a:0,e:'expl8'}];
 let quizState={};
-function renderQuiz(){const box=$('quizList');box.innerHTML='';let ok=0;QUIZ.forEach((item,i)=>{const div=document.createElement('div');div.className='quiz-item'+(quizState[i]!==undefined?' solved':'');const qt=document.createElement('div');qt.className='qt';qt.innerHTML=(i+1)+'. '+t(item.q);div.appendChild(qt);const btns=document.createElement('div');btns.className='btns';item.opts.forEach((okKey,j)=>{const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t(okKey);if(quizState[i]!==undefined){b.disabled=true;if(j===item.a)b.classList.add('right');else if(j===quizState[i])b.classList.add('wrong')}b.addEventListener('click',()=>{if(quizState[i]!==undefined)return;quizState[i]=j;renderQuiz()});btns.appendChild(b)});div.appendChild(btns);const ex=document.createElement('div');ex.className='expl';ex.innerHTML=t(item.e);div.appendChild(ex);box.appendChild(div);if(quizState[i]===item.a)ok++});$('quizScore').textContent=t('quiz.score',{ok,n:QUIZ.length})}
+function renderQuiz(){const box=$('quizList');box.innerHTML='';let ok=0;QUIZ.forEach((item,i)=>{const div=document.createElement('div');div.className='quiz-item'+(quizState[i]!==undefined?' solved':'');const qt=document.createElement('div');qt.className='qt';qt.innerHTML=(i+1)+'. '+t(item.q);div.appendChild(qt);const btns=document.createElement('div');btns.className='btns';item.opts.forEach((okKey,j)=>{const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t(okKey);if(quizState[i]!==undefined){b.disabled=true;if(j===item.a)b.classList.add('right');else if(j===quizState[i])b.classList.add('wrong')}b.addEventListener('click',()=>{if(quizState[i]!==undefined)return;playSound(j===item.a);quizState[i]=j;renderQuiz()});btns.appendChild(b)});div.appendChild(btns);const ex=document.createElement('div');ex.className='expl';ex.innerHTML=t(item.e);div.appendChild(ex);box.appendChild(div);if(quizState[i]===item.a)ok++});$('quizScore').textContent=t('quiz.score',{ok,n:QUIZ.length})}
 /* ---------- stats & minibar ---------- */
 function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+'%':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;$('levelSelect').value=DB.level;$('chkProg').checked=DB.prog;const weak=Object.entries(DB.tasks).filter(e=>e[1].w>0&&e[1].w>=e[1].c).sort((a,b)=>b[1].w-a[1].w).slice(0,3);$('weakTypes').innerHTML=weak.length?t('start.weakTypes')+' '+weak.map(e=>'<span class="tag">'+t('weak.'+e[0])+'</span>').join(''):''}
 function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+'%':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;const p=$('trainProgress');if(DB.prog){p.style.width=Math.min(100,DB.win/5*100)+'%';p.parentElement.title=t('train.uprogress',{need:Math.max(0,5-DB.win)})}else{p.style.width='0%';p.parentElement.title=''}}
@@ -488,9 +505,9 @@ function checkTask(){if(!cur||recorded)return;const r=readAnswer();
 if(!r.ok){setFeedback('no',t('feedback.empty'));return}
 let good=false;
 if(cur.kind==='xy'){good=numEq(r.x,cur.answer.x,1e-9)&&numEq(r.y,cur.answer.y,1e-9);
-if(good&&cur.mid&&$('chkMid').checked){const mv=parseNum($('ansMid').value);if(mv===null||!numEq(mv,cur.mid.value,1e-9)){setFeedback('no',t('feedback.midwrong'));return}}}
+if(good&&cur.mid&&$('chkMid').checked){const mv=parseNum($('ansMid').value);if(mv===null||!numEq(mv,cur.mid.value,1e-9)){playSound(false);setFeedback('no',t('feedback.midwrong'));return}}}
 else good=numEq(r.v,cur.answer,cur.tol||1e-9);
-if(!recordTried){recordTried=true;record(cur.key,good)}
+playSound(good);if(!recordTried){recordTried=true;record(cur.key,good)}
 if(good){recorded=true;setFeedback('ok',t('feedback.right')+(cur.mid?'':''))}
 else{setFeedback('no',t('feedback.wrong')+'<br><span class="muted">'+t('feedback.retry')+'</span>');recorded=false}
 $('btnCheck').disabled=good;$('btnNext').style.display='';renderMinibar();renderStats()}

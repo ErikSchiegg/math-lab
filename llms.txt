@@ -1,0 +1,39 @@
+# Math Lab
+
+> Math Lab (by Erik Schiegg) – 14 free, ad-free, offline single-file HTML math trainers for Swiss secondary school (DMK/DPK reference) and primary school. 100% offline, no trackers or cookies, 8 languages, sound feedback, 3-level hints, adaptive levels, gamification and a printable teacher mode.
+
+**Kurzfassung (Deutsch):** Math Lab (von Erik Schiegg) – 14 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
+
+## Features
+
+- 100% offline – every trainer is a self-contained single HTML file (no server, no build step, no dependencies)
+- No trackers, no cookies – localStorage is only used locally in the browser
+- 8 languages: German, English, French, Italian, Spanish, Ukrainian (УКР), Brazilian Portuguese (PT-BR), Japanese (日本語)
+- Web-Audio sound feedback with a global mute button
+- 3-level hint system and adaptive difficulty levels
+- Offline search on the start page to quickly filter the trainers
+- Gamification: daily challenge and 7 badges
+- Collapsible teacher mode with printable worksheets (Arbeitsblätter) including answer sheets (Lösungsblatt)
+
+## Trainer Modules
+
+- [Grundlagen-Trainer](https://erikschiegg.github.io/math-lab/grundlagen-trainer.html): Plus · Minus · Mal · Geteilt · Stellenwert – with Einmaleins-Blitz (multiplication sprint), animated times-table (Multiplikationstabelle) and number line (Zahlengerade)
+- [Bruch-Trainer](https://erikschiegg.github.io/math-lab/bruch-trainer.html): Fraction arithmetic – calculate, extend, simplify, compare (Rechnen · Verstehen)
+- [Dreisatz-Trainer](https://erikschiegg.github.io/math-lab/dreisatz-trainer.html): Rule of three – proportional and antiproportional (Dreisatz)
+- [Prozent-Trainer](https://erikschiegg.github.io/math-lab/prozent-trainer.html): Percent basics (G · W · p %), discount, VAT (MWST), compound interest (Zinseszins), debt repayment (Schuldentilgung) and Zins-Schock
+- [Flächen- & Volumen-Trainer](https://erikschiegg.github.io/math-lab/flaechen-volumen-trainer.html): Area, volume, units, circle and solids (Fläche · Volumen · Einheiten · Kreis · Körper)
+- [Fehler-Finder-Trainer](https://erikschiegg.github.io/math-lab/fehler-finder-trainer.html): Find the mistakes in fractions, percent, terms and powers (Fehler finden)
+- [Dreiecke & Pythagoras-Trainer](https://erikschiegg.github.io/math-lab/dreiecke-pythagoras-trainer.html): Triangles, altitude theorem and Pythagoras in 5 levels (Höhensatz · Pythagoras · 5 Stufen)
+- [Trigonometrie-Trainer](https://erikschiegg.github.io/math-lab/trigonometrie-trainer.html): Sine, cosine, tangent with SOH-CAH-TOA live triangle in 5 levels
+- [Algebra-Trainer](https://erikschiegg.github.io/math-lab/algebra-trainer.html): Terms, equations and linear equation systems (Terme · Gleichungen · LGS)
+- [Potenzen- & Wurzeltrainer](https://erikschiegg.github.io/math-lab/potenzen-wurzeln-trainer.html): Powers and roots (Potenzen · Wurzeln)
+- [Mittelwerte-Trainer](https://erikschiegg.github.io/math-lab/mittelwerte-trainer.html): Mean, median, mode, quartiles and range (Mittelwerte · H · G · A · Q · DMK/DPK)
+- [Zahlenbereiche & Induktion-Trainer](https://erikschiegg.github.io/math-lab/zahlenbereiche-induktion-trainer.html): Number sets ℕ · ℤ · ℚ · ℝ · ℂ, proof by induction and number line (Zahlengerade)
+- [Koordinaten, Vektoren & Matrizen-Trainer](https://erikschiegg.github.io/math-lab/koordinaten-vektoren-matrizen-trainer.html): Coordinates, 2D/3D vectors and matrices (Koordinaten · Vektoren · Matrizen)
+- [Primzahlen-Trainer](https://erikschiegg.github.io/math-lab/primzahlen-trainer.html): Prime numbers, Sieb des Eratosthenes (Sieve of Eratosthenes) and RSA encryption
+
+## Optional
+
+- [Start page](https://erikschiegg.github.io/math-lab/index.html): Overview of all trainers with language selection and offline search
+- [Sitemap](https://erikschiegg.github.io/math-lab/sitemap.xml): XML sitemap of all pages
+- [robots.txt](https://erikschiegg.github.io/math-lab/robots.txt): Crawler rules and sitemap reference

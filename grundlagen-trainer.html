@@ -98,6 +98,11 @@ button.mt-f:hover{border-color:var(--teal)}
 @media(max-width:760px){.mt-cell{min-height:44px;min-width:44px}}
 @media(prefers-reduced-motion:reduce){.mt-cell.on,.mt-cell.fin{animation:none}}
 @media(max-width:760px){#blitzTask{font-size:32px}#blitzInput{width:160px;font-size:22px}}
+
+/* Mobile Schnell-Navigation (<=820px) */
+#mobnav{display:none}
+@media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+
 </style>
 </head><body>
 <button id="hamburger" title="Menü umschalten">☰</button>
@@ -1327,6 +1332,34 @@ if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 newTask();
 }
 document.addEventListener('DOMContentLoaded',init);
+</script>
+
+<nav id="mobnav" aria-label="Navigation"></nav>
+<script>
+(function(){
+var bar=document.getElementById('mobnav');if(!bar)return;
+var sidebar=document.getElementById('sidebar');if(!sidebar)return;
+var src=[].slice.call(sidebar.querySelectorAll('.nav-btn[data-page]'));
+function parseLabel(txt){var s=(txt||'').replace(/\s+/g,' ').trim();var m=s.match(/^([^\p{L}\p{N}]+)\s*(.*)$/u);return m&&m[2]?{icon:m[1],text:m[2]}:{icon:'',text:s};}
+var tabs=src.map(function(btn){
+var t=document.createElement('button');
+t.type='button';t.className='nav-btn mobtab';t.dataset.page=btn.dataset.page;
+var mi=document.createElement('span');mi.className='mi';
+var ml=document.createElement('span');ml.className='ml';
+t.appendChild(mi);t.appendChild(ml);
+t.addEventListener('click',function(){btn.click();sync();window.scrollTo(0,0);});
+bar.appendChild(t);
+return {tab:t,src:btn,mi:mi,ml:ml};
+});
+function refreshLabels(){tabs.forEach(function(o){var p=parseLabel(o.src.textContent);o.mi.textContent=p.icon;o.ml.textContent=p.text;o.tab.title=p.icon?(p.icon+' '+p.text):p.text;});}
+function sync(){var act=document.querySelector('.page.active');var id=act?act.id.replace('page-',''):null;tabs.forEach(function(o){o.tab.classList.toggle('active',o.src.dataset.page===id);});}
+refreshLabels();sync();
+if(typeof MutationObserver==='function'){
+var mo=new MutationObserver(function(){refreshLabels();sync();});
+src.forEach(function(b){mo.observe(b,{childList:true,subtree:true,characterData:true});});
+[].slice.call(document.querySelectorAll('.page')).forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['class']});});
+}
+})();
 </script>
 </body>
 </html>

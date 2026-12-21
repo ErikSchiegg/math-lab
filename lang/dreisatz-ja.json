@@ -13,7 +13,7 @@
     "nav.basics": "📚 基礎と定義",
     "nav.train": "🎯 比例・反比例のトレーニング",
     "nav.info": "📐 構成と情報",
-    "start.h2": "./start --progres",
+    "start.h2": "./start --進捗",
     "start.lead": "ステップごとのヒントと5つのレベル、わかりやすい解説つきで、比例式と反比例を段階的にマスターできるトレーニングです。",
     "start.progress": "あなたの記録",
     "start.levels": "レベルを選ぶ（目的別に練習）",
@@ -100,7 +100,7 @@
     "tbl.row2": "追加の質問：1のときの値",
     "ans.label": "答え",
     "ans.ph": "あなたの答え（例：12.5 または 12,5）",
-    "train.h2": "train --regle-de-trois --adaptatif",
+    "train.h2": "トレーニング --比例 --自動調整",
     "train.level": "レベル",
     "train.task": "問題",
     "train.quit": "✖ 終了",
@@ -118,7 +118,7 @@
     "feedback.wrong": "✗ 惜しい、ちょっとちがうよ。",
     "feedback.retry": "もう一度試してください – 次のヒントが解放されました。",
     "feedback.empty": "数値を入力してください（カンマまたはピリオド、どちらも使えます）。",
-    "info.h2": "tree ./architecture",
+    "info.h2": "tree ./構成",
     "info.lead": "内部構成 – 完全にオフラインで動作、外部依存なし。",
     "info.module": "モジュール構成図"
   }

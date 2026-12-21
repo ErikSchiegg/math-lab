@@ -204,12 +204,70 @@ Object.assign(I18N.de,{
 'trap2.title':'Scheinfällige Proportionalität','trap2.text':'Nicht alles, was „mehr" heißt, ist proportionale Rechnung: „Mehr Personen am Tisch → weniger Minuten pro Person" ist antiproportional.',
 'trap3.title':'Einheitswert vergessen','trap3.text':'Beim antiproportionalen Dreisatz wird zuerst <b>multipliziert</b> (für die Einheit 1), dann dividiert – genau umgekehrt zum proportionalen Fall.',
 'trap.note':'Merksatz: Gleicher Quotient → proportional (↑↑). Gleiches Produkt → antiproportional (↑↓).',
-'quiz.title':'6. Schnell-Entscheidungsübung: Proportional oder antiproportional?','quiz.lead':'Ordne jedes Alltagsbeispiel zu. Sofortiges Feedback!','quiz.dir':'↑↑ Proportional','quiz.inv':'↑↓ Antiproportional','quiz.score':'Richtig: {ok} von {n}','quiz.reset':'↺ Quiz zurücksetzen',
+'quiz.title':'6. Schnell-Entscheidungsübung: Proportional oder antiproportional?','quiz.lead':'Ordne jedes Alltagsbeispiel zu. Sofortiges Feedback!','quiz.dir':'↑↑ Proportional','quiz.inv':'↑↓ Antiproportional','quiz.score':'Richtig: {ok} von {n}','quiz.reset':'↺ Quiz zurücksetzen','quiz.q1':'Mehr Benzin getankt → höherer Gesamtpreis','quiz.q2':'Mehr Handwerker → kürzere Bauzeit','quiz.q3':'Mehr Personen → mehr Reis für das Rezept','quiz.q4':'Schneller fahren → kürzere Fahrzeit','quiz.q5':'Mehr Kilometer → mehr Benzinverbrauch','quiz.q6':'Mehr Pumpen → kürzere Füllzeit','quiz.q7':'Mehr Stoff → höherer Materialpreis','quiz.q8':'Mehr Personen vom Vorrat → Vorrat hält kürzer',
 'th.a':'Größe 1','th.op':'Rechnung','th.b':'Wert','tbl.mode':'Zwischentabelle anzeigen (Anfänger-Modus)','tbl.row2':'Zusatzfrage: Wert für die Einheit 1','ans.label':'Ergebnis','ans.ph':'Deine Antwort (z. B. 12,5 oder 12.5)',
 'train.h2':'train --dreisatz --adaptiv','train.level':'Level','train.task':'Aufgabe','train.quit':'✖ Beenden','train.check':'✓ Prüfen','train.next':'Weiter →','train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.uprogress':'Noch {need} Fehlerfrei-Aufgaben bis zum Aufstieg',
 'hint.t1':'Tipp 1 · Beziehungs-Check','hint.t2':'Tipp 2 · 1er-Zwischenschritt (Tabelle)','hint.t3':'Tipp 3 · Konkreter Rechenweg','hint.unlocked':'💡 Tipp {n} freigeschaltet!',
 'feedback.right':'✓ Richtig!','feedback.wrong':'✗ Nicht ganz.','feedback.retry':'Du darfst es erneut versuchen – der nächste Tipp wurde für dich freigeschaltet.','feedback.empty':'Bitte gib eine Zahl ein (Komma oder Punkt beide möglich).',
 'info.h2':'tree ./architecture','info.lead':'Interne Architektur – vollständig offline, keine externen Abhängigkeiten.','info.module':'Modul-Diagramm'});
+Object.assign(I18N.de,{
+'g1.prompt':'{a1} {pl} kosten {b1}. Wie viel kosten {a2} {pl}?',
+'g1.h1':'Beziehungs-Check: Mehr {pl} → mehr Preis (↑↑). „Je mehr, desto mehr" → <b>proportionaler</b> Dreisatz.',
+'g1.h3':'Schritt 1: {b1} ÷ {a1} = {u} (Preis für 1 {sg}).<br>Schritt 2: {u} × {a2} = <b>?</b>',
+'g1.sol':'Schritt 1: {b1} ÷ {a1} = {u} (Preis für 1 {sg}).<br>Schritt 2: {u} × {a2} = <b>{ans}</b>.<br><b>Antwort: {a2} {pl} kosten {ans}.</b>',
+'g2.prompt':'{n1} {pl} brauchen {d1} {bpl}, {ctx}. Wie lange brauchen {n2} {pl}?',
+'g2.h1':'Beziehungs-Check: Mehr {pl} → weniger {bpl} (↑↓). „Je mehr, desto weniger" → <b>antiproportionaler</b> Dreisatz. Bilde zuerst das Produkt a × b.',
+'g2.h3':'Schritt 1: {d1} × {n1} = {P} ({bpl} für 1 {sg}).<br>Schritt 2: {P} ÷ {n2} = <b>?</b>',
+'g2.sol':'Schritt 1: {d1} × {n1} = {P} ({bpl} für 1 {sg}).<br>Schritt 2: {P} ÷ {n2} = <b>{ans} {bpl}</b>.<br><b>Antwort: {n2} {pl} brauchen {ans} {bpl}.</b>',
+'g3.erdb.prompt':'{a1} kg Erdbeeren kosten {b1}. Wie viel kosten {a2} kg Erdbeeren?',
+'g3.erdb.h1':'Beziehungs-Check: Mehr kg → mehr Preis (↑↑) → <b>proportional</b>.',
+'g3.erdb.h3':'Schritt 1: {b1} ÷ {a1} = {p} (Preis pro kg).<br>Schritt 2: {p} × {a2} = <b>?</b>',
+'g3.erdb.sol':'Schritt 1: {b1} ÷ {a1} = {p} pro kg.<br>Schritt 2: {p} × {a2} = <b>{ans}</b>.<br><b>Antwort: {a2} kg kosten {ans}.</b>',
+'g3.kfz.prompt':'Ein Auto verbraucht {l1} Liter auf {km1} km. Wie viele Liter braucht es für {km2} km?',
+'g3.kfz.h1':'Beziehungs-Check: Mehr km → mehr Liter (↑↑) → <b>proportional</b>.',
+'g3.kfz.h3':'Schritt 1: {l1} l ÷ {km1} km = {lpk} l pro km.<br>Schritt 2: {lpk} × {km2} = <b>?</b>',
+'g3.kfz.sol':'Schritt 1: {l1} l ÷ {km1} km = {lpk} l pro km.<br>Schritt 2: {lpk} × {km2} = <b>{ans} l</b>.<br><b>Antwort: Für {km2} km werden {ans} Liter gebraucht.</b>',
+'g3.rez.prompt':'Ein Rezept für {p1} Personen braucht {g} g Reis. Wie viel g Reis braucht ein Rezept für {p2} Personen?',
+'g3.rez.h1':'Beziehungs-Check: Mehr Personen → mehr Reis (↑↑) → <b>proportional</b>.',
+'g3.rez.h3':'Schritt 1: {g} g ÷ {p1} = {pg} g pro Person.<br>Schritt 2: {pg} g × {p2} = <b>?</b>',
+'g3.rez.sol':'Schritt 1: {g} g ÷ {p1} = {pg} g pro Person.<br>Schritt 2: {pg} g × {p2} = <b>{ans} g</b>.<br><b>Antwort: Das Rezept für {p2} Personen braucht {ans} g Reis.</b>',
+'g3.rohr.prompt':'{p1} Rohre leeren ein Becken in {h1} Stunden. Wie lange brauchen {p2} Rohre?',
+'g3.rohr.h1':'Beziehungs-Check: Mehr Rohre → weniger Stunden (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt.',
+'g3.rohr.h3':'Schritt 1: {h1} × {p1} = {P} h (für 1 Rohr).<br>Schritt 2: {P} ÷ {p2} = <b>?</b>',
+'g3.rohr.sol':'Schritt 1: {h1} × {p1} = {P} h (für 1 Rohr).<br>Schritt 2: {P} ÷ {p2} = <b>{ans} h</b>.<br><b>Antwort: {p2} Rohre brauchen {ans} Stunden.</b>',
+'g3.temp.prompt':'Bei {v1} km/h dauert eine Fahrt {t1} Stunden. Wie lange dauert die gleiche Fahrt bei {v2} km/h?',
+'g3.temp.h1':'Beziehungs-Check: Schneller → kürzere Zeit (↑↓) → <b>antiproportional</b>: Tempo × Zeit = Strecke (konstant).',
+'g3.temp.h3':'Schritt 1: {v1} × {t1} = {strecke} km (Strecke).<br>Schritt 2: {strecke} ÷ {v2} = <b>?</b>',
+'g3.temp.sol':'Schritt 1: {v1} × {t1} = {strecke} km (Strecke).<br>Schritt 2: {strecke} ÷ {v2} = <b>{ans} h</b>.<br><b>Antwort: Bei {v2} km/h dauert die Fahrt {ans} Stunden.</b>',
+'g4.stoff.prompt':'12 m Stoff kosten {b1}. Wie viel kosten {a2} m Stoff?',
+'g4.stoff.h1':'Beziehungs-Check: Mehr Meter → mehr Preis (↑↑) → <b>proportional</b>. Trick: 12 und {a2} haben den ggT {g} – kürze, wenn dir das leichter fällt.',
+'g4.stoff.h3':'Schritt 1: {b1} ÷ 12 = {p} (Preis pro m).<br>Schritt 2: {p} × {a2} = <b>?</b>',
+'g4.stoff.sol':'Schritt 1: {b1} ÷ 12 = {p} pro m.<br>Schritt 2: {p} × {a2} = <b>{ans}</b>.<br><span class="muted">Alternativ mit ggT(12,{a2})={g}: 12 m ÷ {g} = {a1g} → {b1} ÷ {a1g} × {a2g} = {ans2}.</span><br><b>Antwort: {a2} m Stoff kosten {ans}.</b>',
+'g4.stift.prompt':'7 Kugelschreiber kosten {b1}. Wie viel kosten 5 Kugelschreiber?',
+'g4.stift.h1':'Beziehungs-Check: Mehr Stifte → mehr Preis (↑↑) → <b>proportional</b>. Achtung: der Einheitswert ist kein ganzer Betrag.',
+'g4.stift.h3':'Schritt 1: {b1} ÷ 7 = {p} pro Stift.<br>Schritt 2: {p} × 5 = <b>?</b>',
+'g4.stift.sol':'Schritt 1: {b1} ÷ 7 = {p} pro Stift.<br>Schritt 2: {p} × 5 = <b>{ans}</b> (gerundet).<br><b>Antwort: 5 Kugelschreiber kosten etwa {ans}.</b>',
+'g4.apfel.prompt':'15 Äpfel kosten {b1}. Wie viel kosten 6 Äpfel?',
+'g4.apfel.h1':'Beziehungs-Check: Mehr Äpfel → mehr Preis (↑↑) → <b>proportional</b>. Trick: ggT(15, 6) = 3.',
+'g4.apfel.h3':'Schritt 1: {b1} ÷ 15 = {p} pro Apfel.<br>Schritt 2: {p} × 6 = <b>?</b>',
+'g4.apfel.sol':'Schritt 1: {b1} ÷ 15 = {p} pro Apfel.<br>Schritt 2: {p} × 6 = <b>{ans}</b>.<br><b>Antwort: 6 Äpfel kosten {ans}.</b>',
+'g5.auto.prompt':'{n1} Autos fahren {km} km in {h1} Stunden. Wie viele Kilometer fährt 1 Auto in 1 Stunde?',
+'g5.auto.h1':'Beziehungs-Check: Auf zwei Größen umrechnen – zuerst die Autos (↑↓ antiproportional für 1 Auto), dann die Zeit (↑↓ auf 1 Stunde).',
+'g5.auto.h3':'Schritt 1: {km} km ÷ {n1} Autos = {pk} km pro Auto.<br>Schritt 2: {pk} km ÷ {h1} h = <b>?</b>',
+'g5.auto.sol':'Schritt 1: {km} km ÷ {n1} Autos = {pk} km pro Auto.<br>Schritt 2: {pk} km ÷ {h1} h = <b>{ans} km/h</b>.<br><b>Antwort: 1 Auto fährt {ans} km/h.</b>',
+'g5.auto.cars':'Autos','g5.auto.car':'Auto',
+'g5.baecker.prompt':'{a1} Bäcker backen in {b1} Tagen {n1} Brote. Wie viele Brote backen {a2} Bäcker in {b2} Tagen?',
+'g5.baecker.h1':'Beziehungs-Check: Zwei Änderungen – erst Bäcker (↑↑), dann Tage (↑↑). Rechne schrittweise auf 1 Bäcker und 1 Tag um.',
+'g5.baecker.h3':'Schritt 1: {b1} Brote ÷ {a1} Bäcker = {pb} Brote pro Bäcker (an {b1} Tagen).<br>Schritt 2: {pb} × {a2} = <b>?</b>',
+'g5.baecker.sol':'Schritt 1: {b1} Brote ÷ {a1} Bäcker = {pb} Brote pro Bäcker.<br>Schritt 2: {pb} × {a2} Bäcker = {pba} Brote.<br>Schritt 3: {pba} ÷ {b1} Tage × {b2} Tage = <b>{ans} Brote</b>.<br><b>Antwort: {a2} Bäcker backen {ans} Brote in {b2} Tagen.</b>',
+'g5.baecker.baker':'Bäcker','g5.baecker.loaf':'Brote','g5.baecker.bread':'Brot',
+'g5.maurer.prompt':'{p1} Maurer brauchen {h1} Stunden für eine Mauer. Wie viele Stunden brauchen {p2} Maurer für dieselbe Mauer?',
+'g5.maurer.h1':'Beziehungs-Check: Mehr Maurer → weniger Stunden (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt.',
+'g5.maurer.h3':'Schritt 1: {p1} × {h1} = {P} Maurer-Stunden (Gesamtarbeit – bleibt konstant).<br>Schritt 2: {P} ÷ {p2} = <b>?</b>',
+'g5.maurer.sol':'Schritt 1: {p1} Maurer × {h1} h = {P} Maurer-Stunden (Gesamtarbeit).<br>Schritt 2: {P} ÷ {p2} = <b>{ans} h</b>.<br><b>Antwort: {p2} Maurer brauchen {ans} Stunden.</b>',
+'g5.maurer.mason':'Maurer','g5.maurer.mason1':'Maurer','g5.maurer.masonh':'Maurer-h'
+});
+
 Object.assign(I18N.en,{
 'app.sub':'Direct · Inverse · Offline · v1.0',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template','lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',
@@ -235,12 +293,70 @@ Object.assign(I18N.en,{
 'trap2.title':'Fake-looking proportion','trap2.text':'Not everything that sounds like "more" is a direct calculation: "More people at the table → fewer minutes per person" is inverse.',
 'trap3.title':'Forgetting the unit value','trap3.text':'In the inverse rule of three you <b>multiply</b> first (for the unit 1), then divide – exactly the reverse of the direct case.',
 'trap.note':'Rule of thumb: same quotient → direct (↑↑). Same product → inverse (↑↓).',
-'quiz.title':'6. Quick-decision drill: direct or inverse?','quiz.lead':'Sort each everyday example. Instant feedback!','quiz.dir':'↑↑ Direct','quiz.inv':'↑↓ Inverse','quiz.score':'Correct: {ok} of {n}','quiz.reset':'↺ Reset quiz',
+'quiz.title':'6. Quick-decision drill: direct or inverse?','quiz.lead':'Sort each everyday example. Instant feedback!','quiz.dir':'↑↑ Direct','quiz.inv':'↑↓ Inverse','quiz.score':'Correct: {ok} of {n}','quiz.reset':'↺ Reset quiz','quiz.q1':'More fuel pumped → higher total price','quiz.q2':'More workers → shorter construction time','quiz.q3':'More people → more rice needed for the recipe','quiz.q4':'Driving faster → shorter travel time','quiz.q5':'More kilometers → more fuel consumed','quiz.q6':'More pumps → shorter filling time','quiz.q7':'More fabric → higher material price','quiz.q8':'More people from the supply → supply lasts fewer days',
 'th.a':'Quantity 1','th.op':'Calculation','th.b':'Value','tbl.mode':'Show intermediate table (beginner mode)','tbl.row2':'Extra question: value for the unit 1','ans.label':'Answer','ans.ph':'Your answer (e.g. 12.5 or 12,5)',
 'train.h2':'train --rule-of-three --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit','train.check':'✓ Check','train.next':'Next →','train.streak':'Streak','train.acc':'Hit rate','train.hints':'Hints','train.uprogress':'{need} more mistake-free tasks until the next level',
 'hint.t1':'Hint 1 · Relation check','hint.t2':'Hint 2 · Unit-1 step (table)','hint.t3':'Hint 3 · Concrete calculation path','hint.unlocked':'💡 Hint {n} unlocked!',
 'feedback.right':'✓ Correct!','feedback.wrong':'✗ Not quite.','feedback.retry':'You may try again – the next hint has been unlocked for you.','feedback.empty':'Please enter a number (comma or period both work).',
 'info.h2':'tree ./architecture','info.lead':'Internal architecture – fully offline, no external dependencies.','info.module':'Module diagram'});
+Object.assign(I18N.en,{
+'g1.prompt':'{a1} {pl} cost {b1}. How much do {a2} {pl} cost?',
+'g1.h1':'Relation check: More {pl} → higher price (↑↑). "The more, the more" → <b>direct</b> proportion.',
+'g1.h3':'Step 1: {b1} ÷ {a1} = {u} (price for 1 {sg}).<br>Step 2: {u} × {a2} = <b>?</b>',
+'g1.sol':'Step 1: {b1} ÷ {a1} = {u} (price for 1 {sg}).<br>Step 2: {u} × {a2} = <b>{ans}</b>.<br><b>Answer: {a2} {pl} cost {ans}.</b>',
+'g2.prompt':'{n1} {pl} need {d1} {bpl} {ctx}. How long would {n2} {pl} need?',
+'g2.h1':'Relation check: More {pl} → fewer {bpl} (↑↓). "The more, the fewer" → <b>inverse</b> proportion. First form the product a × b.',
+'g2.h3':'Step 1: {d1} × {n1} = {P} ({bpl} for 1 {sg}).<br>Step 2: {P} ÷ {n2} = <b>?</b>',
+'g2.sol':'Step 1: {d1} × {n1} = {P} ({bpl} for 1 {sg}).<br>Step 2: {P} ÷ {n2} = <b>{ans} {bpl}</b>.<br><b>Answer: {n2} {pl} need {ans} {bpl}.</b>',
+'g3.erdb.prompt':'{a1} kg of strawberries cost {b1}. How much do {a2} kg cost?',
+'g3.erdb.h1':'Relation check: More kg → higher price (↑↑) → <b>direct</b> proportion.',
+'g3.erdb.h3':'Step 1: {b1} ÷ {a1} = {p} (price per kg).<br>Step 2: {p} × {a2} = <b>?</b>',
+'g3.erdb.sol':'Step 1: {b1} ÷ {a1} = {p} per kg.<br>Step 2: {p} × {a2} = <b>{ans}</b>.<br><b>Answer: {a2} kg cost {ans}.</b>',
+'g3.kfz.prompt':'A car uses {l1} litres on {km1} km. How many litres does it need for {km2} km?',
+'g3.kfz.h1':'Relation check: More km → more litres (↑↑) → <b>direct</b> proportion.',
+'g3.kfz.h3':'Step 1: {l1} l ÷ {km1} km = {lpk} l per km.<br>Step 2: {lpk} × {km2} = <b>?</b>',
+'g3.kfz.sol':'Step 1: {l1} l ÷ {km1} km = {lpk} l per km.<br>Step 2: {lpk} × {km2} = <b>{ans} l</b>.<br><b>Answer: {km2} km need {ans} litres.</b>',
+'g3.rez.prompt':'A recipe for {p1} people needs {g} g of rice. How much rice does a recipe for {p2} people need?',
+'g3.rez.h1':'Relation check: More people → more rice (↑↑) → <b>direct</b> proportion.',
+'g3.rez.h3':'Step 1: {g} g ÷ {p1} = {pg} g per person.<br>Step 2: {pg} g × {p2} = <b>?</b>',
+'g3.rez.sol':'Step 1: {g} g ÷ {p1} = {pg} g per person.<br>Step 2: {pg} g × {p2} = <b>{ans} g</b>.<br><b>Answer: The recipe for {p2} people needs {ans} g of rice.</b>',
+'g3.rohr.prompt':'{p1} pipes empty a tank in {h1} hours. How long do {p2} pipes need?',
+'g3.rohr.h1':'Relation check: More pipes → fewer hours (↑↓) → <b>inverse</b> proportion. First form the product.',
+'g3.rohr.h3':'Step 1: {h1} × {p1} = {P} h (for 1 pipe).<br>Step 2: {P} ÷ {p2} = <b>?</b>',
+'g3.rohr.sol':'Step 1: {h1} × {p1} = {P} h (for 1 pipe).<br>Step 2: {P} ÷ {p2} = <b>{ans} h</b>.<br><b>Answer: {p2} pipes need {ans} hours.</b>',
+'g3.temp.prompt':'At {v1} km/h a trip takes {t1} hours. How long does the same trip take at {v2} km/h?',
+'g3.temp.h1':'Relation check: Faster → shorter time (↑↓) → <b>inverse</b>: speed × time = distance (constant).',
+'g3.temp.h3':'Step 1: {v1} × {t1} = {strecke} km (distance).<br>Step 2: {strecke} ÷ {v2} = <b>?</b>',
+'g3.temp.sol':'Step 1: {v1} × {t1} = {strecke} km (distance).<br>Step 2: {strecke} ÷ {v2} = <b>{ans} h</b>.<br><b>Answer: At {v2} km/h the trip takes {ans} hours.</b>',
+'g4.stoff.prompt':'12 m of fabric cost {b1}. How much do {a2} m cost?',
+'g4.stoff.h1':'Relation check: More meters → higher price (↑↑) → <b>direct</b> proportion. Trick: 12 and {a2} share the GCD {g} – reduce if that is easier for you.',
+'g4.stoff.h3':'Step 1: {b1} ÷ 12 = {p} (price per m).<br>Step 2: {p} × {a2} = <b>?</b>',
+'g4.stoff.sol':'Step 1: {b1} ÷ 12 = {p} per m.<br>Step 2: {p} × {a2} = <b>{ans}</b>.<br><span class="muted">Alternatively with GCD(12,{a2})={g}: 12 m ÷ {g} = {a1g} → {b1} ÷ {a1g} × {a2g} = {ans2}.</span><br><b>Answer: {a2} m of fabric cost {ans}.</b>',
+'g4.stift.prompt':'7 pens cost {b1}. How much do 5 pens cost?',
+'g4.stift.h1':'Relation check: More pens → higher price (↑↑) → <b>direct</b> proportion. Note: the unit value is not a whole amount.',
+'g4.stift.h3':'Step 1: {b1} ÷ 7 = {p} per pen.<br>Step 2: {p} × 5 = <b>?</b>',
+'g4.stift.sol':'Step 1: {b1} ÷ 7 = {p} per pen.<br>Step 2: {p} × 5 = <b>{ans}</b> (rounded).<br><b>Answer: 5 pens cost about {ans}.</b>',
+'g4.apfel.prompt':'15 apples cost {b1}. How much do 6 apples cost?',
+'g4.apfel.h1':'Relation check: More apples → higher price (↑↑) → <b>direct</b> proportion. Trick: GCD(15, 6) = 3.',
+'g4.apfel.h3':'Step 1: {b1} ÷ 15 = {p} per apple.<br>Step 2: {p} × 6 = <b>?</b>',
+'g4.apfel.sol':'Step 1: {b1} ÷ 15 = {p} per apple.<br>Step 2: {p} × 6 = <b>{ans}</b>.<br><b>Answer: 6 apples cost {ans}.</b>',
+'g5.auto.prompt':'{n1} cars drive {km} km in {h1} hours. How many km does 1 car drive in 1 hour?',
+'g5.auto.h1':'Relation check: Convert on two quantities – first the cars (↑↓ antiproportional for 1 car), then the time (↑↓ for 1 hour).',
+'g5.auto.h3':'Step 1: {km} km ÷ {n1} cars = {pk} km per car.<br>Step 2: {pk} km ÷ {h1} h = <b>?</b>',
+'g5.auto.sol':'Step 1: {km} km ÷ {n1} cars = {pk} km per car.<br>Step 2: {pk} km ÷ {h1} h = <b>{ans} km/h</b>.<br><b>Answer: 1 car drives {ans} km/h.</b>',
+'g5.auto.cars':'cars','g5.auto.car':'car',
+'g5.baecker.prompt':'{a1} bakers bake {n1} loaves in {b1} days. How many loaves do {a2} bakers bake in {b2} days?',
+'g5.baecker.h1':'Relation check: Two changes – first bakers (↑↑), then days (↑↑). Reduce step by step to 1 baker and 1 day.',
+'g5.baecker.h3':'Step 1: {b1} loaves ÷ {a1} bakers = {pb} loaves per baker (in {b1} days).<br>Step 2: {pb} × {a2} = <b>?</b>',
+'g5.baecker.sol':'Step 1: {b1} loaves ÷ {a1} bakers = {pb} loaves per baker.<br>Step 2: {pb} × {a2} bakers = {pba} loaves.<br>Step 3: {pba} ÷ {b1} days × {b2} days = <b>{ans} loaves</b>.<br><b>Answer: {a2} bakers bake {ans} loaves in {b2} days.</b>',
+'g5.baecker.baker':'bakers','g5.baecker.loaf':'loaves','g5.baecker.bread':'loaf',
+'g5.maurer.prompt':'{p1} masons need {h1} hours for a wall. How many hours do {p2} masons need for the same wall?',
+'g5.maurer.h1':'Relation check: More masons → fewer hours (↑↓) → <b>inverse</b> proportion. First form the product.',
+'g5.maurer.h3':'Step 1: {p1} × {h1} = {P} mason-hours (total work – stays constant).<br>Step 2: {P} ÷ {p2} = <b>?</b>',
+'g5.maurer.sol':'Step 1: {p1} masons × {h1} h = {P} mason-hours (total work).<br>Step 2: {P} ÷ {p2} = <b>{ans} h</b>.<br><b>Answer: {p2} masons need {ans} hours.</b>',
+'g5.maurer.mason':'masons','g5.maurer.mason1':'mason','g5.maurer.masonh':'mason-h'
+});
+
 /* ============ Helpers ============ */
 const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[randi(0,a.length-1)];
@@ -252,6 +368,7 @@ function numEq(u,ans,tol){if(u===null||!Number.isFinite(u))return false;return M
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const r=a%b;a=b;b=r}return a||1}
 function tableHTML(rows){let h='<table class="ds-table"><tr><th>'+t('th.a')+'</th><th>'+t('th.op')+'</th><th>'+t('th.b')+'</th></tr>';rows.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td class="op">'+r[1]+'</td><td>'+r[2]+'</td></tr>'});return h+'</table>'}
 function S(x){return typeof x==='function'?x():x}
+function LN(o){return o[LANG]||o.en}
 /* ============ Persistence ============ */
 const LS='dreisatzTrainerV1';
 let DB={level:1,total:0,ok:0,streak:0,best:0,win:0,recent:[],hints:0,prog:true,tasks:{}};
@@ -262,17 +379,17 @@ function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB
 function checkLevelUp(){if(!DB.prog)return;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;saveDB();const b=document.getElementById('levelBanner');b.innerHTML=t('level.up',{level:DB.level});b.classList.add('show');setTimeout(()=>b.classList.remove('show'),12000);document.getElementById('levelSelect').value=DB.level}renderMinibar()}
 /* ============ Quiz (proportional vs antiproportional) ============ */
 const QUIZ=[
-{de:'Mehr Benzin getankt → höherer Gesamtpreis',en:'More fuel pumped → higher total price',a:'dir'},
-{de:'Mehr Handwerker → kürzere Bauzeit',en:'More workers → shorter construction time',a:'inv'},
-{de:'Mehr Personen → mehr Reis für das Rezept',en:'More people → more rice needed for the recipe',a:'dir'},
-{de:'Schneller fahren → kürzere Fahrzeit',en:'Driving faster → shorter travel time',a:'inv'},
-{de:'Mehr Kilometer → mehr Benzinverbrauch',en:'More kilometers → more fuel consumed',a:'dir'},
-{de:'Mehr Pumpen → kürzere Füllzeit',en:'More pumps → shorter filling time',a:'inv'},
-{de:'Mehr Stoff → höherer Materialpreis',en:'More fabric → higher material price',a:'dir'},
-{de:'Mehr Personen vom Vorrat → Vorrat hält kürzer',en:'More people from the supply → supply lasts fewer days',a:'inv'}];
+{k:'quiz.q1',a:'dir'},
+{k:'quiz.q2',a:'inv'},
+{k:'quiz.q3',a:'dir'},
+{k:'quiz.q4',a:'inv'},
+{k:'quiz.q5',a:'dir'},
+{k:'quiz.q6',a:'inv'},
+{k:'quiz.q7',a:'dir'},
+{k:'quiz.q8',a:'inv'}];
 let quizDone={};
 function quizScoreText(){const ok=Object.values(quizDone).filter(v=>v).length;return t('quiz.score',{ok:ok,n:QUIZ.length})}
-function renderQuiz(){const el=document.getElementById('quizList');if(!el)return;el.innerHTML=QUIZ.map((q,i)=>'<div class="quiz-item'+(quizDone[i]!==undefined?' solved':'')+'" id="quiz-'+i+'"><div class="qt">'+(LANG==='en'?q.en:q.de)+'</div><div class="btns"><button type="button" class="qopt" data-q="'+i+'" data-a="dir">'+t('quiz.dir')+'</button><button type="button" class="qopt" data-q="'+i+'" data-a="inv">'+t('quiz.inv')+'</button></div></div>').join('');document.getElementById('quizScore').textContent=quizScoreText()}
+function renderQuiz(){const el=document.getElementById('quizList');if(!el)return;el.innerHTML=QUIZ.map((q,i)=>'<div class="quiz-item'+(quizDone[i]!==undefined?' solved':'')+'" id="quiz-'+i+'"><div class="qt">'+t(q.k)+'</div><div class="btns"><button type="button" class="qopt" data-q="'+i+'" data-a="dir">'+t('quiz.dir')+'</button><button type="button" class="qopt" data-q="'+i+'" data-a="inv">'+t('quiz.inv')+'</button></div></div>').join('');document.getElementById('quizScore').textContent=quizScoreText()}
 /* ============ Task factories ============ */
 function taskDir(p){return{key:p.key,level:p.level,kind:'dir',unitVal:p.unitVal,answer:p.answer,tol:p.tol||0,
 prompt:()=>S(p.prompt),hint1:()=>S(p.h1),
@@ -283,109 +400,109 @@ prompt:()=>S(p.prompt),hint1:()=>S(p.h1),
 hint2:()=>p.h2?p.h2():tableHTML([[S(p.r1a),'—',S(p.r1b)],['1 '+S(p.sg),'× '+p.a1,S(p.uStr)],[S(p.r3a),'÷ '+p.a2,'?']]),
 hint3:()=>S(p.h3),solution:()=>S(p.sol)}}
 /* ============ Level 1: direct, clean numbers ============ */
-const ITEMS1=[{sg:{de:'Heft',en:'notebook'},pl:{de:'Hefte',en:'notebooks'}},{sg:{de:'Brötchen',en:'roll'},pl:{de:'Brötchen',en:'rolls'}},{sg:{de:'Bleistift',en:'pencil'},pl:{de:'Bleistifte',en:'pencils'}},{sg:{de:'Kugelschreiber',en:'pen'},pl:{de:'Kugelschreiber',en:'pens'}},{sg:{de:'Apfel',en:'apple'},pl:{de:'Äpfel',en:'apples'}}];
+const ITEMS1=[{sg:{de:'Heft',en:'notebook',ja:'ノート'},pl:{de:'Hefte',en:'notebooks',ja:'ノート'}},{sg:{de:'Brötchen',en:'roll',ja:'パン'},pl:{de:'Brötchen',en:'rolls',ja:'パン'}},{sg:{de:'Bleistift',en:'pencil',ja:'鉛筆'},pl:{de:'Bleistifte',en:'pencils',ja:'鉛筆'}},{sg:{de:'Kugelschreiber',en:'pen',ja:'ボールペン'},pl:{de:'Kugelschreiber',en:'pens',ja:'ボールペン'}},{sg:{de:'Apfel',en:'apple',ja:'リンゴ'},pl:{de:'Äpfel',en:'apples',ja:'リンゴ'}}];
 function genL1(){const it=pick(ITEMS1),a1=pick([4,5,6,8,10]),u=pick([1,2,3,4,5]),b1=a1*u,a2=a1*pick([2,3]),ans=u*a2,cur=Math.random()<.25?'CHF':'EUR';
 return taskDir({key:'dir-einfach',level:1,a1:a1,a2:a2,unitVal:u,answer:ans,tol:0,
-sg:()=>it.sg[LANG],r1a:()=>a1+' '+it.pl[LANG],r1b:()=>money(b1,cur),r3a:()=>a2+' '+it.pl[LANG],uStr:()=>money(u,cur),
-prompt:()=>LANG==='de'?a1+' '+it.pl[LANG]+' kosten '+money(b1,cur)+'. Wie viel kosten '+a2+' '+it.pl[LANG]+'?':a1+' '+it.pl[LANG]+' cost '+money(b1,cur)+'. How much do '+a2+' '+it.pl[LANG]+' cost?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr '+it.pl[LANG]+' → mehr Preis (↑↑). „Je mehr, desto mehr" → <b>proportionaler</b> Dreisatz.':'Relation check: More '+it.pl[LANG]+' → higher price (↑↑). "The more, the more" → <b>direct</b> proportion.',
-h3:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (Preis für 1 '+it.sg[LANG]+').<br>Schritt 2: '+money(u,cur)+' × '+a2+' = <b>?</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (price for 1 '+it.sg[LANG]+').<br>Step 2: '+money(u,cur)+' × '+a2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (Preis für 1 '+it.sg[LANG]+').<br>Schritt 2: '+money(u,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Antwort: '+a2+' '+it.pl[LANG]+' kosten '+money(ans,cur)+'.</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(u,cur)+' (price for 1 '+it.sg[LANG]+').<br>Step 2: '+money(u,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Answer: '+a2+' '+it.pl[LANG]+' cost '+money(ans,cur)+'.</b>'})}
+sg:()=>LN(it.sg),r1a:()=>a1+' '+LN(it.pl),r1b:()=>money(b1,cur),r3a:()=>a2+' '+LN(it.pl),uStr:()=>money(u,cur),
+prompt:()=>t('g1.prompt',{a1:a1,pl:LN(it.pl),b1:money(b1,cur),a2:a2}),
+h1:()=>t('g1.h1',{pl:LN(it.pl)}),
+h3:()=>t('g1.h3',{b1:money(b1,cur),a1:a1,u:money(u,cur),sg:LN(it.sg),a2:a2}),
+sol:()=>t('g1.sol',{b1:money(b1,cur),a1:a1,u:money(u,cur),sg:LN(it.sg),a2:a2,ans:money(ans,cur),pl:LN(it.pl)})})}
 /* ============ Level 2: inverse, clean numbers ============ */
 const TPL2=[
-{sg:{de:'Handwerker',en:'worker'},pl:{de:'Handwerker',en:'workers'},bsg:{de:'Tag',en:'day'},bpl:{de:'Tage',en:'days'},ctx:{de:'um ein Haus zu streichen',en:'to paint a house'}},
-{sg:{de:'Pumpe',en:'pump'},pl:{de:'Pumpen',en:'pumps'},bsg:{de:'Stunde',en:'hour'},bpl:{de:'Stunden',en:'hours'},ctx:{de:'um ein Becken zu füllen',en:'to fill a tank'}},
-{sg:{de:'Person',en:'person'},pl:{de:'Personen',en:'people'},bsg:{de:'Tag',en:'day'},bpl:{de:'Tage',en:'days'},ctx:{de:'den Vorrat aufzubrauchen',en:'to use up the supply'}}];
+{sg:{de:'Handwerker',en:'worker',ja:'職人'},pl:{de:'Handwerker',en:'workers',ja:'職人'},bsg:{de:'Tag',en:'day',ja:'日'},bpl:{de:'Tage',en:'days',ja:'日'},ctx:{de:'um ein Haus zu streichen',en:'to paint a house',ja:'家の外壁を塗るため'}},
+{sg:{de:'Pumpe',en:'pump',ja:'ポンプ'},pl:{de:'Pumpen',en:'pumps',ja:'ポンプ'},bsg:{de:'Stunde',en:'hour',ja:'時間'},bpl:{de:'Stunden',en:'hours',ja:'時間'},ctx:{de:'um ein Becken zu füllen',en:'to fill a tank',ja:'水槽に水を入れるため'}},
+{sg:{de:'Person',en:'person',ja:'人'},pl:{de:'Personen',en:'people',ja:'人'},bsg:{de:'Tag',en:'day',ja:'日'},bpl:{de:'Tage',en:'days',ja:'日'},ctx:{de:'den Vorrat aufzubrauchen',en:'to use up the supply',ja:'備蓄を食べ切るため'}}];
 function genL2(){const tp=pick(TPL2),n1=pick([3,4,5,6]),d1=pick([6,8,9,10,12]),P=n1*d1,cands=[];for(let x=2;x<=9;x++)if(x!==n1&&P%x===0)cands.push(x);const n2=pick(cands),ans=P/n2;
 return taskInv({key:'inv-einfach',level:2,a1:n1,a2:n2,unitVal:P,answer:ans,tol:0,
-sg:()=>tp.sg[LANG],r1a:()=>n1+' '+tp.pl[LANG],r1b:()=>d1+' '+tp.bpl[LANG],r3a:()=>n2+' '+tp.pl[LANG],uStr:()=>fmtN(P)+' '+tp.bpl[LANG],
-prompt:()=>LANG==='de'?n1+' '+tp.pl[LANG]+' brauchen '+d1+' '+tp.bpl[LANG]+', '+tp.ctx[LANG]+'. Wie lange brauchen '+n2+' '+tp.pl[LANG]+'?':n1+' '+tp.pl[LANG]+' need '+d1+' '+tp.bpl[LANG]+' '+tp.ctx[LANG]+'. How long would '+n2+' '+tp.pl[LANG]+' need?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr '+tp.pl[LANG]+' → weniger '+tp.bpl[LANG]+' (↑↓). „Je mehr, desto weniger" → <b>antiproportionaler</b> Dreisatz. Bilde zuerst das Produkt a × b.':'Relation check: More '+tp.pl[LANG]+' → fewer '+tp.bpl[LANG]+' (↑↓). "The more, the fewer" → <b>inverse</b> proportion. First form the product a × b.',
-h3:()=>LANG==='de'?'Schritt 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' für 1 '+tp.sg[LANG]+').<br>Schritt 2: '+P+' ÷ '+n2+' = <b>?</b>':'Step 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' for 1 '+tp.sg[LANG]+').<br>Step 2: '+P+' ÷ '+n2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' für 1 '+tp.sg[LANG]+').<br>Schritt 2: '+P+' ÷ '+n2+' = <b>'+ans+' '+tp.bpl[LANG]+'</b>.<br><b>Antwort: '+n2+' '+tp.pl[LANG]+' brauchen '+ans+' '+tp.bpl[LANG]+'.</b>':'Step 1: '+d1+' × '+n1+' = '+P+' ('+tp.bpl[LANG]+' for 1 '+tp.sg[LANG]+').<br>Step 2: '+P+' ÷ '+n2+' = <b>'+ans+' '+tp.bpl[LANG]+'</b>.<br><b>Answer: '+n2+' '+tp.pl[LANG]+' need '+ans+' '+tp.bpl[LANG]+'.</b>'})}
+sg:()=>LN(tp.sg),r1a:()=>n1+' '+LN(tp.pl),r1b:()=>d1+' '+LN(tp.bpl),r3a:()=>n2+' '+LN(tp.pl),uStr:()=>fmtN(P)+' '+LN(tp.bpl),
+prompt:()=>t('g2.prompt',{n1:n1,pl:LN(tp.pl),d1:d1,bpl:LN(tp.bpl),ctx:LN(tp.ctx),n2:n2}),
+h1:()=>t('g2.h1',{pl:LN(tp.pl),bpl:LN(tp.bpl)}),
+h3:()=>t('g2.h3',{d1:d1,n1:n1,P:P,bpl:LN(tp.bpl),sg:LN(tp.sg),n2:n2}),
+sol:()=>t('g2.sol',{d1:d1,n1:n1,P:P,bpl:LN(tp.bpl),sg:LN(tp.sg),n2:n2,ans:ans,pl:LN(tp.pl)})})}
 /* ============ Level 3: mixed (decimals, money, measures) ============ */
 function genL3(){const r=Math.random();
 if(r<.25){const a1=pick([2,3,4]),p=pick([1.25,1.5,2.25,2.5,3.75]),b1=+(a1*p).toFixed(2),a2=randi(5,9),ans=+(p*a2).toFixed(2),cur=Math.random()<.25?'CHF':'EUR';
 return taskDir({key:'gemischt',level:3,a1:a1,a2:a2,unitVal:p,answer:ans,tol:0,
 sg:()=>'kg',r1a:()=>a1+' kg Erdbeeren',r1b:()=>money(b1,cur),r3a:()=>a2+' kg Erdbeeren',uStr:()=>money(p,cur),
-prompt:()=>LANG==='de'?a1+' kg Erdbeeren kosten '+money(b1,cur)+'. Wie viel kosten '+a2+' kg Erdbeeren?':a1+' kg of strawberries cost '+money(b1,cur)+'. How much do '+a2+' kg cost?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr kg → mehr Preis (↑↑) → <b>proportional</b>.':'Relation check: More kg → higher price (↑↑) → <b>direct</b> proportion.',
-h3:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' (Preis pro kg).<br>Schritt 2: '+money(p,cur)+' × '+a2+' = <b>?</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' (price per kg).<br>Step 2: '+money(p,cur)+' × '+a2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' pro kg.<br>Schritt 2: '+money(p,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Antwort: '+a2+' kg kosten '+money(ans,cur)+'.</b>':'Step 1: '+money(b1,cur)+' ÷ '+a1+' = '+money(p,cur)+' per kg.<br>Step 2: '+money(p,cur)+' × '+a2+' = <b>'+money(ans,cur)+'</b>.<br><b>Answer: '+a2+' kg cost '+money(ans,cur)+'.</b>'})}
+prompt:()=>t('g3.erdb.prompt',{a1:a1,b1:money(b1,cur),a2:a2}),
+h1:()=>t('g3.erdb.h1'),
+h3:()=>t('g3.erdb.h3',{b1:money(b1,cur),a1:a1,p:money(p,cur),a2:a2}),
+sol:()=>t('g3.erdb.sol',{b1:money(b1,cur),a1:a1,p:money(p,cur),a2:a2,ans:money(ans,cur)})})}
 if(r<.45){const l1=pick([5,6,7.5]),km1=pick([50,60]),km2=pick([100,150,240]),ans=l1/km1*km2,tol=Number.isInteger(ans)?0:.02;
 return taskDir({key:'gemischt',level:3,a1:km1,a2:km2,unitVal:l1/km1,answer:+ans.toFixed(4),tol:tol,
 sg:()=>'km',r1a:()=>km1+' km',r1b:()=>fmtSmart(l1)+' l',r3a:()=>km2+' km',uStr:()=>fmtSmart(l1/km1)+' l',
-prompt:()=>LANG==='de'?'Ein Auto verbraucht '+fmtSmart(l1)+' Liter auf '+km1+' km. Wie viele Liter braucht es für '+km2+' km?':'A car uses '+fmtSmart(l1)+' litres on '+km1+' km. How many litres does it need for '+km2+' km?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr km → mehr Liter (↑↑) → <b>proportional</b>.':'Relation check: More km → more litres (↑↑) → <b>direct</b> proportion.',
-h3:()=>LANG==='de'?'Schritt 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l pro km.<br>Schritt 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>?</b>':'Step 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l per km.<br>Step 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l pro km.<br>Schritt 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>'+fmtSmart(ans)+' l</b>.<br><b>Antwort: Für '+km2+' km werden '+fmtSmart(ans)+' Liter gebraucht.</b>':'Step 1: '+fmtSmart(l1)+' l ÷ '+km1+' km = '+fmtSmart(l1/km1)+' l per km.<br>Step 2: '+fmtSmart(l1/km1)+' × '+km2+' = <b>'+fmtSmart(ans)+' l</b>.<br><b>Answer: '+km2+' km need '+fmtSmart(ans)+' litres.</b>'})}
+prompt:()=>t('g3.kfz.prompt',{l1:fmtSmart(l1),km1:km1,km2:km2}),
+h1:()=>t('g3.kfz.h1'),
+h3:()=>t('g3.kfz.h3',{l1:fmtSmart(l1),km1:km1,lpk:fmtSmart(l1/km1),km2:km2}),
+sol:()=>t('g3.kfz.sol',{l1:fmtSmart(l1),km1:km1,lpk:fmtSmart(l1/km1),km2:km2,ans:fmtSmart(ans)})})}
 if(r<.6){const p1=pick([2,4]),g=pick([300,400,500]),p2=pick([3,5,6,8]),ans=g/p1*p2;
 return taskDir({key:'gemischt',level:3,a1:p1,a2:p2,unitVal:g/p1,answer:ans,tol:0,
 sg:()=>'Person',r1a:()=>p1+' Personen',r1b:()=>fmtN(g)+' g',r3a:()=>p2+' Personen',uStr:()=>fmtN(g/p1)+' g',
-prompt:()=>LANG==='de'?'Ein Rezept für '+p1+' Personen braucht '+fmtN(g)+' g Reis. Wie viel g Reis braucht ein Rezept für '+p2+' Personen?':'A recipe for '+p1+' people needs '+fmtN(g)+' g of rice. How much rice does a recipe for '+p2+' people need?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Personen → mehr Reis (↑↑) → <b>proportional</b>.':'Relation check: More people → more rice (↑↑) → <b>direct</b> proportion.',
-h3:()=>LANG==='de'?'Schritt 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g pro Person.<br>Schritt 2: '+fmtN(g/p1)+' g × '+p2+' = <b>?</b>':'Step 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g per person.<br>Step 2: '+fmtN(g/p1)+' g × '+p2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g pro Person.<br>Schritt 2: '+fmtN(g/p1)+' g × '+p2+' = <b>'+fmtN(ans)+' g</b>.<br><b>Antwort: Das Rezept für '+p2+' Personen braucht '+fmtN(ans)+' g Reis.</b>':'Step 1: '+fmtN(g)+' g ÷ '+p1+' = '+fmtN(g/p1)+' g per person.<br>Step 2: '+fmtN(g/p1)+' g × '+p2+' = <b>'+fmtN(ans)+' g</b>.<br><b>Answer: The recipe for '+p2+' people needs '+fmtN(ans)+' g of rice.</b>'})}
+prompt:()=>t('g3.rez.prompt',{p1:p1,g:fmtN(g),p2:p2}),
+h1:()=>t('g3.rez.h1'),
+h3:()=>t('g3.rez.h3',{g:fmtN(g),p1:p1,pg:fmtN(g/p1),p2:p2}),
+sol:()=>t('g3.rez.sol',{g:fmtN(g),p1:p1,pg:fmtN(g/p1),p2:p2,ans:fmtN(ans)})})}
 if(r<.8){const p1=pick([3,4,6]),h1=pick([6,8,9]),P=p1*h1;let p2,clean=Math.random()<.5;if(clean){const cands=[];for(let x=2;x<=9;x++)if(x!==p1&&P%x===0)cands.push(x);p2=pick(cands)}else p2=randi(2,9);const ans=P/p2,tol=Number.isInteger(ans)?0:.02;
 return taskInv({key:'gemischt',level:3,a1:p1,a2:p2,unitVal:P,answer:+ans.toFixed(4),tol:tol,
 sg:()=>'Rohr',r1a:()=>p1+' Rohre',r1b:()=>h1+' h',r3a:()=>p2+' Rohre',uStr:()=>fmtN(P)+' h',
-prompt:()=>LANG==='de'?p1+' Rohre leeren ein Becken in '+h1+' Stunden. Wie lange brauchen '+p2+' Rohre?':p1+' pipes empty a tank in '+h1+' hours. How long do '+p2+' pipes need?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Rohre → weniger Stunden (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt.':'Relation check: More pipes → fewer hours (↑↓) → <b>inverse</b> proportion. First form the product.',
-h3:()=>LANG==='de'?'Schritt 1: '+h1+' × '+p1+' = '+P+' h (für 1 Rohr).<br>Schritt 2: '+P+' ÷ '+p2+' = <b>?</b>':'Step 1: '+h1+' × '+p1+' = '+P+' h (for 1 pipe).<br>Step 2: '+P+' ÷ '+p2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+h1+' × '+p1+' = '+P+' h (für 1 Rohr).<br>Schritt 2: '+P+' ÷ '+p2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Antwort: '+p2+' Rohre brauchen '+fmtSmart(ans)+' Stunden.</b>':'Step 1: '+h1+' × '+p1+' = '+P+' h (for 1 pipe).<br>Step 2: '+P+' ÷ '+p2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Answer: '+p2+' pipes need '+fmtSmart(ans)+' hours.</b>'})}
+prompt:()=>t('g3.rohr.prompt',{p1:p1,h1:h1,p2:p2}),
+h1:()=>t('g3.rohr.h1'),
+h3:()=>t('g3.rohr.h3',{h1:h1,p1:p1,P:P,p2:p2}),
+sol:()=>t('g3.rohr.sol',{h1:h1,p1:p1,P:P,p2:p2,ans:fmtSmart(ans)})})}
 const v1=pick([50,60]),t1=pick([2,3]),v2=pick([40,75,80,90]),ans=v1*t1/v2,tol=Number.isInteger(ans)?0:.02;
 return taskInv({key:'gemischt',level:3,a1:v1,a2:v2,unitVal:v1*t1,answer:+ans.toFixed(4),tol:tol,
 sg:()=>'km/h',r1a:()=>v1+' km/h',r1b:()=>t1+' h',r3a:()=>v2+' km/h',uStr:()=>fmtN(v1*t1)+' km',
-prompt:()=>LANG==='de'?'Bei '+v1+' km/h dauert eine Fahrt '+t1+' Stunden. Wie lange dauert die gleiche Fahrt bei '+v2+' km/h?':'At '+v1+' km/h a trip takes '+t1+' hours. How long does the same trip take at '+v2+' km/h?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Schneller → kürzere Zeit (↑↓) → <b>antiproportional</b>: Tempo × Zeit = Strecke (konstant).':'Relation check: Faster → shorter time (↑↓) → <b>inverse</b>: speed × time = distance (constant).',
-h3:()=>LANG==='de'?'Schritt 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (Strecke).<br>Schritt 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>?</b>':'Step 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (distance).<br>Step 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (Strecke).<br>Schritt 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Antwort: Bei '+v2+' km/h dauert die Fahrt '+fmtSmart(ans)+' Stunden.</b>':'Step 1: '+v1+' × '+t1+' = '+fmtN(v1*t1)+' km (distance).<br>Step 2: '+fmtN(v1*t1)+' ÷ '+v2+' = <b>'+fmtSmart(ans)+' h</b>.<br><b>Answer: At '+v2+' km/h the trip takes '+fmtSmart(ans)+' hours.</b>'})}
+prompt:()=>t('g3.temp.prompt',{v1:v1,t1:t1,v2:v2}),
+h1:()=>t('g3.temp.h1'),
+h3:()=>t('g3.temp.h3',{v1:v1,t1:t1,strecke:fmtN(v1*t1),v2:v2}),
+sol:()=>t('g3.temp.sol',{v1:v1,t1:t1,strecke:fmtN(v1*t1),v2:v2,ans:fmtSmart(ans)})})}
 /* ============ Level 4: intermediate steps (GCD & fractions) ============ */
 function genL4(){const v=randi(0,2);
 if(v===0){const a1=12,b1=18,a2=pick([3,4,6]),ans=1.5*a2,g=gcd(12,a2);
 return taskDir({key:'zwischenschritte',level:4,a1:a1,a2:a2,unitVal:1.5,answer:ans,tol:0,
 sg:()=>'m',r1a:()=>'12 m Stoff',r1b:()=>money(b1,'EUR'),r3a:()=>a2+' m Stoff',uStr:()=>money(1.5,'EUR'),
-prompt:()=>LANG==='de'?'12 m Stoff kosten '+money(b1,'EUR')+'. Wie viel kosten '+a2+' m Stoff?':'12 m of fabric cost '+money(b1,'EUR')+'. How much do '+a2+' m cost?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Meter → mehr Preis (↑↑) → <b>proportional</b>. Trick: 12 und '+a2+' haben den ggT '+g+' – kürze, wenn dir das leichter fällt.':'Relation check: More meters → higher price (↑↑) → <b>direct</b> proportion. Trick: 12 and '+a2+' share the GCD '+g+' – reduce if that is easier for you.',
-h3:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' (Preis pro m).<br>Schritt 2: '+money(1.5,'EUR')+' × '+a2+' = <b>?</b>':'Step 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' (price per m).<br>Step 2: '+money(1.5,'EUR')+' × '+a2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' pro m.<br>Schritt 2: '+money(1.5,'EUR')+' × '+a2+' = <b>'+money(ans,'EUR')+'</b>.<br><span class="muted">Alternativ mit ggT('+a1+','+a2+')='+g+': '+a1+' m ÷ '+g+' = '+(a1/g)+' → '+money(b1,'EUR')+' ÷ '+(a1/g)+' × '+(a2/g)+' = '+money(ans,'EUR')+'.</span><br><b>Antwort: '+a2+' m Stoff kosten '+money(ans,'EUR')+'.</b>':'Step 1: '+money(b1,'EUR')+' ÷ 12 = '+money(1.5,'EUR')+' per m.<br>Step 2: '+money(1.5,'EUR')+' × '+a2+' = <b>'+money(ans,'EUR')+'</b>.<br><b>Answer: '+a2+' m of fabric cost '+money(ans,'EUR')+'.</b>'})}
+prompt:()=>t('g4.stoff.prompt',{b1:money(b1,'EUR'),a2:a2}),
+h1:()=>t('g4.stoff.h1',{a2:a2,g:g}),
+h3:()=>t('g4.stoff.h3',{b1:money(b1,'EUR'),p:money(1.5,'EUR'),a2:a2}),
+sol:()=>t('g4.stoff.sol',{b1:money(b1,'EUR'),p:money(1.5,'EUR'),a2:a2,ans:money(ans,'EUR'),g:g,a1g:a1/g,a2g:a2/g,ans2:money(ans,'EUR')})})}
 if(v===1){const a1=7,b1=10,a2=5,ans=b1/a1*a2,tol=.02;
 return taskDir({key:'zwischenschritte',level:4,a1:a1,a2:a2,unitVal:b1/a1,answer:+ans.toFixed(4),tol:tol,
 sg:()=>'Kugelschreiber',r1a:()=>a1+' Kugelschreiber',r1b:()=>money(b1,'EUR'),r3a:()=>a2+' Kugelschreiber',uStr:()=>money(b1/a1,'EUR'),
-prompt:()=>LANG==='de'?'7 Kugelschreiber kosten '+money(b1,'EUR')+'. Wie viel kosten 5 Kugelschreiber?':'7 pens cost '+money(b1,'EUR')+'. How much do 5 pens cost?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Stifte → mehr Preis (↑↑) → <b>proportional</b>. Achtung: der Einheitswert ist kein ganzer Betrag.':'Relation check: More pens → higher price (↑↑) → <b>direct</b> proportion. Note: the unit value is not a whole amount.',
-h3:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' pro Stift.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 5 = <b>?</b>':'Step 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' per pen.<br>Step 2: '+money(b1/a1,'EUR')+' × 5 = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' pro Stift.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 5 = <b>'+money(ans,'EUR')+'</b> (gerundet).<br><b>Antwort: 5 Kugelschreiber kosten etwa '+money(ans,'EUR')+'.</b>':'Step 1: '+money(b1,'EUR')+' ÷ 7 = '+money(b1/a1,'EUR')+' per pen.<br>Step 2: '+money(b1/a1,'EUR')+' × 5 = <b>'+money(ans,'EUR')+'</b> (rounded).<br><b>Answer: 5 pens cost about '+money(ans,'EUR')+'.</b>'})}
+prompt:()=>t('g4.stift.prompt',{b1:money(b1,'EUR')}),
+h1:()=>t('g4.stift.h1'),
+h3:()=>t('g4.stift.h3',{b1:money(b1,'EUR'),p:money(b1/a1,'EUR')}),
+sol:()=>t('g4.stift.sol',{b1:money(b1,'EUR'),p:money(b1/a1,'EUR'),ans:money(ans,'EUR')})})}
 const a1=15,b1=20,a2=6,ans=b1/a1*a2,tol=.02;
 return taskDir({key:'zwischenschritte',level:4,a1:a1,a2:a2,unitVal:b1/a1,answer:ans,tol:tol,
 sg:()=>'Apfel',r1a:()=>a1+' Äpfel',r1b:()=>money(b1,'EUR'),r3a:()=>a2+' Äpfel',uStr:()=>money(b1/a1,'EUR'),
-prompt:()=>LANG==='de'?'15 Äpfel kosten '+money(b1,'EUR')+'. Wie viel kosten 6 Äpfel?':'15 apples cost '+money(b1,'EUR')+'. How much do 6 apples cost?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Äpfel → mehr Preis (↑↑) → <b>proportional</b>. Trick: ggT(15, 6) = 3.':'Relation check: More apples → higher price (↑↑) → <b>direct</b> proportion. Trick: GCD(15, 6) = 3.',
-h3:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' pro Apfel.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 6 = <b>?</b>':'Step 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' per apple.<br>Step 2: '+money(b1/a1,'EUR')+' × 6 = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' pro Apfel.<br>Schritt 2: '+money(b1/a1,'EUR')+' × 6 = <b>'+money(ans,'EUR')+'</b>.<br><b>Antwort: 6 Äpfel kosten '+money(ans,'EUR')+'.</b>':'Step 1: '+money(b1,'EUR')+' ÷ 15 = '+money(b1/a1,'EUR')+' per apple.<br>Step 2: '+money(b1/a1,'EUR')+' × 6 = <b>'+money(ans,'EUR')+'</b>.<br><b>Answer: 6 apples cost '+money(ans,'EUR')+'.</b>'})}
+prompt:()=>t('g4.apfel.prompt',{b1:money(b1,'EUR')}),
+h1:()=>t('g4.apfel.h1'),
+h3:()=>t('g4.apfel.h3',{b1:money(b1,'EUR'),p:money(b1/a1,'EUR')}),
+sol:()=>t('g4.apfel.sol',{b1:money(b1,'EUR'),p:money(b1/a1,'EUR'),ans:money(ans,'EUR')})})}
 /* ============ Level 5: compound (bridge quantity, 2-step) ============ */
 function genL5(){const v=randi(0,2);
-if(v===0){const h1=pick([3,4,6]),p1=pick([2,3,4]),km=pick([60,120,180]),ans=km/h1/p1,tol=Number.isInteger(ans)?0:.05;
-return taskDir({key:'zusammengesetzt',level:5,a1:h1,a2:ans,unitVal:km/h1/p1,answer:+ans.toFixed(4),tol:tol,
-sg:()=>'Auto',r1a:()=>h1+' Autos',r1b:()=>km+' km',r3a:()=>'1 Auto',uStr:()=>'?',h2:()=>tableHTML([[h1+' '+(LANG==='de'?'Autos':'cars'),'—',km+' km'],['1 '+(LANG==='de'?'Auto':'car'),'÷ '+h1,fmtSmart(km/h1)+' km'],['1 h','÷ '+h1,'?']]),
-prompt:()=>LANG==='de'?h1+' Autos fahren '+km+' km in '+h1+' Stunden. Wie viele Kilometer fährt 1 Auto in 1 Stunde?':h1+' cars drive '+km+' km in '+h1+' hours. How many km does 1 car drive in 1 hour?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Auf zwei Größen umrechnen – zuerst die Autos (↑↓ antiproportional für 1 Auto), dann die Zeit (↑↓ auf 1 Stunde).':'Relation check: Convert on two quantities – first the cars (÷ for 1 car), then the time (÷ for 1 hour).',
-h3:()=>LANG==='de'?'Schritt 1: '+km+' km ÷ '+h1+' Autos = '+fmtSmart(km/h1)+' km pro Auto.<br>Schritt 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>?</b>':'Step 1: '+km+' km ÷ '+h1+' cars = '+fmtSmart(km/h1)+' km per car.<br>Step 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+km+' km ÷ '+h1+' Autos = '+fmtSmart(km/h1)+' km pro Auto.<br>Schritt 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>'+fmtSmart(ans)+' km/h</b>.<br><b>Antwort: 1 Auto fährt '+fmtSmart(ans)+' km/h.</b>':'Step 1: '+km+' km ÷ '+h1+' cars = '+fmtSmart(km/h1)+' km per car.<br>Step 2: '+fmtSmart(km/h1)+' km ÷ '+h1+' h = <b>'+fmtSmart(ans)+' km/h</b>.<br><b>Answer: 1 car drives '+fmtSmart(ans)+' km/h.</b>'})}
+if(v===0){const n1=pick([3,4,6]),h1=pick([2,3,4]),km=pick([60,120,180]),ans=km/n1/h1,tol=Number.isInteger(ans)?0:.05;
+return taskDir({key:'zusammengesetzt',level:5,a1:n1,a2:ans,unitVal:km/n1/h1,answer:+ans.toFixed(4),tol:tol,
+sg:()=>'Auto',r1a:()=>n1+' '+t('g5.auto.cars'),r1b:()=>km+' km',r3a:()=>'1 '+t('g5.auto.car'),uStr:()=>'?',h2:()=>tableHTML([[n1+' '+t('g5.auto.cars')+' · '+h1+' h','—',km+' km'],['1 '+t('g5.auto.car')+' · '+h1+' h','÷ '+n1,fmtSmart(km/n1)+' km'],['1 '+t('g5.auto.car')+' · 1 h','÷ '+h1,'?']]),
+prompt:()=>t('g5.auto.prompt',{n1:n1,h1:h1,km:km}),
+h1:()=>t('g5.auto.h1'),
+h3:()=>t('g5.auto.h3',{km:km,n1:n1,h1:h1,pk:fmtSmart(km/n1)}),
+sol:()=>t('g5.auto.sol',{km:km,n1:n1,h1:h1,pk:fmtSmart(km/n1),ans:fmtSmart(ans)})})}
 if(v===1){const a1=3,b1=4,a2=6,b2=8,ans=a2*b2/a1;
 return taskDir({key:'zusammengesetzt',level:5,a1:a1,a2:a2,unitVal:b1/a1,answer:ans,tol:0,
-sg:()=>'Brot',r1a:()=>a1+' '+((LANG==='de')?'Bäcker':'bakers'),r1b:()=>b1+' '+((LANG==='de')?'Brote':'loaves'),r3a:()=>a2+' '+((LANG==='de')?'Bäcker':'bakers'),uStr:()=>'?',
-prompt:()=>LANG==='de'?a1+' Bäcker backen in '+b1+' Tagen '+b1+' Brote. Wie viele Brote backen '+a2+' Bäcker in '+b2+' Tagen?':a1+' bakers bake '+b1+' loaves in '+b1+' days. How many loaves do '+a2+' bakers bake in '+b2+' days?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Zwei Änderungen – erst Bäcker (↑↑), dann Tage (↑↑). Rechne schrittweise auf 1 Bäcker und 1 Tag um.':'Relation check: Two changes – first bakers (↑↑), then days (↑↑). Reduce step by step to 1 baker and 1 day.',
-h3:()=>LANG==='de'?'Schritt 1: '+b1+' Brote ÷ '+a1+' Bäcker = '+fmtSmart(b1/a1)+' Brote pro Bäcker (an '+b1+' Tagen).<br>Schritt 2: '+fmtSmart(b1/a1)+' × '+a2+' = <b>?</b>':'Step 1: '+b1+' loaves ÷ '+a1+' bakers = '+fmtSmart(b1/a1)+' loaves per baker (in '+b1+' days).<br>Step 2: '+fmtSmart(b1/a1)+' × '+a2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+b1+' Brote ÷ '+a1+' Bäcker = '+fmtSmart(b1/a1)+' Brote pro Bäcker.<br>Schritt 2: '+fmtSmart(b1/a1)+' × '+a2+' Bäcker = '+fmtSmart(b1/a1*a2)+' Brote.<br>Schritt 3: '+fmtSmart(b1/a1*a2)+' ÷ '+b1+' Tage × '+b2+' Tage = <b>'+ans+' Brote</b>.<br><b>Antwort: '+a2+' Bäcker backen '+ans+' Brote in '+b2+' Tagen.</b>':'Step 1: '+b1+' loaves ÷ '+a1+' bakers = '+fmtSmart(b1/a1)+' loaves per baker.<br>Step 2: '+fmtSmart(b1/a1)+' × '+a2+' bakers = '+fmtSmart(b1/a1*a2)+' loaves.<br>Step 3: '+fmtSmart(b1/a1*a2)+' ÷ '+b1+' days × '+b2+' days = <b>'+ans+' loaves</b>.<br><b>Answer: '+a2+' bakers bake '+ans+' loaves in '+b2+' days.</b>'})}
+sg:()=>t('g5.baecker.bread'),r1a:()=>a1+' '+t('g5.baecker.baker'),r1b:()=>b1+' '+t('g5.baecker.loaf'),r3a:()=>a2+' '+t('g5.baecker.baker'),uStr:()=>'?',
+prompt:()=>t('g5.baecker.prompt',{a1:a1,b1:b1,n1:b1,a2:a2,b2:b2}),
+h1:()=>t('g5.baecker.h1'),
+h3:()=>t('g5.baecker.h3',{b1:b1,a1:a1,pb:fmtSmart(b1/a1),a2:a2}),
+sol:()=>t('g5.baecker.sol',{b1:b1,a1:a1,pb:fmtSmart(b1/a1),a2:a2,pba:fmtSmart(b1/a1*a2),b2:b2,ans:ans})})}
 const p1=pick([4,5,6]),h1=pick([2,3,4]),p2=pick([8,10,12]);const ans=h1*p2/p1;
 return taskDir({key:'zusammengesetzt',level:5,a1:p1,a2:p2,unitVal:h1/p1,answer:ans,tol:0,
-sg:()=>'Maurer',r1a:()=>p1+' Maurer',r1b:()=>h1+' h',r3a:()=>p2+' Maurer',uStr:()=>'?',h2:()=>tableHTML([[p1+' '+(LANG==='de'?'Maurer':'masons'),'—',h1+' h'],['1 '+(LANG==='de'?'Maurer':'mason'),'× '+p1,(p1*h1)+' '+(LANG==='de'?'Maurer-h':'mason-h')],['1 h','÷ '+p2,'?']]),
-prompt:()=>LANG==='de'?p1+' Maurer brauchen '+h1+' Stunden für eine Mauer. Wie viele Stunden brauchen '+p2+' Maurer für dieselbe Mauer?':p1+' masons need '+h1+' hours for a wall. How many hours do '+p2+' masons need for the same wall?',
-h1:()=>LANG==='de'?'Beziehungs-Check: Mehr Maurer → weniger Stunden (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt.':'Relation check: More masons → fewer hours (↑↓) → <b>inverse</b> proportion. First form the product.',
-h3:()=>LANG==='de'?'Schritt 1: '+p1+' × '+h1+' = '+(p1*h1)+' Maurer-Stunden (für 1 Maurer... umgekehrt!).<br>Schritt 2: '+(p1*h1)+' ÷ '+p2+' = <b>?</b>':'Step 1: '+p1+' × '+h1+' = '+(p1*h1)+' mason-hours (total work).<br>Step 2: '+(p1*h1)+' ÷ '+p2+' = <b>?</b>',
-sol:()=>LANG==='de'?'Schritt 1: '+p1+' Maurer × '+h1+' h = '+(p1*h1)+' Maurer-Stunden (Gesamtarbeit).<br>Schritt 2: '+(p1*h1)+' ÷ '+p2+' = <b>'+ans+' h</b>.<br><b>Antwort: '+p2+' Maurer brauchen '+ans+' Stunden.</b>':'Step 1: '+p1+' masons × '+h1+' h = '+(p1*h1)+' mason-hours (total work).<br>Step 2: '+(p1*h1)+' ÷ '+p2+' = <b>'+ans+' h</b>.<br><b>Answer: '+p2+' masons need '+ans+' hours.</b>'})}
+sg:()=>t('g5.maurer.mason1'),r1a:()=>p1+' '+t('g5.maurer.mason'),r1b:()=>h1+' h',r3a:()=>p2+' '+t('g5.maurer.mason'),uStr:()=>'?',h2:()=>tableHTML([[p1+' '+t('g5.maurer.mason'),'—',h1+' h'],['1 '+t('g5.maurer.mason1'),'× '+p1,(p1*h1)+' '+t('g5.maurer.masonh')],['1 h','÷ '+p2,'?']]),
+prompt:()=>t('g5.maurer.prompt',{p1:p1,h1:h1,p2:p2}),
+h1:()=>t('g5.maurer.h1'),
+h3:()=>t('g5.maurer.h3',{p1:p1,h1:h1,P:p1*h1,p2:p2}),
+sol:()=>t('g5.maurer.sol',{p1:p1,h1:h1,P:p1*h1,p2:p2,ans:ans})})}
 /* ============ Training controller ============ */
 const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5};
 const $=id=>document.getElementById(id);

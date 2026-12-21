@@ -299,7 +299,7 @@ if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
 const LANG_PREFIX='prozent';
 const PRESET_LANGS=[
 {code:'de',name:'Deutsch',flag:'🇩🇪',builtin:true},
-{code:'en',name:'English',flag:'🇬🇧',builtin:true},
+{code:'en',name:'English',flag:'🇺🇸',builtin:true},
 {code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
 {code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`},
 {code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
@@ -404,10 +404,10 @@ const i1=sc.K*p1/100,i2=sc.K*p2/100,more=i2-i1;
 $('shOldV').textContent=fmtN(i1,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF');
 $('shNewV').textContent=fmtN(i2,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF');
 $('shMoreV').textContent=(more>0?'+':'')+fmtN(more,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF');
-const W=560,H=170,L=150,R=90,bw=W-L-R;
+const W=560,H=170,L=195,R=90,bw=W-L-R;
 const mx=Math.max(i1,i2)*1.05||1;
 let g='';
-const row=(y,v,col,lab)=>{const w=Math.max(2,bw*v/mx);g+='<text x="'+(L-10)+'" y="'+(y+16)+'" text-anchor="end" font-size="12" fill="#8b98b8">'+lab+'</text>';g+='<rect x="'+L+'" y="'+y+'" width="'+w.toFixed(1)+'" height="26" rx="6" fill="'+col+'" opacity="0.85"/>';g+='<text x="'+(L+w+8).toFixed(1)+'" y="'+(y+17)+'" font-size="12" fill="#e6edf3">'+(v>0?fmtN(v,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd.':''):'0')+'</text>'};
+const row=(y,v,col,lab)=>{const w=Math.max(2,bw*v/mx);g+='<text x="'+(L-10)+'" y="'+(y+16)+'" text-anchor="end" font-size="11" fill="#8b98b8">'+lab+'</text>';g+='<rect x="'+L+'" y="'+y+'" width="'+w.toFixed(1)+'" height="26" rx="6" fill="'+col+'" opacity="0.85"/>';g+='<text x="'+(L+w+8).toFixed(1)+'" y="'+(y+17)+'" font-size="11" fill="#e6edf3">'+(v>0?fmtN(v,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd.':''):'0')+'</text>'};
 row(30,i1,'#58a6ff',t('acc7.oldInt'));
 row(75,i2,'#f0883e',t('acc7.newInt'));
 if(more>0){g+='<text x="'+L+'" y="'+(H-14)+'" font-size="12" fill="#f85149">'+t('acc7.more')+': +'+fmtN(more,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF')+'</text>'}

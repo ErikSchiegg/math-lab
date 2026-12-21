@@ -35,6 +35,8 @@
   "basics.h2": "Découvrir les fractions de façon très concrète",
   "basics.lead": "Les fractions nous aident à décrire des parties d'un tout. Imagine que le tout est divisé en parts de même taille.",
   "basics.zn": "Numérateur, trait de fraction et dénominateur",
+  "basics.zn.def": "<b>Numérateur</b> : combien de parts on prend · <b>trait de fraction</b> : « divisé par » · <b>Dénominateur</b> : en combien de parts égales le tout est divisé",
+  "basics.zn.example": "Avec trois quarts, une pizza est divisée en 4 parts égales et 3 d'entre elles sont prises.",
   "basics.everyday": "Tu trouves des fractions partout dans la vie quotidienne",
   "basics.history": "Un petit voyage dans le temps",
   "basics.time12": "Pourquoi y a-t-il 12 heures et 360 degrés ?",

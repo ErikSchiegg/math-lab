@@ -35,6 +35,8 @@
   "basics.h2": "Scoprire le frazioni in modo molto pratico",
   "basics.lead": "Le frazioni ci aiutano a descrivere parti di un tutto. Immagina che il tutto venga diviso in parti uguali.",
   "basics.zn": "Numeratore, linea di frazione e denominatore",
+  "basics.zn.def": "<b>Numeratore</b>: quante parti prendiamo · <b>linea di frazione</b>: “diviso per” · <b>Denominatore</b>: in quante parti uguali è diviso il tutto",
+  "basics.zn.example": "Con tre quarti, una pizza viene divisa in 4 pezzi uguali e se ne prendono 3.",
   "basics.everyday": "Trovi le frazioni ovunque nella vita quotidiana",
   "basics.history": "Un piccolo viaggio nel tempo",
   "basics.time12": "Perché ci sono 12 ore e 360 gradi?",

@@ -336,6 +336,8 @@ Object.assign(I18N.de,{
 'h.scix1':'Gesetz & Bereich: 10ᵏ mit k &gt; 0 ist eine 1 mit k Nullen; 10⁻ᵏ ist 1 durch diese Zahl (Dezimalstelle verschieben).',
 'h.scix2':'Zwischenschritt: {s1}',
 'h.scix3':'Schritt 1: {s1}.<br>Ergebnis: <b>{ans}</b>',
+'sci.desc.eval':'{N} → {m} (Komma um k Stellen nach links verschieben – zähle sie!)',
+'sci.desc.exp':'Zahlenwert: {c} · {pow}',
 't.lawk':'Vereinfache und gib den Exponenten <b>k</b> an: <b>{expr} = {base}ᵏ</b>',
 't.lawv':'Vereinfache mit den Potenzgesetzen und berechne den Wert: <b>{expr}</b>',
 'h.law1':'Gesetz & Bereich: aᵐ · aⁿ = aᵐ⁺ⁿ und aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0); (aᵐ)ⁿ = aᵐ·ⁿ. Gültig für alle ganzen Exponenten m, n ∈ ℤ.',
@@ -445,6 +447,8 @@ Object.assign(I18N.en,{
 'h.scix1':'Law & domain: 10ᵏ with k &gt; 0 is a 1 with k zeros; 10⁻ᵏ is 1 divided by that number (shift the decimal point).',
 'h.scix2':'Intermediate step: {s1}',
 'h.scix3':'Step 1: {s1}.<br>Result: <b>{ans}</b>',
+'sci.desc.eval':'{N} → {m} (move the decimal point k places to the left – count them!)',
+'sci.desc.exp':'Value: {c} · {pow}',
 't.lawk':'Simplify and give the exponent <b>k</b>: <b>{expr} = {base}ᵏ</b>',
 't.lawv':'Simplify using the power laws and compute the value: <b>{expr}</b>',
 'h.law1':'Law & domain: aᵐ · aⁿ = aᵐ⁺ⁿ and aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0); (aᵐ)ⁿ = aᵐ·ⁿ. Valid for all integer exponents m, n ∈ ℤ.',
@@ -540,12 +544,12 @@ function genL1(){
  if(ty==='sci-eval'){
   const m=rnd([12,25,37,48,64,125,250,350,480,625,750,960]),k=randi(2,6);
   const N=m*Math.pow(10,k);
-  const desc=LANG==='de'?grp(N)+' → '+grp(m)+' (Komma um k Stellen nach links verschieben – zähle sie!)':grp(N)+' → '+grp(m)+' (move the decimal point k places to the left – count them!)';
+  const desc=t('sci.desc.eval',{N:grp(N),m:grp(m)});
   return mkTask('sci-eval','t.sci.eval',{}, {h1:["h.scie1"],h2:["h.scie2",{desc}],h3:["h.scie3",{desc,ans:k}]},k);
  }
  const c=rnd([1.5,2.4,3.2,4.5,6.02,7.5,8.1]),k=randi(1,4),sign=rnd([1,1,-1]);
  const ans=sign*c*Math.pow(10,k);
- const s1=LANG==='de'?'Zahlenwert: '+fmt(c)+' · '+grp(Math.pow(10,k)):'Value: '+fmt(c)+' · '+grp(Math.pow(10,k));
+ const s1=t('sci.desc.exp',{c:fmt(c),pow:grp(Math.pow(10,k))});
  return mkTask('sci-exp','t.sci.exp',{expr:(sign<0?'−':'')+fmt(c)+' · 10'+sup(k)},{h1:["h.scix1"],h2:["h.scix2",{s1}],h3:["h.scix3",{s1,ans:fmt(ans)}]},ans);
 }
 function genL2(){

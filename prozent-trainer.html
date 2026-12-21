@@ -28,6 +28,10 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 .cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
 .diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
 .pct-widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}.pct-bar-outer{height:26px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:10px 0}.pct-bar-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:25%;transition:width .12s}.pct-widget input[type=range]{width:100%;accent-color:var(--teal)}.pct-readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.pct-readout .stat{flex:1 1 110px;padding:10px}.pct-readout .stat .v{font-size:20px}
+.scn-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scn-btn{flex:1 1 130px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:13px;padding:9px 8px;cursor:pointer;transition:all .15s}.scn-btn:hover{color:var(--fg);border-color:var(--blue)}.scn-btn.active{border-color:var(--teal);color:var(--teal);background:linear-gradient(135deg,#122a2a,#12202c);box-shadow:0 0 0 1px rgba(57,210,192,.3)}
+.sl-row{margin:8px 0}.sl-row label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--dim);margin-bottom:2px}.sl-row label b{color:var(--fg)}.sl-row input[type=range]{width:100%;accent-color:var(--teal)}
+.warnbox{display:none;margin-top:10px;padding:10px 12px;border:1px solid var(--red);border-left:4px solid var(--red);border-radius:8px;background:#2d1416;color:#ffb4ad;font-size:13px}.warnbox.show{display:block}
+.cmp-svg{width:100%;height:auto;display:block;margin:8px 0;background:#080c14;border:1px solid var(--border);border-radius:8px}
 @media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:120px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
 .sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
@@ -183,8 +187,63 @@ updateSoundButton();
 <div class="rule-example" data-i18n="acc5.note">Merksatz: Immer zuerst fragen – <b>von was</b> sind die Prozent gemeint? Der Grundwert (100 %) ist oft nicht der angegebene Wert, sondern der davor oder dahinter.</div>
 </div>
 </details>
+<details class="acc">
+<summary data-i18n="acc6.title">6. Zinseszins – das „Schneeball-Prinzip"</summary>
+<div class="acc-body">
+<p data-i18n="acc6.p1"><b>Beim einfachen Zins</b> gibt es Zinsen nur auf das Startkapital – der Berg wächst <b>linear</b>. Beim <b>Zinseszins</b> werden die Zinsen jedes Jahr mitverzinst – Zinsen auf Zinsen. Der Berg wächst <b>exponentiell</b>, wie ein Schneeball, der den Hang hinunterrollt.</p>
+<span class="formula">Einfacher Zins: K_n = K_0 · (1 + n · p)&nbsp;&nbsp;(linear)</span>
+<span class="formula">Zinseszins: K_n = K_0 · (1 + p)^n&nbsp;&nbsp;(exponentiell)</span>
+<div class="rule-example" data-i18n="acc6.simple"><b>Einfacher Zins:</b> 1'000 CHF zu 5 % pro Jahr bringen nach 3 Jahren Z = 1000 · 3 · 0,05 = <b>150 CHF</b> Zinsen → Endsumme 1'150 CHF. Pro Jahr kommen immer gleich 50 CHF dazu – eine Gerade.</div>
+<div class="rule-example" data-i18n="acc6.compound"><b>Zinseszins:</b> 1'000 CHF zu 5 % pro Jahr: nach 1 Jahr 1'050 CHF, nach 2 Jahren 1'050 · 1,05 = 1'102,50 CHF, nach 3 Jahren 1'157,63 CHF. Nach 30 Jahren: 1'000 · 1,05^30 = <b>4'321,94 CHF</b> – das Geld hat sich mehr als vervierfacht!</div>
+<div class="rule-example" data-i18n="acc6.rule72"><b>Die 72er-Regel (Zahlengefühl!):</b> 72 / Zinssatz (%) ≈ Verdopplungszeit in Jahren. Bei <b>6 %</b> verdoppelt sich ein Betrag (oder eine Schuld!) in ca. <b>12</b> Jahren – bei <b>18 %</b> Kreditkarten-Zins schon in ca. <b>4</b> Jahren!</div>
+<p data-i18n="acc6.widget"><b>Interaktiv: Einfacher Zins vs. Zinseszins.</b> Schiebe die Regler und sieh live, wie der exponentielle Berg vom linearen abhebt:</p>
+<div class="pct-widget">
+<div class="sl-row"><label><span data-i18n="acc6.k0">Startbetrag</span> <b id="cpK0v">10'000 CHF</b></label><input type="range" id="cpK0" min="1000" max="100000" step="500" value="10000"></div>
+<div class="sl-row"><label><span data-i18n="acc6.rate">Zinssatz p</span> <b id="cpPv">5 %</b></label><input type="range" id="cpP" min="1" max="20" step="0.5" value="5"></div>
+<div class="sl-row"><label><span data-i18n="acc6.years">Laufzeit n</span> <b id="cpNv">10</b></label><input type="range" id="cpN" min="1" max="30" step="1" value="10"></div>
+<svg id="cpSvg" class="cmp-svg" viewBox="0 0 560 240" role="img" aria-label="Zinseszins-Diagramm"></svg>
+<div class="pct-readout">
+<div class="stat"><div class="v" id="cpSimpleV">–</div><div class="l" data-i18n="acc6.rSimple">Endsumme einfacher Zins</div></div>
+<div class="stat"><div class="v" id="cpCompV">–</div><div class="l" data-i18n="acc6.rComp">Endsumme Zinseszins</div></div>
+<div class="stat"><div class="v" id="cpEffV">–</div><div class="l" data-i18n="acc6.rEffect">Zinseszins-Effekt (Zinsen auf Zinsen)</div></div>
+</div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc7.title">7. Schuldentilgung &amp; der „Zins-Schock" – Kreditkarte · Hypothek · Staat</summary>
+<div class="acc-body">
+<p data-i18n="acc7.p1"><b>Schulden reagieren viel empfindlicher auf Zinsen als die meisten denken</b> – denn Zinsen werden auf die gesamte Schuld fällig, und kleine Zinsänderungen summieren sich schnell. Drei Beispiele aus dem Alltag:</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc7.card1t">💳 Kreditkarte (ca. 12–18 % p. a.)</h3><p data-i18n="acc7.card1">Wer nur die kleine Mindestrate zahlt, tilgt fast nichts – fast die ganze Rate geht für Zinsen drauf, die Schuld schrumpft kaum oder wächst sogar weiter.</p></div>
+<div class="rule-card"><h3 data-i18n="acc7.card2t">🏠 Hypothek (z. B. 500'000 CHF)</h3><p data-i18n="acc7.card2">Steigt der Zins nur von <b>1,5 % auf 3,5 %</b> (also +2 Prozentpunkte), springen die jährlichen Zinskosten von 7'500 CHF auf <b>17'500 CHF</b> – das sind <b>10'000 CHF mehr pro Jahr</b> (+833 CHF pro Monat) für genau dieselbe Wohnung!</p></div>
+<div class="rule-card"><h3 data-i18n="acc7.card3t">🏛 Staatsverschuldung (z. B. 100 Mrd. CHF)</h3><p data-i18n="acc7.card3">Steigt das Zinsniveau nur um 1–2 %, fehlen Milliarden im Staatsbudget für Schulen, Spitäler oder Infrastruktur – allein um Zinsen zu bedienen.</p></div>
+</div>
+<p data-i18n="acc7.widget"><b>Interaktiv: Der Zins-Schock-Rechner.</b> Wähle ein Szenario und schiebe die Zinserhöhung +Δp – so stark trifft es den Geldbeutel:</p>
+<div class="pct-widget">
+<div class="scn-btns">
+<button type="button" class="scn-btn active" id="scnCard" data-i18n="acc7.scCard">💳 Kreditkarte · 5'000 CHF · 15 %</button>
+<button type="button" class="scn-btn" id="scnMort" data-i18n="acc7.scMort">🏠 Hypothek · 500'000 CHF · 2 %</button>
+<button type="button" class="scn-btn" id="scnState" data-i18n="acc7.scState">🏛 Staat · 100 Mrd. CHF · 1,5 %</button>
+</div>
+<div class="sl-row"><label><span data-i18n="acc7.delta">Zinserhöhung +Δp</span> <b id="shDpv">+0,0 %</b></label><input type="range" id="shDp" min="0" max="4" step="0.5" value="0"></div>
+<svg id="shSvg" class="cmp-svg" viewBox="0 0 560 170" role="img" aria-label="Zins-Vergleich"></svg>
+<div class="pct-readout">
+<div class="stat"><div class="v" id="shOldV">–</div><div class="l" data-i18n="acc7.oldInt">Zinsen pro Jahr (alt)</div></div>
+<div class="stat"><div class="v" id="shNewV">–</div><div class="l" data-i18n="acc7.newInt">Zinsen pro Jahr (neu)</div></div>
+<div class="stat"><div class="v" id="shMoreV">–</div><div class="l" data-i18n="acc7.more">Mehrbelastung pro Jahr</div></div>
+</div>
+<div id="shPayBox" style="display:none">
+<p data-i18n="acc7.payTitle" style="margin-top:12px"><b>Wie lange dauert das Abbezahlen bei fester Rate?</b></p>
+<div class="sl-row"><label><span data-i18n="acc7.payRate">Monatliche Rate</span> <b id="shPayV">150 CHF</b></label><input type="range" id="shPay" min="50" max="600" step="10" value="150"></div>
+<div class="pct-readout"><div class="stat"><div class="v" id="shPayRes">–</div><div class="l" data-i18n="acc7.payResult">Abbezahldauer</div></div></div>
+<div class="warnbox" id="shWarn" data-i18n="acc7.warnGrow">⚠ Die Rate reicht nicht mal für die Zinsen – die Schuld wächst unendlich weiter!</div>
+</div>
+</div>
+</div>
+</details>
 <div class="card">
-<h3 data-i18n="quiz.title">6. Schnellcheck: Prozent-Fallen</h3>
+<h3 data-i18n="quiz.title">8. Schnellcheck: Prozent-Fallen</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
@@ -251,7 +310,7 @@ const PRESET_LANGS=[
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;b.textContent=p.label||p.code.toUpperCase();b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('prozentTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
-function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updatePctWidget()}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updatePctWidget();updateCpWidget();updateShock()}
 function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
 function setLang(code){LANG=code;try{localStorage.setItem('prozentTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();if(PAGE==='train'&&CUR)newQuestion()}
 /* ---------- persistence & adaptive levels ---------- */
@@ -278,12 +337,18 @@ function gL3c(){const G=randi(3,20)*10,p=rnd([10,20,25,30]),a=G*p/100;return{key
 function gL4a(){const r=rnd([8.1,2.6]),G=randi(3,20)*10,a=G*(1+r/100);return{key:'l4a',prompt:t('q.mwst',{r,G}),ans:a,tol:0.011,unit:'',h1:t('h.mwst1'),h2:t('h.mwst2',{r,G,mult:fmt(1+r/100)}),h3:t('h.mwst3',{G,mult:fmt(1+r/100),a:Math.round(a*100)/100})}}
 function gL4b(){const K=randi(2,25)*500,p=rnd([2,3,4,5,6]),a=K*p/100;return{key:'l4b',prompt:t('q.zins',{K,p}),ans:a,tol:1e-9,unit:'',h1:t('h.zins1'),h2:t('h.zins2',{K,p}),h3:t('h.zins3',{K,p,a})}}
 function gL4c(){const K=randi(2,20)*600,p=rnd([3,4,6,8]),m=rnd([3,4,6,9]),a=K*p/100*m/12;return{key:'l4c',prompt:t('q.mzins',{K,p,m}),ans:a,tol:1e-9,unit:'',h1:t('h.mz1'),h2:t('h.mz2',{K,p,m}),h3:t('h.mz3',{K,p,m,a})}}
+function gL4d(){const K=randi(1,10)*500,p=rnd([3,4,5,6]),n=rnd([2,3]),a=K*Math.pow(1+p/100,n);return{key:'l4d',prompt:t('q.zinseszins',{K,p,n}),ans:Math.round(a*100)/100,tol:0.51,unit:'',h1:t('h.cpd1'),h2:t('h.cpd2',{K,p,n}),h3:t('h.cpd3',{K,p,n,a:fmt(a)})}}
+function gL4e(){const p=rnd([2,3,4,6,8,9,12]),y=72/p;return{key:'l4e',prompt:t('q.regel72',{p}),ans:y,tol:0.51,unit:'',h1:t('h.r721'),h2:t('h.r722',{p}),h3:t('h.r723',{p,y})}}
+function gL4f(){const K=randi(1,5)*500,p=rnd([12,18,24]),pm=p/12,a=K*pm/100;return{key:'l4f',prompt:t('q.kreditkarte',{K,p,pm:fmt(pm)}),ans:a,tol:0.011,unit:'',h1:t('h.kk1'),h2:t('h.kk2',{K,p,pm:fmt(pm)}),h3:t('h.kk3',{K,pm:fmt(pm),a})}}
 function gL5a(){const p=rnd([10,20,25,50]),W=randi(3,20)*10,G=W/(1-p/100);return{key:'l5a',prompt:t('q.revRabatt',{p,W}),ans:G,tol:1e-9,unit:'',h1:t('h.rev1',{rest:100-p}),h2:t('h.rev2',{W,rest:100-p}),h3:t('h.rev3',{W,rest:100-p,G})}}
 function gL5b(){const p=rnd([10,25,50]),W=randi(3,20)*10,G=W/(1+p/100);return{key:'l5b',prompt:t('q.revAuf',{p,W}),ans:G,tol:1e-9,unit:'',h1:t('h.rev1',{rest:100+p}),h2:t('h.rev2',{W,rest:100+p}),h3:t('h.rev3',{W,rest:100+p,G})}}
 function gL5c(){const r=rnd([8.1,2.6]),W=randi(5,30)*10,G=W/(1+r/100);return{key:'l5c',prompt:t('q.revMwst',{r,W}),ans:G,tol:0.011,unit:'',h1:t('h.mwst1'),h2:t('h.mwst2',{r,G:W,mult:fmt(1+r/100)}),h3:t('h.rev3',{W,rest:100+r,G:Math.round(G*100)/100})}}
 function gL5d(){const p=rnd([2,3,4,5,6]),Z=randi(2,20)*10,K=Z*100/p;return{key:'l5d',prompt:t('q.revZins',{Z,p}),ans:K,tol:1e-9,unit:'',h1:t('h.zins1'),h2:t('h.revZins2',{Z,p}),h3:t('h.rev3',{W:Z,rest:p,G:K})}}
-const GENS={1:()=>rnd([gL1a,gL1b,gOf])(),2:()=>rnd([gL2a,gL2b,gL2c])(),3:()=>rnd([gL3a,gL3b,gL3c])(),4:()=>rnd([gL4a,gL4b,gL4c])(),5:()=>rnd([gL5a,gL5b,gL5c,gL5d])()};
-function newQuestion(){CUR=GENS[DB.level]();CUR.ansUnit=CUR.unit==='%'?' %':(CUR.key==='l1b'?'':' CHF');HINTS=0;$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnNext').style.display='none';renderPrompt()}
+function gL5e(){const K=randi(4,40)*500,p=rnd([3,4,5,6]),R=K*p/100,z=rnd([2,4,5])*1000,a=K+R-z;return{key:'l5e',prompt:t('q.tilgung',{K,p,R:z}),ans:a,tol:0.51,unit:'',h1:t('h.tilg1'),h2:t('h.tilg2',{K,p,R:z}),h3:t('h.tilg3',{K,p,R:z,a})}}
+function gL5f(){const K=randi(2,10)*100000,p1=rnd([1,1.5,2]),dp=rnd([1,1.5,2,2.5,3]),p2=p1+dp,a=K*dp/100;return{key:'l5f',prompt:t('q.zinsschock',{K,p1,p2}),ans:a,tol:0.51,unit:'',h1:t('h.schock1'),h2:t('h.schock2',{K,p1,p2}),h3:t('h.schock3',{K,p1,p2,a})}}
+function gL5g(){const S=randi(1,8)*50,dp=rnd([0.5,1,1.5,2]),a=S*dp;return{key:'l5g',prompt:t('q.staatsverschuldung',{S,dp}),ans:a,tol:0.011,unit:'',h1:t('h.staat1'),h2:t('h.staat2',{S,dp}),h3:t('h.staat3',{S,dp,a})}}
+const GENS={1:()=>rnd([gL1a,gL1b,gOf])(),2:()=>rnd([gL2a,gL2b,gL2c])(),3:()=>rnd([gL3a,gL3b,gL3c])(),4:()=>rnd([gL4a,gL4b,gL4c,gL4d,gL4e,gL4f])(),5:()=>rnd([gL5a,gL5b,gL5c,gL5d,gL5e,gL5f,gL5g])()};
+function newQuestion(){CUR=GENS[DB.level]();CUR.ansUnit=CUR.unit==='%'?' %':(CUR.key==='l1b'?'':(CUR.key==='l4e'?t('unit.years'):(CUR.key==='l5g'?t('unit.mrd'):' CHF')));HINTS=0;$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnNext').style.display='none';renderPrompt()}
 function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
 function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
 function showHint(){if(HINTS>=3)return;const h=HINTS===0?CUR.h1:HINTS===1?CUR.h2:CUR.h3;const d=document.createElement('div');d.className='hint';d.innerHTML=(HINTS===0?'💡 '+t('hint.label1')+' · ':HINTS===1?'💡 '+t('hint.label2')+' · ':'🧭 '+t('hint.label3')+' · ')+h;$('hintArea').appendChild(d);HINTS++;DB.hints++;saveDB();renderMinibar();if(HINTS>=3){const b=document.createElement('button');b.className='ui';b.style.marginTop='8px';b.textContent=t('train.reveal');b.addEventListener('click',()=>{check(true)});$('hintArea').appendChild(b)}}
@@ -306,6 +371,51 @@ function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const
 /* ---------- percent widget ---------- */
 function gcd(a,b){return b?gcd(b,a%b):a}
 function updatePctWidget(){const s=$('pctSlider');if(!s)return;const p=+s.value,g=gcd(p,100);$('pctBar').style.width=p+'%';$('pctPct').textContent=p+' %';$('pctDec').textContent=fmt(p/100);$('pctFrac').textContent=p===0?'0':p===100?'1':(g===1?p+'/100':(p/g)+'/'+(100/g))}
+/* ---------- zinseszins- & zins-schock-widgets ---------- */
+const THSEP={de:"'",en:",",ja:",",fr:" ",it:".",es:".",pt:".",uk:" "};
+function grpN(x){const s=THSEP[LANG]||",";return String(Math.round(Math.abs(x))).replace(/\B(?=(\d{3})+(?!\d))/g,s)}
+function fmtN(x,dec){dec=dec||0;const ds=(LANG==='en'||LANG==='ja')?'.':',';const pw=Math.pow(10,dec);const v=Math.round(Math.abs(x)*pw);const int=Math.floor(v/pw);const fr=v%pw;let s=grpN(int);if(dec>0)s+=ds+String(fr).padStart(dec,'0');return(x<0?'-':'')+s}
+function fmtP(x){const ds=(LANG==='en'||LANG==='ja')?'.':',';let s=String(Math.round(x*10)/10);if(s.indexOf('.')<0)s+='.0';return s.replace('.',ds)}
+function fmtDur(m){if(m>=1200)return t('acc7.durNever');const y=Math.floor(m/12),mo=m%12;if(y>0&&mo>0)return t('acc7.durYM',{y,mo});if(y>0)return t('acc7.durY',{y});return t('acc7.durM',{m:mo})}
+function updateCpWidget(){const s=$('cpK0');if(!s)return;const K=+s.value,p=+$('cpP').value,n=+$('cpN').value;
+$('cpK0v').textContent=grpN(K)+' CHF';$('cpPv').textContent=fmtP(p)+' %';$('cpNv').textContent=String(n);
+const simp=K*(1+n*p/100),comp=K*Math.pow(1+p/100,n);
+$('cpSimpleV').textContent=fmtN(simp)+' CHF';$('cpCompV').textContent=fmtN(comp)+' CHF';$('cpEffV').textContent=fmtN(comp-simp)+' CHF';
+const W=560,H=240,L=64,R=14,T=30,B=30,iw=W-L-R,ih=H-T-B;
+const mx=Math.max(simp,comp)*1.06||1;
+const X=i=>L+iw*i/n,Y=v=>T+ih-ih*v/mx;
+let g='';
+for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);g+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#2e3a52" stroke-width="1"/>';g+='<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="#8b98b8">'+grpN(v)+'</text>'}
+const step=Math.max(1,Math.ceil(n/10));
+for(let i=0;i<=n;i+=step){g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="#8b98b8">'+i+'</text>'}
+let ps='',pc='';
+for(let i=0;i<=n;i++){ps+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(K*(1+i*p/100)).toFixed(1)+' ';pc+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(K*Math.pow(1+p/100,i)).toFixed(1)+' '}
+g+='<path d="'+pc+'" fill="none" stroke="#39d2c0" stroke-width="2.5"/>';
+g+='<path d="'+ps+'" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="6 4"/>';
+g+='<circle cx="'+X(n).toFixed(1)+'" cy="'+Y(comp).toFixed(1)+'" r="4" fill="#39d2c0"/><circle cx="'+X(n).toFixed(1)+'" cy="'+Y(simp).toFixed(1)+'" r="4" fill="#58a6ff"/>';
+g+='<text x="'+(L+8)+'" y="16" font-size="11" fill="#39d2c0">■ '+t('acc6.legComp')+'</text><text x="'+(L+8)+'" y="27" font-size="11" fill="#58a6ff">▨ '+t('acc6.legSimple')+'</text>';
+$('cpSvg').innerHTML=g}
+const SHOCK={card:{K:5000,p0:15,unit:'CHF',pay:true},mort:{K:500000,p0:2,unit:'CHF',pay:false},state:{K:100,p0:1.5,unit:'Mrd.',pay:false}};
+let SHOCK_SCN='card';
+function setShock(code){SHOCK_SCN=code;[['scnCard','card'],['scnMort','mort'],['scnState','state']].forEach(([id,c])=>{const b=$(id);if(b)b.classList.toggle('active',c===code)});const box=$('shPayBox');if(box)box.style.display=SHOCK[code].pay?'':'none';updateShock()}
+function updateShock(){const s=$('shDp');if(!s)return;const sc=SHOCK[SHOCK_SCN];const dp=+s.value;const p1=sc.p0,p2=sc.p0+dp;
+$('shDpv').textContent='+'+fmtP(dp)+' %';
+const i1=sc.K*p1/100,i2=sc.K*p2/100,more=i2-i1;
+$('shOldV').textContent=fmtN(i1,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF');
+$('shNewV').textContent=fmtN(i2,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF');
+$('shMoreV').textContent=(more>0?'+':'')+fmtN(more,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF');
+const W=560,H=170,L=150,R=90,bw=W-L-R;
+const mx=Math.max(i1,i2)*1.05||1;
+let g='';
+const row=(y,v,col,lab)=>{const w=Math.max(2,bw*v/mx);g+='<text x="'+(L-10)+'" y="'+(y+16)+'" text-anchor="end" font-size="12" fill="#8b98b8">'+lab+'</text>';g+='<rect x="'+L+'" y="'+y+'" width="'+w.toFixed(1)+'" height="26" rx="6" fill="'+col+'" opacity="0.85"/>';g+='<text x="'+(L+w+8).toFixed(1)+'" y="'+(y+17)+'" font-size="12" fill="#e6edf3">'+(v>0?fmtN(v,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd.':''):'0')+'</text>'};
+row(30,i1,'#58a6ff',t('acc7.oldInt'));
+row(75,i2,'#f0883e',t('acc7.newInt'));
+if(more>0){g+='<text x="'+L+'" y="'+(H-14)+'" font-size="12" fill="#f85149">'+t('acc7.more')+': +'+fmtN(more,sc.unit==='Mrd.'?1:0)+(sc.unit==='Mrd.'?' Mrd. CHF':' CHF')+'</text>'}
+$('shSvg').innerHTML=g;
+if(sc.pay){const pay=+($('shPay')?$('shPay').value:150);$('shPayV').textContent=fmtN(pay)+' CHF';
+const mi=p2/100/12;const warn=$('shWarn');
+if(pay<=i2/12){$('shPayRes').textContent='∞';if(warn)warn.classList.add('show')}
+else{if(warn)warn.classList.remove('show');let bal=sc.K,mo=0;const mR=mi*pay;while(bal>0.005&&mo<1200){bal=bal*(1+mi)-pay;mo++}$('shPayRes').textContent=fmtDur(mo)}}}
 /* ---------- stats & export ---------- */
 function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;const wk=Object.entries(DB.tasks).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,3).map(([k])=>t('task.'+k));$('weakTypes').innerHTML=wk.length?t('stats.weak',{types:wk.join(', ')}):''}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -321,6 +431,12 @@ $('btnNext').addEventListener('click',()=>newQuestion());
 $('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
 $('hintArea').addEventListener('click',e=>{if(e.target.id==='hintBtn')showHint()});
 $('pctSlider').addEventListener('input',updatePctWidget);
+['cpK0','cpP','cpN'].forEach(id=>$(id).addEventListener('input',updateCpWidget));
+$('shDp').addEventListener('input',updateShock);
+$('shPay').addEventListener('input',updateShock);
+$('scnCard').addEventListener('click',()=>setShock('card'));
+$('scnMort').addEventListener('click',()=>setShock('mort'));
+$('scnState').addEventListener('click',()=>setShock('state'));
 $('langSelect').addEventListener('change',e=>setLang(e.target.value));
 $('chkProg').addEventListener('change',e=>{DB.prog=e.target.checked;saveDB()});
 $('levelSelect').addEventListener('change',e=>{DB.level=+e.target.value;DB.win=0;DB.lose=0;saveDB();renderStats();renderMinibar();if(PAGE==='train')newQuestion()});
@@ -380,7 +496,7 @@ Object.assign(I18N.de,{
 'acc5.t3':'Grundwert-Verwechslung bei Rabatt','acc5.t3x':'80 CHF nach −20 % ≠ 20 % von 80 CHF',
 'acc5.t3y':'Wenn ein reduzierter Preis 80 CHF beträgt (−20 %), sind die 20 % <b>nicht</b> von 80 zu berechnen. Richtig: 80 CHF = 80 % → 1 % = 1 CHF → 100 % = 100 CHF. Der Rabatt belief sich auf 20 CHF, nicht auf 16 CHF.',
 'acc5.note':'Merksatz: Immer zuerst fragen – <b>von was</b> sind die Prozent gemeint? Der Grundwert (100 %) ist oft nicht der angegebene Wert, sondern der davor oder dahinter.',
-'quiz.title':'6. Schnellcheck: Prozent-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.title':'8. Schnellcheck: Prozent-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
 'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
 'quiz.q1':'25 % sind dasselbe wie 1/4.','quiz.q2':'15 % eines Wertes erhält man durch Multiplikation mit 0,15.',
 'quiz.q3':'Ein Preis von 100 CHF mit 20 % Rabatt kostet 80 CHF – und nach +20 % wieder 100 CHF.','quiz.q4':'MWST ist auf dem Schweizer Normalsatz 19,6 %.',
@@ -398,7 +514,7 @@ Object.assign(I18N.de,{
 'level.up':'⬆ Stufe aufgestiegen! Willkommen auf Stufe {level}.','level.down':'⬇ Stufe zurückgegangen. Kein Problem – übe die Stufe {level} weiter, bis sie sich wieder sicher anfühlt.',
 'reset.confirm':'Wirklich allen Fortschritt zurücksetzen?',
 'lang.installed':'Sprache installiert ✓','lang.invalid':'Ungültiges Sprachpaket (erwartet {code, name, messages}).',
-'stats.weak':'Schwerpunkte zum Üben: {types}',
+'stats.weak':'Schwerpunkte zum Üben: {types}','unit.years':' Jahre','unit.mrd':' Mrd. CHF',
 'task.of':'p % von G','task.l1a':'Bruch → Prozent','task.l1b':'Prozent → Dezimalzahl','task.l2a':'Prozentwert W','task.l2b':'Prozentsatz p','task.l2c':'Grundwert G',
 'task.l3a':'Neuer Preis nach Rabatt','task.l3b':'Neuer Preis nach Aufschlag','task.l3c':'Rabattbetrag','task.l4a':'MWST-Bruttopreis','task.l4b':'Jahreszins','task.l4c':'Monatszins',
 'task.l5a':'Rückwärts: Original nach Rabatt','task.l5b':'Rückwärts: Original nach Aufschlag','task.l5c':'Rückwärts: Nettopreis','task.l5d':'Rückwärts: Kapital aus Zins',
@@ -460,6 +576,55 @@ Object.assign(I18N.de,{
 'h.rev2':'Der Wert {W} CHF entspricht {rest} % vom Original. Also: 1 % = {W} : {rest}, dann · 100.',
 'h.rev3':'{W} : {rest} · 100 = {G} CHF.',
 'h.revZins2':'Umgestellt nach K: K = Z · 100/p. Setze Z = {Z} CHF und p = {p} % ein.',
+'acc6.title':'6. Zinseszins – das „Schneeball-Prinzip"',
+'acc6.p1':'<b>Beim einfachen Zins</b> gibt es Zinsen nur auf das Startkapital – der Berg wächst <b>linear</b>. Beim <b>Zinseszins</b> werden die Zinsen jedes Jahr mitverzinst – Zinsen auf Zinsen. Der Berg wächst <b>exponentiell</b>, wie ein Schneeball, der den Hang hinunterrollt.',
+'acc6.simple':'<b>Einfacher Zins:</b> 1\'000 CHF zu 5 % pro Jahr bringen nach 3 Jahren Z = 1000 · 3 · 0,05 = <b>150 CHF</b> Zinsen → Endsumme 1\'150 CHF. Pro Jahr kommen immer gleich 50 CHF dazu – eine Gerade.',
+'acc6.compound':'<b>Zinseszins:</b> 1\'000 CHF zu 5 % pro Jahr: nach 1 Jahr 1\'050 CHF, nach 2 Jahren 1\'050 · 1,05 = 1\'102,50 CHF, nach 3 Jahren 1\'157,63 CHF. Nach 30 Jahren: 1\'000 · 1,05^30 = <b>4\'321,94 CHF</b> – das Geld hat sich mehr als vervierfacht!',
+'acc6.rule72':'<b>Die 72er-Regel (Zahlengefühl!):</b> 72 / Zinssatz (%) ≈ Verdopplungszeit in Jahren. Bei <b>6 %</b> verdoppelt sich ein Betrag (oder eine Schuld!) in ca. <b>12</b> Jahren – bei <b>18 %</b> Kreditkarten-Zins schon in ca. <b>4</b> Jahren!',
+'acc6.widget':'<b>Interaktiv: Einfacher Zins vs. Zinseszins.</b> Schiebe die Regler und sieh live, wie der exponentielle Berg vom linearen abhebt:',
+'acc6.k0':'Startbetrag','acc6.rate':'Zinssatz p','acc6.years':'Laufzeit n',
+'acc6.legSimple':'Einfacher Zins (linear)','acc6.legComp':'Zinseszins (exponentiell)',
+'acc6.rSimple':'Endsumme einfacher Zins','acc6.rComp':'Endsumme Zinseszins','acc6.rEffect':'Zinseszins-Effekt (Zinsen auf Zinsen)',
+'acc7.title':'7. Schuldentilgung &amp; der „Zins-Schock" – Kreditkarte · Hypothek · Staat',
+'acc7.p1':'<b>Schulden reagieren viel empfindlicher auf Zinsen als die meisten denken</b> – denn Zinsen werden auf die gesamte Schuld fällig, und kleine Zinsänderungen summieren sich schnell. Drei Beispiele aus dem Alltag:',
+'acc7.card1t':'💳 Kreditkarte (ca. 12–18 % p. a.)',
+'acc7.card1':'Wer nur die kleine Mindestrate zahlt, tilgt fast nichts – fast die ganze Rate geht für Zinsen drauf, die Schuld schrumpft kaum oder wächst sogar weiter.',
+'acc7.card2t':'🏠 Hypothek (z. B. 500\'000 CHF)',
+'acc7.card2':'Steigt der Zins nur von <b>1,5 % auf 3,5 %</b> (also +2 Prozentpunkte), springen die jährlichen Zinskosten von 7\'500 CHF auf <b>17\'500 CHF</b> – das sind <b>10\'000 CHF mehr pro Jahr</b> (+833 CHF pro Monat) für genau dieselbe Wohnung!',
+'acc7.card3t':'🏛 Staatsverschuldung (z. B. 100 Mrd. CHF)',
+'acc7.card3':'Steigt das Zinsniveau nur um 1–2 %, fehlen Milliarden im Staatsbudget für Schulen, Spitäler oder Infrastruktur – allein um Zinsen zu bedienen.',
+'acc7.widget':'<b>Interaktiv: Der Zins-Schock-Rechner.</b> Wähle ein Szenario und schiebe die Zinserhöhung +Δp – so stark trifft es den Geldbeutel:',
+'acc7.scCard':'💳 Kreditkarte · 5\'000 CHF · 15 %','acc7.scMort':'🏠 Hypothek · 500\'000 CHF · 2 %','acc7.scState':'🏛 Staat · 100 Mrd. CHF · 1,5 %',
+'acc7.delta':'Zinserhöhung +Δp','acc7.oldInt':'Zinsen pro Jahr (alt)','acc7.newInt':'Zinsen pro Jahr (neu)','acc7.more':'Mehrbelastung pro Jahr',
+'acc7.payTitle':'<b>Wie lange dauert das Abbezahlen bei fester Rate?</b>',
+'acc7.payRate':'Monatliche Rate','acc7.payResult':'Abbezahldauer',
+'acc7.warnGrow':'⚠ Die Rate reicht nicht mal für die Zinsen – die Schuld wächst unendlich weiter!',
+'acc7.durY':'{y} Jahre','acc7.durYM':'{y} Jahre {m} Monate','acc7.durM':'{m} Monate','acc7.durNever':'nie (&gt; 100 Jahre)',
+'task.l4d':'Zinseszins-Endsumme','task.l4e':'72er-Regel (Verdopplung)','task.l4f':'Kreditkarten-Zins pro Monat','task.l5e':'Tilgungs-Restschuld','task.l5f':'Hypotheken-Zinsschock','task.l5g':'Staatsverschuldung: Mehrzins',
+'q.zinseszins':'Du legst {K} CHF zu {p} % Zinseszins pro Jahr an. Wie viel hast du nach {n} Jahren? (auf 2 Nachkommastellen genau)',
+'q.regel72':'Etwa in wie vielen Jahren verdoppelt sich eine Schuld bei {p} % Zins pro Jahr? (72er-Regel)',
+'q.kreditkarte':'Du hast {K} CHF Schulden bei {p} % Zins pro Jahr ({pm} % pro Monat). Wie viel Zins fällt im ersten Monat an?',
+'q.tilgung':'Du schuldest {K} CHF zu {p} % Zins pro Jahr. Am Jahresende zahlst du {R} CHF ab. Wie hoch ist die neue Restschuld?',
+'q.zinsschock':'Eine Hypothek beträgt {K} CHF. Der Zins steigt von {p1} % auf {p2} %. Wie viel mehr Zins kostet das pro Jahr?',
+'q.staatsverschuldung':'Ein Staat hat {S} Mrd. CHF Schulden. Der Durchschnittszins steigt um {dp} Prozentpunkte. Wie viele Milliarden mehr Zinsen kostet das pro Jahr?',
+'h.cpd1':'Zinseszins: das Kapital wird jedes Jahr mit (1 + p/100) multipliziert – auch die früheren Zinsen tragen dann Zinsen.',
+'h.cpd2':'Nach {n} Jahren gilt: K_n = {K} · (1 + {p}/100)^{n}. Rechne die Klammer zuerst und dann die Potenz.',
+'h.cpd3':'{K} · (1 + {p}/100)^{n} = {a} CHF.',
+'h.r721':'72er-Regel: Verdopplungszeit ≈ 72 geteilt durch den Zinssatz in Prozent.',
+'h.r722':'Teile 72 durch {p}: 72 : {p} = ?',
+'h.r723':'72 : {p} = {y} Jahre.',
+'h.kk1':'Monatszins: Jahreszins geteilt durch 12. Alternativ: Zinssatz durch 12 und mal Kapital.',
+'h.kk2':'Monatlicher Zinssatz: {p} : 12 = {pm} %. Dann Z = {K} · {pm}/100.',
+'h.kk3':'Z = {K} · {pm}/100 = {a} CHF.',
+'h.tilg1':'Neue Restschuld = altes Kapital + Jahreszins − Rückzahlung.',
+'h.tilg2':'Jahreszins: {K} · {p}/100. Dann: {K} + Jahreszins − {R}.',
+'h.tilg3':'Restschuld = {K} + {K} · {p}/100 − {R} = {a} CHF.',
+'h.schock1':'Die Mehrbelastung ist die Differenz der zwei Jahreszinsen – reiche Zinsen minus alte Zinsen.',
+'h.schock2':'Neue Jahreszinsen: {K} · {p2}/100. Alte: {K} · {p1}/100. Die Differenz ist die Antwort.',
+'h.schock3':'Differenz = {K} · ({p2} − {p1})/100 = {a} CHF.',
+'h.staat1':'Mehrzinsen = Schuldenberg × Zinsanstieg in Prozentpunkten – geteilt durch 100.',
+'h.staat2':'Setze ein: {S} · {dp}/100 Mrd. CHF.',
+'h.staat3':'{S} · {dp}/100 = {a} Mrd. CHF.',
 });
 Object.assign(I18N.en,{
 'app.title':'Percent Trainer','app.sub':'Percent · G · W · p % · Discount · VAT · Interest · DMK/DPK · Offline · v1.0',
@@ -510,7 +675,7 @@ Object.assign(I18N.en,{
 'acc5.t3':'Base-value mix-up with discounts','acc5.t3x':'80 CHF after −20 % ≠ 20 % of 80 CHF',
 'acc5.t3y':'If a reduced price is 80 CHF (−20 %), the 20 % are <b>not</b> calculated from 80. Correct: 80 CHF = 80 % → 1 % = 1 CHF → 100 % = 100 CHF. The discount was 20 CHF, not 16 CHF.',
 'acc5.note':'Rule of thumb: always ask first – <b>of what</b> are the percents meant? The base value (100 %) is often not the given value, but the one before or behind it.',
-'quiz.title':'6. Quick check: percent traps','quiz.lead':'Eight short questions – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.title':'8. Quick check: percent traps','quiz.lead':'Eight short questions – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
 'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
 'quiz.q1':'25 % are the same as 1/4.','quiz.q2':'15 % of a value is obtained by multiplying by 0.15.',
 'quiz.q3':'A price of 100 CHF with 20 % discount costs 80 CHF – and after +20 % it is 100 CHF again.','quiz.q4':'VAT in Switzerland has a standard rate of 19.6 %.',
@@ -528,7 +693,7 @@ Object.assign(I18N.en,{
 'level.up':'⬆ Level up! Welcome to level {level}.','level.down':'⬇ Level down. No problem – keep practising level {level} until it feels safe again.',
 'reset.confirm':'Really reset all progress?',
 'lang.installed':'Language installed ✓','lang.invalid':'Invalid language pack (expected {code, name, messages}).',
-'stats.weak':'Focus areas to practise: {types}',
+'stats.weak':'Focus areas to practise: {types}','unit.years':' years','unit.mrd':' bn CHF',
 'task.of':'p % of G','task.l1a':'Fraction → percent','task.l1b':'Percent → decimal','task.l2a':'Percentage value W','task.l2b':'Percentage rate p','task.l2c':'Base value G',
 'task.l3a':'New price after discount','task.l3b':'New price after markup','task.l3c':'Discount amount','task.l4a':'VAT gross price','task.l4b':'Annual interest','task.l4c':'Monthly interest',
 'task.l5a':'Reverse: original after discount','task.l5b':'Reverse: original after markup','task.l5c':'Reverse: net price','task.l5d':'Reverse: capital from interest',
@@ -590,6 +755,55 @@ Object.assign(I18N.en,{
 'h.rev2':'The value {W} CHF corresponds to {rest} % of the original. So: 1 % = {W} : {rest}, then · 100.',
 'h.rev3':'{W} : {rest} · 100 = {G} CHF.',
 'h.revZins2':'Rearranged for K: K = Z · 100/p. Plug in Z = {Z} CHF and p = {p} %.',
+'acc6.title':'6. Compound interest – the "snowball principle"',
+'acc6.p1':'<b>With simple interest</b>, interest is paid only on the initial capital – the mountain grows <b>linearly</b>. With <b>compound interest</b>, the interest is added to the capital every year – interest on interest. The mountain grows <b>exponentially</b>, like a snowball rolling down the hill.',
+'acc6.simple':'<b>Simple interest:</b> 1,000 CHF at 5 % per year yields after 3 years Z = 1000 · 3 · 0.05 = <b>150 CHF</b> interest → final amount 1,150 CHF. Every year exactly 50 CHF is added – a straight line.',
+'acc6.compound':'<b>Compound interest:</b> 1,000 CHF at 5 % per year: after 1 year 1,050 CHF, after 2 years 1,050 · 1.05 = 1,102.50 CHF, after 3 years 1,157.63 CHF. After 30 years: 1,000 · 1.05^30 = <b>4,321.94 CHF</b> – the money has more than quadrupled!',
+'acc6.rule72':'<b>The rule of 72 (number sense!):</b> 72 / interest rate (%) ≈ doubling time in years. At <b>6 %</b> an amount (or a debt!) doubles in about <b>12</b> years – at <b>18 %</b> credit-card interest, already in about <b>4</b> years!',
+'acc6.widget':'<b>Interactive: simple interest vs. compound interest.</b> Move the sliders and watch live how the exponential mountain pulls away from the linear one:',
+'acc6.k0':'Initial amount','acc6.rate':'Interest rate p','acc6.years':'Term n',
+'acc6.legSimple':'Simple interest (linear)','acc6.legComp':'Compound interest (exponential)',
+'acc6.rSimple':'Final amount, simple','acc6.rComp':'Final amount, compound','acc6.rEffect':'Compound effect (interest on interest)',
+'acc7.title':'7. Debt repayment &amp; the "interest shock" – credit card · mortgage · state',
+'acc7.p1':'<b>Debts react much more sensitively to interest than most people think</b> – interest is charged on the entire debt, and small rate changes add up quickly. Three everyday examples:',
+'acc7.card1t':'💳 Credit card (approx. 12–18 % p.a.)',
+'acc7.card1':'Whoever pays only the small minimum rate repays almost nothing – nearly the whole payment goes to interest, the debt barely shrinks or even keeps growing.',
+'acc7.card2t':'🏠 Mortgage (e.g. 500,000 CHF)',
+'acc7.card2':'If the rate rises only from <b>1.5 % to 3.5 %</b> (i.e. +2 percentage points), the annual interest costs jump from 7,500 CHF to <b>17,500 CHF</b> – that is <b>10,000 CHF more per year</b> (+833 CHF per month) for exactly the same home!',
+'acc7.card3t':'🏛 Public debt (e.g. 100 billion CHF)',
+'acc7.card3':'If the interest level rises by only 1–2 %, billions are missing from the state budget for schools, hospitals or infrastructure – just to service the interest.',
+'acc7.widget':'<b>Interactive: the interest-shock calculator.</b> Pick a scenario and move the rate increase +Δp – see how hard it hits your wallet:',
+'acc7.scCard':'💳 Credit card · 5,000 CHF · 15 %','acc7.scMort':'🏠 Mortgage · 500,000 CHF · 2 %','acc7.scState':'🏛 State · 100 bn CHF · 1.5 %',
+'acc7.delta':'Rate increase +Δp','acc7.oldInt':'Interest per year (old)','acc7.newInt':'Interest per year (new)','acc7.more':'Extra burden per year',
+'acc7.payTitle':'<b>How long does repayment take at a fixed rate?</b>',
+'acc7.payRate':'Monthly payment','acc7.payResult':'Repayment duration',
+'acc7.warnGrow':'⚠ The payment does not even cover the interest – the debt grows forever!',
+'acc7.durY':'{y} years','acc7.durYM':'{y} years {m} months','acc7.durM':'{m} months','acc7.durNever':'never (&gt; 100 years)',
+'task.l4d':'Compound-interest final amount','task.l4e':'Rule of 72 (doubling)','task.l4f':'Credit-card interest per month','task.l5e':'Remaining debt after repayment','task.l5f':'Mortgage interest shock','task.l5g':'Public debt: extra interest',
+'q.zinseszins':'You deposit {K} CHF at {p} % compound interest per year. How much do you have after {n} years? (to 2 decimal places)',
+'q.regel72':'Roughly how many years does it take for a debt to double at {p} % interest per year? (rule of 72)',
+'q.kreditkarte':'You owe {K} CHF at {p} % interest per year ({pm} % per month). How much interest is due in the first month?',
+'q.tilgung':'You owe {K} CHF at {p} % interest per year. At year end you repay {R} CHF. How high is the new remaining debt?',
+'q.zinsschock':'A mortgage is {K} CHF. The rate rises from {p1} % to {p2} %. How much more interest does that cost per year?',
+'q.staatsverschuldung':'A state owes {S} billion CHF. The average interest rate rises by {dp} percentage points. How many billion more in interest does that cost per year?',
+'h.cpd1':'Compound interest: the capital is multiplied by (1 + p/100) every year – even the earlier interest then earns interest.',
+'h.cpd2':'After {n} years: K_n = {K} · (1 + {p}/100)^{n}. Compute the bracket first, then the power.',
+'h.cpd3':'{K} · (1 + {p}/100)^{n} = {a} CHF.',
+'h.r721':'Rule of 72: doubling time ≈ 72 divided by the interest rate in percent.',
+'h.r722':'Divide 72 by {p}: 72 : {p} = ?',
+'h.r723':'72 : {p} = {y} years.',
+'h.kk1':'Monthly interest: annual interest divided by 12. Alternatively: rate divided by 12, times the capital.',
+'h.kk2':'Monthly rate: {p} : 12 = {pm} %. Then Z = {K} · {pm}/100.',
+'h.kk3':'Z = {K} · {pm}/100 = {a} CHF.',
+'h.tilg1':'New remaining debt = old capital + annual interest − repayment.',
+'h.tilg2':'Annual interest: {K} · {p}/100. Then: {K} + interest − {R}.',
+'h.tilg3':'Remaining debt = {K} + {K} · {p}/100 − {R} = {a} CHF.',
+'h.schock1':'The extra burden is the difference between the two annual interests – new interest minus old interest.',
+'h.schock2':'New annual interest: {K} · {p2}/100. Old: {K} · {p1}/100. The difference is the answer.',
+'h.schock3':'Difference = {K} · ({p2} − {p1})/100 = {a} CHF.',
+'h.staat1':'Extra interest = debt × rate increase in percentage points – divided by 100.',
+'h.staat2':'Plug in: {S} · {dp}/100 billion CHF.',
+'h.staat3':'{S} · {dp}/100 = {a} billion CHF.',
 });
 refreshLangOptions();applyI18n();renderStats();renderMinibar();renderQuiz();updatePctWidget();
 </script>

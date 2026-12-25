@@ -257,6 +257,8 @@ h2::before{content:"$ ";color:var(--dim)}
   <a class="nav-link" style="--na:var(--teal)" href="./koordinaten-vektoren-matrizen-trainer.html" data-i18n="nav.kvm">🧭 Koordinaten, Vektoren &amp; Matrizen</a>
   <a class="nav-link" style="--na:var(--gold)" href="./primzahlen-trainer.html" data-i18n="nav.prim">𝔓 Primzahlen</a>
   <a class="nav-link" style="--na:var(--yellow)" href="./fehler-finder-trainer.html" data-i18n="nav.ffinder">🐞 Fehler-Finder</a>
+  <a class="nav-link" style="--na:var(--red)" href="./binom-quadratisch-trainer.html" data-i18n="nav.binom">𝑥² Binome &amp; quadratische Gleichungen</a>
+  <a class="nav-link" style="--na:var(--teal)" href="./griechisch-symbole-trainer.html" data-i18n="nav.griech">αβγ Griechische Symbole</a>
   <div class="sidebar-logo">
     <img src="./Logoohnetext.png" alt="Xi Logo">
   </div>
@@ -446,6 +448,24 @@ h2::before{content:"$ ";color:var(--dim)}
       <div class="progline" id="pg-prim"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
+
+    <a class="tcard" style="--ca:var(--red)" href="./binom-quadratisch-trainer.html">
+      <div class="icon">𝑥²</div>
+      <h3 data-i18n="c15.title">Binome &amp; quadratische Gleichungen</h3>
+      <p data-i18n="c15.desc">Binomische Formeln, Ausmultiplizieren und Faktorisieren, quadratische Gleichungen mit Diskriminante und pq-Formel – mit Schnellcheck-Quiz und 5 adaptiven Stufen.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag">DMK/DPK</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-binom"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
+
+    <a class="tcard" style="--ca:var(--teal)" href="./griechisch-symbole-trainer.html">
+      <div class="icon">αβγ</div>
+      <h3 data-i18n="c16.title">Griechische Symbole</h3>
+      <p data-i18n="c16.desc">Die 24 griechischen Buchstaben der Mathematik – Namen, Bedeutung, Winkel, Kreiszahl π, Summen &amp; Statistik – mit Nachschlage-Tabelle, Schnellcheck-Quiz und 5 adaptiven Stufen.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-griech"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
   </div>
 
   <div class="info-card">
@@ -475,6 +495,8 @@ const I18N={
     'nav.ffinder':'🐞 Fehler-Finder',
     'nav.kvm':'🧭 Koordinaten, Vektoren & Matrizen',
     'nav.prim':'𝔓 Primzahlen',
+    'nav.binom':'𝑥² Binome & quadratische Gleichungen',
+    'nav.griech':'αβγ Griechische Symbole',
     'main.h2':'./math-lab --übersicht',
     'main.lead':'Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.',
     'search.ph':'Suche nach Thema oder Begriff (z. B. Betrag, Modulo, n!, Pythagoras …)','search.none':'Keine Treffer – versuch es mit einem anderen Begriff oder Symbol.','search.open':'Öffnen →',
@@ -492,6 +514,8 @@ const I18N={
     'c12.title':'Koordinaten, Vektoren & Matrizen','c12.desc':'2D- und 3D-Koordinatensystem, Verbindungsvektoren, Skalarprodukt sowie Grundlagen der 2×2-Matrizenrechnung – mit interaktivem Vektor-Widget, Schnellcheck-Quiz und 5 adaptiven Stufen.',
     'c13.title':'Trigonometrie','c13.desc':'Gegenkathete, Ankathete & Hypotenuse, sin/cos/tan, Einheitskreis und Dreiecksvermessung – mit interaktivem Winkel-Explorer, Schnellcheck-Quiz und 5 adaptiven Stufen.',
     'c14.title':'Primzahlen','c14.desc':'Primzahl-Test, Sieb des Eratosthenes, Primfaktorzerlegung, ggT & kgV sowie Modulo und Mini-RSA – mit interaktivem Sieb, Schnellcheck-Quiz und 5 adaptiven Stufen.',
+    'c15.title':'Binome & quadratische Gleichungen','c15.desc':'Binomische Formeln, Ausmultiplizieren und Faktorisieren, quadratische Gleichungen mit Diskriminante und pq-Formel – mit Schnellcheck-Quiz und 5 adaptiven Stufen.',
+    'c16.title':'Griechische Symbole','c16.desc':'Die 24 griechischen Buchstaben der Mathematik – Namen, Bedeutung, Winkel, Kreiszahl π, Summen & Statistik – mit Nachschlage-Tabelle, Schnellcheck-Quiz und 5 adaptiven Stufen.',
     'tag.offline':'Offline','tag.hints':'3-Stufen-Tipps','tag.levels5':'5 adaptive Stufen',
     'sec1.title':'Grundschule & Einstieg','sec2.title':'Sekundarstufe I','sec3.title':'Vertiefung / Mittelschule & Gymnasium',
     'daily.title':'🎯 Tages-Challenge','daily.unit':'Aufgaben heute','daily.done':'✓ Tages-Challenge geschafft!',
@@ -535,6 +559,8 @@ const I18N={
     'nav.ffinder':'🐞 Error Finder',
     'nav.kvm':'🧭 Coordinates, Vectors & Matrices',
     'nav.prim':'𝔓 Prime Numbers',
+    'nav.binom':'𝑥² Binomials & Quadratic Equations',
+    'nav.griech':'αβγ Greek Symbols',
     'main.h2':'./math-lab --overview',
     'main.lead':'Interactive, free offline math trainers inspired by the Swiss secondary-school reference (DMK/DPK “Formulas and Tables”) – with clear basics, quick-check quizzes, 3-stage hints and adaptive leveling.',
     'search.ph':'Search for a topic or term (e.g. absolute value, modulo, n!, Pythagoras …)','search.none':'No results – try another term or symbol.','search.open':'Open →',
@@ -552,6 +578,8 @@ const I18N={
     'c12.title':'Coordinates, Vectors & Matrices','c12.desc':'2D and 3D coordinate systems, position vectors, dot product and basics of 2×2 matrix arithmetic – with an interactive vector widget, a quick-check quiz and 5 adaptive levels.',
     'c13.title':'Trigonometry','c13.desc':'Opposite, adjacent & hypotenuse, sin/cos/tan, unit circle and triangle surveying – with an interactive angle explorer, a quick-check quiz and 5 adaptive levels.',
     'c14.title':'Prime Numbers','c14.desc':'Prime testing, the sieve of Eratosthenes, prime factorisation, GCD & LCM, plus modulo and mini-RSA – with an interactive sieve, a quick-check quiz and 5 adaptive levels.',
+    'c15.title':'Binomials & Quadratic Equations','c15.desc':'Binomial formulas, expansion and factorisation, quadratic equations with discriminant and quadratic formula – with a quick-check quiz and 5 adaptive levels.',
+    'c16.title':'Greek Symbols','c16.desc':'The 24 Greek letters of mathematics – names, meanings, angles, π, sums & statistics – with a lookup table, quick-check quiz and 5 adaptive levels.',
     'tag.offline':'Offline','tag.hints':'3-stage hints','tag.levels5':'5 adaptive levels',
     'sec1.title':'Primary School & Getting Started','sec2.title':'Secondary Level I','sec3.title':'Advanced / Middle & High School',
     'daily.title':'🎯 Daily Challenge','daily.unit':'tasks today','daily.done':'✓ Daily challenge completed!',
@@ -633,8 +661,8 @@ $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('mathLabExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();applyLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
 $('btnExportLang').addEventListener('click',()=>downloadJSON({code:LANG==='de'?'sprache':'language',name:LANG==='de'?'Neue Sprache':'New language',messages:I18N[LANG]},'sprach-vorlage.json'));
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
-const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1',dp:'dreieckePythagorasTrainerV1',trig:'trigTrainerV1',kvm:'kvmTrainerV1',prim:'primTrainerV1'};
-const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang','dreieckePythagorasTrainerLang','trigTrainerLang','kvmTrainerLang','primTrainerLang'];
+const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1',dp:'dreieckePythagorasTrainerV1',trig:'trigTrainerV1',kvm:'kvmTrainerV1',prim:'primTrainerV1',binom:'binomQuadratischTrainerV1',griech:'griechischTrainerV1'};
+const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang','dreieckePythagorasTrainerLang','trigTrainerLang','kvmTrainerLang','primTrainerLang','binomQuadratischTrainerLang','griechischTrainerLang'];
 const USED_LANGS_KEY='mathLabUsedLangs';
 function usedLangsGet(){let a=null;try{a=JSON.parse(localStorage.getItem(USED_LANGS_KEY)||'null')}catch(e){}return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x):[]}
 function usedLangsAdd(code){if(!code)return;const a=usedLangsGet();if(a.indexOf(code)<0){a.push(code);try{localStorage.setItem(USED_LANGS_KEY,JSON.stringify(a))}catch(e){}}}
@@ -812,7 +840,9 @@ const SEARCH_INDEX=[
   {href:'./mittelwerte-trainer.html',titleKey:'c6.title',icon:'📊',keywords:'mittelwert durchschnitt arithmetisch geometrisch harmonisch quadratisch mean average median mode'},
   {href:'./zahlenbereiche-induktion-trainer.html',titleKey:'c7.title',icon:'ℕ',keywords:'induktion domino zahlenbereiche fakultät n! 0! modulo mod summenzeichen sigma Σ produkt Π ℕ ℤ ℚ ℝ ℂ induction factorial natural number sets complex'},
   {href:'./koordinaten-vektoren-matrizen-trainer.html',titleKey:'c12.title',icon:'🧭',keywords:'koordinaten 2d 3d quadrant vektor skalarprodukt matrix determinante det coordinates vector scalar dot product matrix determinant'},
-  {href:'./primzahlen-trainer.html',titleKey:'c14.title',icon:'𝔓',keywords:'primzahl primzahlen teiler teilerfremd eratosphenes sieb rsa modulo primfaktor zerlegung ggT kgV prime divisor coprime sieve factor gcd lcm modulo encryption'}
+  {href:'./primzahlen-trainer.html',titleKey:'c14.title',icon:'𝔓',keywords:'primzahl primzahlen teiler teilerfremd eratosphenes sieb rsa modulo primfaktor zerlegung ggT kgV prime divisor coprime sieve factor gcd lcm modulo encryption'},
+  {href:'./binom-quadratisch-trainer.html',titleKey:'c15.title',icon:'𝑥²',keywords:'binomische formeln binome quadratische gleichungen pq-formel diskriminante loesungen radix mitternachtsformel binomial formulas quadratic equations discriminant roots quadratic formula'},
+  {href:'./griechisch-symbole-trainer.html',titleKey:'c16.title',icon:'αβγ',keywords:'griechische buchstaben symbol alpha beta gamma delta pi sigma mu theta phi lambda omega nachschlage tabelle greek letters symbols alphabet Winkel Kreiszahl Summe Standardabweichung Mittelwert Winkelgeschwindigkeit Dichte Frequenz Wellenlaenge krümmung angle circle pi sum mean standard deviation density frequency wavelength curvature'}
 ];
 const searchInput=$('searchInput'),searchResults=$('searchResults');
 function searchModules(q){

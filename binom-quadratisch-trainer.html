@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Binomische Formeln &amp; Quadratische Gleichungen – Trainer</title>
+<meta name="description" content="Interaktiver Offline-Trainer: Binomische Formeln mit geometrischen Beweisen, Faktorzerlegung, quadratische Ergänzung &amp; Mitternachtsformel – in 8 Sprachen.">
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--purple);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-grundlagen{--pa:var(--blue)}#page-trainer{--pa:var(--orange)}#page-info{--pa:var(--purple)}
+#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle .lflag{font-size:17px;line-height:1}.lang-toggle button span:not(.lflag){font-size:12px}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="grundlagen"]{--na:var(--blue)}.nav-btn[data-page="trainer"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.ui,.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}button.ui:hover{border-color:var(--blue);color:var(--blue)}button.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}button.ui.primary:hover{border-color:var(--green2);color:var(--green2)}button.ui.big{font-size:15px;padding:12px 20px}button.ui:disabled{opacity:.45;cursor:default}select.ui,input.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 10px;border-radius:8px}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.answer-row input{width:170px;text-align:center;font-size:18px}.answer-row label{color:var(--dim);font-size:13px}
+label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}label.ck input[type="checkbox"]{accent-color:var(--blue);width:16px;height:16px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red)}.formula.gold{border-left-color:var(--gold)}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}
+.svgrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}.svgcard{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.svgcard .cap{font-size:12px;color:var(--dim);margin-top:6px}.svgcard svg{max-width:100%;height:auto}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cheat .cc{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px;font-size:13px}.cheat .cc b{color:var(--gold)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}.frac .top{border-bottom:1.5px solid currentColor;padding:0 6px 2px}.frac .bot{padding:2px 6px 0}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}.mc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 14px;cursor:pointer;transition:all .15s;text-align:left}.mc:hover{border-color:var(--blue);transform:translateY(-1px)}.mc.sel{border-color:var(--blue);background:#16283f;color:var(--blue)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.answer-row input{width:130px}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+/* Mobile Schnell-Navigation (<=820px) */
+#mobnav{display:none}
+@media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+/* Lehrer-Modus / Übungszettel (Druck) */
+#lmBody{display:none;margin-top:12px}#lmBody.open{display:block}
+.lm-lbl{font-size:11px;color:var(--dim);min-width:86px}
+.lm-chip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:all .15s}
+.lm-chip:hover{border-color:var(--blue);color:var(--fg)}
+.lm-chip.on{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c)}
+.lm-ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:12px;cursor:pointer;margin-right:16px}
+.lm-ck input{accent-color:var(--blue);width:15px;height:15px}
+#printSheet{display:none}
+@media print{
+  @page{margin:14mm}
+  html,body{display:block!important;background:#fff!important;color:#000!important;height:auto!important;min-height:0!important}
+  body>*{display:none!important}
+  body>#printSheet{display:block!important}
+  #printSheet{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.45;color:#000}
+  #printSheet .ps-head{border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:14px}
+  #printSheet .ps-title{font-size:17pt;font-weight:bold}
+  #printSheet .ps-topic{font-size:12pt;margin-top:2px}
+  #printSheet .ps-meta{margin-top:10px;font-size:11.5pt}
+  #printSheet .ps-meta span{margin-right:26px}
+  #printSheet ol.ps-tasks{columns:2;column-gap:16mm;margin:6px 0 0 0;padding-left:0;list-style:none;counter-reset:psn}
+  #printSheet ol.ps-tasks li{break-inside:avoid;margin:0 0 13px 0;padding-left:26px;position:relative;font-size:12.5pt}
+  #printSheet ol.ps-tasks li::before{counter-increment:psn;content:counter(psn) ".";position:absolute;left:0;font-weight:bold}
+  #printSheet .ps-write{display:inline-block;min-width:52mm;border-bottom:1px solid #000;height:1em;margin-left:6px}
+  #printSheet .ps-solutions{break-before:page}
+  #printSheet .ps-sol-title{font-size:14pt;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:10px}
+  #printSheet ol.ps-sollist{columns:2;column-gap:16mm;margin:0;padding-left:22px;font-size:11pt}
+  #printSheet ol.ps-sollist li{margin-bottom:5px;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1>Binom &amp; quadratisch</h1><div class="sub" data-i18n="app.sub">Binomische Formeln · quadratische Gleichungen · Offline · v1.0</div><div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="grundlagen" data-i18n="nav.grundlagen">📚 Grundlagen &amp; Beweise</button>
+<button class="nav-btn" data-page="trainer" data-i18n="nav.trainer">🎯 Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav>
+<main><section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --fortschritt</h2>
+<p class="lead" data-i18n="start.lead">Von den binomischen Formeln über die Faktorzerlegung bis zur quadratischen Formel (Mitternachtsformel) – mit geometrischen Beweisen, 3-stufigen Tipps und adaptiven Stufen.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Binomische Formeln erkennen &amp; ausmultiplizieren</option>
+<option value="2" data-i18n="lvl.2">2 – Faktorisieren: ausklammern &amp; rückwärts anwenden</option>
+<option value="3" data-i18n="lvl.3">3 – Einfache quadratische Gleichungen (ohne b / per Ausklammern)</option>
+<option value="4" data-i18n="lvl.4">4 – Vieta &amp; Diskriminante</option>
+<option value="5" data-i18n="lvl.5">5 – Allgemeine quadratische Gleichungen (Mitternachtsformel)</option>
+</select>
+<label class="ck"><input type="checkbox" id="chkProg" checked><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section>
+<section class="page" id="page-grundlagen">
+<h2 data-i18n="grundlagen.h2">grundlagen --beweise</h2>
+<p class="lead" data-i18n="grundlagen.lead">Die binomischen Formeln als Flächenbilder, die Faktorzerlegung Schritt für Schritt und die visuelle Herleitung der quadratischen Formel – zum Nachschlagen vor dem Training.</p>
+
+<details class="acc" open>
+<summary data-i18n="acc1.title">1. Die drei binomischen Formeln – geometrisch erklärt</summary>
+<div class="acc-body">
+<h3 style="margin-top:14px" data-i18n="b1.title">1. Binomische Formel: (a + b)² = a² + 2ab + b²</h3>
+<p data-i18n="b1.p1">Ein Quadrat mit der Seitenlänge (a + b) wird in vier Teile zerlegt: ein Quadrat a², ein Quadrat b² und zwei Rechtecke mit dem Flächeninhalt a·b. Die Gesamtfläche ist die Summe aller vier Teilflächen:</p><div class="svgrow">
+<div class="svgcard">
+<svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="(a+b)² = a² + 2ab + b²">
+<rect x="20" y="20" width="130" height="130" fill="rgba(88,166,255,.30)" stroke="#58a6ff" stroke-width="2"/>
+<rect x="150" y="20" width="70" height="130" fill="rgba(57,210,192,.30)" stroke="#39d2c0" stroke-width="2"/>
+<rect x="20" y="150" width="130" height="70" fill="rgba(57,210,192,.30)" stroke="#39d2c0" stroke-width="2"/>
+<rect x="150" y="150" width="70" height="70" fill="rgba(188,140,255,.30)" stroke="#bc8cff" stroke-width="2"/>
+<text x="85" y="90" text-anchor="middle" fill="#58a6ff" font-size="22" font-family="monospace">a²</text>
+<text x="185" y="90" text-anchor="middle" fill="#39d2c0" font-size="18" font-family="monospace">a·b</text>
+<text x="85" y="190" text-anchor="middle" fill="#39d2c0" font-size="18" font-family="monospace">a·b</text>
+<text x="185" y="190" text-anchor="middle" fill="#bc8cff" font-size="20" font-family="monospace">b²</text>
+<text x="85" y="14" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">a</text>
+<text x="185" y="14" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">b</text>
+<text x="10" y="90" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">a</text>
+<text x="10" y="190" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">b</text>
+<text x="120" y="236" text-anchor="middle" fill="#e6edf3" font-size="15" font-family="monospace">(a+b)² = a² + 2ab + b²</text>
+</svg>
+<div class="cap" data-i18n="b1.cap">Fläche gesamt = Summe der vier Teilflächen</div>
+</div>
+</div>
+<span class="formula" data-i18n="b1.f1">(x + 3)² = x² + 6x + 9</span>
+
+<h3 style="margin-top:18px" data-i18n="b2.title">2. Binomische Formel: (a − b)² = a² − 2ab + b²</h3>
+<p data-i18n="b2.p1">Vom Quadrat a² werden rechts und unten je ein Streifen mit dem Flächeninhalt a·b abgeschnitten. Die überlappende Ecke b² wurde dabei doppelt abgezogen und muss wieder addiert werden:</p>
+<div class="svgrow">
+<div class="svgcard">
+<svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="(a−b)² = a² − 2ab + b²">
+<rect x="20" y="20" width="130" height="130" fill="rgba(88,166,255,.30)" stroke="#58a6ff" stroke-width="2"/>
+<rect x="150" y="20" width="70" height="130" fill="rgba(248,81,73,.22)" stroke="#f85149" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="20" y="150" width="130" height="70" fill="rgba(248,81,73,.22)" stroke="#f85149" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="150" y="150" width="70" height="70" fill="rgba(63,185,80,.30)" stroke="#3fb950" stroke-width="2"/>
+<text x="85" y="90" text-anchor="middle" fill="#58a6ff" font-size="22" font-family="monospace">a²</text>
+<text x="185" y="90" text-anchor="middle" fill="#f85149" font-size="18" font-family="monospace">−ab</text>
+<text x="85" y="190" text-anchor="middle" fill="#f85149" font-size="18" font-family="monospace">−ab</text>
+<text x="185" y="190" text-anchor="middle" fill="#3fb950" font-size="20" font-family="monospace">+b²</text>
+<text x="85" y="14" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">a</text>
+<text x="185" y="14" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">b</text>
+<text x="10" y="90" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">a</text>
+<text x="10" y="190" text-anchor="middle" fill="#8b98b8" font-size="15" font-family="monospace">b</text>
+<text x="120" y="236" text-anchor="middle" fill="#e6edf3" font-size="15" font-family="monospace">(a−b)² = a² − 2ab + b²</text>
+</svg>
+<div class="cap" data-i18n="b2.cap">Rot = abgezogene Streifen, grün = zurückgewonnene Ecke</div>
+</div>
+</div>
+<span class="formula" data-i18n="b2.f1">(x − 5)² = x² − 10x + 25</span><h3 style="margin-top:18px" data-i18n="b3.title">3. Binomische Formel: (a + b)(a − b) = a² − b²</h3>
+<p data-i18n="b3.p1">Die L-Form (großes Quadrat minus kleines Eckquadrat) hat den Flächeninhalt a² − b². Sie lässt sich zuschneiden und zu einem Rechteck der Seiten (a + b) und (a − b) umlegen – gleiche Fläche, andere Form:</p>
+<div class="svgrow">
+<div class="svgcard">
+<svg viewBox="0 0 520 240" width="520" height="240" role="img" aria-label="(a+b)(a−b) = a² − b²">
+<path d="M 20 20 H 190 V 190 H 120 V 90 H 20 Z" fill="rgba(88,166,255,.30)" stroke="#58a6ff" stroke-width="2"/>
+<rect x="120" y="90" width="70" height="100" fill="rgba(248,81,73,.18)" stroke="#f85149" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="70" y="60" text-anchor="middle" fill="#58a6ff" font-size="18" font-family="monospace">a²</text>
+<text x="155" y="145" text-anchor="middle" fill="#f85149" font-size="16" font-family="monospace">−b²</text>
+<text x="105" y="14" text-anchor="middle" fill="#8b98b8" font-size="14" font-family="monospace">a</text>
+<text x="12" y="60" text-anchor="middle" fill="#8b98b8" font-size="14" font-family="monospace">a</text>
+<text x="205" y="120" text-anchor="middle" fill="#39d2c0" font-size="26" font-family="monospace">→</text>
+<rect x="240" y="65" width="180" height="110" fill="rgba(63,185,80,.22)" stroke="#3fb950" stroke-width="2"/>
+<line x1="350" y1="65" x2="350" y2="175" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="295" y="125" text-anchor="middle" fill="#3fb950" font-size="15" font-family="monospace">a·(a−b)</text>
+<text x="385" y="125" text-anchor="middle" fill="#3fb950" font-size="13" font-family="monospace">b·(a−b)</text>
+<text x="330" y="52" text-anchor="middle" fill="#8b98b8" font-size="14" font-family="monospace">a + b</text>
+<text x="228" y="120" text-anchor="middle" fill="#8b98b8" font-size="14" font-family="monospace">a−b</text>
+<text x="330" y="205" text-anchor="middle" fill="#e6edf3" font-size="15" font-family="monospace">(a+b)(a−b) = a² − b²</text>
+</svg>
+<div class="cap" data-i18n="b3.cap">L-Form ⇄ Rechteck: gleicher Flächeninhalt a² − b²</div>
+</div>
+</div>
+<span class="formula" data-i18n="b3.f1">(x + 4)(x − 4) = x² − 16</span>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="acc2.title">2. Faktorzerlegung: ausklammern &amp; rückwärts anwenden</summary>
+<div class="acc-body">
+<h3 style="margin-top:14px" data-i18n="f1.title">Gemeinsamer Faktor ausklammern</h3>
+<p data-i18n="f1.p1">Suche den größten gemeinsamen Faktor aller Terme und klammere ihn aus – das ist der umgekehrte Weg zum Distributivgesetz:</p>
+<span class="formula">6x² + 9x = 3x · 2x + 3x · 3 = 3x(2x + 3)</span>
+<div class="rule-example" data-i18n="f1.ex">Beispiel: 4x² + 8x = 4x(x + 2)</div>
+
+<h3 style="margin-top:18px" data-i18n="f2.title">Binomisch rückwärts anwenden (quadratische Ergänzung)</h3>
+<p data-i18n="f2.p1">Eine binomische Quadrierung erkennen: Der mittlere Term ist 2 · (x) · (Die Hälfte der Wurzel aus der Konstanten). Dann ist der Term ein vollständiges Quadrat:</p>
+<span class="formula">x² + 10x + 25 = x² + 2·x·5 + 5² = (x + 5)²</span>
+<div class="rule-example" data-i18n="f2.ex">Beispiel: x² − 12x + 36 = (x − 6)²</div>
+
+<h3 style="margin-top:18px" data-i18n="f3.title">Differenz von Quadraten</h3>
+<p data-i18n="f3.p1">Ein Term der Form a² − b² zerfällt immer in zwei Klammern – die 3. binomische Formel rückwärts:</p>
+<span class="formula">x² − 16 = x² − 4² = (x + 4)(x − 4)</span>
+<div class="rule-example" data-i18n="f3.ex">Beispiel: 9x² − 25 = (3x + 5)(3x − 5)</div>
+
+<h3 style="margin-top:18px" data-i18n="f4.title">Satz von Vieta (Nullstellen &amp; Koeffizienten)</h3>
+<p data-i18n="f4.p1">Für x² + px + q = (x + x₁)(x + x₂) gilt: Die Summe der Nullstellen ist −p, ihr Produkt ist q. Gesucht werden also zwei Zahlen mit diesen beiden Eigenschaften:</p>
+<span class="formula">x₁ + x₂ = −p &nbsp;&nbsp;·&nbsp;&nbsp; x₁ · x₂ = q</span>
+<div class="rule-example" data-i18n="f4.ex">Beispiel: x² − 5x + 6 → zwei Zahlen mit Summe 5 und Produkt 6 → 2 und 3 → x² − 5x + 6 = (x − 2)(x − 3)</div>
+</div>
+</details><details class="acc">
+<summary data-i18n="acc3.title">3. Der Weg zur quadratischen Formel (quadratische Ergänzung)</summary>
+<div class="acc-body">
+<p data-i18n="qf.p1">Jede quadratische Gleichung ax² + bx + c = 0 (a ≠ 0) lässt sich systematisch auf x umformen. Fünf Schritte führen zur Mitternachtsformel:</p>
+<ol class="steps" style="margin:10px 0 0 22px" id="qfSteps">
+<li data-i18n="qf.s1">Durch a teilen, damit der x²-Koeffizient 1 wird.</li>
+<li data-i18n="qf.s2">Konstantes Glied auf die rechte Seite bringen.</li>
+<li data-i18n="qf.s3">Quadratisch ergänzen: (b/2a)² auf beiden Seiten addieren.</li>
+<li data-i18n="qf.s4">Linke Seite als binomische Formel schreiben &amp; zusammenfassen.</li>
+<li data-i18n="qf.s5">Wurzel ziehen (± nicht vergessen!) und nach x auflösen.</li>
+</ol>
+<span class="formula">x² + (b/a)x = −c/a &nbsp;⟺&nbsp; (x + b/2a)² = (b² − 4ac) / 4a²</span>
+<span class="formula gold">x + b/2a = ± √(b² − 4ac) / 2a &nbsp;⟹&nbsp; x₁,₂ = (−b ± √(b² − 4ac)) / 2a</span>
+<div class="rule-example" data-i18n="qf.ex">Die quadratische Formel (Mitternachtsformel) löst JEDE quadratische Gleichung – auch wenn keine binomische Formel sichtbar ist.</div>
+
+<h3 style="margin-top:18px" data-i18n="qf.dtitle">Die Diskriminante D = b² − 4ac</h3>
+<p data-i18n="qf.dlead">Sie entscheidet, wie viele Nullstellen die Parabel hat – man sieht es an ihrem Schnitt mit der x-Achse:</p>
+<div class="svgrow">
+<div class="svgcard">
+<svg viewBox="0 0 150 120" width="150" height="120" role="img" aria-label="D greater 0">
+<line x1="10" y1="85" x2="140" y2="85" stroke="#8b98b8" stroke-width="1.5"/>
+<line x1="75" y1="8" x2="75" y2="112" stroke="#8b98b8" stroke-width="1.5"/>
+<path d="M 22 18 Q 75 148 128 18" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+<circle cx="45" cy="85" r="4" fill="#3fb950"/><circle cx="105" cy="85" r="4" fill="#3fb950"/>
+<text x="45" y="103" text-anchor="middle" fill="#3fb950" font-size="12" font-family="monospace">x₁</text>
+<text x="105" y="103" text-anchor="middle" fill="#3fb950" font-size="12" font-family="monospace">x₂</text>
+<text x="75" y="118" text-anchor="middle" fill="#3fb950" font-size="13" font-family="monospace">D &gt; 0</text>
+</svg>
+<div class="cap" data-i18n="qf.d1">2 Nullstellen</div>
+</div>
+<div class="svgcard">
+<svg viewBox="0 0 150 120" width="150" height="120" role="img" aria-label="D equals 0">
+<line x1="10" y1="85" x2="140" y2="85" stroke="#8b98b8" stroke-width="1.5"/>
+<line x1="75" y1="8" x2="75" y2="112" stroke="#8b98b8" stroke-width="1.5"/>
+<path d="M 22 18 Q 75 152 128 18" fill="none" stroke="#f0883e" stroke-width="2.5"/>
+<circle cx="75" cy="85" r="4" fill="#f0883e"/>
+<text x="75" y="103" text-anchor="middle" fill="#f0883e" font-size="12" font-family="monospace">x₀</text>
+<text x="75" y="118" text-anchor="middle" fill="#f0883e" font-size="13" font-family="monospace">D = 0</text>
+</svg>
+<div class="cap" data-i18n="qf.d2">1 doppelte Nullstelle (berührt)</div>
+</div>
+<div class="svgcard">
+<svg viewBox="0 0 150 120" width="150" height="120" role="img" aria-label="D less 0">
+<line x1="10" y1="85" x2="140" y2="85" stroke="#8b98b8" stroke-width="1.5"/>
+<line x1="75" y1="8" x2="75" y2="112" stroke="#8b98b8" stroke-width="1.5"/>
+<path d="M 22 18 Q 75 112 128 18" fill="none" stroke="#f85149" stroke-width="2.5"/>
+<text x="75" y="118" text-anchor="middle" fill="#f85149" font-size="13" font-family="monospace">D &lt; 0</text>
+</svg>
+<div class="cap" data-i18n="qf.d3">keine reelle Nullstelle</div>
+</div>
+</div>
+<div class="rule-example" data-i18n="qf.dnote">Merkhilfe: D &gt; 0 → Parabel schneidet (2·), D = 0 → Parabel berührt (1·), D &lt; 0 → Parabel meidet die Achse (0·).</div>
+</div>
+</details>
+
+<div class="card">
+<h3 data-i18n="quiz.title">4. Schnellcheck: binomische Formeln &amp; quadratische Gleichungen</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit Erklärung.</p>
+<div id="quizList"></div>
+<div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
+</div>
+</section><section class="page" id="page-trainer">
+<h2 data-i18n="train.h2">train --binom --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="train.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="train.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="train.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="train.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="train.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="train.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="stat.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div class="answer-row" id="ansSingle"><label for="ansMain" data-i18n="ans.label">Ergebnis</label><input id="ansMain" class="ui" inputmode="text" data-i18n-ph="ans.ph" placeholder="z. B. 12 oder 2; -3"></div>
+<div id="mcArea" class="hintbar" style="display:none"></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui" id="btnHint">💡 Tipp (0/3)</button><button class="ui primary" id="btnCheck" data-i18n="train.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="train.next">Weiter →</button></div>
+</div>
+<div class="card">
+<h3 data-i18n="cheat.title">📋 Spickzettel – die wichtigsten Formeln</h3>
+<div class="cheat" id="cheatGrid"></div>
+</div>
+<div class="card">
+<h3 data-i18n="lm.title">🖨️ Lehrer-Modus / Übungszettel</h3>
+<p class="muted" style="font-size:12px;color:var(--dim);margin-bottom:12px" data-i18n="lm.lead">Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.</p>
+<button class="ui" type="button" id="btnLmToggle" aria-expanded="false" aria-controls="lmBody"><span class="lm-lb-open" data-i18n="lm.open">🖨️ Übungszettel öffnen ▸</span><span class="lm-lb-close" data-i18n="lm.close">🖨️ Übungszettel schließen ▾</span></button>
+<div id="lmBody">
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 10px"><span class="lm-lbl" data-i18n="lm.level">Stufe</span><span id="lmLevels" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><span class="lm-lbl" data-i18n="lm.count">Anzahl Aufgaben</span><span id="lmCounts" style="display:flex;gap:8px;flex-wrap:wrap"></span><button class="ui" type="button" id="btnLmShuffle" data-i18n="lm.shuffle">↻ Neu mischen</button></div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px">
+<label class="lm-ck"><input type="checkbox" id="lmName" checked><span data-i18n="lm.withName">Mit Namens- &amp; Datumszeile</span></label>
+<label class="lm-ck"><input type="checkbox" id="lmSol" checked><span data-i18n="lm.withSolutions">Lösungsblatt auf Seite 2 drucken</span></label>
+</div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+<button class="ui primary" type="button" id="btnLmPrint" data-i18n="lm.print">🖨️ Drucken / als PDF speichern</button>
+</div>
+</div>
+</div>
+</section><section class="page" id="page-info">
+<h2 data-i18n="info.h2">architektur --info</h2>
+<p class="lead" data-i18n="info.lead">Binom-&amp;-quadratisch-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Ausmultiplizieren → Faktorisieren → quadratische Gleichungen</span></div>
+<div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Strategie → Erster Schritt → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="info.i18n">i18n-Schicht</b><br><span data-i18n="info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main>
+<div id="printSheet" aria-hidden="true"></div>
+<script>
+"use strict";
+/* ============================== I18N ============================== */
+var I18N={
+'de':{
+'app.sub':"Binomische Formeln · quadratische Gleichungen · Offline · v1.0",
+'ui.language':"Sprache",'ui.install':"＋ Sprache installieren",'ui.exportLang':"⇩ Vorlage",
+'nav.home':"← Zur Übersicht",'nav.start':"🏠 Start &amp; Fortschritt",'nav.grundlagen':"📚 Grundlagen &amp; Beweise",'nav.trainer':"🎯 Trainer",'nav.info':"📐 Architektur &amp; Info",
+'start.h2':"./start --fortschritt",'start.lead':"Von den binomischen Formeln über die Faktorzerlegung bis zur quadratischen Formel (Mitternachtsformel) – mit geometrischen Beweisen, 3-stufigen Tipps und adaptiven Stufen.",'start.progress':"Dein Fortschritt",'start.levels':"Level-Auswahl (gezieltes Training)",'start.progmode':"Adaptive Stufung: automatisch hoch &amp; runter",'start.auto':"5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).",'start.manage':"Fortschritt verwalten",
+'stat.solved':"Gelöste Aufgaben",'stat.acc':"Trefferquote",'stat.streak':"Aktuelle Serie",'stat.best':"Beste Serie",'stat.level':"Aktuelles Level",'stat.hints':"Genutzte Tipps",
+'lvl.1':"1 – Binomische Formeln erkennen &amp; ausmultiplizieren",'lvl.2':"2 – Faktorisieren: ausklammern &amp; rückwärts anwenden",'lvl.3':"3 – Einfache quadratische Gleichungen (ohne b / per Ausklammern)",'lvl.4':"4 – Vieta &amp; Diskriminante",'lvl.5':"5 – Allgemeine quadratische Gleichungen (Mitternachtsformel)",
+'btn.start':"Training starten",'btn.export':"⇩ Fortschritt exportieren",'btn.reset':"↺ Zurücksetzen",
+'grundlagen.h2':"grundlagen --beweise",'grundlagen.lead':"Die binomischen Formeln als Flächenbilder, die Faktorzerlegung Schritt für Schritt und die visuelle Herleitung der quadratischen Formel – zum Nachschlagen vor dem Training.",
+'acc1.title':"1. Die drei binomischen Formeln – geometrisch erklärt",
+'b1.title':"1. Binomische Formel: (a + b)² = a² + 2ab + b²",'b1.p1':"Ein Quadrat mit der Seitenlänge (a + b) wird in vier Teile zerlegt: ein Quadrat a², ein Quadrat b² und zwei Rechtecke mit dem Flächeninhalt a·b. Die Gesamtfläche ist die Summe aller vier Teilflächen:",'b1.cap':"Fläche gesamt = Summe der vier Teilflächen",'b1.f1':"(x + 3)² = x² + 6x + 9",
+'b2.title':"2. Binomische Formel: (a − b)² = a² − 2ab + b²",'b2.p1':"Vom Quadrat a² werden rechts und unten je ein Streifen mit dem Flächeninhalt a·b abgeschnitten. Die überlappende Ecke b² wurde dabei doppelt abgezogen und muss wieder addiert werden:",'b2.cap':"Rot = abgezogene Streifen, grün = zurückgewonnene Ecke",'b2.f1':"(x − 5)² = x² − 10x + 25",
+'b3.title':"3. Binomische Formel: (a + b)(a − b) = a² − b²",'b3.p1':"Die L-Form (großes Quadrat minus kleines Eckquadrat) hat den Flächeninhalt a² − b². Sie lässt sich zuschneiden und zu einem Rechteck der Seiten (a + b) und (a − b) umlegen – gleiche Fläche, andere Form:",'b3.cap':"L-Form ⇄ Rechteck: gleicher Flächeninhalt a² − b²",'b3.f1':"(x + 4)(x − 4) = x² − 16",'acc2.title':"2. Faktorzerlegung: ausklammern &amp; rückwärts anwenden",
+'f1.title':"Gemeinsamer Faktor ausklammern",'f1.p1':"Suche den größten gemeinsamen Faktor aller Terme und klammere ihn aus – das ist der umgekehrte Weg zum Distributivgesetz:",'f1.ex':"Beispiel: 4x² + 8x = 4x(x + 2)",
+'f2.title':"Binomisch rückwärts anwenden (quadratische Ergänzung)",'f2.p1':"Eine binomische Quadrierung erkennen: Der mittlere Term ist 2 · (x) · (die Hälfte der Wurzel aus der Konstanten). Dann ist der Term ein vollständiges Quadrat:",'f2.ex':"Beispiel: x² − 12x + 36 = (x − 6)²",
+'f3.title':"Differenz von Quadraten",'f3.p1':"Ein Term der Form a² − b² zerfällt immer in zwei Klammern – die 3. binomische Formel rückwärts:",'f3.ex':"Beispiel: 9x² − 25 = (3x + 5)(3x − 5)",
+'f4.title':"Satz von Vieta (Nullstellen &amp; Koeffizienten)",'f4.p1':"Für x² + px + q = (x + x₁)(x + x₂) gilt: Die Summe der Nullstellen ist −p, ihr Produkt ist q. Gesucht werden also zwei Zahlen mit diesen beiden Eigenschaften:",'f4.ex':"Beispiel: x² − 5x + 6 → zwei Zahlen mit Summe 5 und Produkt 6 → 2 und 3 → x² − 5x + 6 = (x − 2)(x − 3)",
+'acc3.title':"3. Der Weg zur quadratischen Formel (quadratische Ergänzung)",
+'qf.p1':"Jede quadratische Gleichung ax² + bx + c = 0 (a ≠ 0) lässt sich systematisch auf x umformen. Fünf Schritte führen zur Mitternachtsformel:",'qf.s1':"Durch a teilen, damit der x²-Koeffizient 1 wird.",'qf.s2':"Konstantes Glied auf die rechte Seite bringen.",'qf.s3':"Quadratisch ergänzen: (b/2a)² auf beiden Seiten addieren.",'qf.s4':"Linke Seite als binomische Formel schreiben &amp; zusammenfassen.",'qf.s5':"Wurzel ziehen (± nicht vergessen!) und nach x auflösen.",'qf.ex':"Die quadratische Formel (Mitternachtsformel) löst JEDE quadratische Gleichung – auch wenn keine binomische Formel sichtbar ist.",'qf.dtitle':"Die Diskriminante D = b² − 4ac",'qf.dlead':"Sie entscheidet, wie viele Nullstellen die Parabel hat – man sieht es an ihrem Schnitt mit der x-Achse:",'qf.d1':"2 Nullstellen",'qf.d2':"1 doppelte Nullstelle (berührt)",'qf.d3':"keine reelle Nullstelle",'qf.dnote':"Merkhilfe: D &gt; 0 → Parabel schneidet (2·), D = 0 → Parabel berührt (1·), D &lt; 0 → Parabel meidet die Achse (0·).",
+'quiz.title':"4. Schnellcheck: binomische Formeln &amp; quadratische Gleichungen",'quiz.lead':"Acht kurze Fragen – jede Antwort mit Erklärung.",'quiz.reset':"↺ Schnellcheck zurücksetzen",'quiz.right':"Richtig",'quiz.wrong':"Falsch",'quiz.score':"{0} von {1} richtig",'quiz.done':"Alle 8 Fragen beantwortet – stark! 🎉",
+'q1':"(x + 3)² = x² + 6x + 9",'q2':"(x − 4)² = x² − 16",'q3':"(x + 5)(x − 5) = x² − 25",'q4':"x² + 8x + 16 = (x + 4)²",'q5':"x² + 4 = (x + 2)(x − 2)",'q6':"x² − 49 = 0 hat die Lösungen 7 und −7.",'q7':"Bei D &lt; 0 hat die Parabel zwei Nullstellen.",'q8':"Für x² + px + q = 0 gilt nach Vieta: x₁ + x₂ = −p.",
+'expl1':"Richtig – 1. binomische Formel: 2 · 3 = 6 als mittlerer Term, 3² = 9.",'expl2':"Falsch – richtig ist (x − 4)² = x² − 8x + 16. Die Regel für den mittleren Term wurde vergessen.",'expl3':"Richtig – 3. binomische Formel: (x + 5)(x − 5) = x² − 5².",'expl4':"Richtig – 8x = 2 · 4 · x und 16 = 4², also ein vollständiges Quadrat.",'expl5':"Falsch – (x + 2)(x − 2) = x² − 4, nicht x² + 4. x² + 4 lässt sich über den reellen Zahlen nicht faktorisieren.",'expl6':"Richtig – x² = 49 ⟹ x = ±7.",'expl7':"Falsch – D &lt; 0 bedeutet: keine reelle Nullstelle, die Parabel liegt komplett über (oder unter) der x-Achse.",'expl8':"Richtig – nach dem Satz von Vieta ist die Summe der Nullstellen −p (bei x² + px + q).",'train.h2':"train --binom --adaptiv",'train.level':"Stufe",'train.task':"Aufgabe",'train.quit':"✖ Beenden",'train.streak':"Serie",'train.acc':"Trefferquote",'train.hints':"Tipps",'train.check':"✓ Prüfen",'train.next':"Weiter →",'train.up':"⬆ Stufe {0} erreicht – weiter so!",'train.down':"⬇ Stufe auf {0} gesenkt – Übung macht den Meister.",'train.idle':"Wähle ein Level und starte das Training.",
+'ans.label':"Ergebnis",'ans.ph':"z. B. 12 oder 2; -3",'ans.none':"keine reelle Lösung",
+'cmd.expand':"Multipliziere vollständig aus:",'cmd.coeff':"Welche Zahl fehlt?",'cmd.factor':"Faktorisiere vollständig:",'cmd.blank':"Welche Zahl steht in der Klammer?",'cmd.solve':"Löse nach x (bei zwei Lösungen mit „;“ trennen, z. B. „4; -3“):",'cmd.disc':"Berechne die Diskriminante D = b² − 4ac:",'cmd.vietaQ':"Welcher Koeffizient passt? (Produkt der Nullstellen)",
+'fb.correct':"Richtig! ✓",'fb.wrong':"Leider falsch.",'fb.answer':"Richtig wäre:",'fb.goodJob':"Stark – {0} von {1} in Folge richtig!",
+'hint.btn':"💡 Tipp ({0}/3)",'hint.strat':"Strategie",'hint.step':"Erster Schritt",'hint.sol':"Lösungsweg",
+'h1.s1':"Die 1. binomische Formel: (x + a)² = x² + 2·a·x + a²",'h1.s2':"Hier ist a = {0}. Der mittlere Term wird 2 · {0} = {1}, das konstante Glied {0}² = {2}.",'h1.s3':"Also gilt: {3}",
+'h2.s1':"Das ist die 3. binomische Formel rückwärts: x² − c² = (x + c)(x − c).",'h2.s2':"Schreibe {0} als Quadrat: {0} = {1}². Also ist c = {1}.",'h2.s3':"{2} = (x + {1})(x − {1})",
+'h3.s1':"Setze das Gegebene in die binomische Formel ein – achte auf das Vorzeichen!",'h3.s2':"Der mittlere Koeffizient ist immer 2 · (Zahl in der Klammer) · x.",'h3.s3':"{0}",
+'h4.s1':"Zerlege in zwei Klammern: x² + bx + c = (x + x₁)(x + x₂) mit x₁ + x₂ = b und x₁ · x₂ = c.",'h4.s2':"Suche zwei Zahlen mit Summe {0} und Produkt {1}.",'h4.s3':"Die Lösungen sind {0} und {1} – also x² + {2}x + {3} = (x + {0})(x + {1}).",
+'h5.s1':"Für x² = k mit k &gt; 0 gilt: x = ±√k. Bei x² + bx = 0 klammere x aus: x(x + b) = 0.",'h5.s2':"Entweder: x = 0 oder x + b = 0 – also x = −b. Für x² = k: ziehe die Wurzel und nimm ±.",'h5.s3':"Lösungen: {0}",
+'h6.s1':"D = b² − 4ac. Achte auf die Vorzeichen von b und c!",'h6.s2':"b² = ({0})² = {1}, 4ac = 4 · {2} · {3} = {4}.",'h6.s3':"D = {1} − {4} = {5}",
+'h7.s1':"Vieta: Für x² + px + q = 0 gilt x₁ + x₂ = −p und x₁ · x₂ = q.",'h7.s2':"Gesucht: zwei Zahlen mit Summe {0} und Produkt {1}.",'h7.s3':"Das sind {0} und {1} – also x₁ = {0}, x₂ = {1}.",
+'h8.s1':"Mitternachtsformel: x₁,₂ = (−b ± √(b² − 4ac)) / (2a). Zuerst die Diskriminante!",'h8.s2':"b² = ({0})² = {1}, 4ac = 4 · {2} · {3} = {4}, also D = {5}.",'h8.s3':"x₁,₂ = ({0} ± √{5}) / {6} → {7}",
+'cheat.title':"📋 Spickzettel – die wichtigsten Formeln",'cheat.t1':"1. Binomische Formel",'cheat.t2':"2. Binomische Formel",'cheat.t3':"3. Binomische Formel",'cheat.t4':"Ausklammern",'cheat.t5':"Quadratische Ergänzung",'cheat.t6':"pq-Formel",'cheat.t7':"Mitternachtsformel",'cheat.t8':"Diskriminante &amp; Vieta",
+'lm.title':"🖨️ Lehrer-Modus / Übungszettel",'lm.lead':"Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.",'lm.open':"🖨️ Übungszettel öffnen ▸",'lm.close':"🖨️ Übungszettel schließen ▾",'lm.level':"Stufe",'lm.count':"Anzahl Aufgaben",'lm.shuffle':"↻ Neu mischen",'lm.withName':"Mit Namens- &amp; Datumszeile",'lm.withSolutions':"Lösungsblatt auf Seite 2 drucken",'lm.print':"🖨️ Drucken / als PDF speichern",'lm.printTitle':"Übungszettel",'lm.topic':"Thema",'lm.name':"Name",'lm.date':"Datum",'lm.solutions':"Lösungsblatt",'lm.solution':"Lösung",
+'info.h2':"architektur --info",'info.lead':"Binom-&amp;-quadratisch-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.",'info.module':"Modulstruktur",'info.ui':"UI-Schicht",'info.ui.t':"Start · Grundlagen · Training · Info (Sidebar-Navigation)",'info.gen':"Generatoren",'info.gen.t':"5 Stufen: Ausmultiplizieren → Faktorisieren → quadratische Gleichungen",'info.hint':"Tipp-System",'info.hint.t':"3 Stufen: Strategie → Erster Schritt → Lösungsweg",'info.prog':"Fortschritt",'info.prog.t':"localStorage + adaptive Stufung",'info.i18n':"i18n-Schicht",'info.i18n.t':"DE/EN eingebaut + externe Sprachpakete (JSON)",'info.ls':"Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.",
+'weak.types':"Schwerpunkt: {0}",'weak.none':"Noch keine Schwachstellen – weiter so!",
+'confirm.reset':"Wirklich allen Fortschritt löschen?"
+},'en':{
+'app.sub':"Binomial formulas · quadratic equations · Offline · v1.0",
+'ui.language':"Language",'ui.install':"＋ Install language",'ui.exportLang':"⇩ Template",
+'nav.home':"← Back to overview",'nav.start':"🏠 Start &amp; progress",'nav.grundlagen':"📚 Basics &amp; proofs",'nav.trainer':"🎯 Trainer",'nav.info':"📐 Architecture &amp; info",
+'start.h2':"./start --progress",'start.lead':"From binomial formulas via factorization to the quadratic formula – with geometric proofs, 3-step hints and adaptive levels.",'start.progress':"Your progress",'start.levels':"Level selection (targeted training)",'start.progmode':"Adaptive leveling: automatically up &amp; down",'start.auto':"5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).",'start.manage':"Manage progress",
+'stat.solved':"Tasks solved",'stat.acc':"Hit rate",'stat.streak':"Current streak",'stat.best':"Best streak",'stat.level':"Current level",'stat.hints':"Hints used",
+'lvl.1':"1 – Recognize &amp; expand binomial formulas",'lvl.2':"2 – Factorize: common factors &amp; reverse use",'lvl.3':"3 – Simple quadratic equations (no b / by factoring)",'lvl.4':"4 – Vieta &amp; discriminant",'lvl.5':"5 – General quadratic equations (quadratic formula)",
+'btn.start':"Start training",'btn.export':"⇩ Export progress",'btn.reset':"↺ Reset",
+'grundlagen.h2':"basics --proofs",'grundlagen.lead':"The binomial formulas as area diagrams, factorization step by step, and the visual derivation of the quadratic formula – for reference before training.",
+'acc1.title':"1. The three binomial formulas – explained geometrically",
+'b1.title':"1st binomial formula: (a + b)² = a² + 2ab + b²",'b1.p1':"A square with side length (a + b) is divided into four parts: a square a², a square b² and two rectangles with area a·b. The total area is the sum of all four parts:",'b1.cap':"Total area = sum of the four parts",'b1.f1':"(x + 3)² = x² + 6x + 9",
+'b2.title':"2nd binomial formula: (a − b)² = a² − 2ab + b²",'b2.p1':"From the square a², a strip of area a·b is cut off on the right and at the bottom. The overlapping corner b² was subtracted twice and must be added back:",'b2.cap':"Red = cut-off strips, green = recovered corner",'b2.f1':"(x − 5)² = x² − 10x + 25",
+'b3.title':"3rd binomial formula: (a + b)(a − b) = a² − b²",'b3.p1':"The L-shape (large square minus small corner square) has area a² − b². It can be cut and rearranged into a rectangle with sides (a + b) and (a − b) – same area, different shape:",'b3.cap':"L-shape ⇄ rectangle: same area a² − b²",'b3.f1':"(x + 4)(x − 4) = x² − 16",'acc2.title':"2. Factorization: common factors &amp; reverse use",
+'f1.title':"Factor out the common factor",'f1.p1':"Find the greatest common factor of all terms and factor it out – the reverse of the distributive law:",'f1.ex':"Example: 4x² + 8x = 4x(x + 2)",
+'f2.title':"Using binomials in reverse (completing the square)",'f2.p1':"Recognize a perfect square trinomial: the middle term is 2 · (x) · (half of the square root of the constant). Then the expression is a perfect square:",'f2.ex':"Example: x² − 12x + 36 = (x − 6)²",
+'f3.title':"Difference of squares",'f3.p1':"An expression of the form a² − b² always factors into two brackets – the 3rd binomial formula in reverse:",'f3.ex':"Example: 9x² − 25 = (3x + 5)(3x − 5)",
+'f4.title':"Vieta's formulas (roots &amp; coefficients)",'f4.p1':"For x² + px + q = (x + x₁)(x + x₂): the sum of the roots is −p, their product is q. So we look for two numbers with these two properties:",'f4.ex':"Example: x² − 5x + 6 → two numbers with sum 5 and product 6 → 2 and 3 → x² − 5x + 6 = (x − 2)(x − 3)",
+'acc3.title':"3. The path to the quadratic formula (completing the square)",
+'qf.p1':"Every quadratic equation ax² + bx + c = 0 (a ≠ 0) can be transformed systematically into x. Five steps lead to the quadratic formula:",'qf.s1':"Divide by a so the x² coefficient becomes 1.",'qf.s2':"Move the constant term to the right-hand side.",'qf.s3':"Complete the square: add (b/2a)² to both sides.",'qf.s4':"Write the left side as a binomial formula &amp; simplify.",'qf.s5':"Take the square root (don't forget ±!) and solve for x.",'qf.ex':"The quadratic formula solves EVERY quadratic equation – even when no binomial formula is visible.",'qf.dtitle':"The discriminant D = b² − 4ac",'qf.dlead':"It decides how many roots the parabola has – you can see it in its intersection with the x-axis:",'qf.d1':"2 roots",'qf.d2':"1 double root (tangent)",'qf.d3':"no real root",'qf.dnote':"Memory aid: D &gt; 0 → parabola crosses (2·), D = 0 → parabola touches (1·), D &lt; 0 → parabola misses the axis (0·).",
+'quiz.title':"4. Quick check: binomial formulas &amp; quadratic equations",'quiz.lead':"Eight short questions – every answer with an explanation.",'quiz.reset':"↺ Reset quick check",'quiz.right':"True",'quiz.wrong':"False",'quiz.score':"{0} of {1} correct",'quiz.done':"All 8 questions answered – great! 🎉",
+'q1':"(x + 3)² = x² + 6x + 9",'q2':"(x − 4)² = x² − 16",'q3':"(x + 5)(x − 5) = x² − 25",'q4':"x² + 8x + 16 = (x + 4)²",'q5':"x² + 4 = (x + 2)(x − 2)",'q6':"x² − 49 = 0 has the solutions 7 and −7.",'q7':"If D &lt; 0, the parabola has two roots.",'q8':"For x² + px + q = 0 Vieta gives: x₁ + x₂ = −p.",
+'expl1':"True – 1st binomial formula: 2 · 3 = 6 as the middle term, 3² = 9.",'expl2':"False – the correct form is (x − 4)² = x² − 8x + 16. The rule for the middle term was forgotten.",'expl3':"True – 3rd binomial formula: (x + 5)(x − 5) = x² − 5².",'expl4':"True – 8x = 2 · 4 · x and 16 = 4², so it is a perfect square.",'expl5':"False – (x + 2)(x − 2) = x² − 4, not x² + 4. x² + 4 cannot be factorized over the real numbers.",'expl6':"True – x² = 49 ⟹ x = ±7.",'expl7':"False – D &lt; 0 means: no real root, the parabola lies entirely above (or below) the x-axis.",'expl8':"True – by Vieta's formulas the sum of the roots is −p (for x² + px + q).",'train.h2':"train --binom --adaptiv",'train.level':"Level",'train.task':"Task",'train.quit':"✖ Quit",'train.streak':"Streak",'train.acc':"Hit rate",'train.hints':"Hints",'train.check':"✓ Check",'train.next':"Next →",'train.up':"⬆ Level {0} reached – keep it up!",'train.down':"⬇ Level lowered to {0} – practice makes perfect.",'train.idle':"Pick a level and start training.",
+'ans.label':"Result",'ans.ph':"e.g. 12 or 2; -3",'ans.none':"no real solution",
+'cmd.expand':"Expand completely:",'cmd.coeff':"Which number is missing?",'cmd.factor':"Factorize completely:",'cmd.blank':"Which number goes in the bracket?",'cmd.solve':"Solve for x (separate two solutions with “;”, e.g. “4; -3”):",'cmd.disc':"Calculate the discriminant D = b² − 4ac:",'cmd.vietaQ':"Which coefficient fits? (product of the roots)",
+'fb.correct':"Correct! ✓",'fb.wrong':"Sorry, wrong.",'fb.answer':"The correct answer is:",'fb.goodJob':"Great – {0} of {1} in a row!",
+'hint.btn':"💡 Hint ({0}/3)",'hint.strat':"Strategy",'hint.step':"First step",'hint.sol':"Solution path",
+'h1.s1':"The 1st binomial formula: (x + a)² = x² + 2·a·x + a²",'h1.s2':"Here a = {0}. The middle term becomes 2 · {0} = {1}, the constant term {0}² = {2}.",'h1.s3':"So: {3}",
+'h2.s1':"This is the 3rd binomial formula in reverse: x² − c² = (x + c)(x − c).",'h2.s2':"Write {0} as a square: {0} = {1}². So c = {1}.",'h2.s3':"{2} = (x + {1})(x − {1})",
+'h3.s1':"Plug the given values into the binomial formula – watch the signs!",'h3.s2':"The middle coefficient is always 2 · (number in the bracket) · x.",'h3.s3':"{0}",
+'h4.s1':"Split into two brackets: x² + bx + c = (x + x₁)(x + x₂) with x₁ + x₂ = b and x₁ · x₂ = c.",'h4.s2':"Look for two numbers with sum {0} and product {1}.",'h4.s3':"The solutions are {0} and {1} – so x² + {2}x + {3} = (x + {0})(x + {1}).",
+'h5.s1':"For x² = k with k &gt; 0: x = ±√k. For x² + bx = 0 factor x out: x(x + b) = 0.",'h5.s2':"Either: x = 0 or x + b = 0 – so x = −b. For x² = k: take the root and use ±.",'h5.s3':"Solutions: {0}",
+'h6.s1':"D = b² − 4ac. Watch the signs of b and c!",'h6.s2':"b² = ({0})² = {1}, 4ac = 4 · {2} · {3} = {4}.",'h6.s3':"D = {1} − {4} = {5}",
+'h7.s1':"Vieta: for x² + px + q = 0 we have x₁ + x₂ = −p and x₁ · x₂ = q.",'h7.s2':"Look for two numbers with sum {0} and product {1}.",'h7.s3':"Those are {0} and {1} – so x₁ = {0}, x₂ = {1}.",
+'h8.s1':"Quadratic formula: x₁,₂ = (−b ± √(b² − 4ac)) / (2a). First the discriminant!",'h8.s2':"b² = ({0})² = {1}, 4ac = 4 · {2} · {3} = {4}, so D = {5}.",'h8.s3':"x₁,₂ = ({0} ± √{5}) / {6} → {7}",
+'cheat.title':"📋 Cheat sheet – the most important formulas",'cheat.t1':"1st binomial formula",'cheat.t2':"2nd binomial formula",'cheat.t3':"3rd binomial formula",'cheat.t4':"Factoring out",'cheat.t5':"Completing the square",'cheat.t6':"pq-formula",'cheat.t7':"Quadratic formula",'cheat.t8':"Discriminant &amp; Vieta",
+'lm.title':"🖨️ Teacher mode / worksheet",'lm.lead':"Generate a plain worksheet – black on white, with optional name line and answer sheet.",'lm.open':"🖨️ Open worksheet ▸",'lm.close':"🖨️ Close worksheet ▾",'lm.level':"Level",'lm.count':"Number of tasks",'lm.shuffle':"↻ Shuffle again",'lm.withName':"With name &amp; date line",'lm.withSolutions':"Print answer sheet on page 2",'lm.print':"🖨️ Print / save as PDF",'lm.printTitle':"Worksheet",'lm.topic':"Topic",'lm.name':"Name",'lm.date':"Date",'lm.solutions':"Answer sheet",'lm.solution':"Solution",
+'info.h2':"architecture --info",'info.lead':"Binomial &amp; quadratic trainer: a single HTML file, no dependencies, fully offline.",'info.module':"Module structure",'info.ui':"UI layer",'info.ui.t':"Start · Basics · Training · Info (sidebar navigation)",'info.gen':"Generators",'info.gen.t':"5 levels: expanding → factorizing → quadratic equations",'info.hint':"Hint system",'info.hint.t':"3 steps: strategy → first step → solution path",'info.prog':"Progress",'info.prog.t':"localStorage + adaptive leveling",'info.i18n':"i18n layer",'info.i18n.t':"DE/EN built in + external language packs (JSON)",'info.ls':"Everything is stored locally in the browser (localStorage). No data is transmitted.",
+'weak.types':"Focus: {0}",'weak.none':"No weak spots yet – keep it up!",
+'confirm.reset':"Really delete all progress?"
+}
+};/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
+function setStr(a){return a.slice().sort((x,y)=>x-y).map(fmt).join('; ')}
+function parseSet(s){if(s==null)return null;s=String(s).trim();if(!s)return null;const low=s.toLowerCase();if(low===(I18N.de['ans.none']||'')||low===(I18N.en['ans.none']||'')||low===t('ans.none').toLowerCase()||low==='keine'||low==='none'||low==='keine loesung'||low==='no real solution'||low==='немає')return[];const parts=s.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean);const out=[];for(const p of parts){const v=parseNum(p);if(v==null)return null;out.push(v)}return out}
+function setEq(user,ans){if(user==null)return false;if(user.length!==ans.length)return false;const a=user.slice().sort((x,y)=>x-y),b=ans.slice().sort((x,y)=>x-y);return a.every((v,i)=>numEq(v,b[i]))}
+/* ---------- i18n runtime ---------- */
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('binomQuadratischTrainerExternalLangs')||'{}');
+const URL_LANG=new URLSearchParams(location.search).get('lang');
+let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='binom';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',flag:'🇩🇪',builtin:true},
+{code:'en',name:'English',flag:'🇺🇸',builtin:true},
+{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
+{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
+];
+function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('binomQuadratischTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons()}
+function refreshLangOptions(){const sel=$('langSelect');if(!sel)return;sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('binomQuadratischTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderCheat();renderActive();if(curTask)$('trainPrompt').innerHTML=curTask.prompt;try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks()}/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='binomQuadratischTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,quiz:{},tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('train.up',{0:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('train.down',{0:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+/* ---------- stats & minibar ---------- */
+function accStr(){return DB.total?Math.round(100*DB.ok/DB.total)+'%':'–'}
+function renderStats(){
+$('stTotal').textContent=DB.total;$('stAcc').textContent=accStr();$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;
+$('levelSelect').value=DB.level;$('chkProg').checked=!!DB.prog;
+const weak=[];for(let l=1;l<=5;l++){const s=DB.tasks['l'+l];if(s&&s.w>s.c&&s.w>=2)weak.push(t('weak.l'+l))}
+$('weakTypes').innerHTML=weak.length?t('weak.types',{0:weak.join(', ')}):t('weak.none');
+}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=accStr();$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level}
+/* ---------- Schnellcheck (Quiz) ---------- */
+const QUIZ=[
+{q:'q1',e:'expl1',a:true},{q:'q2',e:'expl2',a:false},{q:'q3',e:'expl3',a:true},{q:'q4',e:'expl4',a:true},
+{q:'q5',e:'expl5',a:false},{q:'q6',e:'expl6',a:true},{q:'q7',e:'expl7',a:false},{q:'q8',e:'expl8',a:true}
+];
+function renderQuiz(){const box=$('quizList');if(!box)return;box.innerHTML='';
+QUIZ.forEach((it,i)=>{const chosen=DB.quiz[i];const done=chosen!==undefined;
+const item=document.createElement('div');item.className='quiz-item'+(done?' solved':'');
+const qt=document.createElement('div');qt.className='qt';qt.innerHTML=t(it.q);item.appendChild(qt);
+const btns=document.createElement('div');btns.className='btns';
+[[true,t('quiz.right')],[false,t('quiz.wrong')]].forEach(pair=>{const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=pair[1];
+if(done){b.disabled=true;if(pair[0]===it.a)b.classList.add('right');else if(pair[0]===chosen)b.classList.add('wrong')}
+b.addEventListener('click',()=>{if(DB.quiz[i]!==undefined)return;DB.quiz[i]=pair[0];saveDB();renderQuiz()});btns.appendChild(b)});
+item.appendChild(btns);
+const ex=document.createElement('div');ex.className='expl';ex.innerHTML=(chosen===it.a?'<b class="ok">'+t('quiz.right')+' ✓</b>':'<b class="no">'+t('quiz.wrong')+' ✗</b>')+' – '+t(it.e);item.appendChild(ex);
+box.appendChild(item)});
+const n=Object.keys(DB.quiz).filter(k=>DB.quiz[k]!==undefined).length;
+const ok=QUIZ.reduce((s,it,i)=>s+(DB.quiz[i]===it.a?1:0),0);
+$('quizScore').textContent=n?(n>=8?t('quiz.done'):t('quiz.score',{0:ok,1:8})):'';}
+/* ---------- Spickzettel ---------- */
+const CHEAT=[
+['cheat.t1','(a + b)² = a² + 2ab + b²'],
+['cheat.t2','(a − b)² = a² − 2ab + b²'],
+['cheat.t3','(a + b)(a − b) = a² − b²'],
+['cheat.t4','6x² + 9x = 3x(2x + 3)'],
+['cheat.t5','x² + px + (p/2)² = (x + p/2)²'],
+['cheat.t6','x² + px + q = 0 ⟹ x = −p/2 ± √((p/2)² − q)'],
+['cheat.t7','ax² + bx + c = 0 ⟹ x₁,₂ = (−b ± √(b² − 4ac)) / (2a)'],
+['cheat.t8','D = b² − 4ac · Vieta: x₁ + x₂ = −b/a, x₁ · x₂ = c/a']
+];
+function renderCheat(){const g=$('cheatGrid');if(!g)return;g.innerHTML=CHEAT.map(c=>'<div class="cc"><b>'+t(c[0])+'</b><br>'+c[1]+'</div>').join('')}/* ---------- zusaetzliche I18N-Keys (Fortschritt/Quiz/Hinweise) ---------- */
+Object.assign(I18N.de,{
+'weak.l1':'Binomische Formeln erkennen','weak.l2':'Faktorisieren','weak.l3':'Einfache quadratische Gleichungen','weak.l4':'Vieta & Diskriminante','weak.l5':'Mitternachtsformel',
+'lang.installed':'Sprache installiert und aktiviert.','lang.invalid':'Ungueltige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.',
+'feedback.empty':'Bitte gib gueltige Zahl(en) ein – z. B. 12 oder 2; -3.',
+'h9.s1':'Klammere den groessten gemeinsamen Faktor (ggT) aller Terme aus.',
+'h9.s2':'Beide Terme sind durch {0} teilbar.',
+'h9.s3':'{0} = {1}({2})'
+});
+Object.assign(I18N.en,{
+'weak.l1':'Recognizing binomial formulas','weak.l2':'Factorizing','weak.l3':'Simple quadratic equations','weak.l4':'Vieta & discriminant','weak.l5':'Quadratic formula',
+'lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: expects JSON with the fields code, name and messages.',
+'feedback.empty':'Please enter valid number(s) – e.g. 12 or 2; -3.',
+'h9.s1':'Factor out the greatest common factor (GCF) of all terms.',
+'h9.s2':'Both terms are divisible by {0}.',
+'h9.s3':'{0} = {1}({2})'
+});
+/* ---------- Aufgabengeneratoren (5 Stufen) ---------- */
+function genL1(){
+ const r=Math.random();
+ if(r<0.5){
+  const a=randi(2,9),sgn=Math.random()<0.5?1:-1;
+  const mid=2*a,con=a*a;
+  const expr='(x '+(sgn>0?'+':'−')+' '+a+')²';
+  const corr='x² '+(sgn>0?'+':'−')+' '+mid+'x + '+con;
+  const w1='x² + '+con;
+  const w2='x² '+(sgn>0?'+':'−')+' '+a+'x + '+con;
+  const opts=[corr,w1,w2];
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp}
+  return{kind:'mc',key:'l1-expand',weak:'l1',opts:opts,correct:opts.indexOf(corr),
+   get prompt(){return t('cmd.expand')+'<br><b>'+expr+'</b>'},
+   get hints(){return[t('h1.s1'),t('h1.s2',{0:a,1:mid,2:con}),t('h1.s3',{3:expr+' = '+corr})]},
+   ansStr:corr};
+ }
+ const a=randi(2,9),sgn=Math.random()<0.5?1:-1;
+ const mid=2*a,con=a*a;
+ const expr='(x '+(sgn>0?'+':'−')+' '+a+')² = x² '+(sgn>0?'+':'−')+' ▢·x + '+con;
+ return{kind:'num',key:'l1-coeff',weak:'l1',ans:mid,
+  get prompt(){return '<b>'+expr+'</b><br>'+t('cmd.coeff')},
+  get hints(){return[t('h1.s1'),t('h1.s2',{0:a,1:mid,2:con}),t('h1.s3',{3:'(x '+(sgn>0?'+':'−')+' '+a+')² = x² '+(sgn>0?'+':'−')+' '+mid+'x + '+con})]},
+  ansStr:String(mid)};
+}
+function genL2(){
+ const r=Math.random();
+ if(r<0.3){
+  const c=randi(2,9),con=c*c;
+  return{kind:'num',key:'l2-diff',weak:'l2',ans:c,
+   get prompt(){return '<b>x² − '+con+' = (x + ▢)(x − ▢)</b><br>'+t('cmd.blank')},
+   get hints(){return[t('h2.s1'),t('h2.s2',{0:con,1:c}),t('h2.s3',{1:c,2:'x² − '+con})]},
+   ansStr:String(c)};
+ }
+ if(r<0.55){
+  const a=randi(2,9),sgn=Math.random()<0.5?1:-1;
+  const mid=2*a,con=a*a;
+  return{kind:'num',key:'l2-square',weak:'l2',ans:a,
+   get prompt(){return '<b>x² '+(sgn>0?'+':'−')+' '+mid+'x + '+con+' = (x '+(sgn>0?'+':'−')+' ▢)²</b><br>'+t('cmd.blank')},
+   get hints(){return[t('h3.s1'),t('h3.s2'),t('h3.s3',{0:'(x '+(sgn>0?'+':'−')+' '+a+')²'})]},
+   ansStr:String(a)};
+ }
+ if(r<0.8){
+  const k=randi(2,5),b=randi(1,6);
+  const inner=k*b;
+  return{kind:'num',key:'l2-out',weak:'l2',ans:b,
+   get prompt(){return '<b>'+k+'x² + '+inner+'x = '+k+'x(x + ▢)</b><br>'+t('cmd.blank')},
+   get hints(){return[t('h9.s1'),t('h9.s2',{0:k+'x'}),t('h9.s3',{0:k+'x² + '+inner+'x',1:k+'x',2:'x + '+b})]},
+   ansStr:String(b)};
+ }
+ const c=randi(2,9),con=c*c;
+ const corr='(x + '+c+')(x − '+c+')';
+ const w1='(x − '+c+')²';
+ const w2='(x + '+con+')(x − '+con+')';
+ const opts=[corr,w1,w2];
+ for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp}
+ return{kind:'mc',key:'l2-fmc',weak:'l2',opts:opts,correct:opts.indexOf(corr),
+  get prompt(){return t('cmd.factor')+'<br><b>x² − '+con+'</b>'},
+  get hints(){return[t('h2.s1'),t('h2.s2',{0:con,1:c}),t('h2.s3',{1:c,2:'x² − '+con})]},
+  ansStr:corr};
+}function genL3(){
+ const r=Math.random();
+ if(r<0.4){
+  const a=randi(2,12),con=a*a;
+  return{kind:'set',key:'l3-x2k',weak:'l3',ans:[a,-a],
+   get prompt(){return '<b>x² = '+con+'</b><br>'+t('cmd.solve')},
+   get hints(){return[t('h5.s1'),t('h5.s2'),t('h5.s3',{0:setStr([a,-a])})]},
+   ansStr:setStr([a,-a])};
+ }
+ if(r<0.7){
+  const b=randi(1,9);
+  return{kind:'set',key:'l3-x2bx',weak:'l3',ans:[0,-b],
+   get prompt(){return '<b>x² + '+b+'x = 0</b><br>'+t('cmd.solve')},
+   get hints(){return[t('h5.s1'),t('h5.s2'),t('h5.s3',{0:setStr([0,-b])})]},
+   ansStr:setStr([0,-b])};
+ }
+ const p=randi(1,9),q=randi(1,9);
+ return{kind:'set',key:'l3-factored',weak:'l3',ans:[-p,-q],
+  get prompt(){return '<b>(x + '+p+')(x + '+q+') = 0</b><br>'+t('cmd.solve')},
+  get hints(){return[t('h5.s1'),t('h5.s2'),t('h5.s3',{0:setStr([-p,-q])})]},
+  ansStr:setStr([-p,-q])};
+}
+function fmtSign(v){return (v>=0?'+ ':'− ')+fmt(Math.abs(v))}
+function genL4(){
+ const r=Math.random();
+ if(r<0.35){
+  const a=randi(1,4),b=randi(-6,6),c=randi(0,6);
+  if(b===0)return genL4();
+  const D=b*b-4*a*c;
+  return{kind:'num',key:'l4-disc',weak:'l4',ans:D,
+   get prompt(){return '<b>'+a+'x² '+fmtSign(b)+'x '+fmtSign(c)+' = 0</b> &nbsp;(a = '+a+', b = '+fmt(b)+', c = '+c+')<br>'+t('cmd.disc')},
+   get hints(){return[t('h6.s1'),t('h6.s2',{0:fmt(b),1:b*b,2:a,3:c,4:4*a*c}),t('h6.s3',{1:b*b,4:4*a*c,5:D})]},
+   ansStr:String(D)};
+ }
+ if(r<0.7){
+  const r1=randi(-8,8),r2=randi(-8,8);
+  if(r1===r2)return genL4();
+  const q=r1*r2,p=-(r1+r2);
+  return{kind:'set',key:'l4-vieta',weak:'l4',ans:[r1,r2],
+   get prompt(){return '<b>x² '+fmtSign(p)+'x '+fmtSign(q)+' = 0</b><br>'+t('cmd.solve')},
+   get hints(){return[t('h7.s1'),t('h7.s2',{0:r1+r2,1:q}),t('h7.s3',{0:r1,1:r2})]},
+   ansStr:setStr([r1,r2])};
+ }
+ const r1=randi(-8,8),r2=randi(-8,8);
+ if(r1===r2)return genL4();
+ const q=r1*r2,p=-(r1+r2);
+ return{kind:'num',key:'l4-vietaq',weak:'l4',ans:q,
+  get prompt(){return '<b>x² '+fmtSign(p)+'x + ▢ = 0</b> hat die Nullstellen x₁ = '+fmt(r1)+' und x₂ = '+fmt(r2)+'.<br>'+t('cmd.vietaQ')},
+  get hints(){return[t('h7.s1'),t('h7.s2',{0:r1+r2,1:q}),t('h7.s3',{0:r1,1:r2})]},
+  ansStr:String(q)};
+}
+function genL5(){
+ const a=randi(1,4);
+ let b=randi(-7,7);
+ if(b===0)b=(Math.random()<0.5?-1:1)*randi(1,7);
+ let c=randi(-6,6);
+ let D=b*b-4*a*c;
+ let guard=0;
+ while(D<0&&guard++<24){c=randi(-6,6);D=b*b-4*a*c}
+ if(D<0){
+  return{kind:'set',key:'l5-none',weak:'l5',ans:[],
+   get prompt(){return '<b>'+a+'x² '+fmtSign(b)+'x '+fmtSign(c)+' = 0</b><br>'+t('cmd.solve')},
+   get hints(){return[t('h8.s1'),t('h8.s2',{0:fmt(b),1:b*b,2:a,3:c,4:4*a*c,5:D}),t('h8.s3',{0:fmt(-b),5:D,6:2*a,7:t('ans.none')})]},
+   get ansStr(){return t('ans.none')}};
+ }
+ const sD=Math.sqrt(D);
+ const ansVals=(D===0)?[-b/(2*a)]:[(-b-sD)/(2*a),(-b+sD)/(2*a)];
+ const sols=ansVals.map(fmt);
+ return{kind:'set',key:'l5-mitternacht',weak:'l5',ans:ansVals,
+  get prompt(){return '<b>'+a+'x² '+fmtSign(b)+'x '+fmtSign(c)+' = 0</b><br>'+t('cmd.solve')},
+  get hints(){return[t('h8.s1'),t('h8.s2',{0:fmt(b),1:b*b,2:a,3:c,4:4*a*c,5:D}),t('h8.s3',{0:fmt(-b),5:D,6:2*a,7:sols.join(' / ')})]},
+  ansStr:setStr(ansVals)};
+}
+const GEN=[null,genL1,genL2,genL3,genL4,genL5];/* ---------- Trainer-UI ---------- */
+var curTask=null,hintStep=0;
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+ document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.querySelectorAll('#mobnav .mobtab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ try{window.scrollTo({top:0})}catch(e){}
+}
+function renderProgress(){$('trainProgress').style.width=Math.min(100,DB.win/5*100)+'%'}
+function updateHintBtn(){const b=$('btnHint');if(!b)return;b.innerHTML=t('hint.btn',{0:hintStep});b.style.display=hintStep>=3?'none':''}
+function renderActive(){updateHintBtn();const h=$('hintArea');if(h)h.innerHTML=''}
+function nextTask(){curTask=GEN[DB.level]();hintStep=0;
+ $('trainPrompt').innerHTML=curTask.prompt;
+ $('ansSingle').style.display=curTask.kind==='mc'?'none':'flex';
+ $('mcArea').style.display=curTask.kind==='mc'?'flex':'none';
+ $('ansMain').value='';
+ $('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';
+ $('hintArea').innerHTML='';$('btnNext').style.display='none';$('btnCheck').style.display='';
+ updateHintBtn();
+ if(curTask.kind==='mc')renderMc();
+ DB.taskCount=(DB.taskCount||0)+1;$('trainCount').textContent=DB.taskCount;
+ renderProgress();
+}
+function renderMc(){const box=$('mcArea');if(!box)return;box.innerHTML='';curTask.sel=-1;
+ curTask.opts.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='mc';b.textContent=opt;
+  b.addEventListener('click',()=>{box.querySelectorAll('.mc').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');curTask.sel=i});
+  box.appendChild(b)});}
+function showFeedback(html,cls){const f=$('trainFeedback');f.innerHTML=html;f.className='feedback '+(cls||'')}
+function checkAnswer(){
+ if(!curTask)return;
+ let ok=false;
+ if(curTask.kind==='mc'){
+  if(curTask.sel<0){showFeedback(t('feedback.empty'),'info');return}
+  ok=curTask.sel===curTask.correct;
+ }else{
+  const raw=String($('ansMain').value||'').trim();
+  if(curTask.kind==='num'){
+   const v=parseNum(raw);if(v==null){showFeedback(t('feedback.empty'),'info');return}
+   ok=numEq(v,curTask.ans);
+  }else{
+   if(curTask.ans.length===0){const p=parseSet(raw);ok=(raw===''||(p!==null&&p.length===0))}
+   else{const p=parseSet(raw);if(p==null){showFeedback(t('feedback.empty'),'info');return}ok=setEq(p,curTask.ans)}
+  }
+ }
+ record(curTask.weak,ok);
+ if(ok){
+  const extra=(DB.streak>=3&&DB.streak%3===0)?'<br>'+t('fb.goodJob',{0:DB.streak,1:DB.streak}):'';
+  showFeedback(t('fb.correct')+extra,'ok');
+  if(window.playSound)playSound(true);
+ }else{
+  showFeedback(t('fb.wrong')+'<br>'+t('fb.answer')+' <b>'+curTask.ansStr+'</b>','no');
+  if(window.playSound)playSound(false);
+ }
+ $('btnCheck').style.display='none';$('btnNext').style.display='';
+ renderStats();renderMinibar();renderProgress();
+}
+function showHint(){
+ if(!curTask||hintStep>=3)return;
+ const labels=[t('hint.strat'),t('hint.step'),t('hint.sol')];
+ const div=document.createElement('div');div.className='hint';
+ div.innerHTML='<b>'+labels[hintStep]+'</b><br>'+curTask.hints[hintStep];
+ $('hintArea').appendChild(div);
+ hintStep++;DB.hints++;saveDB();updateHintBtn();renderStats();renderMinibar();
+}/* ---------- Lehrer-Modus / Übungszettel ---------- */
+var lmSelLevels={},lmCount=10,lmTasks=[];
+function renderLmChips(){
+ const lv=$('lmLevels');lv.innerHTML='';
+ for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.className='lm-chip'+(lmSelLevels[i]?' on':'');b.textContent=i;b.dataset.lvl=i;
+  b.addEventListener('click',()=>{if(lmSelLevels[i])delete lmSelLevels[i];else lmSelLevels[i]=1;renderLmChips()});lv.appendChild(b)}
+ const cn=$('lmCounts');cn.innerHTML='';
+ [5,10,15,20].forEach(n=>{const b=document.createElement('button');b.type='button';b.className='lm-chip'+(lmCount===n?' on':'');b.textContent=n;
+  b.addEventListener('click',()=>{lmCount=n;renderLmChips()});cn.appendChild(b)});
+}
+function buildLmTasks(){
+ const levels=Object.keys(lmSelLevels).map(Number);
+ const use=levels.length?levels:[DB.level];
+ lmTasks=[];for(let i=0;i<lmCount;i++)lmTasks.push(GEN[use[i%use.length]]());
+}
+function renderWorksheet(){
+ const withName=$('lmName').checked,withSol=$('lmSol').checked;
+ const levels=Object.keys(lmSelLevels).map(Number);
+ const use=levels.length?levels:[DB.level];
+ let h='<div class="ps-head"><div class="ps-title">'+t('lm.printTitle')+'</div>';
+ h+='<div class="ps-topic">'+t('lm.topic')+': '+use.map(l=>t('lvl.'+l)).join(' · ')+'</div>';
+ if(withName)h+='<div class="ps-meta"><span>'+t('lm.name')+': ________________________</span><span>'+t('lm.date')+': ____________</span></div>';
+ h+='</div><ol class="ps-tasks">';
+ lmTasks.forEach(tk=>{h+='<li>'+tk.prompt;
+  if(tk.kind==='mc')h+='<div style="margin-top:3px">'+tk.opts.map((o,i)=>String.fromCharCode(65+i)+') '+o).join(' &nbsp;&nbsp; ')+'</div>';
+  h+='<span class="ps-write"></span></li>'});
+ h+='</ol>';
+ if(withSol){h+='<div class="ps-solutions"><div class="ps-sol-title">'+t('lm.solutions')+'</div><ol class="ps-sollist">';
+  lmTasks.forEach(tk=>{h+='<li>'+tk.ansStr+'</li>'});h+='</ol></div>'}
+ $('printSheet').innerHTML=h;
+}
+/* ---------- Fortschritt export/reset + Sprachvorlage ---------- */
+function download(name,text,type){const blob=new Blob([text],{type:type||'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},200)}
+function exportProgress(){download('binom-quadratisch-fortschritt.json',JSON.stringify(DB,null,2))}
+function resetProgress(){if(!confirm(t('confirm.reset')))return;DB=defaultDB();saveDB();renderStats();renderMinibar();renderQuiz();renderProgress();$('trainCount').textContent=0}
+function exportLangTemplate(){const msgs={};Object.keys(I18N.de).forEach(k=>msgs[k]='');download('binom-'+(LANG==='de'?'en':LANG)+'-template.json',JSON.stringify({code:LANG==='de'?'en':LANG,name:'',messages:msgs},null,2))}
+function importLangFile(file){const rd=new FileReader();rd.onload=()=>{try{const pack=JSON.parse(rd.result);if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;
+ EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('binomQuadratischTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}
+ refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}};rd.readAsText(file)}
+/* ---------- mobile Schnell-Navigation ---------- */
+function buildMobnav(){
+ const nav=document.createElement('nav');nav.id='mobnav';
+ const items=[['start','🏠','Start'],['grundlagen','📚','Grundlagen'],['trainer','🎯','Trainer'],['info','📐','Info']];
+ items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='mobtab';b.dataset.page=it[0];
+  b.innerHTML='<span class="mi">'+it[1]+'</span><span class="ml" data-i18n="mob.'+it[0]+'">'+it[2]+'</span>';
+  b.addEventListener('click',()=>showPage(it[0]));nav.appendChild(b)});
+ document.body.appendChild(nav);
+}Object.assign(I18N.de,{'mob.start':'Start','mob.grundlagen':'Grundlagen','mob.trainer':'Trainer','mob.info':'Info'});
+Object.assign(I18N.en,{'mob.start':'Start','mob.grundlagen':'Basics','mob.trainer':'Train','mob.info':'Info'});
+/* ---------- Event-Wiring + Init ---------- */
+function init(){
+ document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+ var hb=$('hamburger');if(hb)hb.addEventListener('click',()=>{var sb=$('sidebar');if(sb)sb.classList.toggle('hidden')});
+ $('btnStartTrain').addEventListener('click',()=>{showPage('trainer');nextTask()});
+ $('btnExport').addEventListener('click',exportProgress);
+ $('btnReset').addEventListener('click',resetProgress);
+ $('levelSelect').addEventListener('change',()=>{DB.level=parseInt($('levelSelect').value,10)||1;saveDB();renderStats()});
+ $('chkProg').addEventListener('change',()=>{DB.prog=$('chkProg').checked;saveDB()});
+ $('btnCheck').addEventListener('click',checkAnswer);
+ $('btnNext').addEventListener('click',nextTask);
+ $('btnHint').addEventListener('click',showHint);
+ $('btnQuitTrain').addEventListener('click',()=>showPage('start'));
+ $('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnNext').style.display!=='none')nextTask();else checkAnswer()}});
+ $('btnQuizReset').addEventListener('click',()=>{DB.quiz={};saveDB();renderQuiz()});
+ var ls=$('langSelect');if(ls)ls.addEventListener('change',()=>setLang(ls.value));
+ var bi=$('btnInstallLang');if(bi)bi.addEventListener('click',()=>$('langFile').click());
+ var lf=$('langFile');if(lf)lf.addEventListener('change',()=>{if(lf.files&&lf.files[0])importLangFile(lf.files[0]);lf.value=''});
+ var be=$('btnExportLang');if(be)be.addEventListener('click',exportLangTemplate);
+ var lt=$('btnLmToggle');if(lt)lt.addEventListener('click',()=>{var body=$('lmBody');var open=body.classList.toggle('open');lt.setAttribute('aria-expanded',open?'true':'false')});
+ $('btnLmShuffle').addEventListener('click',()=>{buildLmTasks();renderWorksheet()});
+ $('btnLmPrint').addEventListener('click',()=>{if(!lmTasks.length)buildLmTasks();renderWorksheet();window.print()});
+ lmSelLevels[DB.level]=1;renderLmChips();
+ buildMobnav();
+ applyI18n();refreshLangOptions();
+ renderStats();renderMinibar();renderQuiz();renderCheat();
+ syncNavLinks();
+ if(URL_LANG&&URL_LANG!=='de'&&URL_LANG!=='en'&&!EXTERNAL_LANGS[URL_LANG])pickLang(URL_LANG);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+</script>
+</body>
+</html>

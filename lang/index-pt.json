@@ -17,6 +17,7 @@
         "nav.ffinder": "🐞 Caça aos erros",
         "nav.kvm": "🧭 Coordenadas, vetores e matrizes",
         "nav.prim": "𝔓 Números primos",
+        "nav.binom": "𝑥² Binômios e eq. de 2º grau",
         "main.h2": "./math-lab --visao",
         "main.lead": "Treinos de matemática interativos, gratuitos e offline, no estilo da referência suíça « Formules et tableaux » (DMK/DPK) – com bases compreensíveis, um quiz de verificação rápida, um sistema de dicas em 3 etapas e níveis adaptativos.",
         "c1.title": "Fundamentos",
@@ -119,6 +120,8 @@
         "c13.desc": "Cateto oposto, adjacente & hipotenusa, sen/cos/tan, círculo unitário e topografia de triângulos – com explorador interativo de ângulos, teste rápido e 5 níveis adaptativos.",
         "c14.title": "Números primos",
         "c14.desc": "Teste de primalidade, crivo de Eratóstenes, decomposição em fatores primos, MDC & mmc, módulo e mini-RSA – com crivo interativo, teste rápido e 5 níveis adaptativos.",
+        "c15.title": "Binômios e equações de segundo grau",
+        "c15.desc": "Fórmulas binômicas, desenvolvimento e fatoração, equações de segundo grau (discriminante, raízes) – com explorador interativo, teste rápido e 5 níveis adaptativos.",
         "search.ph": "Pesquise um tema ou termo (ex.: valor absoluto, módulo, n!, Pitágoras …)",
         "search.none": "Nenhum resultado – tente outro termo ou símbolo.",
         "search.open": "Abrir →"

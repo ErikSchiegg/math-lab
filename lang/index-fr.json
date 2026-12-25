@@ -17,6 +17,7 @@
         "nav.ffinder": "🐞 Chasse aux erreurs",
         "nav.kvm": "🧭 Coordonnées, vecteurs et matrices",
         "nav.prim": "𝔓 Nombres premiers",
+        "nav.binom": "𝑥² Binômes & éq. du 2nd degré",
         "main.h2": "./math-lab --apercu",
         "main.lead": "Des entraînements mathématiques interactifs, gratuits et hors ligne, dans le style de la référence suisse « Formules et tableaux » (DMK/DPK) – avec des bases compréhensibles, un quiz de contrôle rapide, un système de dicas à 3 étapes et des niveaux adaptatifs.",
         "c1.title": "Fondamentaux",
@@ -119,6 +120,8 @@
         "c13.desc": "Opposé, adjacent & hypoténuse, sin/cos/tan, cercle unité et arpentage de triangles – avec explorateur d’angles interactif, quiz express et 5 niveaux adaptatifs.",
         "c14.title": "Nombres premiers",
         "c14.desc": "Test de primalité, crible d’Ératosthène, décomposition en facteurs premiers, PGCD & PPCM, modulo et mini-RSA – avec crible interactif, quiz express et 5 niveaux adaptatifs.",
+        "c15.title": "Binômes & équations du second degré",
+        "c15.desc": "Formules binomiques, développement et factorisation, équations du second degré (discriminant, racines) – avec explorateur interactif, quiz express et 5 niveaux adaptatifs.",
         "search.ph": "Rechercher un thème ou un terme (ex. : valeur absolue, modulo, n!, Pythagore …)",
         "search.none": "Aucun résultat – essayez un autre terme ou symbole.",
         "search.open": "Ouvrir →"

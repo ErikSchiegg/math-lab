@@ -808,7 +808,8 @@ de:{
 }
 };/* ================= State & Storage ================= */
 const DBKEY='glt-db',LANGKEY='glt-lang',PACKKEY='glt-packs';
-let LANG=localStorage.getItem(LANGKEY)||'de';
+const URL_LANG=new URLSearchParams(location.search).get('lang');
+let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';
 const LANG_PREFIX='grundlagen';
 const PRESET_LANGS=[
 {code:'de',name:'Deutsch',flag:'🇩🇪',builtin:true},
@@ -820,6 +821,7 @@ const PRESET_LANGS=[
 {code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
 {code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
 ];
+function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const packs=getPacks();const extra=Object.keys(packs).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:packs[c].name||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!I18N[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||I18N[code]){LANG=code;localStorage.setItem(LANGKEY,LANG);applyLang();return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const data=await res.json();if(!data||typeof data!=='object'||!data.code||!data.strings||typeof data.strings!=='object')throw 0;const c=String(data.code).toLowerCase().replace(/[^a-z]/g,'');if(!c)throw 0;const packs=getPacks();packs[c]={name:data.name||c,strings:data.strings};setPacks(packs);I18N[c]=Object.assign({},I18N.de,data.strings);LANG=c;localStorage.setItem(LANGKEY,LANG);applyLang();flash($('feedback'),fmt(t('lang.ok'),{name:packs[c].name}),'ok')}catch(e){alert(t('lang.err'))}}
 let DB=null,TASK=null;
@@ -834,6 +836,7 @@ document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute(
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=t(el.getAttribute('data-i18n-ph'));if(v!=null)el.placeholder=v});
 renderLangButtons();
 renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderNumberline();renderBlitzSetup();if(MT.a)mtRender(MT.a,MT.b);if(TASK)renderTask();
+try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks();
 }
 /* ================= Language packs ================= */
 function getPacks(){try{return JSON.parse(localStorage.getItem(PACKKEY))||{}}catch(e){return{}}}
@@ -1332,6 +1335,8 @@ if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 newTask();
 }
 document.addEventListener('DOMContentLoaded',init);
+syncNavLinks();
+if(URL_LANG&&URL_LANG!=='de'&&URL_LANG!=='en'&&!I18N[URL_LANG])pickLang(URL_LANG);
 </script>
 
 <nav id="mobnav" aria-label="Navigation"></nav>

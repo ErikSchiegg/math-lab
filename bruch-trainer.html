@@ -144,7 +144,8 @@ updateSoundButton();
 "use strict";
 const I18N={de:{},en:{}};
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('bruchTrainerExternalLangs')||'{}');
-let LANG=localStorage.getItem('bruchTrainerLang');
+const URL_LANG=new URLSearchParams(location.search).get('lang');
+let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';
 if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
 const LANG_PREFIX='bruch';
 const PRESET_LANGS=[
@@ -157,6 +158,7 @@ const PRESET_LANGS=[
 {code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
 {code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
 ];
+function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}
 function renderLangButtons(){const box=document.getElementById('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:EXTERNAL_LANGS[c]._name||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLanguage(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;const c=String(pack.code).toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!c)return;EXTERNAL_LANGS[c]={_name:pack.name,...pack.messages};try{localStorage.setItem('bruchTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshExternalLanguageOptions();const sel=document.getElementById('langSelect');if(sel)sel.value=c;setLanguage(c);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG][key])||I18N.de[key]||key;if(vars)Object.entries(vars).forEach(([k,v])=>s=s.split('{'+k+'}').join(v));return s}
@@ -279,7 +281,7 @@ function bestApproximations(target,steps,maxDen){
 document.getElementById('btnApprox').addEventListener('click',()=>{const target=document.getElementById('approxSelect').value==='1.414213562'?Math.sqrt(2):Math.PI,isRoot=Math.abs(target-Math.sqrt(2))<1e-10,steps=bestApproximations(target,8,isRoot?100000:10000);let html='<div class="approx-row">';steps.forEach((x,i)=>{const err=x.value-target,square=x.p*x.p/(x.q*x.q),diff=square-2;html+='<div class="approx-card"><b>'+t('approx.step')+' '+(i+1)+'</b><br>'+fractionHTML(x.p,x.q)+'<br>'+t('approx.decimal')+': '+x.value.toFixed(12)+'<br>'+t('approx.error')+': '+(err>=0?'+':'')+err.toExponential(5)+(isRoot?'<br>'+t('approx.square')+' = '+square.toFixed(12)+'<br>'+t('approx.compare')+': '+(diff>=0?'+':'')+diff.toExponential(5):'')+'</div>'});html+='</div><p class="muted" style="margin-top:12px">'+(isRoot?t('approx.root.note'):t('approx.pi.note'))+'</p>';document.getElementById('approxResult').innerHTML=html});
 /* === Mehrsprachigkeits-Integration === */
 function refreshExternalLanguageOptions(){const sel=document.getElementById('langSelect');if(!sel)return;Object.keys(EXTERNAL_LANGS).forEach(code=>{if(!sel.querySelector('option[value="'+CSS.escape(code)+'"]')){const o=document.createElement('option');o.value=code;o.textContent=EXTERNAL_LANGS[code]._name||code.toUpperCase();sel.appendChild(o)}})}
-function setLanguage(code){if(code!=='de'&&code!=='en'&&!EXTERNAL_LANGS[code])return;LANG=code;localStorage.setItem('bruchTrainerLang',LANG);document.documentElement.lang=LANG;applyI18n();renderLangButtons();updateMuteButton();if(typeof renderStats==='function')renderStats();if(typeof renderBasics==='function')renderBasics();if(typeof renderTrainerRules==='function')renderTrainerRules();const active=document.querySelector('.page.active');if(active&&typeof showPage==='function')showPage(active.id.replace('page-',''));if(document.getElementById('page-train').classList.contains('active')&&typeof generateTask==='function')generateTask(DB.level)}
+function setLanguage(code){if(code!=='de'&&code!=='en'&&!EXTERNAL_LANGS[code])return;LANG=code;localStorage.setItem('bruchTrainerLang',LANG);document.documentElement.lang=LANG;applyI18n();renderLangButtons();updateMuteButton();if(typeof renderStats==='function')renderStats();if(typeof renderBasics==='function')renderBasics();if(typeof renderTrainerRules==='function')renderTrainerRules();const active=document.querySelector('.page.active');if(active&&typeof showPage==='function')showPage(active.id.replace('page-',''));if(document.getElementById('page-train').classList.contains('active')&&typeof generateTask==='function')generateTask(DB.level);try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks();}
 refreshExternalLanguageOptions();document.getElementById('langSelect').value=LANG;renderLangButtons();
 document.getElementById('langSelect').addEventListener('change',e=>setLanguage(e.target.value));
 document.getElementById('btnInstallLang').addEventListener('click',()=>document.getElementById('langFile').click());
@@ -314,6 +316,8 @@ src.forEach(function(b){mo.observe(b,{childList:true,subtree:true,characterData:
 [].slice.call(document.querySelectorAll('.page')).forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['class']});});
 }
 })();
+syncNavLinks();
+if(URL_LANG&&URL_LANG!=='de'&&URL_LANG!=='en'&&!EXTERNAL_LANGS[URL_LANG])pickLang(URL_LANG);
 </script>
 </body>
 </html>

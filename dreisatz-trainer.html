@@ -161,7 +161,8 @@ updateSoundButton();
 /* ============ I18N ============ */
 const I18N={de:{},en:{}};
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('dreisatzTrainerExternalLangs')||'{}');
-let LANG=localStorage.getItem('dreisatzTrainerLang');
+const URL_LANG=new URLSearchParams(location.search).get('lang');
+let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';
 if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
 const LANG_PREFIX='dreisatz';
 const PRESET_LANGS=[
@@ -174,6 +175,7 @@ const PRESET_LANGS=[
 {code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
 {code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
 ];
+function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('dreisatzTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)Object.entries(vars).forEach(([k,v])=>s=s.split('{'+k+'}').join(v));return s}
@@ -523,7 +525,7 @@ function renderActive(){if(!cur)return;$('trainPrompt').innerHTML=cur.prompt();r
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('button.nav-btn').forEach(b=>b.addEventListener('click',()=>{switchPage(b.dataset.page);if(b.dataset.page==='start')renderStats();if(b.dataset.page==='basics')renderQuiz();if(b.dataset.page==='train'&&!cur)newTask()}));
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
-function setLang(l){LANG=l;try{localStorage.setItem('dreisatzTrainerLang',l)}catch(e){}renderLangButtons();refreshLangOptions();applyI18n();$('ansMain').placeholder=t('ans.ph');renderStats();renderMinibar();renderQuiz();renderActive()}
+function setLang(l){LANG=l;try{localStorage.setItem('dreisatzTrainerLang',l)}catch(e){}renderLangButtons();refreshLangOptions();applyI18n();$('ansMain').placeholder=t('ans.ph');renderStats();renderMinibar();renderQuiz();renderActive();try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks();}
 $('langSelect').addEventListener('change',e=>setLang(e.target.value));
 $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 function download(name,text){const blob=new Blob([text],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -573,6 +575,8 @@ src.forEach(function(b){mo.observe(b,{childList:true,subtree:true,characterData:
 [].slice.call(document.querySelectorAll('.page')).forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['class']});});
 }
 })();
+syncNavLinks();
+if(URL_LANG&&URL_LANG!=='de'&&URL_LANG!=='en'&&!EXTERNAL_LANGS[URL_LANG])pickLang(URL_LANG);
 </script>
 </body>
 </html>

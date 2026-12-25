@@ -18,6 +18,7 @@
         "nav.kvm": "🧭 Coordenadas, vectores y matrices",
         "nav.prim": "𝔓 Números primos",
         "nav.binom": "𝑥² Binomios y ec. de 2º grado",
+        "nav.griech": "αβγ Símbolos griegos",
         "main.h2": "./math-lab --resumen",
         "main.lead": "Entrenadores interactivos y gratuitos de matemáticas sin conexión al estilo de la referencia escolar suiza (DMK/DPK «Fórmulas y tablas») – con fundamentos comprensibles, cuestionarios rápidos, un sistema de pistas de 3 niveles y niveles adaptativos.",
         "c1.title": "Fundamentos",
@@ -122,6 +123,8 @@
         "c14.desc": "Prueba de primalidad, criba de Eratóstenes, descomposición en factores primos, MCD & mcm, módulo y mini-RSA – con criba interactiva, prueba rápida y 5 niveles adaptativos.",
         "c15.title": "Binomios y ecuaciones de segundo grado",
         "c15.desc": "Fórmulas binómicas, desarrollo y factorización, ecuaciones de segundo grado (discriminante, raíces) – con explorador interactivo, prueba rápida y 5 niveles adaptativos.",
+        "c16.title": "Símbolos griegos",
+        "c16.desc": "Las 24 letras griegas de las matemáticas – nombres, significados, ángulos, número π, sumas y estadística – con tabla de consulta, prueba rápida y 5 niveles adaptativos.",
         "search.ph": "Busca un tema o término (p. ej. valor absoluto, módulo, n!, Pitágoras …)",
         "search.none": "Sin resultados – prueba con otro término o símbolo.",
         "search.open": "Abrir →"

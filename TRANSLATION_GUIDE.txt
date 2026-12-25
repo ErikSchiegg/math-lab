@@ -1,0 +1,174 @@
+================================================================================
+MATH-LAB — TRANSLATION GUIDE
+================================================================================
+
+This guide explains how to translate the Math-Lab trainers (and the overview
+page) into a new language. It is downloadable from the language panel of every
+page via the "📘 Guide / 📘 Anleitung" button.
+
+--------------------------------------------------------------------------------
+1. HOW THE LANGUAGE SYSTEM WORKS
+--------------------------------------------------------------------------------
+- Every page contains a built-in I18N object with two languages: German ('de')
+  and English ('en').
+- Additional languages are loaded from JSON packs in the folder ./lang/ next to
+  the HTML files. Pack naming convention:  <module>-<langcode>.json
+  Examples: lang/binom-fr.json (French), lang/griechisch-ja.json (Japanese).
+- A pack must contain exactly three fields:
+
+    {
+      "code":     "fr",              <- the language code (2 letters, lowercase)
+      "name":     "Français",        <- display name in its own language
+      "messages": { "ui.language": "Langue", ... }   <- all translated strings
+    }
+
+- Users install a pack via the language panel: "＋ Sprache installieren /
+  ＋ Install language" → file picker → the pack is validated, stored in the
+  browser (localStorage) and applied immediately.
+
+--------------------------------------------------------------------------------
+2. THE FILES
+--------------------------------------------------------------------------------
+- lang/all-en-template.json
+    English source strings for ALL 17 modules, grouped by module name:
+      { "_readme": "...", "modules": { "index": {...}, "algebra": {...}, ... } }
+    This is the master text translators (and AI tools) should work from.
+    The "⇩ Vorlage / Template" button in every language panel downloads this
+    file (with a per-language fallback if the file cannot be fetched).
+
+- lang/<module>-<langcode>.json
+    One translation pack per module and language.
+
+- Module names used in the template (each corresponds to one HTML page):
+    index                          overview page (index.html)
+    algebra                        algebra-trainer.html
+    binom                          binom-quadratisch-trainer.html
+    bruch                          bruch-trainer.html
+    dreiecke-pythagoras            dreiecke-pythagoras-trainer.html
+    dreisatz                       dreisatz-trainer.html
+    fehler-finder                  fehler-finder-trainer.html
+    flaechen-volumen               flaechen-volumen-trainer.html
+    griechisch                     griechisch-symbole-trainer.html
+    grundlagen                     grundlagen-trainer.html
+    koordinaten-vektoren-matrizen  koordinaten-vektoren-matrizen-trainer.html
+    mittelwerte                    mittelwerte-trainer.html
+    potenzen-wurzeln               potenzen-wurzeln-trainer.html
+    primzahlen                     primzahlen-trainer.html
+    prozent                        prozent-trainer.html
+    trigonometrie                  trigonometrie-trainer.html
+    zahlenbereiche-induktion       zahlenbereiche-induktion-trainer.html
+
+--------------------------------------------------------------------------------
+3. CREATING A TRANSLATION (STEP BY STEP)
+--------------------------------------------------------------------------------
+1) Open lang/all-en-template.json and locate the block  modules → "<module>".
+2) Copy that block (the whole { "key": "English text", ... } object).
+3) Create the file lang/<module>-<langcode>.json, e.g. lang/binom-fr.json,
+   containing:
+     {
+       "code": "<langcode>",
+       "name": "<language name, e.g. Français>",
+       "messages": { <the copied block with every value translated> }
+     }
+4) Translate EVERY value. Obey the rules in section 4.
+5) Validate the JSON, e.g.:   python3 -m json.tool lang/binom-fr.json
+6) Test in the browser: open the trainer page → language panel →
+   "＋ Sprache installieren" → select your file. The app confirms with
+   "Sprache installiert und aktiviert / Language installed and activated".
+
+--------------------------------------------------------------------------------
+4. TRANSLATION RULES (IMPORTANT — VIOLATIONS BREAK THE APP)
+--------------------------------------------------------------------------------
+- NEVER change keys (the text before each colon). The app looks strings up by
+  key; renamed or missing keys fall back to German or show the raw key.
+- NEVER change placeholders: {0}, {1}, {2}, ... They are replaced at runtime.
+  Example:  "quiz.score": "{0} of {1} correct"  →  keep {0} and {1}, translate
+  the words around them. You may reorder them within the sentence.
+- NEVER change HTML tags and entities. Strings are injected via innerHTML:
+  keep <b>, </b>, <br>, &amp;, &nbsp;, &lt;, &gt; exactly as they are.
+  Note: a literal ampersand must always stay written as &amp;
+- NEVER change math formulas and notation, e.g.:
+  (a + b)² = a² + 2ab + b² · x² · σ² · 10⁻⁶ · U = 2πr · b = φ·r · Δx · Δy ·
+  m = Δy / Δx · Σ xᵢ · α + β + γ = 180°
+- NEVER change Greek letters (α β γ δ ε ζ η θ ι κ λ μ ν ξ π ρ σ τ υ φ χ ψ ω
+  and capitals Α Β Γ Δ ...). They are mathematical symbols, not words.
+- KEEP emoji and symbols unchanged: 🖨️ 📚 🎯 📐 🏠 ✓ ✗ ⬆ ⬇ ⇩ ＋ ↺ 👁 ▸ ▾ · →
+  ≈ ± ° and similar.
+- KEEP pseudo-terminal command headings in English, e.g.
+  "train --greek --adaptive", "basics --symbols", "./start --progress" —
+  they mimic command-line input and look broken when translated.
+- Translate completely and naturally; use the informal "you" form consistently,
+  matching the friendly tone of the original.
+- Do not add or remove keys. Every key of the template block must appear
+  exactly once in your pack.
+- Output must be valid JSON: double quotes only, quotes and backslashes inside
+  strings properly escaped, no trailing commas, no comments.
+
+--------------------------------------------------------------------------------
+5. COPY-PASTE PROMPT FOR AI TRANSLATION
+--------------------------------------------------------------------------------
+Copy the prompt below, replace <LANGUAGE> and paste the module's messages
+block at the end. (Works with any AI chat tool.)
+
+--------------------------------------------------------------------------------
+You are translating the user interface of an offline math learning website
+called "Math-Lab" (originally German and English) into <LANGUAGE>.
+
+Below I paste a JSON block of English UI strings. Translate it according to
+these rules and return ONLY the translated JSON block:
+
+1. Keep every key (the text before each colon) exactly as it is.
+2. Keep placeholders {0}, {1}, {2}, ... unchanged; place them where they read
+   naturally in the translated sentence.
+3. Keep all HTML tags and entities unchanged: <b>, </b>, <br>, &amp;, &nbsp;,
+   &lt;, &gt;. A literal ampersand must remain written as &amp;.
+4. Keep all math formulas, variables, exponents and notation unchanged, e.g.
+   (a + b)² = a² + 2ab + b², x², σ², 10⁻⁶, U = 2πr, Δx, Δy, m = Δy / Δx.
+5. Keep all Greek letters unchanged (α β γ δ θ λ μ ν ξ π ρ σ τ φ χ ψ ω and
+   capitals) — they are mathematical symbols, not words.
+6. Keep emoji, arrows and symbols (🖨️ 📚 🎯 ✓ ✗ ⬆ ⬇ ⇩ ＋ ↺ 👁 ▸ ▾ · → ≈ ± °)
+   unchanged.
+7. Keep pseudo-terminal command headings in English, e.g.
+   "train --greek --adaptive", "basics --symbols".
+8. Translate naturally and completely, in the informal register, consistent
+   with the friendly tone of the original. Never leave source-language text
+   in a value.
+9. Do not add or remove keys. Return valid JSON: double-quoted strings,
+   proper escaping, no trailing commas, no comments.
+10. Output only the JSON block — no explanations, no markdown code fences.
+
+JSON block to translate:
+<PASTE THE "messages" BLOCK OF YOUR MODULE HERE>
+--------------------------------------------------------------------------------
+
+After receiving the result, validate it (python3 -m json.tool) and install it
+as described in section 3.
+
+--------------------------------------------------------------------------------
+6. QUALITY CHECK BEFORE SHIPPING
+--------------------------------------------------------------------------------
+- JSON is valid:            python3 -m json.tool lang/<module>-<code>.json
+- Key count matches the template block exactly.
+- No key was translated or renamed.
+- Every {0}/{1}/... placeholder still present in the corresponding value.
+- Formulas, Greek letters, emoji and &amp; entities untouched.
+- In-browser test: install the pack, switch language, click through all pages
+  of that trainer (start, basics, trainer, worksheet/teacher mode, info) and
+  check for raw keys like "ui.language" or broken layout.
+
+--------------------------------------------------------------------------------
+7. TROUBLESHOOTING
+--------------------------------------------------------------------------------
+- "Ungültige Sprachdatei / Invalid language file": the JSON is invalid or the
+  fields code / name / messages are missing or malformed.
+- Pack not found: the file must live in ./lang/ relative to the HTML page
+  (e.g. ./lang/griechisch-fr.json) and be named <module>-<code>.json where
+  <module> matches the trainer's LANG_PREFIX (see section 2).
+- Stale pack after an update: packs are cached in localStorage; re-install the
+  file or clear the site data.
+- Mixed German/English after switching: some keys may be missing in your pack;
+  the app falls back to German. Compare key sets with the template block.
+
+================================================================================
+End of guide — thank you for translating Math-Lab!
+================================================================================

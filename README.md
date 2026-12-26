@@ -30,7 +30,7 @@ Open the live link above, or clone the repo and serve it locally (required so br
 python3 -m http.server 8000
 ```
 
-### Sponsor the project
+## Sponsor the project
 
 Help keeping the lights on for more free learning tools.
 

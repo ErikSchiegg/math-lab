@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Funktionen &amp; Pre-Calculus – Trainer</title>
+<meta name="description" content="Interaktiver Offline-Trainer: Funktionsbegriff, lineare &amp; quadratische Funktionen, Transformationen, Exponential- &amp; Logarithmusfunktionen, Asymptoten – die Brücke zur Analysis in 8 Sprachen.">
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--blue);--accent2:var(--purple);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-grundlagen{--pa:var(--blue)}#page-trainer{--pa:var(--orange)}#page-info{--pa:var(--purple)}#sidebar{width:250px;min-width:250px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;transition:margin-left .25s}#sidebar.hidden{margin-left:-250px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle .lflag{font-size:17px;line-height:1}.lang-toggle button span:not(.lflag){font-size:12px}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="grundlagen"]{--na:var(--blue)}.nav-btn[data-page="trainer"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.ui,.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}button.ui:hover{border-color:var(--blue);color:var(--blue)}button.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}button.ui.primary:hover{border-color:var(--green2);color:var(--green2)}button.ui.big{font-size:15px;padding:12px 20px}button.ui:disabled{opacity:.45;cursor:default}select.ui,input.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 10px;border-radius:8px}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}label.ck input[type="checkbox"]{accent-color:var(--blue);width:16px;height:16px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red)}.formula.gold{border-left-color:var(--gold)}
+.svgrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}.svgcard{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.svgcard .cap{font-size:12px;color:var(--dim);margin-top:6px}.svgcard svg{max-width:100%;height:auto}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cheat .cc{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px;font-size:13px}.cheat .cc b{color:var(--gold)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}.frac .top{border-bottom:1.5px solid currentColor;padding:0 6px 2px}.frac .bot{padding:2px 6px 0}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}.mc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 14px;cursor:pointer;transition:all .15s;text-align:left}.mc:hover{border-color:var(--blue);transform:translateY(-1px)}.mc.sel{border-color:var(--blue);background:#16283f;color:var(--blue)}
+/* Funktionen-Modul: Interaktiv-Explorer (Slider, Info-Zeilen, Basis-Chips, Laws-Grid) */
+.explorer{margin-top:10px}.ctl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.slab{font-size:13px;color:var(--dim);min-width:190px;display:inline-flex;align-items:center;gap:8px}.slab b{color:var(--fg);min-width:52px;text-align:right}.slab input[type="range"]{flex:1;min-width:130px;accent-color:var(--blue)}.plotinfo{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pchip{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--dim)}.pchip b{color:var(--fg)}.bchip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:all .15s}.bchip:hover{border-color:var(--blue);color:var(--fg)}.bchip.on{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c)}
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}.law{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:8px;padding:10px 12px;font-size:14px;overflow-x:auto}@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.mc{min-height:44px}.slab{min-width:100%}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
+.sidebar-logo img:hover{opacity:1}
+#mobnav{display:none}
+@media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+#lmBody{display:none;margin-top:12px}#lmBody.open{display:block}
+.lm-lbl{font-size:11px;color:var(--dim);min-width:86px}
+.lm-chip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:all .15s}
+.lm-chip:hover{border-color:var(--blue);color:var(--fg)}
+.lm-chip.on{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c)}
+.lm-ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:12px;cursor:pointer;margin-right:16px}
+.lm-ck input{accent-color:var(--blue);width:15px;height:15px}
+.lm-inp{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:7px 8px;border-radius:8px}
+.lang-panel a.lguide{flex:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 6px}#lmPreview{display:none;position:fixed;inset:0;z-index:120;background:rgba(4,8,16,.72);overflow:auto;padding:20px 12px 40px}
+#lmPreview.open{display:block}
+#lmPreview .lmp-bar{max-width:820px;margin:0 auto 10px;display:flex;justify-content:flex-end}
+#lmPreview .lmp-sheet{background:#fff;color:#000;font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.45;max-width:820px;margin:0 auto;padding:30px 34px;border-radius:6px}
+#btnLmToggle .lm-lb-close{display:none}#btnLmToggle.lm-open .lm-lb-open{display:none}#btnLmToggle.lm-open .lm-lb-close{display:inline}
+#printSheet{display:none}
+.ps-root{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.45;color:#000}
+.ps-root .ps-head{border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:14px}
+.ps-root .ps-title{font-size:17pt;font-weight:bold}
+.ps-root .ps-topic{font-size:12pt;margin-top:2px}
+.ps-root .ps-meta{margin-top:10px;font-size:11.5pt}
+.ps-root .ps-meta span{margin-right:26px}
+.ps-root ol.ps-tasks{columns:2;column-gap:16mm;margin:6px 0 0 0;padding-left:0;list-style:none;counter-reset:psn}
+.ps-root ol.ps-tasks li{break-inside:avoid;margin:0 0 13px 0;padding-left:26px;position:relative;font-size:12.5pt}
+.ps-root ol.ps-tasks li::before{counter-increment:psn;content:counter(psn) ".";position:absolute;left:0;font-weight:bold}
+.ps-root .ps-write{display:inline-block;min-width:52mm;border-bottom:1px solid #000;height:1em;margin-left:6px}
+.ps-root.lo-compact ol.ps-tasks{columns:2;column-gap:10mm}
+.ps-root.lo-compact ol.ps-tasks li{margin-bottom:7px;font-size:11.5pt}
+.ps-root.lo-compact .ps-write{display:none}
+.ps-root.lo-roomy ol.ps-tasks{columns:1}
+.ps-root.lo-roomy ol.ps-tasks li{margin-bottom:20px}
+.ps-root.lo-roomy .ps-write{display:none}
+.ps-work{display:block;border:1px solid #000;border-radius:2px;height:24mm;margin-top:4mm}
+.ps-cheat{break-inside:avoid;border-top:1px solid #000;margin-top:16px;padding-top:8px}
+.ps-cheat .ps-cheat-t{font-weight:bold;font-size:11pt;margin-bottom:4px}
+.ps-cheat ul{columns:2;column-gap:12mm;margin:0;padding-left:16px;font-size:9.5pt}
+.ps-cheat li{margin-bottom:2px;break-inside:avoid}
+.ps-root .ps-solutions{break-before:page}
+.ps-root .ps-sol-title{font-size:14pt;font-weight:bold;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:10px}
+.ps-root ol.ps-sollist{columns:2;column-gap:16mm;margin:0;padding-left:22px;font-size:11pt}
+.ps-root ol.ps-sollist li{margin-bottom:5px;break-inside:avoid}
+@media print{
+  @page{margin:14mm}
+  html,body{display:block!important;background:#fff!important;color:#000!important;height:auto!important;min-height:0!important}
+  body>#sidebar,body>#hamburger,body>#mobnav{display:none!important}
+  main{display:block!important;padding:0!important;max-width:none!important}
+  .page{display:none!important}#page-grundlagen{display:block!important}
+  .explorer,.card,.qbox,.minibar,.progress-outer{display:none!important}
+  body.lm-printing main{display:none!important}
+  body.lm-printing #printSheet{display:block!important}
+}
+</style>
+</head><body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1>Funktionen &amp; Pre-Calculus</h1><div class="sub" data-i18n="fn.app.sub">Funktionen &amp; Pre-Calculus · Analysis-Brücke · Offline · v1.0</div><div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script><div class="lang-panel"><label for="langSelect" data-i18n="fn.ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="fn.ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="fn.ui.exportLang">⇩ Vorlage</button><a class="ui lguide" href="./TRANSLATION_GUIDE.txt" download data-i18n="fn.ui.guide">📘 Guide</a></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<a class="nav-btn home-link" href="./index.html" data-i18n="fn.nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="fn.nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="grundlagen" data-i18n="fn.nav.grundlagen">📚 Grundlagen &amp; Explorer</button>
+<button class="nav-btn" data-page="trainer" data-i18n="fn.nav.trainer">🎯 Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="fn.nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+</nav><main>
+<section class="page active" id="page-start">
+<h2 data-i18n="fn.start.h2">./start --funktionen</h2>
+<p class="lead" data-i18n="fn.start.lead">Funktionen &amp; Pre-Calculus – die Brücke zur Analysis: Funktionsbegriff, lineare &amp; quadratische Funktionen, Transformationen, Exponential- &amp; Logarithmusfunktionen – mit Explorern, Schnellcheck, 5 adaptiven Stufen und Lehrer-Modus.</p>
+<div class="card">
+<h3 data-i18n="fn.start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="fn.stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="fn.stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="fn.stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="fn.stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="fn.stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="fn.stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<p class="muted" id="weakTypes" style="margin-top:12px"></p>
+</div>
+<div class="card">
+<h3 data-i18n="fn.start.levels">Level-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="fn.lvl.1">1 – Funktionswerte &amp; Grundlagen</option>
+<option value="2" data-i18n="fn.lvl.2">2 – Lineare Funktionen</option>
+<option value="3" data-i18n="fn.lvl.3">3 – Quadratische Funktionen</option>
+<option value="4" data-i18n="fn.lvl.4">4 – Exponential- &amp; Logarithmusfunktionen</option>
+<option value="5" data-i18n="fn.lvl.5">5 – Gemischte Profi-Runde</option>
+</select>
+<label class="ck"><input type="checkbox" id="chkProg" checked><span data-i18n="fn.start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="fn.start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="fn.start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="fn.btn.start">Training starten</span></button>
+<button class="ui" id="btnExport" data-i18n="fn.btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="fn.btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</section><section class="page" id="page-grundlagen">
+<h2 data-i18n="fn.grundlagen.h2">grundlagen --funktionen</h2>
+<p class="lead" data-i18n="fn.grundlagen.lead">Sechs interaktive Abschnitte: vom Funktionsbegriff über Polynom- und Transformations-Explorer bis zu Exponential-, Logarithmus- und gebrochen-rationalen Funktionen.</p>
+<details class="acc" open><summary data-i18n="fn.g1.title">1 · Funktionsbegriff &amp; Vertikalentest</summary><div class="acc-body">
+<p data-i18n="fn.g1.p">Eine <b>Funktion</b> ordnet jedem x-Wert <b>genau einen</b> y-Wert zu: f: x ↦ f(x). Der <b>Vertikalentest</b> macht das sichtbar: schneidet eine vertikale Linie einen Graphen mehr als einmal, ist es <b>keine</b> Funktion (z.&nbsp;B. Kreis oder y² = x).</p>
+<div class="svgrow">
+<div class="svgcard"><svg width="240" height="200" viewBox="0 0 240 200" role="img"><line x1="12" y1="160" x2="228" y2="160" stroke="#5a6a8a" stroke-width="1.5"/><line x1="40" y1="12" x2="40" y2="188" stroke="#5a6a8a" stroke-width="1.5"/><path d="M 24 24 Q 120 176 216 24" fill="none" stroke="#3fb950" stroke-width="2.5"/><line x1="150" y1="12" x2="150" y2="188" stroke="#39d2c0" stroke-width="2" stroke-dasharray="5 4"/><circle cx="150" cy="103" r="4" fill="#39d2c0"/></svg><div class="cap" data-i18n="fn.g1.cap1">y = x² − 4 · Vertikale schneidet 1× → Funktion ✓</div></div>
+<div class="svgcard"><svg width="240" height="200" viewBox="0 0 240 200" role="img"><line x1="12" y1="160" x2="228" y2="160" stroke="#5a6a8a" stroke-width="1.5"/><line x1="40" y1="12" x2="40" y2="188" stroke="#5a6a8a" stroke-width="1.5"/><circle cx="120" cy="96" r="64" fill="none" stroke="#f85149" stroke-width="2.5"/><line x1="120" y1="12" x2="120" y2="188" stroke="#39d2c0" stroke-width="2" stroke-dasharray="5 4"/><circle cx="120" cy="32" r="4" fill="#39d2c0"/><circle cx="120" cy="160" r="4" fill="#39d2c0"/></svg><div class="cap" data-i18n="fn.g1.cap2">x² + y² = 100 (Kreis) · Vertikale schneidet 2× → keine Funktion ✗</div></div>
+</div>
+<span class="formula trap" data-i18n="fn.g1.trap">Merksatz: Jeder x-Wert genau ein y-Wert – sonst keine Funktion!</span>
+<p class="muted" data-i18n="fn.g1.note">Beispiele: y = x² ist eine Funktion; y² = x ist es nicht (für x = 4 gilt y = ±2).</p>
+</div></details>
+<details class="acc"><summary data-i18n="fn.g2.title">2 · Polynom-Plotter (Grad 1–3)</summary><div class="acc-body">
+<p data-i18n="fn.g2.p">Bewege die Regler für a, b, c, d und beobachte, wie <b>f(x) = a·x³ + b·x² + c·x + d</b> Form und Lage ändert: a kippt und streckt, b formt die Parabel-Schulter, c ändert die Steigung am Wendepunkt, d schiebt nach oben/unten.</p>
+<div class="explorer">
+<div class="ctl-row"><label class="slab">a <input type="range" id="p2a" min="-2" max="2" step="0.1" value="0.3"> <b id="p2av">0.3</b></label><label class="slab">b <input type="range" id="p2b" min="-3" max="3" step="0.1" value="-1"> <b id="p2bv">-1.0</b></label><label class="slab">c <input type="range" id="p2c" min="-5" max="5" step="0.5" value="0"> <b id="p2cv">0.0</b></label><label class="slab">d <input type="range" id="p2d" min="-5" max="5" step="0.5" value="0"> <b id="p2dv">0.0</b></label></div>
+<div class="svgcard"><svg id="p2svg" width="360" height="260" viewBox="0 0 360 260" role="img"></svg></div>
+<div class="plotinfo" id="p2info"></div>
+</div>
+</div></details><details class="acc"><summary data-i18n="fn.g3.title">3 · Transformations-Explorer</summary><div class="acc-body">
+<p data-i18n="fn.g3.p">Für <b>f(x) = x²</b> (grau): untersuche <b>g(x) = a·f(b·(x − c)) + d</b>. Stelle mit den Reglern ein: <b>a</b> = Stauchung/Streckung (a&lt;0: Spiegelung an der x-Achse), <b>b</b> = Stauchung in x-Richtung, <b>c</b> = Seitenverschiebung, <b>d</b> = Höhenverschiebung.</p>
+<div class="explorer">
+<div class="ctl-row"><label class="slab">a <input type="range" id="g3a" min="-3" max="3" step="0.1" value="1"> <b id="g3av">1.0</b></label><label class="slab">b <input type="range" id="g3b" min="-3" max="3" step="0.1" value="1"> <b id="g3bv">1.0</b></label><label class="slab">c <input type="range" id="g3c" min="-5" max="5" step="0.5" value="0"> <b id="g3cv">0.0</b></label><label class="slab">d <input type="range" id="g3d" min="-5" max="5" step="0.5" value="0"> <b id="g3dv">0.0</b></label></div>
+<div class="svgcard"><svg id="g3svg" width="360" height="260" viewBox="0 0 360 260" role="img"></svg></div>
+<div class="plotinfo" id="g3info"></div>
+</div>
+<span class="formula" data-i18n="fn.g3.rule">g(x) = a·f(b·(x − c)) + d — Reihenfolge: erst c (x), dann b, dann a (y), dann d.</span>
+</div></details>
+<details class="acc"><summary data-i18n="fn.g4.title">4 · Exponential-, Logarithmus- &amp; Umkehrfunktionen</summary><div class="acc-body">
+<p data-i18n="fn.g4.p">Wähle die Basis b ∈ {2, e, 10}: <b>f(x) = bˣ</b> (blau) und <b>f⁻¹(x) = log_b(x)</b> (orange) sind <b>Umkehrfunktionen</b> — der Graph von f⁻¹ ist die Spiegelung von f an der Winkelhalbierenden <b>y = x</b> (grau gestrichelt).</p>
+<div class="explorer">
+<div class="ctl-row"><button class="bchip on" id="b42">b = 2</button><button class="bchip" id="b4e">b = e</button><button class="bchip" id="b410">b = 10</button></div>
+<div class="svgcard"><svg id="g4svg" width="360" height="260" viewBox="0 0 360 260" role="img"></svg></div>
+<div class="plotinfo" id="g4info"></div>
+</div>
+<span class="formula" data-i18n="fn.g4.law">Umkehrregel: y = bˣ ⇔ x = log_b(y) · · · b^(log_b(x)) = x und log_b(bˣ) = x</span>
+</div></details><details class="acc"><summary data-i18n="fn.g5.title">5 · Gebrochen-rationale Funktionen &amp; Asymptoten</summary><div class="acc-body">
+<p data-i18n="fn.g5.p">Untersuche <b>f(x) = a/(x − c) + d</b>: Die Parabel-halme werden zu Hyperbel-Ästen. Die <b>vertikale Asymptote</b> x = c (rot gestrichelt) ist die Definitionslücke; die <b>horizontale Asymptote</b> y = d (grün gestrichelt) ist der Grenzwert für x → ±∞.</p>
+<div class="explorer">
+<div class="ctl-row"><label class="slab">a <input type="range" id="g5a" min="-4" max="4" step="0.5" value="1"> <b id="g5av">1.0</b></label><label class="slab">c <input type="range" id="g5c" min="-5" max="5" step="0.5" value="0"> <b id="g5cv">0.0</b></label><label class="slab">d <input type="range" id="g5d" min="-5" max="5" step="0.5" value="0"> <b id="g5dv">0.0</b></label></div>
+<div class="svgcard"><svg id="g5svg" width="360" height="260" viewBox="0 0 360 260" role="img"></svg></div>
+<div class="plotinfo" id="g5info"></div>
+</div>
+<span class="formula" data-i18n="fn.g5.rule">lim(x→±∞) a/(x−c) + d = d · · · x = c ist nicht im Definitionsbereich (D = ℝ \ {c})</span>
+</div></details>
+<details class="acc"><summary data-i18n="fn.g6.title">6 · Rechengesetze: Potenz-, Exponential- &amp; Logarithmusgesetze</summary><div class="acc-body">
+<p data-i18n="fn.g6.p">Die sechs Gesetze, ohne die Analysis nicht geht — sie gehören auf den Spickzettel:</p>
+<div class="laws">
+<div class="law" data-i18n="fn.law1">aᵐ · aⁿ = aᵐ⁺ⁿ</div>
+<div class="law" data-i18n="fn.law2">(aᵐ)ⁿ = aᵐ·ⁿ</div>
+<div class="law" data-i18n="fn.law3">a⁻ⁿ = 1/aⁿ · · · a⁰ = 1</div>
+<div class="law" data-i18n="fn.law4">log_a(x·y) = log_a(x) + log_a(y)</div>
+<div class="law" data-i18n="fn.law5">log_a(xⁿ) = n·log_a(x)</div>
+<div class="law" data-i18n="fn.law6">log_a(x) = ln(x)/ln(a) · · · ln(e) = 1</div>
+</div>
+<p class="muted" data-i18n="fn.g6.note">Tipp: Logarithmen „übersetzen" Multiplikation in Addition — genau deshalb waren sie vor dem Taschenrechner unverzichtbar.</p>
+</div></details>
+<div class="card" id="quizCard"><h3 data-i18n="fn.quiz.title">⚡ Schnellcheck — 8 Fragen</h3><p class="muted" style="margin-bottom:10px" data-i18n="fn.quiz.lead">Wahr oder falsch? Entscheide und prüfe die Erklärung.</p><div id="quizList"></div><p class="muted" id="quizScore" style="margin-top:10px"></p><div class="row" style="margin-top:10px"><button class="ui" id="btnQuizReset" data-i18n="fn.quiz.reset">↺ Schnellcheck zurücksetzen</button></div></div></section>
+<section class="page" id="page-trainer">
+<h2 data-i18n="fn.trainer.h2">train --funktionen --adaptiv</h2>
+<div class="row" style="justify-content:space-between"><p class="lead" style="margin:0"><span data-i18n="fn.trainer.level">Stufe</span> <span id="trainLevel">1</span> · <span data-i18n="fn.trainer.task">Aufgabe</span> <span id="trainCount">0</span></p><button class="ui" id="btnQuitTrain" data-i18n="fn.trainer.quit">✖ Beenden</button></div>
+<div class="minibar"><span class="chip"><span data-i18n="fn.trainer.streak">Serie</span> <b id="mbStreak">0</b></span><span class="chip"><span data-i18n="fn.trainer.acc">Trefferquote</span> <b id="mbAcc">–</b></span><span class="chip"><span data-i18n="fn.trainer.hints">Tipps</span> <b id="mbHints">0</b></span><span class="chip"><span data-i18n="fn.stat.level">Stufe</span> <b id="mbLevel">1</b></span></div>
+<div class="progress-outer"><div class="progress-inner" id="trainProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trainPrompt"></div>
+<div id="mcArea" class="hintbar"></div>
+<div id="hintArea"></div>
+<div id="trainFeedback" class="feedback"></div>
+<div class="row" style="justify-content:center"><button class="ui" id="btnHint">💡 Tipp (0/3)</button><button class="ui primary" id="btnCheck" data-i18n="fn.trainer.check">✓ Prüfen</button><button class="ui" id="btnNext" style="display:none" data-i18n="fn.trainer.next">Weiter →</button></div>
+</div>
+<div class="card">
+<h3 data-i18n="fn.cheat.title">📋 Spickzettel – Funktionen &amp; Pre-Calculus</h3>
+<div class="cheat" id="cheatGrid"></div>
+</div>
+<div class="card">
+<h3 data-i18n="fn.lm.title">🖨️ Lehrer-Modus / Übungszettel</h3>
+<p class="muted" style="font-size:12px;color:var(--dim);margin-bottom:12px" data-i18n="fn.lm.lead">Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.</p>
+<button class="ui" type="button" id="btnLmToggle" aria-expanded="false" aria-controls="lmBody"><span class="lm-lb-open" data-i18n="fn.lm.open">🖨️ Übungszettel öffnen ▸</span><span class="lm-lb-close" data-i18n="fn.lm.close">🖨️ Übungszettel schließen ▾</span></button>
+<div id="lmBody">
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 10px"><span class="lm-lbl" data-i18n="fn.lm.titleField">Eigener Titel / Thema</span><input class="ui lm-inp" type="text" id="lmTitleInp" data-i18n-ph="fn.lm.titlePh" placeholder="z. B. Kapitel 7b – Funktionen (leer = Standard)" style="flex:1;min-width:220px"></div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><span class="lm-lbl" data-i18n="fn.lm.level">Stufe</span><span id="lmLevels" style="display:flex;gap:8px;flex-wrap:wrap"></span><label class="lm-ck" style="margin:0"><input type="checkbox" id="lmMix" checked><span data-i18n="fn.lm.mix">Gemischt aus gewählten Stufen</span></label></div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><span class="lm-lbl" data-i18n="fn.lm.count">Anzahl Aufgaben</span><span id="lmCounts" style="display:flex;gap:8px;flex-wrap:wrap"></span><input class="ui lm-inp" type="number" id="lmCountInp" min="4" max="30" step="1" data-i18n-ph="fn.lm.countCustom" placeholder="4–30" title="Eigene Anzahl (4–30)" style="width:86px"><button class="ui" type="button" id="btnLmShuffle" data-i18n="fn.lm.shuffle">↻ Neu mischen</button></div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><span class="lm-lbl" data-i18n="fn.lm.layout">Layout</span><span id="lmLayouts" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px">
+<label class="lm-ck"><input type="checkbox" id="lmName" checked><span data-i18n="fn.lm.withName">Mit Name, Klasse &amp; Datum</span></label>
+<label class="lm-ck"><input type="checkbox" id="lmCheat"><span data-i18n="fn.lm.withCheat">Formelsammlung / Spickzettel unten auf Seite 1 mitdrucken</span></label>
+<label class="lm-ck"><input type="checkbox" id="lmSol" checked><span data-i18n="fn.lm.withSolutions">Lösungsblatt auf Seite 2 drucken</span></label>
+</div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+<button class="ui" type="button" id="btnLmPreview" data-i18n="fn.lm.preview">👁 Vorschau</button>
+<button class="ui primary" type="button" id="btnLmPrint" data-i18n="fn.lm.print">🖨️ Drucken / als PDF speichern</button>
+</div>
+</div>
+</div>
+</section><section class="page" id="page-info">
+<h2 data-i18n="fn.info.h2">architektur --info</h2>
+<p class="lead" data-i18n="fn.info.lead">Funktionen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.</p>
+<div class="card">
+<h3 data-i18n="fn.info.module">Modulstruktur</h3>
+<div class="diagram">
+<div class="dnode"><b data-i18n="fn.info.ui">UI-Schicht</b><br><span data-i18n="fn.info.ui.t">Start · Grundlagen-Explorer · Training · Info (Sidebar-Navigation)</span></div>
+<div class="darrow">↓</div>
+<div class="drow">
+<div class="dnode small"><b data-i18n="fn.info.gen">Generatoren</b><br><span data-i18n="fn.info.gen.t">5 Stufen: Funktionswerte → Lineare Funktionen → Quadratische Funktionen → Exp &amp; Log → Profi-Mix</span></div>
+<div class="dnode small"><b data-i18n="fn.info.hint">Tipp-System</b><br><span data-i18n="fn.info.hint.t">3 Stufen: Strategie → Erster Schritt → Lösungsweg</span></div>
+<div class="dnode small"><b data-i18n="fn.info.prog">Fortschritt</b><br><span data-i18n="fn.info.prog.t">localStorage + adaptive Stufung</span></div>
+</div>
+<div class="darrow">↓</div>
+<div class="dnode"><b data-i18n="fn.info.i18n">i18n-Schicht</b><br><span data-i18n="fn.info.i18n.t">DE/EN eingebaut + externe Sprachpakete (JSON)</span></div>
+</div>
+<p class="muted" style="margin-top:12px" data-i18n="fn.info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
+</div>
+</section>
+</main>
+<div id="printSheet" aria-hidden="true"></div>
+<div id="lmPreview" aria-hidden="true"><div class="lmp-bar"><button class="ui" type="button" id="btnLmPreviewClose" data-i18n="fn.lm.closePreview">✖ Vorschau schließen</button></div><div class="lmp-sheet" id="lmPreviewSheet"></div></div>
+<script>
+"use strict";
+/* ============================== I18N ============================== */
+var I18N={'de':{
+'fn.app.sub':"Funktionen &amp; Pre-Calculus · Analysis-Brücke · Offline · v1.0",
+'fn.ui.language':"Sprache",'fn.ui.install':"＋ Sprache installieren",'fn.ui.exportLang':"⇩ Vorlage",'fn.ui.guide':"📘 Anleitung",
+'fn.nav.home':"← Zur Übersicht",'fn.nav.start':"🏠 Start &amp; Fortschritt",'fn.nav.grundlagen':"📚 Grundlagen &amp; Explorer",'fn.nav.trainer':"🎯 Trainer",'fn.nav.info':"📐 Architektur &amp; Info",
+'fn.start.h2':"./start --funktionen",'fn.start.lead':"Funktionen &amp; Pre-Calculus – die Brücke zur Analysis. Interaktive Erklär-Explorer, Schnellcheck-Quiz, 5 adaptive Stufen und Lehrer-Modus.",'fn.start.progress':"Fortschritt &amp; Steuerung",'fn.start.levels':"Stufen:",'fn.start.auto':"Adaptiv",'fn.start.progmode':"5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).",
+'fn.stat.solved':"Gelöste Aufgaben",'fn.stat.acc':"Trefferquote",'fn.stat.streak':"Aktuelle Serie",'fn.stat.best':"Beste Serie",'fn.stat.level':"Aktuelles Level",'fn.stat.hints':"Genutzte Tipps",
+'fn.lvl.1':"1 – Funktionswerte &amp; Grundlagen",'fn.lvl.2':"2 – Lineare Funktionen",'fn.lvl.3':"3 – Quadratische Funktionen",'fn.lvl.4':"4 – Exponential- &amp; Logarithmusfunktionen",'fn.lvl.5':"5 – Gemischte Profi-Runde",
+'fn.btn.start':"Training starten",'fn.btn.export':"⇩ Fortschritt exportieren",'fn.btn.reset':"↺ Zurücksetzen",
+'fn.grundlagen.h2':"grundlagen --funktionen",'fn.grundlagen.lead':"Sechs interaktive Abschnitte: vom Funktionsbegriff über Polynom- und Translations-Explorer bis zu Exponential-, Logarithmus- und gebrochen-rationalen Funktionen.",
+'fn.g1.title':"1 · Funktionsbegriff &amp; Vertikalentest",'fn.g1.p':"Eine <b>Funktion</b> ordnet jedem x-Wert <b>genau einen</b> y-Wert zu: f: x ↦ f(x). Der <b>Vertikalentest</b> macht das sichtbar: schneidet eine vertikale Linie einen Graphen mehr als einmal, ist es <b>keine</b> Funktion (z.&nbsp;B. Kreis oder y² = x).",'fn.g1.cap1':"y = x² − 4 · Vertikale schneidet 1× → Funktion ✓",'fn.g1.cap2':"x² + y² = 100 (Kreis) · Vertikale schneidet 2× → keine Funktion ✗",'fn.g1.trap':"Merksatz: Jeder x-Wert genau ein y-Wert – sonst keine Funktion!",'fn.g1.note':"Beispiele: y = x² ist eine Funktion; y² = x ist es nicht (für x = 4 gilt y = ±2).",
+'fn.g2.title':"2 · Polynom-Plotter (Grad 1–3)",'fn.g2.p':"Bewege die Regler für a, b, c, d und beobachte, wie <b>f(x) = a·x³ + b·x² + c·x + d</b> Form und Lage ändert: a streckt und kippt, b formt die Parabel-Schulter, c ändert die Steigung, d schiebt nach oben/unten.",
+'fn.p2.roots':"Nullstellen",'fn.p2.vertex':"Scheitel",'fn.p2.y0':"y-Achse",'fn.p2.behavior':"Verhalten",'fn.p2.none':"–",
+'fn.g3.title':"3 · Transformations-Explorer",'fn.g3.p':"Für <b>f(x) = x²</b> (grau): untersuche <b>g(x) = a·f(b·(x − c)) + d</b>. <b>a</b> = Streckung/Stauchung (a&lt;0: Spiegelung an der x-Achse), <b>b</b> = Stauchung in x-Richtung, <b>c</b> = Seitenverschiebung, <b>d</b> = Höhenverschiebung.",'fn.g3.rule':"g(x) = a·f(b·(x − c)) + d — Reihenfolge: erst c (x), dann b, dann a (y), dann d.",'fn.g3.base':"f (grau)",'fn.g3.g':"g (blau)",
+'fn.g4.title':"4 · Exponential-, Logarithmus- &amp; Umkehrfunktionen",'fn.g4.p':"Wähle die Basis b ∈ {2, e, 10}: <b>f(x) = bˣ</b> (blau) und <b>f⁻¹(x) = log_b(x)</b> (orange) sind <b>Umkehrfunktionen</b> — der Graph von f⁻¹ ist die Spiegelung von f an der Winkelhalbierenden <b>y = x</b> (grau gestrichelt).",'fn.g4.law':"Umkehrregel: y = bˣ ⇔ x = log_b(y) · · · b^(log_b(x)) = x und log_b(bˣ) = x",'fn.g4.f':"f(x) = bˣ",'fn.g4.inv':"f⁻¹(x) = log_b(x)",'fn.g4.diag':"y = x (Spiegelachse)",
+'fn.g5.title':"5 · Gebrochen-rationale Funktionen &amp; Asymptoten",'fn.g5.p':"Untersuche <b>f(x) = a/(x − c) + d</b>: Die Hyperbel-Äste entstehen aus der Reihe 1/x. Die <b>vertikale Asymptote</b> x = c (rot gestrichelt) ist die Definitionslücke; die <b>horizontale Asymptote</b> y = d (grün gestrichelt) ist der Grenzwert für x → ±∞.",'fn.g5.rule':"lim(x→±∞) a/(x−c) + d = d · · · x = c ist nicht im Definitionsbereich (D = ℝ \\ {c})",'fn.g5.va':"Vertikale Asymptote",'fn.g5.ha':"Horizontale Asymptote",'fn.g5.dom':"Definitionsbereich",
+'fn.g6.title':"6 · Rechengesetze: Potenz-, Exponential- &amp; Logarithmusgesetze",'fn.g6.p':"Die sechs Gesetze, ohne die Analysis nicht geht — sie gehören auf den Spickzettel:",'fn.g6.note':"Tipp: Logarithmen „übersetzen“ Multiplikation in Addition — genau deshalb waren sie vor dem Taschenrechner unverzichtbar.",
+'fn.law1':"aᵐ · aⁿ = aᵐ⁺ⁿ",'fn.law2':"(aᵐ)ⁿ = aᵐ·ⁿ",'fn.law3':"a⁻ⁿ = 1/aⁿ · · · a⁰ = 1",'fn.law4':"log_a(x·y) = log_a(x) + log_a(y)",'fn.law5':"log_a(xⁿ) = n·log_a(x)",'fn.law6':"log_a(x) = ln(x)/ln(a) · · · ln(e) = 1",
+'fn.quiz.title':"⚡ Schnellcheck — 8 Fragen",'fn.quiz.lead':"Wahr oder falsch? Entscheide und prüfe die Erklärung.",'fn.quiz.reset':"↺ Schnellcheck zurücksetzen",'fn.quiz.right':"Richtig",'fn.quiz.wrong':"Falsch",'fn.quiz.score':"{0} von {1} richtig",'fn.quiz.done':"Alle 8 Fragen beantwortet – stark! 🎉",'fn.q1':"Jede Funktion besteht den Vertikalentest.",'fn.q2':"y = x² und y² = x sind beide Funktionen.",'fn.q3':"Der Graph von f(x) = mx + n schneidet die y-Achse im Punkt (0|n).",'fn.q4':"Die Parabel f(x) = x² − 4 hat die Nullstelle x = 2.",'fn.q5':"log_b(x) ist die Umkehrfunktion von bˣ.",'fn.q6':"Die Funktion f(x) = 1/x ist für x = 0 definiert.",'fn.q7':"Eine Verdopplung von a in g(x) = a·f(x) staucht den Graphen in y-Richtung.",'fn.q8':"Die horizontale Asymptote von f(x) = a/(x−c) + d ist y = d.",
+'fn.expl1':"Richtig – genau das ist die Bedeutung des Vertikalentests: jeder x-Wert darf nur einen y-Wert haben.",'fn.expl2':"Falsch – y² = x ist keine Funktion: für x = 4 gilt y = ±2 (zwei y-Werte).",'fn.expl3':"Richtig – für x = 0 gilt f(0) = n, der y-Achsenabschnitt ist also n.",'fn.expl4':"Richtig – x² − 4 = 0 ⇔ x² = 4 ⇔ x = ±2; x = 2 ist eine der beiden Nullstellen.",'fn.expl5':"Richtig – Exponential- und Logarithmusfunktion sind Umkehrfunktionen zueinander.",'fn.expl6':"Falsch – bei x = 0 ist die Division durch 0 nicht definiert; die Definitionsmenge ist ℝ\\{0}.",'fn.expl7':"Falsch – a·f(x) streckt/staucht in y-Richtung; eine Stauchung in x-Richtung wäre f(a·x).",'fn.expl8':"Richtig – für x → ±∞ geht a/(x−c) gegen 0, also bleibt y = d übrig.",'fn.cheat.title':"📋 Spickzettel – Funktionen &amp; Pre-Calculus",'fn.weak.l1':"Stufe 1 · Funktionswerte &amp; Grundlagen",'fn.weak.l2':"Stufe 2 · Lineare Funktionen",'fn.weak.l3':"Stufe 3 · Quadratische Funktionen",'fn.weak.l4':"Stufe 4 · Exp &amp; Log",'fn.weak.l5':"Stufe 5 · Profi-Mix",'fn.start.manage':"Verwalten",'fn.info.h2':"architektur --info",'fn.info.lead':"Funktionen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.",'fn.info.module':"Modulstruktur",'fn.info.ui':"UI-Schicht",'fn.info.ui.t':"Start · Grundlagen-Explorer · Training · Info (Sidebar-Navigation)",'fn.info.gen':"Generatoren",'fn.info.gen.t':"5 Stufen: Funktionswerte → Lineare Funktionen → Quadratische Funktionen → Exp &amp; Log → Profi-Mix",'fn.info.hint':"Tipp-System",'fn.info.hint.t':"3 Stufen: Strategie → Erster Schritt → Lösungsweg",'fn.info.prog':"Fortschritt",'fn.info.prog.t':"localStorage + adaptive Stufung",'fn.info.i18n':"i18n-Schicht",'fn.info.i18n.t':"DE/EN eingebaut + externe Sprachpakete (JSON)",'fn.info.ls':"Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.",
+'fn.trainer.h2':"train --funktionen --adaptiv",'fn.trainer.level':"Stufe",'fn.trainer.task':"Aufgabe",'fn.trainer.quit':"✖ Beenden",'fn.trainer.streak':"Serie",'fn.trainer.acc':"Trefferquote",'fn.trainer.hints':"Tipps",'fn.trainer.check':"✓ Prüfen",'fn.trainer.next':"Weiter →",'fn.trainer.up':"⬆ Stufe {0} erreicht – weiter so!",'fn.trainer.down':"⬇ Stufe auf {0} gesenkt – Übung macht den Meister.",
+'fn.fb.correct':"Richtig! ✓",'fn.fb.wrong':"Leider falsch.",'fn.fb.answer':"Richtig wäre:",'fn.fb.goodJob':"Stark – {0} von {1} in Folge richtig!",'fn.feedback.empty':"Bitte wähle zuerst eine Antwort.",
+'fn.hint.btn':"💡 Tipp ({0}/3)",'fn.hint.strat':"Strategie",'fn.hint.step':"Erster Schritt",'fn.hint.sol':"Lösungsweg",
+'fn.cmd.l1':"Berechne den Funktionswert:",'fn.cmd.l1b':"Welche dieser Relationen ist eine Funktion?",'fn.cmd.l1c':"Wie lautet die Definitionsmenge von",
+'fn.cmd.l2':"Bestimme die Steigung der Geraden durch die Punkte",'fn.cmd.l2b':"Bestimme die Nullstelle der linearen Funktion",'fn.cmd.l2c':"Welche Funktionsgleichung passt zum beschriebenen Graphen?",
+'fn.cmd.l3':"Bestimme den Scheitelpunkt der Parabel",'fn.cmd.l3b':"Bestimme die Nullstellen der quadratischen Funktion",'fn.cmd.l3c':"Wie viele Nullstellen hat die Funktion",
+'fn.cmd.l4':"Berechne den Potenzwert:",'fn.cmd.l4b':"Berechne den Logarithmus:",'fn.cmd.l4c':"Löse die Gleichung:",
+'fn.cmd.l5':"Verschiebe f(x) = x²: Was ist g(x)?",'fn.cmd.l5b':"Bestimme die Asymptoten der gebrochen-rationalen Funktion",'fn.cmd.l5c':"Bestimme f⁻¹(y₀) für die gegebene lineare Funktion:",
+'fn.h1.s1':"Setze den x-Wert in den Term ein und rechne Schritt für Schritt: erst das Quadrat/Mal, dann Plus/Minus.",'fn.h2.s1':"Erinnere dich: Steigung m = Δy/Δx (Änderung in y geteilt durch Änderung in x); Nullstelle: f(x) = 0 lösen nach x.",'fn.h3.s1':"Bringe die Parabel in die Scheitelform f(x) = a·(x−d)² + e – dann liest du den Scheitelpunkt (d|e) direkt ab. Nullstellen: f(x) = 0 lösen.",'fn.h4.s1':"Potenzen: aⁿ = a·a·… (n-mal); negative Exponenten: a⁻ⁿ = 1/aⁿ. Logarithmus: log_b(x) ist der Exponent, mit dem b zu x wird.",'fn.h5.s1':"Verschiebungen: x − c schiebt nach rechts, + d nach oben; Multiplikation davor streckt/staucht. Asymptoten: Nenner = 0 → vertikale Asymptote; Grenzwert → horizontale.",
+'fn.weak.types':"Schwerpunkte (mehr Falsch als Richtig): {0}",'fn.weak.none':"Noch keine Schwächen erkennbar – weiter so! 💪",
+'fn.lang.installed':"Sprache installiert und aktiviert.",'fn.lang.invalid':"Ungültige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.",
+'fn.confirm.reset':"Wirklich allen Fortschritt löschen?",
+'fn.mob.start':"Start",'fn.mob.grundlagen':"Explorer",'fn.mob.trainer':"Trainer",'fn.mob.info':"Info",'fn.lm.title':"🖨️ Lehrer-Modus / Übungszettel",'fn.lm.lead':"Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.",'fn.lm.open':"🖨️ Übungszettel öffnen ▸",'fn.lm.close':"🖨️ Übungszettel schließen ▾",'fn.lm.level':"Stufe",'fn.lm.count':"Anzahl Aufgaben",'fn.lm.shuffle':"↻ Neu mischen",'fn.lm.withName':"Mit Name, Klasse &amp; Datum",'fn.lm.withSolutions':"Lösungsblatt auf Seite 2 drucken",'fn.lm.print':"🖨️ Drucken / als PDF speichern",'fn.lm.topic':"Thema",'fn.lm.name':"Name",'fn.lm.date':"Datum",'fn.lm.klasse':"Klasse",'fn.lm.solutions':"Lösungsblatt",'fn.lm.solution':"Lösung",'fn.lm.titleField':"Eigener Titel / Thema",'fn.lm.titlePh':"z. B. Kapitel 7b – Funktionen (leer = Standard)",'fn.lm.defaultTitle':"Funktionen &amp; Pre-Calculus",'fn.lm.mix':"Gemischt aus gewählten Stufen",'fn.lm.countCustom':"Eigene Anzahl (4–30)",'fn.lm.layout':"Layout",'fn.lm.loCompact':"Kompakt (2-spaltig)",'fn.lm.loNormal':"Normal (Schreiblinie)",'fn.lm.loRoomy':"Großzügig (Rechenplatz)",'fn.lm.withCheat':"Formelsammlung / Spickzettel unten auf Seite 1 mitdrucken",'fn.lm.preview':"👁 Vorschau",'fn.lm.closePreview':"✖ Vorschau schließen",'fn.lm.cheatHead':"Formelsammlung",
+'fn.cheat.t1':"Lineare Funktion",'fn.cheat.t2':"Quadratische Funktion",'fn.cheat.t3':"p-q-Formel",'fn.cheat.t4':"Exponentialfunktion",'fn.cheat.t5':"Logarithmus",'fn.cheat.t6':"Umkehrfunktion",'fn.cheat.t7':"Gebrochen-rational",'fn.cheat.t8':"Transformationen"
+},'en':{
+'fn.app.sub':"Functions &amp; pre-calculus · analysis bridge · Offline · v1.0",
+'fn.ui.language':"Language",'fn.ui.install':"＋ Install language",'fn.ui.exportLang':"⇩ Template",'fn.ui.guide':"📘 Guide",
+'fn.nav.home':"← Back to overview",'fn.nav.start':"🏠 Start &amp; progress",'fn.nav.grundlagen':"📚 Basics &amp; explorers",'fn.nav.trainer':"🎯 Trainer",'fn.nav.info':"📐 Architecture &amp; info",
+'fn.start.h2':"./start --functions",'fn.start.lead':"Functions &amp; pre-calculus – the bridge to calculus: concept of a function, linear &amp; quadratic functions, transformations, exponential &amp; logarithmic functions – with explorers, quick check, 5 adaptive levels and teacher mode.",'fn.start.progress':"Your progress",'fn.start.levels':"Level selection (targeted training)",'fn.start.auto':"Adaptive",'fn.start.progmode':"5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).",
+'fn.stat.solved':"Tasks solved",'fn.stat.acc':"Hit rate",'fn.stat.streak':"Current streak",'fn.stat.best':"Best streak",'fn.stat.level':"Current level",'fn.stat.hints':"Hints used",
+'fn.lvl.1':"1 – Function values &amp; basics",'fn.lvl.2':"2 – Linear functions",'fn.lvl.3':"3 – Quadratic functions",'fn.lvl.4':"4 – Exponential &amp; logarithmic functions",'fn.lvl.5':"5 – Mixed pro round",
+'fn.btn.start':"Start training",'fn.btn.export':"⇩ Export progress",'fn.btn.reset':"↺ Reset",
+'fn.grundlagen.h2':"basics --functions",'fn.grundlagen.lead':"Six interactive sections: from the concept of a function via polynomial and transformation explorers to exponential, logarithmic and rational functions.",
+'fn.g1.title':"1 · Concept of a function &amp; vertical line test",'fn.g1.p':"A <b>function</b> assigns <b>exactly one</b> y-value to each x-value: f: x ↦ f(x). The <b>vertical line test</b> makes this visible: if a vertical line cuts a graph more than once, it is <b>not</b> a function (e.g. a circle or y² = x).",'fn.g1.cap1':"y = x² − 4 · vertical line cuts 1× → function ✓",'fn.g1.cap2':"x² + y² = 100 (circle) · vertical line cuts 2× → not a function ✗",'fn.g1.trap':"Remember: each x-value exactly one y-value – otherwise no function!",'fn.g1.note':"Examples: y = x² is a function; y² = x is not (for x = 4, y = ±2).",
+'fn.g2.title':"2 · Polynomial plotter (degree 1–3)",'fn.g2.p':"Move the sliders for a, b, c, d and watch how <b>f(x) = a·x³ + b·x² + c·x + d</b> changes shape and position: a stretches and flips, b shapes the parabola shoulder, c changes the slope, d shifts up/down.",
+'fn.p2.roots':"Roots",'fn.p2.vertex':"Vertex",'fn.p2.y0':"y-intercept",'fn.p2.behavior':"End behavior",'fn.p2.none':"–",
+'fn.g3.title':"3 · Transformation explorer",'fn.g3.p':"For <b>f(x) = x²</b> (grey): explore <b>g(x) = a·f(b·(x − c)) + d</b>. <b>a</b> = stretch/compression (a&lt;0: reflection in the x-axis), <b>b</b> = compression in x-direction, <b>c</b> = horizontal shift, <b>d</b> = vertical shift.",'fn.g3.rule':"g(x) = a·f(b·(x − c)) + d — order: first c (x), then b, then a (y), then d.",'fn.g3.base':"f (grey)",'fn.g3.g':"g (blue)",
+'fn.g4.title':"4 · Exponential, logarithmic &amp; inverse functions",'fn.g4.p':"Choose the base b ∈ {2, e, 10}: <b>f(x) = bˣ</b> (blue) and <b>f⁻¹(x) = log_b(x)</b> (orange) are <b>inverse functions</b> – the graph of f⁻¹ is the mirror image of f in the line <b>y = x</b> (grey dashed).",'fn.g4.law':"Inverse rule: y = bˣ ⇔ x = log_b(y) · · · b^(log_b(x)) = x and log_b(bˣ) = x",'fn.g4.f':"f(x) = bˣ",'fn.g4.inv':"f⁻¹(x) = log_b(x)",'fn.g4.diag':"y = x (mirror line)",
+'fn.g5.title':"5 · Rational functions &amp; asymptotes",'fn.g5.p':"Explore <b>f(x) = a/(x − c) + d</b>: the hyperbola branches arise from 1/x. The <b>vertical asymptote</b> x = c (red dashed) is the gap in the domain; the <b>horizontal asymptote</b> y = d (green dashed) is the limit for x → ±∞.",'fn.g5.rule':"lim(x→±∞) a/(x−c) + d = d · · · x = c is not in the domain (D = ℝ \\ {c})",'fn.g5.va':"Vertical asymptote",'fn.g5.ha':"Horizontal asymptote",'fn.g5.dom':"Domain",
+'fn.g6.title':"6 · Rules: power, exponential &amp; logarithm laws",'fn.g6.p':"The six laws you cannot do calculus without – they belong on the cheat sheet:",'fn.g6.note':"Tip: logarithms “translate” multiplication into addition – which is exactly why they were indispensable before calculators.",
+'fn.law1':"aᵐ · aⁿ = aᵐ⁺ⁿ",'fn.law2':"(aᵐ)ⁿ = aᵐ·ⁿ",'fn.law3':"a⁻ⁿ = 1/aⁿ · · · a⁰ = 1",'fn.law4':"log_a(x·y) = log_a(x) + log_a(y)",'fn.law5':"log_a(xⁿ) = n·log_a(x)",'fn.law6':"log_a(x) = ln(x)/ln(a) · · · ln(e) = 1",
+'fn.quiz.title':"⚡ Quick check — 8 questions",'fn.quiz.lead':"True or false? Decide and check the explanation.",'fn.quiz.reset':"↺ Reset quick check",'fn.quiz.right':"True",'fn.quiz.wrong':"False",'fn.quiz.score':"{0} of {1} correct",'fn.quiz.done':"All 8 questions answered – great! 🎉",'fn.q1':"Every function passes the vertical line test.",'fn.q2':"y = x² and y² = x are both functions.",'fn.q3':"The graph of f(x) = mx + n crosses the y-axis at the point (0|n).",'fn.q4':"The parabola f(x) = x² − 4 has the root x = 2.",'fn.q5':"log_b(x) is the inverse function of bˣ.",'fn.q6':"The function f(x) = 1/x is defined for x = 0.",'fn.q7':"Doubling a in g(x) = a·f(x) compresses the graph in the y-direction.",'fn.q8':"The horizontal asymptote of f(x) = a/(x−c) + d is y = d.",
+'fn.expl1':"True – that is exactly the meaning of the vertical line test: each x-value may have only one y-value.",'fn.expl2':"False – y² = x is not a function: for x = 4, y = ±2 (two y-values).",'fn.expl3':"True – for x = 0 we get f(0) = n, so the y-intercept is n.",'fn.expl4':"True – x² − 4 = 0 ⇔ x² = 4 ⇔ x = ±2; x = 2 is one of the two roots.",'fn.expl5':"True – exponential and logarithmic functions are inverses of each other.",'fn.expl6':"False – division by 0 at x = 0; the domain is ℝ\\{0}.",'fn.expl7':"False – a·f(x) stretches/compresses in the y-direction; a compression in x-direction would be f(a·x).",'fn.expl8':"True – as x → ±∞, a/(x−c) goes to 0, so y = d remains.",'fn.cheat.title':"📋 Cheat sheet – functions &amp; pre-calculus",'fn.weak.l1':"Level 1 · function values &amp; basics",'fn.weak.l2':"Level 2 · linear functions",'fn.weak.l3':"Level 3 · quadratic functions",'fn.weak.l4':"Level 4 · exp &amp; log",'fn.weak.l5':"Level 5 · pro mix",'fn.start.manage':"Manage",'fn.info.h2':"architecture --info",'fn.info.lead':"Functions trainer: a single HTML file, no dependencies, fully offline.",'fn.info.module':"Module structure",'fn.info.ui':"UI layer",'fn.info.ui.t':"Start · basics explorers · training · info (sidebar navigation)",'fn.info.gen':"Generators",'fn.info.gen.t':"5 levels: function values → linear functions → quadratic functions → exp &amp; log → pro mix",'fn.info.hint':"Hint system",'fn.info.hint.t':"3 steps: strategy → first step → solution path",'fn.info.prog':"Progress",'fn.info.prog.t':"localStorage + adaptive levels",'fn.info.i18n':"i18n layer",'fn.info.i18n.t':"DE/EN built in + external language packs (JSON)",'fn.info.ls':"Everything is stored locally in the browser (localStorage). No data is transmitted.",
+'fn.trainer.h2':"train --functions --adaptive",'fn.trainer.level':"Level",'fn.trainer.task':"Task",'fn.trainer.quit':"✖ Quit",'fn.trainer.streak':"Streak",'fn.trainer.acc':"Hit rate",'fn.trainer.hints':"Hints",'fn.trainer.check':"✓ Check",'fn.trainer.next':"Next →",'fn.trainer.up':"⬆ Level {0} reached – keep it up!",'fn.trainer.down':"⬇ Level lowered to {0} – practice makes perfect.",
+'fn.fb.correct':"Correct! ✓",'fn.fb.wrong':"Sorry, wrong.",'fn.fb.answer':"The correct answer is:",'fn.fb.goodJob':"Great – {0} of {1} in a row!",'fn.feedback.empty':"Please choose an answer first.",
+'fn.hint.btn':"💡 Hint ({0}/3)",'fn.hint.strat':"Strategy",'fn.hint.step':"First step",'fn.hint.sol':"Solution path",
+'fn.cmd.l1':"Calculate the function value:",'fn.cmd.l1b':"Which of these relations is a function?",'fn.cmd.l1c':"What is the domain of",
+'fn.cmd.l2':"Find the slope of the line through the points",'fn.cmd.l2b':"Find the root (zero) of the linear function",'fn.cmd.l2c':"Which equation matches the described graph?",
+'fn.cmd.l3':"Find the vertex of the parabola",'fn.cmd.l3b':"Find the roots of the quadratic function",'fn.cmd.l3c':"How many roots does the function have?",
+'fn.cmd.l4':"Calculate the power:",'fn.cmd.l4b':"Calculate the logarithm:",'fn.cmd.l4c':"Solve the equation:",
+'fn.cmd.l5':"Shift f(x) = x²: what is g(x)?",'fn.cmd.l5b':"Find the asymptotes of the rational function",'fn.cmd.l5c':"Find f⁻¹(y₀) for the given linear function:",
+'fn.h1.s1':"Substitute the x-value into the expression and calculate step by step: power/multiplication first, then plus/minus.",'fn.h2.s1':"Remember: slope m = Δy/Δx (change in y divided by change in x); root: solve f(x) = 0 for x.",'fn.h3.s1':"Convert the parabola to vertex form f(x) = a·(x−d)² + e – then you can read the vertex (d|e) directly. Roots: solve f(x) = 0.",'fn.h4.s1':"Powers: aⁿ = a·a·… (n times); negative exponents: a⁻ⁿ = 1/aⁿ. Logarithm: log_b(x) is the exponent that b must be raised to in order to get x.",'fn.h5.s1':"Shifts: x − c moves right, + d moves up; a factor in front stretches/compresses. Asymptotes: denominator = 0 → vertical asymptote; limit → horizontal asymptote.",
+'fn.weak.types':"Focus areas (more wrong than right): {0}",'fn.weak.none':"No weaknesses visible yet – keep it up! 💪",
+'fn.lang.installed':"Language installed and activated.",'fn.lang.invalid':"Invalid language file: expects JSON with the fields code, name and messages.",
+'fn.confirm.reset':"Really delete all progress?",
+'fn.mob.start':"Start",'fn.mob.grundlagen':"Explorers",'fn.mob.trainer':"Trainer",'fn.mob.info':"Info",
+'fn.lm.title':"🖨️ Teacher mode / worksheet",'fn.lm.lead':"Generate a worksheet as a plain print sheet – black on white, with optional name line and solution sheet.",'fn.lm.open':"🖨️ Open worksheet ▸",'fn.lm.close':"🖨️ Close worksheet ▾",'fn.lm.level':"Level",'fn.lm.count':"Number of tasks",'fn.lm.shuffle':"↻ Re-shuffle",'fn.lm.withName':"With name, class &amp; date",'fn.lm.withSolutions':"Print solution sheet on page 2",'fn.lm.print':"🖨️ Print / save as PDF",'fn.lm.topic':"Topic",'fn.lm.name':"Name",'fn.lm.date':"Date",'fn.lm.klasse':"Class",'fn.lm.solutions':"Solution sheet",'fn.lm.solution':"Solution",'fn.lm.titleField':"Custom title / topic",'fn.lm.titlePh':"e.g. Chapter 7b – functions (empty = default)",'fn.lm.defaultTitle':"Functions &amp; pre-calculus",'fn.lm.mix':"Mixed from selected levels",'fn.lm.countCustom':"Custom count (4–30)",'fn.lm.layout':"Layout",'fn.lm.loCompact':"Compact (2-column)",'fn.lm.loNormal':"Normal (write-in line)",'fn.lm.loRoomy':"Roomy (work space)",'fn.lm.withCheat':"Print formula collection / cheat sheet at the bottom of page 1",'fn.lm.preview':"👁 Preview",'fn.lm.closePreview':"✖ Close preview",'fn.lm.cheatHead':"Formula collection",
+'fn.cheat.t1':"Linear function",'fn.cheat.t2':"Quadratic function",'fn.cheat.t3':"Quadratic formula (p-q)",'fn.cheat.t4':"Exponential function",'fn.cheat.t5':"Logarithm",'fn.cheat.t6':"Inverse function",'fn.cheat.t7':"Rational function",'fn.cheat.t8':"Transformations"
+}
+};/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n){return String(Math.round(n*100)/100)}
+/* ---------- i18n runtime ---------- */
+const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('funktionenTrainerExternalLangs')||'{}');
+const URL_LANG=new URLSearchParams(location.search).get('lang');
+let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';
+if(LANG!=='de'&&LANG!=='en'&&!EXTERNAL_LANGS[LANG])LANG='de';
+const LANG_PREFIX='funktionen';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',flag:'🇩🇪',builtin:true},
+{code:'en',name:'English',flag:'🇬🇧',builtin:true},
+{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
+{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
+];
+function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('funktionenTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('fn.lang.installed'))}catch(e){alert(t('fn.lang.invalid'))}}
+function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons()}
+function refreshLangOptions(){const sel=$('langSelect');if(!sel)return;sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
+function setLang(code){LANG=code;try{localStorage.setItem('funktionenTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderCheat();renderLmChips();renderExplorers();renderActive();if(curTask)$('trainPrompt').innerHTML=curTask.prompt;try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks()}/* ---------- persistence & adaptive levels ---------- */
+const DBKEY='funktionenTrainerV1';
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,quiz:{},tasks:{}}}
+let DB=defaultDB();
+try{const raw=localStorage.getItem(DBKEY);if(raw)DB=Object.assign(defaultDB(),JSON.parse(raw))}catch(e){}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
+function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
+function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('fn.trainer.up',{0:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('fn.trainer.down',{0:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
+/* ---------- stats & minibar ---------- */
+function accStr(){return DB.total?Math.round(100*DB.ok/DB.total)+'%':'–'}
+function renderStats(){
+$('stTotal').textContent=DB.total;$('stAcc').textContent=accStr();$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;
+$('levelSelect').value=DB.level;$('chkProg').checked=!!DB.prog;
+const weak=[];for(let l=1;l<=5;l++){const s=DB.tasks['l'+l];if(s&&s.w>s.c&&s.w>=2)weak.push(t('fn.weak.l'+l))}
+$('weakTypes').innerHTML=weak.length?t('fn.weak.types',{0:weak.join(', ')}):t('fn.weak.none');
+}
+function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=accStr();$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level}/* ---------- interaktive Explorer (SVG-Plots) ---------- */
+function frame(xmin,xmax,ymin,ymax){
+const W=360,H=260,L=30,R=8,T=10,B=22;
+return{W:W,H:H,L:L,R:R,T:T,B:B,xmin:xmin,xmax:xmax,ymin:ymin,ymax:ymax,
+X:function(x){return L+(x-xmin)/(xmax-xmin)*(W-L-R)},
+Y:function(y){return H-B-(y-ymin)/(ymax-ymin)*(H-T-B)}};
+}
+function axes(f){
+let s='';
+for(let gx=Math.ceil(f.xmin);gx<=f.xmax;gx++){if(gx===0)continue;s+='<line x1="'+f.X(gx).toFixed(1)+'" y1="'+f.T+'" x2="'+f.X(gx).toFixed(1)+'" y2="'+(f.H-f.B)+'" stroke="#1c2536" stroke-width="1"/>';}
+for(let gy=Math.ceil(f.ymin);gy<=f.ymax;gy++){if(gy===0)continue;s+='<line x1="'+f.L+'" y1="'+f.Y(gy).toFixed(1)+'" x2="'+(f.W-f.R)+'" y2="'+f.Y(gy).toFixed(1)+'" stroke="#1c2536" stroke-width="1"/>';}
+s+='<line x1="'+f.L+'" y1="'+f.Y(0).toFixed(1)+'" x2="'+(f.W-f.R)+'" y2="'+f.Y(0).toFixed(1)+'" stroke="#5a6a8a" stroke-width="1.5"/>';
+s+='<line x1="'+f.X(0).toFixed(1)+'" y1="'+f.T+'" x2="'+f.X(0).toFixed(1)+'" y2="'+(f.H-f.B)+'" stroke="#5a6a8a" stroke-width="1.5"/>';
+return s;
+}
+function curve(f,fn,color){
+let dstr='',pen=false;
+const N=340;
+for(let i=0;i<=N;i++){
+const x=f.xmin+(f.xmax-f.xmin)*i/N,y=fn(x);
+if(!isFinite(y)||y<f.ymin||y>f.ymax){pen=false;continue;}
+dstr+=(pen?'L':'M')+f.X(x).toFixed(1)+' '+f.Y(y).toFixed(1)+' ';pen=true;
+}
+return '<path d="'+dstr+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round"/>';
+}
+function dline(f,x1,y1,x2,y2,color,dash){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="'+dash+'"/>';}
+function n1(v){return (Math.round(v*10)/10).toFixed(1)}
+function sgn(v){return (v<0?' − ':' + ')+n1(Math.abs(v))}
+let g4base=2;
+function renderExplorers(){
+/* g2 · Polynom-Plotter */
+const a=+$('p2a').value,b=+$('p2b').value,c=+$('p2c').value,d=+$('p2d').value;
+$('p2av').textContent=n1(a);$('p2bv').textContent=n1(b);$('p2cv').textContent=n1(c);$('p2dv').textContent=n1(d);
+const f2=frame(-4,4,-8,8);
+const fp=function(x){return a*x*x*x+b*x*x+c*x+d};
+$('p2svg').innerHTML=axes(f2)+curve(f2,fp,'#39d2c0');
+let roots=[];
+for(let i=0;i<800;i++){const x0=-4+i*0.01,x1=x0+0.01,y0=fp(x0),y1=fp(x1);
+if(y0===0){roots.push(x0);continue;}
+if(y0*y1<0){let lo=x0,hi=x1;for(let k=0;k<50;k++){const m=(lo+hi)/2;if(fp(lo)*fp(m)<=0)hi=m;else lo=m;}roots.push((lo+hi)/2);}}
+let rtxt=roots.length?roots.map(function(r){return fmt(r)}).join(', '):t('fn.p2.none');
+let beh;
+if(a!==0)beh=a>0?'−∞ ↝ +∞':'+∞ ↝ −∞';
+else if(b!==0)beh=b>0?'+∞ ↝ +∞':'−∞ ↝ −∞';
+else if(c!==0)beh=c>0?'−∞ ↝ +∞':'+∞ ↝ −∞';
+else beh=t('fn.p2.none');
+$('p2info').innerHTML='<span class="chip">'+t('fn.p2.roots')+': <b>'+rtxt+'</b></span><span class="chip">'+t('fn.p2.y0')+': <b>(0|'+fmt(d)+')</b></span><span class="chip">'+t('fn.p2.behavior')+': <b>'+beh+'</b></span>';
+/* g3 · Transformations-Explorer */
+const ga=+$('g3a').value,gb=+$('g3b').value,gc=+$('g3c').value,gd=+$('g3d').value;
+$('g3av').textContent=n1(ga);$('g3bv').textContent=n1(gb);$('g3cv').textContent=n1(gc);$('g3dv').textContent=n1(gd);
+const f3=frame(-6,6,-6,6);
+const fq=function(x){return ga*Math.pow(gb*(x-gc),2)+gd};
+$('g3svg').innerHTML=axes(f3)+curve(f3,function(x){return x*x},'#6e7a94')+curve(f3,fq,'#39d2c0');
+$('g3info').innerHTML='<span class="chip"><b style="color:#6e7a94">f</b> '+t('fn.g3.base')+'</span><span class="chip"><b style="color:#39d2c0">g</b> '+t('fn.g3.g')+'</span><span class="chip">g(x) = '+n1(ga)+'·('+n1(gb)+'·(x'+(gc<0?' + ':' − ')+n1(Math.abs(gc))+'))²'+sgn(gd)+'</span>';
+/* g4 · Exp/Log & Umkehrfunktion */
+const f4=frame(-2,8,-2,8);
+const lb=Math.log(g4base);
+$('g4svg').innerHTML=axes(f4)+curve(f4,function(x){return Math.pow(g4base,x)},'#39d2c0')+curve(f4,function(x){return x>0?Math.log(x)/lb:NaN},'#d29922')+dline(f4,f4.X(-2),f4.Y(-2),f4.X(8),f4.Y(8),'#6e7a94','6 5');
+$('g4info').innerHTML='<span class="chip"><b style="color:#39d2c0">f</b> '+t('fn.g4.f')+'</span><span class="chip"><b style="color:#d29922">f⁻¹</b> '+t('fn.g4.inv')+'</span><span class="chip" style="color:#6e7a94">'+t('fn.g4.diag')+'</span>';
+/* g5 · Gebrochen-rational & Asymptoten */
+const ra=+$('g5a').value,rc=+$('g5c').value,rd=+$('g5d').value;
+$('g5av').textContent=n1(ra);$('g5cv').textContent=n1(rc);$('g5dv').textContent=n1(rd);
+const f5=frame(-6,6,-6,6);
+const fr=function(x){return ra/(x-rc)+rd};
+let s5=axes(f5)+curve(f5,fr,'#39d2c0')+dline(f5,f5.X(rc),f5.T,f5.X(rc),f5.H-f5.B,'#f85149','6 5')+dline(f5,f5.L,f5.Y(rd),f5.W-f5.R,f5.Y(rd),'#3fb950','6 5');
+$('g5svg').innerHTML=s5;
+$('g5info').innerHTML='<span class="chip"><b style="color:#f85149">'+t('fn.g5.va')+':</b> x = '+n1(rc)+'</span><span class="chip"><b style="color:#3fb950">'+t('fn.g5.ha')+':</b> y = '+n1(rd)+'</span><span class="chip">'+t('fn.g5.dom')+': <b>ℝ \\ {'+n1(rc)+'}</b></span>';
+}
+function wireExplorers(){
+['p2a','p2b','p2c','p2d','g3a','g3b','g3c','g3d','g5a','g5c','g5d'].forEach(function(id){$(id).addEventListener('input',renderExplorers)});
+const bb={b42:2,b4e:Math.E,b410:10};
+Object.keys(bb).forEach(function(id){$(id).addEventListener('click',function(){g4base=bb[id];['b42','b4e','b410'].forEach(function(k){$(k).classList.toggle('on',k===id)});renderExplorers()})});
+}/* ---------- Schnellcheck (Wahr/Falsch-Quiz) ---------- */
+const QUIZ=[{a:true},{a:false},{a:true},{a:true},{a:true},{a:false},{a:false},{a:true}];
+function renderQuiz(){
+const box=$('quizList');if(!box)return;
+box.innerHTML='';let done=0,right=0;
+QUIZ.forEach(function(item,i){
+const key='q'+(i+1);const st=DB.quiz[key];if(st){done++;if(st.ok)right++;}
+const div=document.createElement('div');div.className='quiz-item'+(st?' solved':'');
+const qt=document.createElement('div');qt.className='qt';qt.innerHTML='<b>'+String(i+1)+'.</b> '+t('fn.q'+(i+1));
+const btns=document.createElement('div');btns.className='btns';
+[['R','fn.quiz.right',true],['F','fn.quiz.wrong',false]].forEach(function(pair){
+const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t(pair[1]);
+if(st){b.disabled=true;if(pair[2]===item.a)b.classList.add('right');else if(st.given===pair[2]&&!st.ok)b.classList.add('wrong');}
+b.addEventListener('click',function(){if(DB.quiz[key])return;const ok=pair[2]===item.a;DB.quiz[key]={given:pair[2],ok:ok};saveDB();renderQuiz();});
+btns.appendChild(b);
+});
+const ex=document.createElement('div');ex.className='expl';
+ex.innerHTML=st?((st.ok?'<b class="ok">✓ '+t('fn.quiz.right')+'</b> — ':'<b class="no">✗ '+t('fn.quiz.wrong')+'</b> — ')+t('fn.expl'+(i+1))):'';
+div.appendChild(qt);div.appendChild(btns);div.appendChild(ex);
+box.appendChild(div);
+});
+const sc=$('quizScore');
+sc.innerHTML=done===0?'':(done<8?t('fn.quiz.score',{0:right,1:done}):t('fn.quiz.score',{0:right,1:8})+' · '+t('fn.quiz.done'));
+const rb=$('btnQuizReset');if(rb&&!rb._wired){rb._wired=1;rb.addEventListener('click',function(){DB.quiz={};saveDB();renderQuiz();});}
+}
+/* ---------- Spickzettel ---------- */
+const CHEAT=[
+{tk:'fn.cheat.t1',f:'f(x) = mx + n',d:'m = Steigung · n = y-Achsenabschnitt<br>Nullstelle: x₀ = −n/m · Steigung: m = (y₂−y₁)/(x₂−x₁)'},
+{tk:'fn.cheat.t2',f:'f(x) = ax² + bx + c',d:'Parabel, Scheitel bei x = −b/(2a) · Scheitelform: f(x) = a(x−d)² + e'},
+{tk:'fn.cheat.t3',f:'x² + px + q = 0',d:'x₁,₂ = −p/2 ± √((p/2)² − q) · Diskriminante D = (p/2)² − q'},
+{tk:'fn.cheat.t4',f:'f(x) = a·bˣ',d:'b > 0, b ≠ 1 · y-Achse: f(0) = a · Growth: b > 1 · Decay: 0 < b < 1'},
+{tk:'fn.cheat.t5',f:'log_b(x) = y ⇔ bʸ = x',d:'log(xy) = log x + log y · log(xⁿ) = n·log x · lg = log₁₀ · ln = log_e'},
+{tk:'fn.cheat.t6',f:'f⁻¹(f(x)) = x = f(f⁻¹(x))',d:'Graph von f⁻¹ = Spiegelung von f an y = x · Umkehrfunktion nur bei bijektiven f'},
+{tk:'fn.cheat.t7',f:'f(x) = a/(x−c) + d',d:'VA: x = c · HA: y = d · Definitionsbereich: ℝ \\ {c} · Hyperbel'},
+{tk:'fn.cheat.t8',f:'g(x) = a·f(b(x−c)) + d',d:'c: seitlich · d: hoch · a: Streckung/Stauchung in y (a<0: Spiegelung) · b: in x'}
+];
+function renderCheat(){
+const box=$('cheatGrid');if(!box)return;
+box.innerHTML=CHEAT.map(function(c){return '<div class="cc"><b>'+t(c.tk)+'</b><div style="margin-top:6px;font-family:var(--mono);color:var(--fg)">'+c.f+'</div><div style="margin-top:6px">'+c.d+'</div></div>'}).join('');
+}/* ---------- Generatoren: Stufe 1 (Funktionswerte & Grundlagen) ---------- */
+function genL1(){
+const weak='l1';const v=Math.random();
+if(v<0.45){
+const lin=Math.random()<0.6;
+let p=0,q=0,x0=0,fs='',val=0,sub='';
+if(lin){p=randi(-4,4);if(p===0)p=3;q=randi(-6,6);x0=randi(-3,3);
+fs='f(x) = '+fmt(p)+'x'+(q<0?' − '+fmt(-q):q>0?' + '+fmt(q):'');
+sub=fmt(p)+'·('+fmt(x0)+')'+(q<0?' − '+fmt(-q):q>0?' + '+fmt(q):'');
+val=p*x0+q;}
+else{const qq=randi(-5,5);x0=randi(-3,3);
+fs='f(x) = x²'+(qq<0?' − '+fmt(-qq):qq>0?' + '+fmt(qq):'');
+sub='('+fmt(x0)+')²'+(qq<0?' − '+fmt(-qq):qq>0?' + '+fmt(qq):'');
+val=x0*x0+qq;}
+const opts=[String(val)];
+const pool=[-3,-2,-1,1,2,3];
+while(opts.length<4){const d=String(val+rnd(pool));if(opts.indexOf(d)<0)opts.push(d);}
+shuffle(opts);
+return{weak:weak,prompt:t('fn.cmd.l1')+' <b>'+fs+'</b> — <b>f('+x0+') = ?</b>',options:opts,ans:String(val),
+hints:[t('fn.h1.s1'),'f('+x0+') = '+sub,'f('+x0+') = '+fmt(val)],ansStr:'f('+x0+') = '+fmt(val)};
+}
+if(v<0.75){
+const funcs=['y = 2x + 1','y = x² − 3','y = −x + 4','y = 3'];
+const nonfuncs=['y² = x','x² + y² = 4','y = ±√x','x = y²'];
+const correct=rnd(funcs);
+const nf=shuffle(nonfuncs.slice()).slice(0,3);
+const opts=shuffle([correct].concat(nf));
+return{weak:weak,prompt:t('fn.cmd.l1b'),options:opts,ans:correct,
+hints:[t('fn.h1.s1'),'x = 4 → y² = 4 → y = ±2 ✗','y = 2x + 1 → y(4) = 9 (nur ein y) ✓'],ansStr:correct};
+}
+const c=randi(-5,5);if(c===0)c=3;
+const correct='ℝ \\ {'+fmt(c)+'}';
+const opts=shuffle([correct,'ℝ','{'+fmt(c)+'}','ℝ \\ {−'+fmt(c)+'}']);
+return{weak:weak,prompt:t('fn.cmd.l1c')+' <b>f(x) = 1/(x − '+fmt(c)+')</b> — <b>D = ?</b>',options:opts,ans:correct,
+hints:[t('fn.h1.s1'),'Nenner ≠ 0: x − '+fmt(c)+' ≠ 0','x ≠ '+fmt(c)+' → D = ℝ \\ {'+fmt(c)+'}'],ansStr:correct};
+}
+/* ---------- Generatoren: Stufe 2 (Lineare Funktionen) ---------- */
+function genL2(){
+const weak='l2';const v=Math.random();
+if(v<0.4){
+const m=rnd([-3,-2,-1,1,2,3]);
+const x1=randi(-3,1),x2=x1+randi(1,3),y1=randi(-3,3),y2=y1+m*(x2-x1);
+const opts=[String(m)];
+[-m,m+1,m-1].forEach(function(d){const s=String(d);if(opts.indexOf(s)<0)opts.push(s);});
+shuffle(opts);
+return{weak:weak,prompt:t('fn.cmd.l2')+' P₁('+fmt(x1)+'|'+fmt(y1)+') und P₂('+fmt(x2)+'|'+fmt(y2)+') — <b>m = ?</b>',options:opts,ans:String(m),
+hints:[t('fn.h2.s1'),'Δy = '+fmt(y2-y1)+' · Δx = '+fmt(x2-x1),'m = Δy/Δx = '+fmt(y2-y1)+'/'+fmt(x2-x1)+' = '+fmt(m)],ansStr:'m = '+fmt(m)};
+}
+if(v<0.75){
+const m=rnd([-3,-2,-1,1,2,3]);
+const x0=rnd([-4,-3,-2,2,3,4]);const n=-m*x0;
+const fs='f(x) = '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'');
+const opts=[String(x0)];
+[-x0,x0+1,x0-1].forEach(function(d){const s=String(d);if(opts.indexOf(s)<0)opts.push(s);});
+shuffle(opts);
+return{weak:weak,prompt:t('fn.cmd.l2b')+' <b>'+fs+'</b> — <b>x₀ = ?</b>',options:opts,ans:String(x0),
+hints:[t('fn.h2.s1'),'f(x) = 0 → '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'')+' = 0','x₀ = −n/m = '+fmt(x0)],ansStr:'x₀ = '+fmt(x0)};
+}
+const m=rnd([-3,-2,-1,1,2,3]);const n=randi(-5,5);
+const sN=n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'';
+const correct='g(x) = '+fmt(m)+'x'+sN;
+const opts=shuffle([correct,'g(x) = '+fmt(n)+'x'+(m<0?' − '+fmt(-m):m>0?' + '+fmt(m):''),'g(x) = '+fmt(m)+'x'+(n<0?' + '+fmt(-n):n>0?' − '+fmt(n):''),'g(x) = '+fmt(-m)+'x'+sN]);
+return{weak:weak,prompt:t('fn.cmd.l2c')+' <b>m = '+fmt(m)+' · n = '+fmt(n)+'</b> → g(x) = ?',options:opts,ans:correct,
+hints:[t('fn.h2.s1'),'g(x) = m·x + n','g(x) = '+fmt(m)+'x'+sN],ansStr:correct};
+}
+/* ---------- Generatoren: Stufe 3 (Quadratische Funktionen) ---------- */
+function genL3(){
+const weak='l3';const v=Math.random();
+if(v<0.4){
+const d=rnd([-4,-3,-2,2,3,4]);const e=randi(-4,4);const a=rnd([1,2,-1]);
+const aS=a===1?'':a===-1?'−':fmt(a)+'·';
+const fs='f(x) = '+aS+'(x'+(d<0?' + '+fmt(-d):' − '+fmt(d))+')²'+(e<0?' − '+fmt(-e):e>0?' + '+fmt(e):'');
+const correct='('+fmt(d)+'|'+fmt(e)+')';
+const opts=shuffle([correct,'('+fmt(-d)+'|'+fmt(e)+')','('+fmt(d)+'|'+fmt(-e)+')','('+fmt(e)+'|'+fmt(d)+')']);
+return{weak:weak,prompt:t('fn.cmd.l3')+' <b>'+fs+'</b> — <b>S(d|e) = ?</b>',options:opts,ans:correct,
+hints:[t('fn.h3.s1'),'Scheitelform: f(x) = a(x−d)² + e → S(d|e)','S = ('+fmt(d)+'|'+fmt(e)+')'],ansStr:correct};
+}
+if(v<0.75){
+const p=rnd([-4,-3,-2,2,3,4]);const q=rnd([-3,-2,2,3]);
+const S=p+q,P=p*q;
+const fs='f(x) = x²'+(S<0?' + '+fmt(-S):S>0?' − '+fmt(S):'')+(P<0?' − '+fmt(-P):P>0?' + '+fmt(P):'');
+const correct='{'+fmt(p)+', '+fmt(q)+'}';
+const opts=shuffle([correct,'{'+fmt(-p)+', '+fmt(-q)+'}','{'+fmt(S)+', '+fmt(P)+'}','{'+fmt(-p)+', '+fmt(q)+'}']);
+return{weak:weak,prompt:t('fn.cmd.l3b')+' <b>'+fs+'</b> — <b>x₁,₂ = ?</b>',options:opts,ans:correct,
+hints:[t('fn.h3.s1'),'x² − '+fmt(S)+'x + '+fmt(P)+' = 0 → (x − '+fmt(p)+')(x − '+fmt(q)+') = 0','x₁ = '+fmt(p)+' · x₂ = '+fmt(q)],ansStr:correct};
+}
+const p=rnd([-4,-2,2,4]);let q=randi(-5,5);let D=p*p-4*q;
+if(D>=0){q=D===0?(p*p)/4:rnd([-5,-4,-3,2,3]);D=p*p-4*q;}
+const cnt=D<0?0:D===0?1:2;
+const fs='f(x) = x²'+(p<0?' + '+fmt(-p):p>0?' − '+fmt(p):'')+(q<0?' − '+fmt(-q):q>0?' + '+fmt(q):'');
+const correct=String(cnt);
+const opts=shuffle(['0','1','2'].indexOf(correct)<0?['0','1','2']:[correct,'0','1']);
+return{weak:weak,prompt:t('fn.cmd.l3c')+' <b>'+fs+'</b> — <b>Anzahl Nullstellen = ?</b>',options:opts,ans:correct,
+hints:[t('fn.h3.s1'),'D = p² − 4q = '+fmt(p)+'² − 4·('+fmt(q)+') = '+fmt(D),D<0?'D < 0 → 0 Nullstellen':D===0?'D = 0 → 1 Nullstelle':'D > 0 → 2 Nullstellen'],ansStr:'D = '+fmt(D)+' → '+cnt};
+}/* ---------- Generatoren: Stufe 4 (Exponential- & Logarithmusfunktionen) ---------- */
+function genL4(){
+const weak='l4';const v=Math.random();
+if(v<0.4){
+const b=rnd([2,3]);const k=rnd([-2,-1,1,2,3,4,5]);
+let val,sol;
+if(k>0){val=Math.pow(b,k);sol=fmt(b)+'^'+k+' = '+fmt(val);}
+else{val=1/Math.pow(b,-k);sol=fmt(b)+'^(−'+fmt(-k)+') = 1/'+fmt(b)+'^'+fmt(-k)+' = '+fmt(val);}
+const opts=[fmt(val)];
+const pool=[val+b,val-b,val*b,Math.pow(b,Math.abs(k)+1),-val,fmt(val)*2];
+pool.forEach(function(d){const s=fmt(d);if(opts.indexOf(s)<0&&s!==opts[0])opts.push(s);});
+shuffle(opts);
+const prompt=t('fn.cmd.l4')+' <b>'+fmt(b)+'^('+fmt(k)+') = ?</b>';
+return{weak:weak,prompt:prompt,options:opts.slice(0,4),ans:fmt(val),
+hints:[t('fn.h4.s1'),k>0?k+' × '+fmt(b)+' = … → '+fmt(Math.pow(b,k)):fmt(b)+'^(−'+fmt(-k)+') = 1/'+fmt(Math.pow(b,-k)),sol],ansStr:sol};
+}
+if(v<0.75){
+const b=rnd([2,3,10]);const k=rnd([1,2,3,4]);const val=Math.pow(b,k);
+const correct=String(k);
+const opts=[correct];
+[k+1,k-1,val/b,b*k].forEach(function(d){const s=fmt(d);if(opts.indexOf(s)<0)opts.push(s);});
+shuffle(opts);
+return{weak:weak,prompt:t('fn.cmd.l4b')+' <b>log_'+b+'('+fmt(val)+') = ?</b>',options:opts.slice(0,4),ans:correct,
+hints:[t('fn.h4.s1'),'log_'+b+'('+fmt(val)+') = y ⇔ '+b+'ʸ = '+fmt(val),b+'^'+k+' = '+fmt(val)+' → y = '+k],ansStr:'log_'+b+'('+fmt(val)+') = '+k};
+}
+const b=rnd([2,3,5]);const k=rnd([1,2,3]);const val=Math.pow(b,k);
+const correct=String(k);
+const opts=[correct];
+[val/b,val-b,k+1].forEach(function(d){const s=fmt(d);if(opts.indexOf(s)<0)opts.push(s);});
+shuffle(opts);
+return{weak:weak,prompt:t('fn.cmd.l4c')+' <b>'+b+'ˣ = '+fmt(val)+'</b> — <b>x = ?</b>',options:opts.slice(0,4),ans:correct,
+hints:[t('fn.h4.s1'),b+'ˣ = '+fmt(val)+' ⇔ x = log_'+b+'('+fmt(val)+')',b+'^'+k+' = '+fmt(val)+' → x = '+k],ansStr:'x = '+k};
+}
+/* ---------- Generatoren: Stufe 5 (Profi-Mix: Transformation · Asymptoten · Umkehrwert) ---------- */
+function genL5(){
+const weak='l5';const v=Math.random();
+if(v<0.34){
+const c=rnd([-3,-2,2,3]);const d=randi(-3,3);
+const sC=c<0?' + '+fmt(-c):' − '+fmt(c);
+const correct='(x'+sC+')²'+(d<0?' − '+fmt(-d):d>0?' + '+fmt(d):'');
+const opts=shuffle([correct,'(x'+(c<0?' − '+fmt(c):' + '+fmt(-c))+')²'+(d<0?' − '+fmt(-d):d>0?' + '+fmt(d):''),'(x'+sC+')²'+(d<0?' + '+fmt(-d):d>0?' − '+fmt(d):''),'x²'+sC+(d<0?' − '+fmt(-d):d>0?' + '+fmt(d):'')]);
+return{weak:weak,prompt:t('fn.cmd.l5')+' <b>c = '+fmt(c)+' · d = '+fmt(d)+'</b> → g(x) = ?',options:opts,ans:correct,
+hints:[t('fn.h5.s1'),'x → x'+sC+' (Seitenverschiebung), dann'+(d<0?' − '+fmt(-d):d>0?' + '+fmt(d):'')+' (Höhenverschiebung)','g(x) = '+correct],ansStr:correct};
+}
+if(v<0.67){
+const a=rnd([-3,-2,2,3]);const c=rnd([-4,-2,2,4]);const d=randi(-3,3);
+const correct='x = '+fmt(c)+' · y = '+fmt(d);
+const opts=shuffle([correct,'x = '+fmt(-c)+' · y = '+fmt(d),'x = '+fmt(c)+' · y = '+fmt(-d),'x = '+fmt(d)+' · y = '+fmt(c)]);
+return{weak:weak,prompt:t('fn.cmd.l5b')+' <b>f(x) = '+fmt(a)+'/(x − '+fmt(c)+')'+(d<0?' − '+fmt(-d):d>0?' + '+fmt(d):'')+'</b> — <b>VA/HA = ?</b>',options:opts,ans:correct,
+hints:[t('fn.h5.s1'),'Nenner = 0: x − '+fmt(c)+' = 0 → x = '+fmt(c),'Grenzwert x→±∞: '+fmt(a)+'/(x−'+fmt(c)+') → 0 → y = '+fmt(d)],ansStr:correct};
+}
+const m=rnd([2,3,4]);const n=randi(-5,5);const x0=randi(-3,3);const y0=m*x0+n;
+const correct=String(x0);
+const opts=[correct];
+[-x0,y0-n,x0+1,y0-m].forEach(function(dv){const s=fmt(dv);if(opts.indexOf(s)<0)opts.push(s);});
+shuffle(opts);
+return{weak:weak,prompt:t('fn.cmd.l5c')+' <b>f(x) = '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'')+'</b> — <b>f⁻¹('+fmt(y0)+') = ?</b>',options:opts.slice(0,4),ans:correct,
+hints:[t('fn.h5.s1'),'f⁻¹(y₀): Löse '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'')+' = '+fmt(y0)+' nach x','x = ('+fmt(y0)+(n<0?' + '+fmt(-n):n>0?' − '+fmt(n):'')+')/'+fmt(m)+' = '+fmt(x0)],ansStr:'f⁻¹('+fmt(y0)+') = '+fmt(x0)};
+}
+const GEN=[null,genL1,genL2,genL3,genL4,genL5];/* ---------- Navigation & Trainer-UI ---------- */
+function showPage(id){
+document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+id)});
+document.querySelectorAll('.nav-btn[data-page]').forEach(function(b){b.classList.toggle('active',b.dataset.page===id)});
+document.querySelectorAll('#mobnav .mobtab').forEach(function(b){b.classList.toggle('active',b.dataset.page===id)});
+var sb=document.getElementById('sidebar');
+if(sb&&window.innerWidth<=760)sb.classList.add('hidden');
+window.scrollTo(0,0);
+}
+function renderActive(){}
+let curTask=null,hintStep=0,selected=null,answered=false;
+function nextTask(){
+const L=DB.level;
+curTask=GEN[L]();
+hintStep=0;selected=null;answered=false;
+DB.taskCount=(DB.taskCount||0)+1;saveDB();
+$('trainPrompt').innerHTML=curTask.prompt;
+$('trainCount').textContent=DB.taskCount;
+$('trainFeedback').className='feedback';$('trainFeedback').innerHTML='';
+$('hintArea').innerHTML='';
+$('btnNext').style.display='none';
+$('btnCheck').style.display='';$('btnCheck').disabled=true;
+$('btnHint').textContent=t('fn.hint.btn',{0:0});$('btnHint').disabled=false;
+$('trainProgress').style.width=Math.min(100,DB.win/5*100)+'%';
+renderMc();
+}
+function renderMc(){
+const area=$('mcArea');area.innerHTML='';
+curTask.options.forEach(function(opt){
+const b=document.createElement('button');b.type='button';b.className='mc';
+b.style.cssText='display:block;width:100%;margin-bottom:8px';
+b.innerHTML=opt;
+b.addEventListener('click',function(){
+if(answered)return;
+selected=opt;
+area.querySelectorAll('.mc').forEach(function(x){x.classList.remove('sel')});
+b.classList.add('sel');
+$('btnCheck').disabled=false;
+});
+area.appendChild(b);
+});
+}
+function checkAns(){
+if(answered)return;
+if(selected===null){alert(t('fn.feedback.empty'));return;}
+answered=true;
+const ok=selected===curTask.ans;
+record(curTask.weak,ok);
+try{window.playSound&&window.playSound(ok)}catch(e){}
+const fb=$('trainFeedback');
+fb.className='feedback '+(ok?'ok':'no');
+let html=ok?t('fn.fb.correct'):t('fn.fb.wrong')+'<br>'+t('fn.fb.answer')+' <b>'+curTask.ans+'</b>';
+if(ok&&DB.streak>=3)html+='<br>'+t('fn.fb.goodJob',{0:DB.streak,1:DB.streak});
+fb.innerHTML=html;
+$('btnCheck').style.display='none';
+$('btnNext').style.display='';
+$('trainProgress').style.width=Math.min(100,DB.win/5*100)+'%';
+}
+function useHint(){
+if(answered||hintStep>=3)return;
+const labels=[t('fn.hint.strat'),t('fn.hint.step'),t('fn.hint.sol')];
+const h=curTask.hints[hintStep]||'';
+const div=document.createElement('div');div.className='hint';
+div.innerHTML='<b>'+labels[hintStep]+'</b><div style="margin-top:4px">'+h+'</div>';
+$('hintArea').appendChild(div);
+hintStep++;DB.hints++;saveDB();renderStats();renderMinibar();
+$('btnHint').textContent=t('fn.hint.btn',{0:hintStep});
+if(hintStep>=3)$('btnHint').disabled=true;
+}
+function exportProgress(){
+const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download='funktionen-trainer-fortschritt.json';
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+}
+function resetAll(){
+if(!confirm(t('fn.confirm.reset')))return;
+DB=defaultDB();saveDB();
+renderStats();renderMinibar();renderQuiz();renderExplorers();
+}
+function wireTrainer(){
+$('btnStartTrain').addEventListener('click',function(){DB.level=+$('levelSelect').value;saveDB();renderStats();showPage('trainer');nextTask();});
+$('btnQuitTrain').addEventListener('click',function(){showPage('start')});
+$('btnCheck').addEventListener('click',checkAns);
+$('btnNext').addEventListener('click',nextTask);
+$('btnHint').addEventListener('click',useHint);
+$('btnExport').addEventListener('click',exportProgress);
+$('btnReset').addEventListener('click',resetAll);
+$('chkProg').addEventListener('change',function(){DB.prog=$('chkProg').checked;saveDB();});
+$('levelSelect').addEventListener('change',function(){DB.level=+$('levelSelect').value;saveDB();renderStats();});
+document.querySelectorAll('.nav-btn[data-page]').forEach(function(b){b.addEventListener('click',function(){showPage(b.dataset.page)})});
+}/* ---------- Lehrer-Modus / Übungszettel ---------- */
+let lmState={levels:[1],count:8,layout:'normal'},lmTasks=[];
+function buildTasks(){
+const pool=lmState.levels.slice();
+const mix=$('lmMix')?$('lmMix').checked:true;
+const arr=[];
+for(let i=0;i<lmState.count;i++){
+const L=mix?rnd(pool):pool[i%pool.length];
+const g=GEN[L]();
+arr.push({level:L,prompt:g.prompt,options:g.options,ans:g.ans,ansStr:g.ansStr||g.ans,hints:g.hints,weak:g.weak});
+}
+return arr;
+}
+function renderLmChips(){
+const lv=$('lmLevels');
+if(lv){lv.innerHTML='';for(let l=1;l<=5;l++){const b=document.createElement('button');b.type='button';b.className='lm-chip'+(lmState.levels.indexOf(l)>=0?' on':'');b.textContent=String(l);b.title=t('fn.lvl.'+l);b.addEventListener('click',function(){const i=lmState.levels.indexOf(l);if(i>=0){if(lmState.levels.length>1)lmState.levels.splice(i,1)}else lmState.levels.push(l);lmState.levels.sort(function(x,y){return x-y});renderLmChips();});lv.appendChild(b);}}
+const cn=$('lmCounts');
+if(cn){cn.innerHTML='';[4,6,8,10,12].forEach(function(n){const b=document.createElement('button');b.type='button';b.className='lm-chip'+(lmState.count===n?' on':'');b.textContent=String(n);b.addEventListener('click',function(){lmState.count=n;$('lmCountInp').value='';renderLmChips();});cn.appendChild(b);});}
+const lo=$('lmLayouts');
+if(lo){lo.innerHTML='';[['compact','fn.lm.loCompact'],['normal','fn.lm.loNormal'],['roomy','fn.lm.loRoomy']].forEach(function(pair){const b=document.createElement('button');b.type='button';b.className='lm-chip'+(lmState.layout===pair[0]?' on':'');b.textContent=t(pair[1]);b.addEventListener('click',function(){lmState.layout=pair[0];renderLmChips();});lo.appendChild(b);});}
+}
+function buildSheetHTML(withSol){
+const s=lmState;
+const title=$('lmTitleInp').value.trim()||t('fn.lm.defaultTitle');
+const topics=s.levels.map(function(l){return t('fn.lvl.'+l)}).join(' · ');
+let h='<div class="ps-root lo-'+s.layout+'">';
+h+='<div class="ps-head"><div class="ps-title">'+title+'</div><div class="ps-topic">'+t('fn.lm.topic')+': '+topics+'</div>';
+if($('lmName').checked)h+='<div class="ps-meta"><span>'+t('fn.lm.name')+': <span class="ps-write"></span></span><span>'+t('fn.lm.klasse')+': <span class="ps-write" style="min-width:24mm"></span></span><span>'+t('fn.lm.date')+': <span class="ps-write" style="min-width:30mm"></span></span></div>';
+h+='</div><ol class="ps-tasks">';
+lmTasks.forEach(function(tk){
+h+='<li>'+tk.prompt+'<div style="margin-top:3px;font-size:11pt">'+tk.options.map(function(o,i){return String.fromCharCode(65+i)+') '+o}).join(' &nbsp;·&nbsp; ')+'</div><span style="margin-left:6px">'+t('fn.lm.solution')+':<span class="ps-write"></span></span></li>';
+});
+h+='</ol>';
+if($('lmCheat').checked){
+h+='<div class="ps-cheat"><div class="ps-cheat-t">'+t('fn.lm.cheatHead')+'</div><ul>';
+CHEAT.forEach(function(c){h+='<li><b>'+c.f+'</b> — '+c.d+'</li>'});
+h+='</ul></div>';
+}
+if(withSol){
+h+='<div class="ps-solutions"><div class="ps-sol-title">'+t('fn.lm.solutions')+'</div><ol class="ps-sollist">';
+lmTasks.forEach(function(tk){h+='<li>'+tk.prompt+' → <b>'+tk.ansStr+'</b></li>'});
+h+='</ol></div>';
+}
+h+='</div>';
+return h;
+}
+function openPreview(){lmTasks=buildTasks();$('lmPreviewSheet').innerHTML=buildSheetHTML(false);$('lmPreview').classList.add('open');$('lmPreview').setAttribute('aria-hidden','false');}
+function closePreview(){$('lmPreview').classList.remove('open');$('lmPreview').setAttribute('aria-hidden','true');}
+function wireLm(){
+const btn=$('btnLmToggle');
+btn.addEventListener('click',function(){
+const open=$('lmBody').classList.toggle('open');
+btn.classList.toggle('lm-open',open);
+btn.setAttribute('aria-expanded',open?'true':'false');
+});
+$('btnLmShuffle').addEventListener('click',function(){if($('lmPreview').classList.contains('open'))openPreview();});
+$('btnLmPreview').addEventListener('click',openPreview);
+$('btnLmPreviewClose').addEventListener('click',closePreview);
+$('lmCountInp').addEventListener('input',function(){const v=parseInt(this.value,10);if(v>=4&&v<=30){lmState.count=v;renderLmChips();}});
+$('btnLmPrint').addEventListener('click',function(){
+lmTasks=buildTasks();
+$('printSheet').innerHTML=buildSheetHTML($('lmSol').checked);
+document.body.classList.add('lm-printing');
+var done=function(){document.body.classList.remove('lm-printing');window.removeEventListener('afterprint',done);};
+window.addEventListener('afterprint',done);
+setTimeout(function(){window.print();setTimeout(done,800);},60);
+});
+}/* ---------- Sprach-Panel, MobNav, Export, Init ---------- */
+function wireLangPanel(){
+const sel=$('langSelect');
+if(sel)sel.addEventListener('change',function(){setLang(sel.value)});
+const file=$('langFile');
+if(file)file.addEventListener('change',function(){
+const f=file.files&&file.files[0];if(!f)return;
+const rd=new FileReader();
+rd.onload=function(){
+try{
+const pack=JSON.parse(String(rd.result));
+if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;
+EXTERNAL_LANGS[pack.code]=pack;
+try{localStorage.setItem('funktionenTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}
+refreshLangOptions();setLang(pack.code);alert(t('fn.lang.installed'));
+}catch(e){alert(t('fn.lang.invalid'));}
+file.value='';
+};
+rd.readAsText(f);
+});
+const ex=$('btnExportLang');
+if(ex)ex.addEventListener('click',exportLangTemplate);
+}
+async function exportLangTemplate(){
+let msgs=I18N.en;
+try{const res=await fetch('./lang/all-en-template.json');if(res.ok){const j=await res.json();if(j&&typeof j==='object')msgs=j;}}catch(e){}
+const tpl={code:'xx',name:'Neue Sprache',messages:msgs};
+const blob=new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download='funktionen-xx-template.json';
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+}
+function buildMobnav(){
+const nav=document.createElement('nav');nav.id='mobnav';
+const tabs=[['start','🏠','fn.mob.start'],['grundlagen','📚','fn.mob.grundlagen'],['trainer','🎯','fn.mob.trainer'],['info','📐','fn.mob.info']];
+tabs.forEach(function(tb){
+const b=document.createElement('button');b.type='button';b.className='mobtab'+(tb[0]==='start'?' active':'');b.dataset.page=tb[0];
+b.innerHTML='<span class="mi">'+tb[1]+'</span><span class="ml">'+t(tb[2])+'</span>';
+b.addEventListener('click',function(){showPage(tb[0])});
+nav.appendChild(b);
+});
+document.body.appendChild(nav);
+}
+function init(){
+applyI18n();refreshLangOptions();
+renderStats();renderMinibar();renderQuiz();renderCheat();renderLmChips();renderExplorers();
+wireExplorers();wireTrainer();wireLm();wireLangPanel();buildMobnav();
+const sb=$('sidebar');
+$('hamburger').addEventListener('click',function(){sb.classList.toggle('hidden')});
+if(URL_LANG){const p=PRESET_LANGS.find(function(x){return x.code===URL_LANG});if(p&&p.file&&!EXTERNAL_LANGS[URL_LANG]){fetch(p.file).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.messages){EXTERNAL_LANGS[URL_LANG]=j;try{localStorage.setItem('funktionenTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}setLang(URL_LANG)}}).catch(function(){})}}
+syncNavLinks();
+if(window.updateSoundButton)window.updateSoundButton();
+}
+init();
+</script>
+</body>
+</html>

@@ -19,6 +19,7 @@
         "nav.prim": "𝔓 Nombres premiers",
         "nav.binom": "𝑥² Binômes & éq. du 2nd degré",
         "nav.griech": "αβγ Symboles grecs",
+        "nav.funktionen": "𝑓 Fonctions et pré-calcul",
         "main.h2": "./math-lab --apercu",
         "main.lead": "Des entraînements mathématiques interactifs, gratuits et hors ligne, dans le style de la référence suisse « Formules et tableaux » (DMK/DPK) – avec des bases compréhensibles, un quiz de contrôle rapide, un système de dicas à 3 étapes et des niveaux adaptatifs.",
         "c1.title": "Fondamentaux",
@@ -125,6 +126,8 @@
         "c15.desc": "Formules binomiques, développement et factorisation, équations du second degré (discriminant, racines) – avec explorateur interactif, quiz express et 5 niveaux adaptatifs.",
         "c16.title": "Symboles grecs",
         "c16.desc": "Les 24 lettres grecques des mathématiques – noms, significations, angles, nombre π, sommes et statistiques – avec tableau de consultation, quiz express et 5 niveaux adaptatifs.",
+        "c17.title": "Fonctions et pré-calcul",
+        "c17.desc": "Notion de fonction et test de la droite verticale, fonctions linéaires et quadratiques, transformations, fonctions exponentielle et logarithmique, asymptotes et lois des exponentielles – avec 6 widgets d'exploration, quiz express, 5 niveaux adaptatifs et mode enseignant.",
         "search.ph": "Rechercher un thème ou un terme (ex. : valeur absolue, modulo, n!, Pythagore …)",
         "search.none": "Aucun résultat – essayez un autre terme ou symbole.",
         "search.open": "Ouvrir →"

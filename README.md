@@ -23,6 +23,7 @@ Free, ad-free, offline-ready math trainers built as single-file HTML apps — in
 ## Usage
 
 Open the live link above, or clone the repo and serve it locally (required so browsers can fetch the `./lang/*.json` files):
+(run the command in a terminal)
 
 ```bash
 python3 -m http.server 8000

@@ -39,13 +39,13 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
 
 #sidebar{
-  width:250px;min-width:250px;
+  width:289px;min-width:289px;
   background:linear-gradient(180deg,var(--bg2),#101623);
   border-right:1px solid var(--border);
-  padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;
-  overflow-y:auto;transition:margin-left .25s
+  padding:56px 12px 18px;position:sticky;top:0;height:auto;min-height:100dvh;
+  overflow-y:visible;transition:margin-left .25s
 }
-#sidebar.hidden{margin-left:-250px}
+#sidebar.hidden{margin-left:-289px}
 #sidebar h1{
   font-size:18px;margin-bottom:4px;
   background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));
@@ -71,7 +71,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lang-toggle button.soon{opacity:.5}
 .lang-toggle button.soon:hover{opacity:.85}
 
-.lang-panel{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0}
 .lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}
 .lang-panel select{width:100%;margin-bottom:8px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:7px 8px;border-radius:8px}
 .lang-panel .row{display:flex;gap:6px;flex-wrap:nowrap}
@@ -88,7 +88,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   padding:9px 12px;border-radius:6px;margin-bottom:4px;transition:all .15s
 }
 .nav-link:hover{background:var(--bg3);color:var(--na,var(--blue));border-left-color:var(--na,var(--blue))}
-.nav-link.home{background:var(--bg3);border-color:var(--border);border-left-color:var(--green);color:var(--green2)}
+.nav-link.home{background:var(--bg3);border-color:var(--border);border-left-color:var(--green);color:var(--green2);margin-top:12px}
 
 .sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
 .sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
@@ -161,7 +161,7 @@ h2::before{content:"$ ";color:var(--dim)}
 
 @media(max-width:760px){
   #sidebar{
-    position:fixed;z-index:40;height:100dvh;width:272px;min-width:272px;
+    position:fixed;z-index:40;height:100dvh;min-height:0;overflow-y:auto;width:272px;min-width:272px;
     padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);
     box-shadow:8px 0 24px rgba(0,0,0,.55)
   }
@@ -243,7 +243,6 @@ h2::before{content:"$ ";color:var(--dim)}
   <h1>Math Lab</h1>
   <div class="sub" data-i18n="app.sub">DMK/DPK · DE/EN · Offline · v1.0</div>
   <div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
-  <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button><a class="ui lguide" href="./TRANSLATION_GUIDE.txt" download data-i18n="ui.guide">📘 Guide</a></div><input id="langFile" type="file" accept="application/json,.json"></div>
   <a class="nav-link home" href="./index.html" data-i18n="nav.home">🏠 Übersicht</a>
   <a class="nav-link" style="--na:var(--pink)" href="./grundlagen-trainer.html" data-i18n="nav.grundlagen">🔢 Grundlagen</a>
   <a class="nav-link" style="--na:var(--green2)" href="./bruch-trainer.html" data-i18n="nav.bruch">🍕 Bruchrechnen</a>
@@ -266,6 +265,7 @@ h2::before{content:"$ ";color:var(--dim)}
   <div class="sidebar-logo">
     <img src="./Logoohnetext.png" alt="Xi Logo">
   </div>
+  <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button><a class="ui lguide" href="./TRANSLATION_GUIDE.txt" download data-i18n="ui.guide">📘 Guide</a></div><input id="langFile" type="file" accept="application/json,.json"></div>
 </nav>
 
 <main>

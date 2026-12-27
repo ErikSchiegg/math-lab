@@ -14,11 +14,12 @@ Free, ad-free, offline-ready math trainers built as single-file HTML apps — in
 - **Teacher Mode (printable worksheets):** Generate clean, black-on-white print/PDF worksheets with selectable topics, difficulty levels, task counts, optional name/date lines, and a separate answer sheet on page 2.
 - **Privacy first:** All progress and settings stay strictly local in your browser (`localStorage`).
 
-## Topics (18 Modules)
+## Topics (19 Modules)
 
 - **Primary & Foundations:** Basics (`+ − × ÷`, place value, modulo, `|x|`), Fractions
 - **Lower Secondary:** Rule of Three, Percents, Areas & Volumes, Error Finder, Triangles & Pythagoras, Trigonometry
 - **Advanced / High School:** Algebra, Powers & Roots, Means (`H ≤ G ≤ A ≤ Q`), Number Sets & Induction, Coordinates, Vectors & Matrices, Prime Numbers, Binomials & Quadratic Equations, Functions & Pre-Calculus, Greek Symbols, Trigonometry II
+- **Learning & Memory:** Learn to Learn & Memory Tricks – picture stories, Roman loci palace, active recall, Feynman, Pomodoro, chunking & mnemonics
 
 ## Usage
 

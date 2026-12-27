@@ -1,8 +1,8 @@
 # Math Lab
 
-> Math Lab (by Erik Schiegg) – 15 free, ad-free, offline single-file HTML math trainers for Swiss secondary school (DMK/DPK reference) and primary school. 100% offline, no trackers or cookies, 8 languages, sound feedback, 3-level hints, adaptive levels, gamification and a printable teacher mode.
+> Math Lab (by Erik Schiegg) – 19 free, ad-free, offline single-file HTML math trainers for Swiss secondary school (DMK/DPK reference) and primary school. 100% offline, no trackers or cookies, 8 languages, sound feedback, 3-level hints, adaptive levels, gamification and a printable teacher mode.
 
-**Kurzfassung (Deutsch):** Math Lab (von Erik Schiegg) – 15 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
+**Kurzfassung (Deutsch):** Math Lab (von Erik Schiegg) – 19 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
 
 ## Features
 
@@ -32,6 +32,10 @@
 - [Zahlenbereiche & Induktion-Trainer](https://erikschiegg.github.io/math-lab/zahlenbereiche-induktion-trainer.html): Number sets ℕ · ℤ · ℚ · ℝ · ℂ, proof by induction and number line (Zahlengerade)
 - [Koordinaten, Vektoren & Matrizen-Trainer](https://erikschiegg.github.io/math-lab/koordinaten-vektoren-matrizen-trainer.html): Coordinates, 2D/3D vectors and matrices (Koordinaten · Vektoren · Matrizen)
 - [Primzahlen-Trainer](https://erikschiegg.github.io/math-lab/primzahlen-trainer.html): Prime numbers, Sieb des Eratosthenes (Sieve of Eratosthenes) and RSA encryption
+- [Binome & Quadratische Gleichungen-Trainer](https://erikschiegg.github.io/math-lab/binom-quadratisch-trainer.html): Binomial formulas, expansion and factorisation, quadratic equations with discriminant and quadratic formula (Binomische Formeln · p-q-Formel · Diskriminante)
+- [Griechische-Symbole-Trainer](https://erikschiegg.github.io/math-lab/griechisch-symbole-trainer.html): The 24 Greek letters of mathematics – names, meanings, angles, π, sums & statistics (Griechische Buchstaben · Nachschlage-Tabelle)
+- [Funktionen- & Pre-Calculus-Trainer](https://erikschiegg.github.io/math-lab/funktionen-trainer.html): Concept of a function & vertical line test, linear & quadratic functions, transformations, exponential & logarithmic functions, asymptotes (Funktionen · Vertical Line Test · Transformationen)
+- [Lernen-lernen- & Gedächtnistrainer](https://erikschiegg.github.io/math-lab/lernen-lernen-trainer.html): Eight memory methods – picture stories, Roman loci palace, active recall, Feynman, Pomodoro, chunking & mnemonics (Lernen lernen · Gedächtnistricks · Eselsbrücken)
 
 ## Optional
 

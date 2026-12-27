@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Lernen lernen &amp; Gedächtnistricks – Trainer</title>
+<meta name="description" content="Interaktiver Offline-Trainer: Wie das Gehirn merkt, Bilderreise-Geschichten, Loci-Methode (römische Villa), Muskelgedächtnis, Active Recall mit Zeitplan, Feynman-Technik, Pomodoro, Chunking – mit Schnellcheck und 5 adaptiven Stufen.">
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--purple);--accent2:var(--teal);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(188,140,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(57,210,192,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(188,140,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#sidebar{width:289px;min-width:289px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:56px 12px 18px;position:sticky;top:0;height:auto;min-height:100dvh;overflow-y:visible;transition:margin-left .25s}#sidebar.hidden{margin-left:-289px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle .lflag{font-size:17px;line-height:1}.lang-toggle button span:not(.lflag){font-size:12px}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.lang-panel a.lguide{flex:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 6px}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--purple)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--teal)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px;margin-top:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+.sidebar-logo{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);text-align:center}.sidebar-logo img{width:96px;height:auto;opacity:.85}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.ui,.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}button.ui:hover{border-color:var(--blue);color:var(--blue)}button.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}button.ui.primary:hover{border-color:var(--green2);color:var(--green2)}button.ui.big{font-size:15px;padding:12px 20px}button.ui:disabled{opacity:.45;cursor:default}select.ui,input.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 10px;border-radius:8px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}
+.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink),var(--teal));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}label.ck input[type="checkbox"]{accent-color:var(--blue);width:16px;height:16px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0;flex-wrap:wrap}.answer-row label{color:var(--dim);font-size:13px}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.gold{border-left-color:var(--gold)}
+.widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:14px}.widget h4{font-size:13px;color:var(--teal);margin-bottom:10px}
+.optgrid{display:flex;flex-direction:column;gap:8px;margin-top:12px;text-align:left}.optbtn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:10px 12px;cursor:pointer;text-align:left;transition:all .15s}.optbtn:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.optbtn.right{border-color:var(--green);background:#12261a;color:var(--green2)}.optbtn.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}
+.bar{height:12px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green2));transition:width .4s}
+.membox{background:#080c14;border:1px dashed var(--border);border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:17px;letter-spacing:2px;color:var(--gold)}
+.svgrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}
+.svgcard{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.svgcard .cap{font-size:12px;color:var(--dim);margin-top:6px}.svgcard svg{max-width:100%;height:auto}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cheat .cc{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px;font-size:13px}.cheat .cc b{color:var(--gold)}
+.loci-g{cursor:pointer}.loci-g:hover .loci-hit{fill:rgba(88,166,255,.14)}.loci-g.sel .loci-hit{fill:rgba(227,179,65,.16);stroke:var(--gold)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;min-height:0;overflow-y:auto;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.optbtn{min-height:44px}.row>*{max-width:100%}}
+@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#mobnav{display:none}
+@media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<button id="hamburger" title="Menü umschalten">☰</button>
+<nav id="sidebar">
+<h1 data-i18n="app.title">Lernen lernen &amp; Gedächtnistricks</h1>
+<div class="sub" data-i18n="app.sub">Gehirn · Bilderreise · Loci · Recall · Offline · v1.0</div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten / Sound: on – click to mute">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
+<a class="nav-btn home-link" href="./index.html" data-i18n="nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Methoden &amp; Theorie</button>
+<button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Gedächtnis-Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button><a class="ui lguide" href="./TRANSLATION_GUIDE.txt" download data-i18n="ui.guide">📘 Guide</a></div><input id="langFile" type="file" accept="application/json,.json"></div>
+</nav>
+<main>
+<section class="page active" id="page-start">
+<h2 data-i18n="start.h2">./start --gehirn</h2>
+<p class="lead" data-i18n="start.lead">Lerne, wie dein Gehirn wirklich merkt – mit Bildergeschichten, Gedächtnispalast und Karteikarten-Tricks. Hier trainierst du deine Gedächtnis-Methoden in 5 Stufen.</p>
+<div class="card">
+<h3 data-i18n="start.progress">Dein Fortschritt</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stat.acc">Trefferquote</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stat.level">Aktuelles Level</div></div>
+<div class="stat"><div class="v" id="stHints">0</div><div class="l" data-i18n="stat.hints">Genutzte Tipps</div></div>
+</div>
+<div class="banner" id="bannerUp"></div>
+<div class="banner down" id="bannerDown"></div>
+<div class="badges" id="badgeRow" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"></div>
+</div>
+<div class="card">
+<h3 data-i18n="start.levels">Stufen-Auswahl (gezieltes Training)</h3>
+<select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
+<option value="1" data-i18n="lvl.1">1 – Welcher Lerntipp passt? (Alltagssituationen)</option>
+<option value="2" data-i18n="lvl.2">2 – Mini-Bilderkette &amp; Eselsbrücken</option>
+<option value="3" data-i18n="lvl.3">3 – Römische Villa / Loci-Zuordnung</option>
+<option value="4" data-i18n="lvl.4">4 – Chunking &amp; Zahlentraining</option>
+<option value="5" data-i18n="lvl.5">5 – Mix-Challenge „Lernprofi“</option>
+</select>
+<label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
+</div>
+<div class="card">
+<h3 data-i18n="start.manage">Fortschritt verwalten</h3>
+<div class="row">
+<button class="ui primary" id="btnGoTrain" data-i18n="btn.start">▶ Training starten</button>
+<button class="ui" id="btnExport" data-i18n="btn.export">⇩ Fortschritt exportieren</button>
+<button class="ui" id="btnReset" data-i18n="btn.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+<div class="card">
+<h3 data-i18n="info.title">Datenschutz &amp; Nutzung</h3>
+<p class="muted" data-i18n="info.l1">Dieser Trainer läuft komplett offline in deinem Browser – ohne Tracker und Cookies.</p>
+<p class="muted" data-i18n="info.l2">Dein Fortschritt wird nur lokal im Browser gespeichert (localStorage).</p>
+<p class="muted" data-i18n="info.l3">Das Modul unterstützt Deutsch, Englisch und eigene JSON-Sprachpakete.</p>
+</div>
+</section>
+<section class="page" id="page-basics">
+<h2 data-i18n="basics.h2">basics --gedächtnis</h2>
+<p class="lead" data-i18n="basics.lead">Acht Methoden, wie dein Gehirn wirklich merkt – erklärt mit Bildern, Alltagsbeispielen und kleinen Selftests. Klick dich durch, was du willst!</p>
+
+<details class="acc">
+<summary data-i18n="acc1.title">1. Wie unser Gehirn merkt (Kurzzeit vs. Langzeit)</summary>
+<div class="acc-body">
+<p data-i18n="acc1.p1">Dein Gehirn hat zwei Speicher: die <b>Kurzzeit</b> (merkt sich nur wenige Dinge für kurze Zeit – wie eine Telefonnummer, die du gerade gehört hast) und die <b>Langzeit</b> (ein fast unbegrenzter Speicher für alles, was du wirklich verstanden und geübt hast).</p>
+<p data-i18n="acc1.p2">Nur durchlesen ist fast wirkungslos: Deine Augen gleiten über die Zeilen, aber die Verbindungen im Kopf bleiben dünn. Erst wenn du <b>wiederholst, schläfst und Pausen machst</b>, werden die Verbindungen richtig stark – wie ein Pfad im Wald, der immer breiter wird, je öfter du ihn gehst.</p>
+<div class="svgrow">
+<div class="svgcard">
+<svg viewBox="0 0 300 150" width="300" role="img" aria-label="Kurzzeit- und Langzeitgedächtnis">
+<rect x="10" y="20" width="80" height="60" rx="10" fill="#1c2536" stroke="#58a6ff"/>
+<text x="50" y="45" fill="#58a6ff" font-size="12" text-anchor="middle">Kurzzeit</text>
+<text x="50" y="62" fill="#8b98b8" font-size="10" text-anchor="middle">≈ 20 Sekunden</text>
+<rect x="210" y="20" width="80" height="60" rx="10" fill="#1c2536" stroke="#3fb950"/>
+<text x="250" y="45" fill="#3fb950" font-size="12" text-anchor="middle">Langzeit</text>
+<text x="250" y="62" fill="#8b98b8" font-size="10" text-anchor="middle">≈ für immer</text>
+<path d="M90 50 L210 50" stroke="#e3b341" stroke-width="2" marker-end="url(#arr)"/>
+<text x="150" y="40" fill="#e3b341" font-size="11" text-anchor="middle">Üben · Schlafen · Wiederholen</text>
+<text x="150" y="120" fill="#8b98b8" font-size="11" text-anchor="middle">Ohne Wiederholung verwelkt der Pfad wieder.</text>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e3b341"/></marker></defs>
+</svg>
+<div class="cap" data-i18n="acc1.cap">Von kurzzeit zu langzeit: nur mit Wiederholung, Schlaf und Pausen.</div>
+</div>
+<div class="svgcard">
+<svg viewBox="0 0 300 150" width="300" role="img" aria-label="Vergessen-Kurve">
+<path d="M10 30 Q60 60 120 90 Q180 105 290 110" fill="none" stroke="#f85149" stroke-width="2"/>
+<path d="M10 30 Q60 40 120 45 Q180 48 290 50" fill="none" stroke="#3fb950" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="15" y="20" fill="#8b98b8" font-size="11">Gedächtnis</text>
+<text x="120" y="105" fill="#f85149" font-size="11">nur gelesen</text>
+<text x="200" y="40" fill="#3fb950" font-size="11">mit Wiederholung</text>
+<text x="10" y="140" fill="#8b98b8" font-size="10">Zeit →</text>
+</svg>
+<div class="cap" data-i18n="acc1.cap2">Ohne Wiederholung vergisst du schnell – mit Wiederholung bleibt es.</div>
+</div>
+</div>
+<div class="widget">
+<h4 data-i18n="acc1.wtitle">Selftest: „1× lesen vs. 1× aufschreiben“</h4>
+<p class="muted" data-i18n="acc1.wtext"> Lies dir den Satz einmal durch und dann einmal auf. Welcher bleibt besser hängen?</p>
+<div class="membox" data-i18n="acc1.sent">„Der Elefant tanzt auf dem Heißluftballon.“</div>
+<div class="row">
+<button class="ui" id="btnRead1" data-i18n="acc1.bread">Nur gelesen</button>
+<button class="ui" id="btnWrite1" data-i18n="acc1.bwrite">Gelesen + aufgeschrieben</button>
+</div>
+<p class="muted" id="writetest" style="margin-top:10px"></p>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc2.title">2. Die merkwürdige Bilderreise (Geschichten-Methode)</summary>
+<div class="acc-body">
+<p data-i18n="acc2.p1">Dein Gehirn liebt <b>bunte, verrückte und laute Bilder</b> – weit mehr als trockene Worte. Wenn du Begriffe oder Formeln in absurde Bilder verwandelst und sie als Geschichte verknüpfst, bleibt sie viel besser hängen. Je verrückter, desto besser!</p>
+<p data-i18n="acc2.p2">Beispiel: Du sollst <b>Atmung, Photosynthese und Zellkern</b> merken. Stelle dir vor: Ein grüner Riese atmet Feuer (Feuer = Atmung), pflanzt Bäume und schluckt Sonnen (Photosynthese), und aus seinem Mund kommt eine kleine Stadt mit Turm (Zellkern). Absurd? Ja. Unvergesslich? Genau!</p>
+<div class="widget">
+<h4 data-i18n="acc2.wtitle">Mini-Demo: Kette bauen</h4>
+<p class="muted" data-i18n="acc2.wtext">Klicke die Begriffe in der richtigen Reihenfolge an und sieh, wie die Geschichte entsteht:</p>
+<div class="row" id="storyChips">
+<button class="qopt" data-w="0" data-i18n="acc2.w0">🔥 Feuer</button>
+<button class="qopt" data-w="1" data-i18n="acc2.w1">🌳 Baum</button>
+<button class="qopt" data-w="2" data-i18n="acc2.w2">🏰 Stadt</button>
+</div>
+<div class="membox" id="storyOut" data-i18n="acc2.empty">– noch nichts gebaut –</div>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="acc3.title">3. Die römische Villa / Loci-Methode (Gedächtnispalast)</summary>
+<div class="acc-body">
+<p data-i18n="acc3.p1">Die <b>Loci-Methode</b> (auch „Gedächtnispalast“) ist ein uralter Trick: Du wählst einen Ort, den du ganz genau kennst – z. B. deine Wohnung, der Schulweg oder eine römische Villa – und legst deine Lerninhalte an bestimmten <b>Stationen</b> ab. Später „gehst du den Weg im Kopf“ und findest alles wieder.</p>
+<p data-i18n="acc3.p2">So geht's Schritt für Schritt: (1) Wähle einen bekannten Weg mit 5–10 festen Stationen. (2) Gib jedem Lern-Ding eine Station. (3) Verbinde es mit einem verrückten Bild. (4) Gehe den Weg im Kopf mehrmals ab. Klick unten die Stationen der Villa an und lerne, wie das funktioniert!</p>
+<div class="widget">
+<h4 data-i18n="acc3.wtitle">Interaktive Villa – klicke die Stationen an</h4>
+<div class="svgrow">
+<svg id="villaSvg" viewBox="0 0 460 300" width="460" role="img" aria-label="Interaktives SVG der römischen Villa mit anklickbaren Stationen">
+<rect x="0" y="0" width="460" height="300" fill="#0d1220"/>
+<rect x="30" y="240" width="400" height="40" fill="#16202f" stroke="#2e3a52"/>
+<rect x="30" y="150" width="90" height="90" fill="#131a26" stroke="#2e3a52"/>
+<rect x="120" y="150" width="220" height="90" fill="#131a26" stroke="#2e3a52"/>
+<rect x="340" y="150" width="90" height="90" fill="#131a26" stroke="#2e3a52"/>
+<rect x="30" y="60" width="400" height="90" fill="#101623" stroke="#2e3a52"/>
+<text x="230" y="45" fill="#8b98b8" font-size="13" text-anchor="middle" data-i18n="villa.name">🏛️ Die römische Villa (Gedächtnispalast)</text>
+<g class="loci-g" data-loci="0"><rect class="loci-hit" x="40" y="160" width="70" height="70" rx="8" fill="rgba(88,166,255,.08)" stroke="#58a6ff"/><text x="75" y="185" fill="#58a6ff" font-size="12" text-anchor="middle">🚪</text><text x="75" y="205" fill="#8b98b8" font-size="11" text-anchor="middle" data-i18n="villa.s0">Eingang</text></g>
+<g class="loci-g" data-loci="1"><rect class="loci-hit" x="130" y="160" width="80" height="70" rx="8" fill="rgba(88,166,255,.08)" stroke="#58a6ff"/><text x="170" y="185" fill="#58a6ff" font-size="12" text-anchor="middle">🚶</text><text x="170" y="205" fill="#8b98b8" font-size="11" text-anchor="middle" data-i18n="villa.s1">Flur</text></g>
+<g class="loci-g" data-loci="2"><rect class="loci-hit" x="225" y="160" width="60" height="70" rx="8" fill="rgba(88,166,255,.08)" stroke="#58a6ff"/><text x="255" y="185" fill="#58a6ff" font-size="12" text-anchor="middle">🪑</text><text x="255" y="205" fill="#8b98b8" font-size="11" text-anchor="middle" data-i18n="villa.s2">Tisch</text></g>
+<g class="loci-g" data-loci="3"><rect class="loci-hit" x="300" y="160" width="70" height="70" rx="8" fill="rgba(88,166,255,.08)" stroke="#58a6ff"/><text x="335" y="185" fill="#58a6ff" font-size="12" text-anchor="middle">🛋️</text><text x="335" y="205" fill="#8b98b8" font-size="11" text-anchor="middle" data-i18n="villa.s3">Sofa</text></g>
+<g class="loci-g" data-loci="4"><rect class="loci-hit" x="385" y="160" width="55" height="70" rx="8" fill="rgba(88,166,255,.08)" stroke="#58a6ff"/><text x="412" y="185" fill="#58a6ff" font-size="12" text-anchor="middle">🪟</text><text x="412" y="205" fill="#8b98b8" font-size="11" text-anchor="middle" data-i18n="villa.s4">Fenster</text></g>
+<text x="230" y="100" fill="#8b98b8" font-size="12" text-anchor="middle" data-i18n="villa.note">Klicke eine Station an!</text>
+<text x="230" y="122" fill="#e3b341" font-size="12" text-anchor="middle" id="villaMsg"></text>
+</svg>
+</div>
+<div class="row">
+<label for="lociSlot" class="muted" data-i18n="villa.assign">Deine Merk-Station:</label>
+<select id="lociSlot" class="ui">
+<option value="0" data-i18n="villa.s0">Eingang</option>
+<option value="1" data-i18n="villa.s1">Flur</option>
+<option value="2" data-i18n="villa.s2">Tisch</option>
+<option value="3" data-i18n="villa.s3">Sofa</option>
+<option value="4" data-i18n="villa.s4">Fenster</option>
+</select>
+<input id="lociFact" class="ui" type="text" inputmode="text" placeholder="z. B. 4.710 oder π ≈ 3,14" style="flex:1;min-width:160px">
+<button class="ui primary" id="btnLociAdd" data-i18n="villa.add">Station belegen</button>
+</div>
+<ul class="muted" id="lociList" style="margin:10px 0 0 20px"></ul>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc4.title">4. Mit der Hand auf Papier schreiben (Muskelgedächtnis)</summary>
+<div class="acc-body">
+<p data-i18n="acc4.p1">Beim Rechnen und Merken wirkt <b>Stift &amp; Papier</b> stärker als Tippen: Deine Hand bewegt sich langsamer und bewusster, deine Feinmotorik aktiviert extra Hirnareale, und du nutzt gleich mehrere Sinne (Sehen, Hören, Fühlen). Das ist <b>Muskelgedächtnis</b> – dein Körper merkt mit!</p>
+<p data-i18n="acc4.p2">Der Selbsttest aus Methode 1 zeigt es: <b>1× lesen vs. 1× aufschreiben</b>. Aufschreiben gewinnt fast immer, weil du den Inhalt verarbeitest statt nur zu überfliegen. Probier es beim nächsten Mal mit deiner Formelsammlung!</p>
+<div class="widget">
+<h4 data-i18n="acc4.wtitle">Warum Tippen schwächer wirkt</h4>
+<div class="cheat">
+<div class="cc"><b data-i18n="acc4.c1t">Langsamer &amp; bewusster</b><br><span data-i18n="acc4.c1">Schreiben zwingt dich, jeden Buchstaben und jeden Schritt bewusst zu denken.</span></div>
+<div class="cc"><b data-i18n="acc4.c2t">Mehr Sinne</b><br><span data-i18n="acc4.c2">Hand, Auge und Ohr sind gleichzeitig aktiv – das verbindet mehrere Gehirnzonen.</span></div>
+<div class="cc"><b data-i18n="acc4.c3t">Fehler werden gesehen</b><br><span data-i18n="acc4.c3">Auf Papier siehst du deinen Denkweg später noch einmal – super zum Korrigieren.</span></div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="acc5.title">5. Active Recall &amp; Karteikarten-Prinzip (Spaced Repetition)</summary>
+<div class="acc-body">
+<p data-i18n="acc5.p1">Der stärkste Lern-Trick überhaupt: Erst <b>selbst abrufen</b> – Buch zuklappen und laut (oder auf einem Zettel) sagen, was du weißt – und <b>erst dann kontrollieren</b>. Das Abrufen allein ist viel wirksamer als nur wiederlesen.</p>
+<p data-i18n="acc5.p2">Der zweite Trick: <b>im richtigen Abstand wiederholen</b> (Spaced Repetition). Kurz nach dem Lernen, dann nach einem Tag, dann nach ein paar Tagen – so zwingst du dein Gehirn, die Erinnerung gerade dann zu retten, wenn sie gerade verschwindet. So sieht der klassische Zeitplan aus:</p>
+<div class="widget">
+<h4 data-i18n="acc5.wtitle">Wiederholungs-Zeitplan</h4>
+<div class="svgrow">
+<svg viewBox="0 0 460 120" width="460" role="img" aria-label="Wiederholungs-Zeitplan: Tag 1, 2, 4, 7, 14">
+<line x1="20" y1="80" x2="440" y2="80" stroke="#2e3a52" stroke-width="2"/>
+<g font-size="12" text-anchor="middle">
+<circle cx="60" cy="80" r="10" fill="#1c2536" stroke="#3fb950"/><text x="60" y="60" fill="#3fb950">Tag 1</text><text x="60" y="105" fill="#8b98b8">lernen</text>
+<circle cx="150" cy="80" r="10" fill="#1c2536" stroke="#39d2c0"/><text x="150" y="60" fill="#39d2c0">Tag 2</text><text x="150" y="105" fill="#8b98b8">abrufen</text>
+<circle cx="245" cy="80" r="10" fill="#1c2536" stroke="#58a6ff"/><text x="245" y="60" fill="#58a6ff">Tag 4</text><text x="245" y="105" fill="#8b98b8">abrufen</text>
+<circle cx="330" cy="80" r="10" fill="#1c2536" stroke="#bc8cff"/><text x="330" y="60" fill="#bc8cff">Tag 7</text><text x="330" y="105" fill="#8b98b8">abrufen</text>
+<circle cx="415" cy="80" r="10" fill="#1c2536" stroke="#e3b341"/><text x="415" y="60" fill="#e3b341">Tag 14</text><text x="415" y="105" fill="#8b98b8">finish!</text>
+</g>
+<text x="20" y="30" fill="#8b98b8" font-size="12" data-i18n="acc5.cap">Karteikarten: erst selbst sagen, dann umdrehen und prüfen.</text>
+</svg>
+</div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc6.title">6. Feynman-Technik (Einfach erklären)</summary>
+<div class="acc-body">
+<p data-i18n="acc6.p1">„Wenn du es einem 8-jährigen Kind erklären kannst, hast du es wirklich verstanden.“ Nimm ein Thema und erkläre es so, dass ein Kind es versteht – ohne Fachwörter. Wo du stockst, ist eine Lücke: geh zurück ins Buch und fülle sie.</p>
+<p data-i18n="acc6.p2">Tipp: Erkläre laut, nutze Beispiele aus deinem Alltag und male kleine Bilder. Wenn du es einem imaginary Kind mit Spielzeug erklärst, bleibt es doppelt hängen.</p>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="acc7.title">7. Pausen, Fokus &amp; Pomodoro</summary>
+<div class="acc-body">
+<p data-i18n="acc7.p1">Zwei Stunden Marathon am Stück bringen fast nichts – dein Kopf wird müde und merkt sich wenig. Viel besser: kurze Blöcke mit <b>echten Pausen</b>. Der klassische Rhythmus: <b>20–25 Min. lernen + 5 Min. Pause</b> (ohne Handy-Scrollen – steh auf, streck dich, schau aus dem Fenster).</p>
+<p data-i18n="acc7.p2">Nach 3–4 Blöcken ist eine längere Pause dran. So bleibt dein Fokus frisch und du merkst dir mehr in weniger Zeit.</p>
+<div class="widget">
+<h4 data-i18n="acc7.wtitle">Pomodoro-Block (Demo)</h4>
+<div class="row">
+<button class="ui" id="btnPomo" data-i18n="acc7.start">▶ Block starten (25:00)</button>
+<button class="ui" id="btnPomoReset" data-i18n="acc7.reset">↺ Reset</button>
+</div>
+<div class="membox" id="pomoTime">25:00</div>
+<p class="muted" id="pomoMsg" data-i18n="acc7.hint">Tipp: In der 5-Minuten-Pause wirklich weg vom Bildschirm – das ist die halbe Miete.</p>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="acc8.title">8. Eselsbrücken &amp; Chunking</summary>
+<div class="acc-body">
+<p data-i18n="acc8.p1">Lange Zahlen oder Infos sind für dein Gehirn eine einzige lange, rutschige Rutsche. <b>Chunking</b> zerlegt sie in kleine Päckchen – genau wie bei einer Telefonnummer: 0176 1234567 ist leichter als 01761234567.</p>
+<p data-i18n="acc8.p2">Auch <b>Eselsbrücken</b> helfen: Merksprüche wie <i>„9 · 9 = 81 – die Quersumme bleibt 8“</i> verwandeln trockene Zahlen in lustige Sprüche, die dein Gehirn sofort anzieht.</p>
+<div class="widget">
+<h4 data-i18n="acc8.wtitle">Chunking-Demo</h4>
+<div class="membox" id="chunkBox">0176 1234567</div>
+<p class="muted" id="chunkMsg" data-i18n="acc8.hint">Zerlege eine lange Zahl in 3 Päckchen – dein Gehirn liebt kleine Brocken.</p>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="acc9.title">⚡ Interaktiver Schnellcheck (Wahr/Falsch)</summary>
+<div class="acc-body">
+<p class="muted" data-i18n="acc9.lead">10 Fragen zu Gedächtnis, Lernen, Pausen, Muskelgedächtnis &amp; Loci-Methode. Antwort: Wahr oder Falsch?</p>
+<div id="quickQuiz"></div>
+</div>
+</details>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="train.h2">train --gedächtnis</h2>
+<p class="lead" data-i18n="train.lead">Fünf praktische Stufen: Lerntipps wählen, Bilderketten bauen, Loci-Stationen belegen, Zahlen chunken und alles im Mix-Challenge-Wettkampf.</p>
+<div class="card">
+<div class="minibar">
+<span class="chip"><span data-i18n="chip.level">Level</span> <b id="cLevel">1</b></span>
+<span class="chip"><span data-i18n="chip.streak">Serie</span> <b id="cStreak">0</b></span>
+<span class="chip"><span data-i18n="chip.solved">Gelöst</span> <b id="cSolved">0</b></span>
+</div>
+<div class="progress-outer"><div class="progress-inner" id="trainProg"></div></div>
+<div class="banner" id="trainUp"></div>
+<div class="banner down" id="trainDown"></div>
+</div>
+<div class="card">
+<div class="qbox">
+<div class="prompt" id="qPrompt"></div>
+<div id="qArea"></div>
+<div class="feedback" id="qFeedback"></div>
+<div class="hintbar" id="hintBar" style="display:none">
+<button class="ui" id="btnHint" data-i18n="btn.hint">💡 Tipp (Stufe 1/3)</button>
+</div>
+<div id="hintBox"></div>
+<div class="row" style="justify-content:center;margin-top:12px">
+<button class="ui primary" id="btnNext" data-i18n="btn.next" style="display:none">▶ Nächste Aufgabe</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-info">
+<h2 data-i18n="info.h2">info --architektur</h2>
+<p class="lead" data-i18n="info.lead">Dieses Modul ist ein reines Offline-Spiel: keine Server, keine Tracker, keine Cookies – nur dein Browser und dein localStorage.</p>
+<div class="card">
+<h3 data-i18n="info.arch">So funktioniert's</h3>
+<ul class="muted" style="margin-left:18px">
+<li data-i18n="info.a1">Der gesamte Fortschritt (Level, Serie, gelöste Aufgaben, Tipps, Abzeichen) liegt in <b>localStorage</b> – nur auf deinem Gerät.</li>
+<li data-i18n="info.a2">Alle Texte sind in <b>DE &amp; EN</b> direkt in dieser Datei hinterlegt und lassen sich per Sprachumschaltung live tauschen.</li>
+<li data-i18n="info.a3">Du kannst zusätzliche Sprachpakete (JSON) installieren oder eine Vorlage exportieren und neu übersetzen.</li>
+<li data-i18n="info.a4">Der Schnellcheck und alle 5 Trainingsstufen laufen komplett offline – auch ohne Internet.</li>
+</ul>
+</div>
+<div class="card">
+<h3 data-i18n="info.privacy">Datenschutz</h3>
+<p class="muted" data-i18n="info.l1">Dieser Trainer läuft komplett offline in deinem Browser – ohne Tracker und Cookies.</p>
+<p class="muted" data-i18n="info.l2">Dein Fortschritt wird nur lokal im Browser gespeichert (localStorage).</p>
+<p class="muted" data-i18n="info.l3">Das Modul unterstützt Deutsch, Englisch und eigene JSON-Sprachpakete.</p>
+</div>
+</section>
+</main>
+<nav id="mobnav">
+<button class="mobtab active" data-mob="start" style="--na:var(--green)"><span class="mi">🏠</span><span class="ml" data-i18n="nav.start">Start</span></button>
+<button class="mobtab" data-mob="basics" style="--na:var(--purple)"><span class="mi">📚</span><span class="ml" data-i18n="nav.basics">Methoden</span></button>
+<button class="mobtab" data-mob="train" style="--na:var(--orange)"><span class="mi">🎯</span><span class="ml" data-i18n="nav.train">Training</span></button>
+<button class="mobtab" data-mob="info" style="--na:var(--teal)"><span class="mi">📐</span><span class="ml" data-i18n="nav.info">Info</span></button>
+</nav>
+<script>
+/* ============ I18N ============ */
+var I18N={
+de:{
+'app.title':'Lernen lernen &amp; Gedächtnistricks','app.sub':'Gehirn · Bilderreise · Loci · Recall · Offline · v1.0',
+'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Methoden &amp; Theorie','nav.train':'🎯 Gedächtnis-Trainer','nav.info':'📐 Architektur &amp; Info',
+'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage','ui.guide':'📘 Guide',
+'lang.installed':'Sprachpaket erfolgreich installiert.','lang.invalid':'Das Sprachpaket ist ungültig.',
+'start.h2':'./start --gehirn','start.lead':'Lerne, wie dein Gehirn wirklich merkt – mit Bildergeschichten, Gedächtnispalast und Karteikarten-Tricks. Hier trainierst du deine Gedächtnis-Methoden in 5 Stufen.',
+'start.progress':'Dein Fortschritt','start.levels':'Stufen-Auswahl (gezieltes Training)','start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).','start.manage':'Fortschritt verwalten',
+'stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
+'btn.start':'▶ Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen','confirm.reset':'Wirklich allen Fortschritt löschen?',
+'level.up':'⬆ Stufe auf! Neue Stufe: {level}','level.down':'⬇ Stufe ab. Neue Stufe: {level}',
+'lvl.1':'1 – Welcher Lerntipp passt? (Alltagssituationen)','lvl.2':'2 – Mini-Bilderkette &amp; Eselsbrücken','lvl.3':'3 – Römische Villa / Loci-Zuordnung','lvl.4':'4 – Chunking &amp; Zahlentraining','lvl.5':'5 – Mix-Challenge „Lernprofi“',
+'badge.b1':'Erste Schritte (10 Aufgaben)','badge.b2':'Getraint (25 Aufgaben)','badge.b3':'Serie 5','badge.b4':'Level 5 erreicht','badge.b5':'Gedächtnis-Profi (100 Aufgaben)',
+'basics.h2':'basics --gedächtnis','basics.lead':'Acht Methoden, wie dein Gehirn wirklich merkt – erklärt mit Bildern, Alltagsbeispielen und kleinen Selftests. Klick dich durch, was du willst!',
+'acc1.title':'1. Wie unser Gehirn merkt (Kurzzeit vs. Langzeit)',
+'acc1.p1':'Dein Gehirn hat zwei Speicher: die <b>Kurzzeit</b> (merkt sich nur wenige Dinge für kurze Zeit – wie eine Telefonnummer, die du gerade gehört hast) und die <b>Langzeit</b> (ein fast unbegrenzter Speicher für alles, was du wirklich verstanden und geübt hast).',
+'acc1.p2':'Nur durchlesen ist fast wirkungslos: Deine Augen gleiten über die Zeilen, aber die Verbindungen im Kopf bleiben dünn. Erst wenn du <b>wiederholst, schläfst und Pausen machst</b>, werden die Verbindungen richtig stark – wie ein Pfad im Wald, der immer breiter wird, je öfter du ihn gehst.',
+'acc1.cap':'Von kurzzeit zu langzeit: nur mit Wiederholung, Schlaf und Pausen.',
+'acc1.cap2':'Ohne Wiederholung vergisst du schnell – mit Wiederholung bleibt es.',
+'acc1.wtitle':'Selftest: „1× lesen vs. 1× aufschreiben“',
+'acc1.wtext':'Lies dir den Satz einmal durch und dann einmal auf. Welcher bleibt besser hängen?',
+'acc1.sent':'„Der Elefant tanzt auf dem Heißluftballon.“',
+'acc1.bread':'Nur gelesen','acc1.bwrite':'Gelesen + aufgeschrieben',
+'wtest.read':'Nur gelesen: Dein Gehirn hat den Satz nur kurz gestreift. Nach 30 Sekunden ist meist nichts mehr da.',
+'wtest.write':'Gelesen + aufgeschrieben: Deine Hand hat den Satz zweimal „mitgedacht“. Genau deshalb bleibt er viel besser hängen!',
+'wtest.again':'Nochmal testen – klicke einen der beiden Buttons.',
+'acc2.title':'2. Die merkwürdige Bilderreise (Geschichten-Methode)',
+'acc2.p1':'Dein Gehirn liebt <b>bunte, verrückte und laute Bilder</b> – weit mehr als trockene Worte. Wenn du Begriffe oder Formeln in absurde Bilder verwandelst und sie als Geschichte verknüpfst, bleibt sie viel besser hängen. Je verrückter, desto besser!',
+'acc2.p2':'Beispiel: Du sollst <b>Atmung, Photosynthese und Zellkern</b> merken. Stelle dir vor: Ein grüner Riese atmet Feuer (Feuer = Atmung), pflanzt Bäume und schluckt Sonnen (Photosynthese), und aus seinem Mund kommt eine kleine Stadt mit Turm (Zellkern). Absurd? Ja. Unvergesslich? Genau!',
+'acc2.wtitle':'Mini-Demo: Kette bauen','acc2.wtext':'Klicke die Begriffe in der richtigen Reihenfolge an und sieh, wie die Geschichte entsteht:',
+'acc2.empty':'– noch nichts gebaut –','acc2.done':'Geschichte: Der Riese atmet 🔥 Feuer, pflanzt 🌳 Bäume und speit 🏰 eine Stadt. Je verrückter, desto besser!',
+'villa.name':'🏛️ Die römische Villa (Gedächtnispalast)',
+'villa.s0':'Eingang','villa.s1':'Flur','villa.s2':'Tisch','villa.s3':'Sofa','villa.s4':'Fenster',
+'villa.note':'Klicke eine Station an!','villa.assign':'Deine Merk-Station:','villa.add':'Station belegen',
+'villa.msg0':'Der Eingang: Stell dir vor, an der Tür hängt ein Riese, der dir die Formel zuflüstert.','villa.msg1':'Der Flur: Lege das erste Lern-Ding an die erste Wand des Flurs.','villa.msg2':'Der Tisch: Das nächste Ding legst du direkt auf den Tisch.','villa.msg3':'Das Sofa: Setz das dritte Lern-Ding aufs Sofa.','villa.msg4':'Das Fenster: Das vierte Ding schaust du aus dem Fenster.',
+'villa.full':'Alle 5 Stationen sind belegt! Geh den Weg jetzt im Kopf ab – das ist der Gedächtnispalast.',
+'acc3.title':'3. Die römische Villa / Loci-Methode (Gedächtnispalast)',
+'acc3.p1':'Die <b>Loci-Methode</b> (auch „Gedächtnispalast“) ist ein uralter Trick: Du wählst einen Ort, den du ganz genau kennst – z. B. deine Wohnung, der Schulweg oder eine römische Villa – und legst deine Lerninhalte an bestimmten <b>Stationen</b> ab. Später „gehst du den Weg im Kopf“ und findest alles wieder.',
+'acc3.p2':'So geht\'s Schritt für Schritt: (1) Wähle einen bekannten Weg mit 5–10 festen Stationen. (2) Gib jedem Lern-Ding eine Station. (3) Verbinde es mit einem verrückten Bild. (4) Gehe den Weg im Kopf mehrmals ab. Klick unten die Stationen der Villa an und lerne, wie das funktioniert!',
+'acc3.wtitle':'Interaktive Villa – klicke die Stationen an',
+'acc4.title':'4. Mit der Hand auf Papier schreiben (Muskelgedächtnis)',
+'acc4.p1':'Beim Rechnen und Merken wirkt <b>Stift &amp; Papier</b> stärker als Tippen: Deine Hand bewegt sich langsamer und bewusster, deine Feinmotorik aktiviert extra Hirnareale, und du nutzt gleich mehrere Sinne (Sehen, Hören, Fühlen). Das ist <b>Muskelgedächtnis</b> – dein Körper merkt mit!',
+'acc4.p2':'Der Selbsttest aus Methode 1 zeigt es: <b>1× lesen vs. 1× aufschreiben</b>. Aufschreiben gewinnt fast immer, weil du den Inhalt verarbeitest statt nur zu überfliegen. Probier es beim nächsten Mal mit deiner Formelsammlung!',
+'acc4.wtitle':'Warum Tippen schwächer wirkt',
+'acc4.c1t':'Langsamer &amp; bewusster','acc4.c1':'Schreiben zwingt dich, jeden Buchstaben und jeden Schritt bewusst zu denken.',
+'acc4.c2t':'Mehr Sinne','acc4.c2':'Hand, Auge und Ohr sind gleichzeitig aktiv – das verbindet mehrere Gehirnzonen.',
+'acc4.c3t':'Fehler werden gesehen','acc4.c3':'Auf Papier siehst du deinen Denkweg später noch einmal – super zum Korrigieren.',
+'acc5.title':'5. Active Recall &amp; Karteikarten-Prinzip (Spaced Repetition)',
+'acc5.p1':'Der stärkste Lern-Trick überhaupt: Erst <b>selbst abrufen</b> – Buch zuklappen und laut (oder auf einem Zettel) sagen, was du weißt – und <b>erst dann kontrollieren</b>. Das Abrufen allein ist viel wirksamer als nur wiederlesen.',
+'acc5.p2':'Der zweite Trick: <b>im richtigen Abstand wiederholen</b> (Spaced Repetition). Kurz nach dem Lernen, dann nach einem Tag, dann nach ein paar Tagen – so zwingst du dein Gehirn, die Erinnerung gerade dann zu retten, wenn sie gerade verschwindet. So sieht der klassische Zeitplan aus:',
+'acc5.wtitle':'Wiederholungs-Zeitplan','acc5.cap':'Karteikarten: erst selbst sagen, dann umdrehen und prüfen.',
+'acc6.title':'6. Feynman-Technik (Einfach erklären)',
+'acc6.p1':'„Wenn du es einem 8-jährigen Kind erklären kannst, hast du es wirklich verstanden.“ Nimm ein Thema und erkläre es so, dass ein Kind es versteht – ohne Fachwörter. Wo du stockst, ist eine Lücke: geh zurück ins Buch und fülle sie.',
+'acc6.p2':'Tipp: Erkläre laut, nutze Beispiele aus deinem Alltag und male kleine Bilder. Wenn du es einem imaginary Kind mit Spielzeug erklärst, bleibt es doppelt hängen.',
+'acc7.title':'7. Pausen, Fokus &amp; Pomodoro',
+'acc7.p1':'Zwei Stunden Marathon am Stück bringen fast nichts – dein Kopf wird müde und merkt sich wenig. Viel besser: kurze Blöcke mit <b>echten Pausen</b>. Der klassische Rhythmus: <b>20–25 Min. lernen + 5 Min. Pause</b> (ohne Handy-Scrollen – steh auf, streck dich, schau aus dem Fenster).',
+'acc7.p2':'Nach 3–4 Blöcken ist eine längere Pause dran. So bleibt dein Fokus frisch und du merkst dir mehr in weniger Zeit.',
+'acc7.wtitle':'Pomodoro-Block (Demo)','acc7.start':'▶ Block starten (25:00)','acc7.reset':'↺ Reset','acc7.hint':'Tipp: In der 5-Minuten-Pause wirklich weg vom Bildschirm – das ist die halbe Miete.','acc7.done':'⏰ Block fertig! Mach jetzt eine echte 5-Minuten-Pause.',
+'acc8.title':'8. Eselsbrücken &amp; Chunking',
+'acc8.p1':'Lange Zahlen oder Infos sind für dein Gehirn eine einzige lange, rutschige Rutsche. <b>Chunking</b> zerlegt sie in kleine Päckchen – genau wie bei einer Telefonnummer: 0176 1234567 ist leichter als 01761234567.',
+'acc8.p2':'Auch <b>Eselsbrücken</b> helfen: Merksprüche wie <i>„9 · 9 = 81 – die Quersumme bleibt 8“</i> verwandeln trockene Zahlen in lustige Sprüche, die dein Gehirn sofort anzieht.',
+'acc8.wtitle':'Chunking-Demo','acc8.hint':'Zerlege eine lange Zahl in 3 Päckchen – dein Gehirn liebt kleine Brocken.',
+'acc9.title':'⚡ Interaktiver Schnellcheck (Wahr/Falsch)',
+'acc9.lead':'10 Fragen zu Gedächtnis, Lernen, Pausen, Muskelgedächtnis &amp; Loci-Methode. Antwort: Wahr oder Falsch?',
+'q.true':'Wahr','q.false':'Falsch','q.ok':'<b class="ok">Wahr!</b> Richtig erkannt.',
+'q.no':'<b class="no">Falsch!</b> Denk noch mal an die Methoden oben.',
+'q.answered':'Schon beantwortet – die Antwort ist markiert.',
+'btn.hint':'💡 Tipp (Stufe 1/3)','btn.next':'▶ Nächste Aufgabe','btn.check':'✓ Prüfen',
+'train.h2':'train --gedächtnis','train.lead':'Fünf praktische Stufen: Lerntipps wählen, Bilderketten bauen, Loci-Stationen belegen, Zahlen chunken und alles im Mix-Challenge-Wettkampf.',
+'chip.level':'Level','chip.streak':'Serie','chip.solved':'Gelöst',
+'info.h2':'info --architektur','info.lead':'Dieses Modul ist ein reines Offline-Spiel: keine Server, keine Tracker, keine Cookies – nur dein Browser und dein localStorage.',
+'info.arch':'So funktioniert\'s','info.a1':'Der gesamte Fortschritt (Level, Serie, gelöste Aufgaben, Tipps, Abzeichen) liegt in <b>localStorage</b> – nur auf deinem Gerät.',
+'info.a2':'Alle Texte sind in <b>DE &amp; EN</b> direkt in dieser Datei hinterlegt und lassen sich per Sprachumschaltung live tauschen.',
+'info.a3':'Du kannst zusätzliche Sprachpakete (JSON) installieren oder eine Vorlage exportieren und neu übersetzen.',
+'info.a4':'Der Schnellcheck und alle 5 Trainingsstufen laufen komplett offline – auch ohne Internet.',
+'info.privacy':'Datenschutz','info.title':'Datenschutz &amp; Nutzung','info.l1':'Dieser Trainer läuft komplett offline in deinem Browser – ohne Tracker und Cookies.',
+'info.l2':'Dein Fortschritt wird nur lokal im Browser gespeichert (localStorage).','info.l3':'Das Modul unterstützt Deutsch, Englisch und eigene JSON-Sprachpakete.'
+},
+en:{
+'app.title':'Learn to Learn &amp; Memory Tricks','app.sub':'Brain · Story Method · Loci · Recall · Offline · v1.0',
+'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Methods &amp; Theory','nav.train':'🎯 Memory Trainer','nav.info':'📐 Architecture &amp; Info',
+'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template','ui.guide':'📘 Guide',
+'lang.installed':'Language package installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',
+'start.h2':'./start --brain','start.lead':'Learn how your brain really memorises – with picture stories, a memory palace and flashcard tricks. Here you train your memory methods in 5 levels.',
+'start.progress':'Your progress','start.levels':'Level selection (focused training)','start.progmode':'Adaptive leveling: automatically up &amp; down','start.auto':'5 correct in a row → level up · 3 wrong in a row → level down (min. 1, max. 5).','start.manage':'Manage progress',
+'stat.solved':'Tasks solved','stat.acc':'Accuracy','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
+'btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset','confirm.reset':'Really delete all progress?',
+'level.up':'⬆ Level up! New level: {level}','level.down':'⬇ Level reduced. New level: {level}',
+'lvl.1':'1 – Which study tip fits? (everyday situations)','lvl.2':'2 – Mini picture chain &amp; mnemonics','lvl.3':'3 – Roman villa / Loci matching','lvl.4':'4 – Chunking &amp; number training','lvl.5':'5 – Mix challenge “Learning pro”',
+'badge.b1':'First steps (10 tasks)','badge.b2':'Trained (25 tasks)','badge.b3':'Streak 5','badge.b4':'Level 5 reached','badge.b5':'Memory pro (100 tasks)',
+'basics.h2':'basics --memory','basics.lead':'Eight methods of how your brain really memorises – explained with pictures, everyday examples and small self-tests. Click through what you like!',
+'acc1.title':'1. How our brain memorises (short-term vs. long-term)',
+'acc1.p1':'Your brain has two stores: <b>short-term</b> (holds just a few things briefly – like a phone number you just heard) and <b>long-term</b> (an almost unlimited store for everything you truly understood and practised).',
+'acc1.p2':'Just reading is nearly useless: your eyes glide over the lines, but the connections in your head stay thin. Only when you <b>repeat, sleep and take breaks</b> do the connections become strong – like a path in the forest that gets wider the more often you walk it.',
+'acc1.cap':'From short-term to long-term: only with repetition, sleep and breaks.',
+'acc1.cap2':'Without repetition you forget fast – with repetition it stays.',
+'acc1.wtitle':'Self-test: “read 1× vs. write 1×”',
+'acc1.wtext':'Read the sentence once, then write it once. Which one sticks better?',
+'acc1.sent':'“The elephant dances on a hot-air balloon.”',
+'acc1.bread':'Only read','acc1.bwrite':'Read + written',
+'wtest.read':'Only read: your brain only skimmed the sentence. After 30 seconds there is usually nothing left.',
+'wtest.write':'Read + written: your hand “thought along” with the sentence twice. That is exactly why it sticks much better!',
+'wtest.again':'Test again – click one of the two buttons.',
+'acc2.title':'2. The strange picture journey (story method)',
+'acc2.p1':'Your brain loves <b>colourful, crazy and loud pictures</b> – far more than dry words. If you turn terms or formulas into absurd pictures and link them as a story, they stick much better. The crazier, the better!',
+'acc2.p2':'Example: you should remember <b>respiration, photosynthesis and cell nucleus</b>. Imagine: a green giant breathes fire (fire = respiration), plants trees and swallows suns (photosynthesis), and a small town with a tower (the nucleus) comes out of his mouth. Absurd? Yes. Unforgettable? Exactly!',
+'acc2.wtitle':'Mini-demo: build a chain','acc2.wtext':'Click the words in the right order and watch the story appear:',
+'acc2.empty':'– nothing built yet –','acc2.done':'Story: The giant breathes 🔥 fire, plants 🌳 trees and spits out 🏰 a town. The crazier, the better!',
+'villa.name':'🏛️ The Roman villa (memory palace)',
+'villa.s0':'Entrance','villa.s1':'Hallway','villa.s2':'Table','villa.s3':'Sofa','villa.s4':'Window',
+'villa.note':'Click a station!','villa.assign':'Your memory station:','villa.add':'Place station',
+'villa.msg0':'The entrance: imagine a giant hanging on the door whispering the formula to you.','villa.msg1':'The hallway: place the first learning thing on the first wall of the hallway.','villa.msg2':'The table: place the next thing directly on the table.','villa.msg3':'The sofa: sit the third learning thing on the sofa.','villa.msg4':'The window: look out of the window at the fourth thing.',
+'villa.full':'All 5 stations are filled! Walk the route in your head now – this is the memory palace.',
+'acc3.title':'3. The Roman villa / Loci method (memory palace)',
+'acc3.p1':'The <b>Loci method</b> (also “memory palace”) is an ancient trick: you pick a place you know exactly – e.g. your home, the school route or a Roman villa – and place your learning content at certain <b>stations</b>. Later you “walk the route in your head” and find everything again.',
+'acc3.p2':'Step by step: (1) Choose a known route with 5–10 fixed stations. (2) Give each learning item a station. (3) Link it with a crazy picture. (4) Walk the route in your head several times. Click the villa stations below and learn how it works!',
+'acc3.wtitle':'Interactive villa – click the stations',
+'acc4.title':'4. Writing on paper by hand (muscle memory)',
+'acc4.p1':'When calculating and memorising, <b>pen &amp; paper</b> works stronger than typing: your hand moves more slowly and consciously, your fine motor skills activate extra brain areas, and you use several senses at once (seeing, hearing, feeling). This is <b>muscle memory</b> – your body memorises too!',
+'acc4.p2':'The self-test from method 1 shows it: <b>read 1× vs. write 1×</b>. Writing almost always wins, because you process the content instead of just skimming it. Try it next time with your formula collection!',
+'acc4.wtitle':'Why typing works weaker',
+'acc4.c1t':'Slower &amp; more conscious','acc4.c1':'Writing forces you to think consciously about every letter and every step.',
+'acc4.c2t':'More senses','acc4.c2':'Hand, eye and ear are active at the same time – this connects several brain zones.',
+'acc4.c3t':'Mistakes become visible','acc4.c3':'On paper you see your way of thinking again later – great for correcting.',
+'acc5.title':'5. Active recall &amp; flashcard principle (spaced repetition)',
+'acc5.p1':'The strongest learning trick ever: first <b>retrieve yourself</b> – close the book and say (loud or on a note) what you know – and <b>only then check</b>. Retrieving alone is far more effective than just re-reading.',
+'acc5.p2':'The second trick: <b>repeat at the right intervals</b> (spaced repetition). Soon after learning, then after one day, then after a few days – this forces your brain to rescue the memory just when it is about to vanish. This is what the classic schedule looks like:',
+'acc5.wtitle':'Repetition schedule','acc5.cap':'Flashcards: say it yourself first, then flip and check.',
+'acc6.title':'6. Feynman technique (explain simply)',
+'acc6.p1':'“If you can explain it to an 8-year-old child, you really understand it.” Take a topic and explain it so a child understands – without jargon. Where you get stuck is a gap: go back to the book and fill it.',
+'acc6.p2':'Tip: explain out loud, use examples from your everyday life and draw small pictures. If you explain it to an imaginary child with toys, it sticks twice as well.',
+'acc7.title':'7. Breaks, focus &amp; Pomodoro',
+'acc7.p1':'Two-hour marathons bring almost nothing – your head gets tired and remembers little. Much better: short blocks with <b>real breaks</b>. The classic rhythm: <b>20–25 min learning + 5 min break</b> (no phone scrolling – stand up, stretch, look out of the window).',
+'acc7.p2':'After 3–4 blocks, take a longer break. This keeps your focus fresh and you remember more in less time.',
+'acc7.wtitle':'Pomodoro block (demo)','acc7.start':'▶ Start block (25:00)','acc7.reset':'↺ Reset','acc7.hint':'Tip: really leave the screen during the 5-minute break – that is half the win.','acc7.done':'⏰ Block done! Now take a real 5-minute break.',
+'acc8.title':'8. Mnemonics &amp; chunking',
+'acc8.p1':'Long numbers or information are one long slippery slide for your brain. <b>Chunking</b> splits them into small packets – just like a phone number: 0176 1234567 is easier than 01761234567.',
+'acc8.p2':'<b>Mnemonics</b> also help: rhymes like <i>“9 · 9 = 81 – the digit sum stays 8”</i> turn dry numbers into funny sayings your brain instantly loves.',
+'acc8.wtitle':'Chunking demo','acc8.hint':'Split a long number into 3 packets – your brain loves small bites.',
+'acc9.title':'⚡ Interactive quick check (true/false)',
+'acc9.lead':'10 questions about memory, learning, breaks, muscle memory &amp; the Loci method. Answer: true or false?',
+'q.true':'True','q.false':'False','q.ok':'<b class="ok">True!</b> Well spotted.',
+'q.no':'<b class="no">False!</b> Think again about the methods above.',
+'q.answered':'Already answered – the answer is marked.',
+'btn.hint':'💡 Hint (step 1/3)','btn.next':'▶ Next task','btn.check':'✓ Check',
+'train.h2':'train --memory','train.lead':'Five practical levels: choose study tips, build picture chains, place Loci stations, chunk numbers and compete in the mix challenge.',
+'chip.level':'Level','chip.streak':'Streak','chip.solved':'Solved',
+'info.h2':'info --architecture','info.lead':'This module is a pure offline game: no servers, no trackers, no cookies – just your browser and your localStorage.',
+'info.arch':'How it works','info.a1':'The entire progress (level, streak, solved tasks, hints, badges) lives in <b>localStorage</b> – only on your device.',
+'info.a2':'All texts are stored in <b>DE &amp; EN</b> directly in this file and can be switched live via the language toggle.',
+'info.a3':'You can install additional language packs (JSON) or export a template and re-translate.',
+'info.a4':'The quick check and all 5 training levels run completely offline – even without internet.',
+'info.privacy':'Privacy','info.title':'Privacy &amp; usage','info.l1':'This trainer runs completely offline in your browser – no trackers and no cookies.',
+'info.l2':'Your progress is stored exclusively locally in your browser (localStorage).','info.l3':'Each module supports German, English and custom JSON language packs.'
+},
+};
+/* ============ Helpers ============ */
+const $=id=>document.getElementById(id);
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function randi(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=randi(0,i);const tmp=a[i];a[i]=a[j];a[j]=tmp}return a}
+/* ============ Zusatz-I18N-Keys: Trainingsinhalte & Schnellcheck ============ */
+Object.assign(I18N.de,{
+'qq1':'Nur einmal lesen reicht, um etwas langfristig zu merken.','qq2':'Verrückte, absurde Bilder bleiben besser hängen als trockene Worte.','qq3':'Die Loci-Methode nutzt Orte, die man genau kennt, als Ablagepunkte.','qq4':'Am Bildschirm tippen stärkt das Gedächtnis stärker als Schreiben mit der Hand.','qq5':'Active Recall heißt: Erst selbst abrufen, dann kontrollieren.','qq6':'Spaced Repetition bedeutet: Im richtigen Abstand wiederholen.','qq7':'Zwei Stunden am Stück lernen ist immer der beste Weg.','qq8':'In der Pomodoro-Pause sollte man wirklich kurz vom Bildschirm weg.','qq9':'Chunking zerlegt lange Informationen in kleine Päckchen.','qq10':'Der Gedächtnispalast sollte nur einmal im Kopf durchgegangen werden.',
+'qqx1':'Falsch – ohne Wiederholung, Schlaf und Pausen verwelkt der Gedächtnispfad wieder.','qqx2':'Richtig – je verrückter das Bild, desto besser die Verankerung.','qqx3':'Richtig – genau darin besteht der Trick des Gedächtnispalasts.','qqx4':'Falsch – Muskelgedächtnis: Stift & Papier wirken stärker als Tippen.','qqx5':'Richtig – Abrufen allein ist viel wirksamer als Wiederlesen.','qqx6':'Richtig – so rettest du die Erinnerung, wenn sie verschwindet.','qqx7':'Falsch – kurze Blöcke mit echten Pausen (Pomodoro) sind besser.','qqx8':'Richtig – stehen, strecken, aus dem Fenster schauen.','qqx9':'Richtig – wie bei einer Telefonnummer: kleine Brocken liegen gut.','qqx10':'Falsch – mehrmaliges Durchgehen zementiert den Palast.','acc2.w0':'🔥 Feuer','acc2.w1':'🌳 Baum','acc2.w2':'🏰 Stadt'
+});
+Object.assign(I18N.en,{
+'qq1':'Reading something just once is enough to remember it long-term.','qq2':'Crazy, absurd pictures stick better than dry words.','qq3':'The Loci method uses places you know exactly as storage points.','qq4':'Typing on a screen strengthens memory more than writing by hand.','qq5':'Active recall means: retrieve yourself first, then check.','qq6':'Spaced repetition means: repeat at the right intervals.','qq7':'Studying for two hours straight is always the best way.','qq8':'During a Pomodoro break you should really step away from the screen.','qq9':'Chunking splits long information into small packets.','qq10':'The memory palace should only be walked through once in your head.',
+'qqx1':'Wrong – without repetition, sleep and breaks the memory path withers.','qqx2':'Right – the crazier the picture, the stronger the anchor.','qqx3':'Right – that is exactly the trick of the memory palace.','qqx4':'Wrong – muscle memory: pen & paper work stronger than typing.','qqx5':'Right – retrieving alone is far more effective than re-reading.','qqx6':'Right – this rescues the memory just when it vanishes.','qqx7':'Wrong – short blocks with real breaks (Pomodoro) are better.','qqx8':'Right – stand up, stretch, look out of the window.','qqx9':'Right – like a phone number: small bites sit well.','qqx10':'Wrong – walking it several times cements the palace.','acc2.w0':'🔥 Fire','acc2.w1':'🌳 Tree','acc2.w2':'🏰 Town'
+});
+/* ============ i18n: State, Packs, Umschaltung ============ */
+const DBKEY='lernenLernenTrainerV1',LANGKEY='lernenLernenTrainerLang',PACKKEY='llTrainerPacks';
+function getPacks(){try{return JSON.parse(localStorage.getItem(PACKKEY))||{}}catch(e){return{}}}
+function setPacks(p){try{localStorage.setItem(PACKKEY,JSON.stringify(p))}catch(e){}}
+function loadPacks(){const p=getPacks();for(const c in p){if(c!=='de'&&c!=='en')I18N[c]=Object.assign({},I18N.de,p[c].strings||p[c].messages||{})}}
+const URL_LANG=new URLSearchParams(location.search).get('lang');
+let LANG=URL_LANG||localStorage.getItem(LANGKEY)||localStorage.getItem('mathLabLang')||'de';
+if(LANG!=='de'&&LANG!=='en'&&!getPacks()[LANG])LANG='de';
+loadPacks();
+const LANG_PREFIX='lernen-lernen';
+const PRESET_LANGS=[
+{code:'de',name:'Deutsch',flag:'🇩🇪',builtin:true},
+{code:'en',name:'English',flag:'🇺🇸',builtin:true},
+{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
+{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`},
+{code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
+{code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
+{code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
+{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
+];
+function t(k,vars){let v=(I18N[LANG]&&I18N[LANG][k]);if(v==null)v=I18N.de[k];if(v==null)return k;if(vars)for(const g in vars)v=String(v).split('{'+g+'}').join(vars[g]);return v}
+function fmt(s,map){return String(s).replace(/\{(\w+)\}/g,(m,g)=>map[g]!=null?map[g]:m)}
+function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}
+function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const packs=getPacks();const extra=Object.keys(packs).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:packs[c].name||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!I18N[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
+function refreshLangOptions(){const sel=$('langSelect');if(!sel)return;sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(getPacks()).forEach(c=>mk(c,getPacks()[c].name||c));sel.value=LANG}
+function langStatus(msg,kind){let p=$('langStatus');if(!p){p=document.createElement('p');p.id='langStatus';p.style.marginTop='8px';p.style.fontSize='12px';const panel=document.querySelector('.lang-panel');if(panel)panel.appendChild(p)}p.textContent=msg;p.style.color=kind==='err'?'var(--red)':'var(--green2)';setTimeout(()=>{if(p.textContent===msg)p.textContent=''},5000)}
+async function pickLang(code){if(code==='de'||code==='en'||I18N[code]){LANG=code;try{localStorage.setItem(LANGKEY,LANG)}catch(e){}applyLang();return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const data=await res.json();const str=data&&(data.messages||data.strings);if(!data.code||!data.name||typeof str!=='object')throw 0;const c=String(data.code).toLowerCase().replace(/[^a-z]/g,'');if(!c)throw 0;const packs=getPacks();packs[c]={name:data.name||c,strings:str};setPacks(packs);I18N[c]=Object.assign({},I18N.de,str);LANG=c;try{localStorage.setItem(LANGKEY,LANG)}catch(e){}applyLang();langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
+function applyLang(){
+document.documentElement.lang=LANG;
+document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute('data-i18n'));if(v!=null)el.innerHTML=v});
+document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=t(el.getAttribute('data-i18n-ph'));if(v!=null)el.placeholder=v});
+renderLangButtons();refreshLangOptions();
+renderStats();renderBadges();renderQuiz();renderMinibar();renderVillaList();
+if(CUR)renderQuestion();
+try{localStorage.setItem('mathLabLang',LANG)}catch(e){}
+try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}
+syncNavLinks();
+}
+function installLangPack(file){const r=new FileReader();r.onload=()=>{try{
+const data=JSON.parse(r.result);const str=data&&(data.messages||data.strings);
+if(!data||typeof data!=='object'||!data.code||typeof str!=='object')throw 0;
+const code=String(data.code).toLowerCase().replace(/[^a-z]/g,'');if(!code)throw 0;
+const packs=getPacks();packs[code]={name:data.name||code,strings:str};setPacks(packs);
+I18N[code]=Object.assign({},I18N.de,str);LANG=code;try{localStorage.setItem(LANGKEY,LANG)}catch(e){}
+applyLang();langStatus(t('lang.installed'),'ok');
+}catch(e){langStatus(t('lang.invalid'),'err')}};r.readAsText(file)}
+function exportLangTemplate(){const code=LANG==='de'?'de-template':'en-template';
+const data={code:code,name:LANG==='de'?'Deutsch (Vorlage)':'English (template)',messages:I18N[LANG]};
+const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sprachpaket-'+code+'.json';a.click();URL.revokeObjectURL(a.href)}
+/* ============ Zusatz-Keys (Trainings-Texte) ============ */
+Object.assign(I18N.de,{
+'quiz.score':'{n}/10 richtig','quiz.again':'↺ Nochmal','l1.q':'Situation: {sit} – Welcher Lerntipp passt am besten?',
+'l1.s1':'Du willst eine Formel für die Prüfung so merken, dass du sie nicht vergisst.',
+'l1.s2':'Du sollst acht neue Vokabeln mit Bildern behalten.',
+'l1.s3':'Du musst dir eine lange Zahl nur im Kopf merken.',
+'l1.s4':'Du willst die Hauptpunkte eines langen Textes behalten.',
+'l1.t1':'Active Recall: Zuklappen und selbst abrufen – erst dann prüfen.',
+'l1.t2':'Bilderkette: Aus allen Begriffen eine verrückte Geschichte bauen.',
+'l1.t3':'Chunking: Die Zahl in kleine Päckchen zerlegen.',
+'l1.t4':'Feynman: Dem Kind einfach und ohne Fachwörter erklären.',
+'l1.w1':'Die Formel nur wieder und wieder lesen.',
+'l1.w2':'Die Vokabeln nur einmal laut aufschreiben und gut sein lassen.',
+'l1.w3':'Die Zahl als eine lange Kette merken.',
+'l1.w4':'Den Text zweimal highlighten.',
+'l2.q':'Welche dieser vier Bilderketten ist dieselbe wie oben?',
+'l2.same':'Identisch!','l2.diff':'Leider nicht – ein Bild war anders.',
+'l3.q':'Dein Gedächtnispalast: Was liegt an der Station „{st}“?',
+'l3.n1':'π','l3.n2':'√2','l3.n3':'e','l3.n4':'φ','l3.n5':'1','l3.n6':'2','l3.n7':'3','l3.n8':'5',
+'l4.q':'Wie zerlegst du die Zahl in kleine Päckchen? Tippe die Blöcke getrennt ein.',
+'l4.sep':' · ','l4.c1':'Genau so – dein Gehirn liebt kleine Brocken.','l4.c2':'Fast! Die Päckchen-Grenzen sind anders.',
+'l5.mix':'Mix-Challenge: Was aus allen fünf Stufen jetzt können muss.',
+'fb.ok':'Richtig!','fb.no':'Leider falsch.','fb.hint':'Tipp-Stufe {n}:','fb.none':'Kein Tipp mehr – weiter geht\u2019s!',
+'h1.ok':'Du hast es fast! Denk an Methode 1: Was tun, damit der Pfad stark bleibt?',
+'h1.no':'Achtung: Zwei Tipps sind sogar kontraproduktiv. Welcher hilft deinem Gehirn wirklich?',
+'h2.ok':'Vergleich positionsweise: Welches Bild fehlt oder ist anders?',
+'h2.no':'Guck genau hin – eins der Bilder ist ersetzt.',
+'h3.ok':'Geh den Weg der Villa der Reihe nach im Kopf ab.',
+'h3.no':'Die Zahlen stehen an festen Stationen – eine davon ist die richtige.',
+'h4.ok':'Zerlege in 3er-Blöcke, beginnend links.',
+'h4.no':'Alle Blöcke sind 3 Ziffern lang – bis auf den Rest.',
+'h5.ok':'Laut mitdenken: Tipp, Kette, Station, Chunk – jede Methode zählt.',
+'h5.no':'Hier hilft nur das, was du in den fünf Stufen geübt hast.'
+});
+Object.assign(I18N.en,{
+'quiz.score':'{n}/10 correct','quiz.again':'↺ Again','l1.q':'Situation: {sit} – which study tip fits best?',
+'l1.s1':'You want to memorise a formula for the exam so you don\u2019t forget it.',
+'l1.s2':'You should keep eight new vocabulary words with pictures.',
+'l1.s3':'You have to keep a long number only in your head.',
+'l1.s4':'You want to keep the main points of a long text.',
+'l1.t1':'Active recall: close the book and retrieve yourself – only then check.',
+'l1.t2':'Picture chain: build a crazy story from all the terms.',
+'l1.t3':'Chunking: split the number into small packets.',
+'l1.t4':'Feynman: explain it to a child, simply and without jargon.',
+'l1.w1':'Just read the formula again and again.',
+'l1.w2':'Write the vocabulary once aloud and call it done.',
+'l1.w3':'Remember the number as one long chain.',
+'l1.w4':'Highlight the text twice.',
+'l2.q':'Which of these four picture chains is the same as the one above?',
+'l2.same':'Identical!','l2.diff':'Not quite – one picture was different.',
+'l3.q':'Your memory palace: what lies at the station “{st}”?',
+'l3.n1':'pi','l3.n2':'sqrt 2','l3.n3':'e','l3.n4':'phi','l3.n5':'1','l3.n6':'2','l3.n7':'3','l3.n8':'5',
+'l4.q':'How do you split the number into small packets? Type the blocks separately.',
+'l4.sep':' · ','l4.c1':'Exactly so – your brain loves small bites.','l4.c2':'Almost! The packet boundaries are different.',
+'l5.mix':'Mix challenge: what you must now master from all five levels.',
+'fb.ok':'Correct!','fb.no':'Sorry, wrong.','fb.hint':'Hint level {n}:','fb.none':'No more hints – let\u2019s go on!',
+'h1.ok':'You almost have it! Think of method 1: what keeps the path strong?',
+'h1.no':'Careful: two tips are actually counterproductive. Which one really helps your brain?',
+'h2.ok':'Compare position by position: which picture is missing or different?',
+'h2.no':'Look closely – one of the pictures has been replaced.',
+'h3.ok':'Walk through the villa route station by station in your head.',
+'h3.no':'The numbers sit at fixed stations – one of them is the right one.',
+'h4.ok':'Split into blocks of 3 digits, starting from the left.',
+'h4.no':'All blocks are 3 digits long – except the remainder.',
+'h5.ok':'Think out loud: tip, chain, station, chunk – every method counts.',
+'h5.no':'Here only what you practised in the five levels helps.'
+});
+/* ============ Fortschritt (localStorage) ============ */
+function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,hints:0,win:0,lose:0,quiz:{},badges:{}}}
+let DB=null;
+try{DB=JSON.parse(localStorage.getItem(DBKEY))}catch(e){}
+if(!DB||typeof DB!=='object'||typeof DB.level!=='number')DB=defaultDB();
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+function snd(ok){try{if(typeof playSound==='function')playSound(ok)}catch(e){}}
+/* ============ Stats & Abzeichen ============ */
+function acc(){return DB.total?Math.round(DB.ok/DB.total*100):0}
+function renderStats(){
+$('stTotal').textContent=DB.total;
+$('stAcc').textContent=DB.total?acc()+'%':'–';
+$('stStreak').textContent=DB.streak;
+$('stBest').textContent=DB.best;
+$('stLevel').textContent=t('lvl.'+DB.level).split(' ')[0];
+$('stHints').textContent=DB.hints;
+}
+const BADGES=[['b1','📖',10],['b2','🔥',25],['b3','⚡',5],['b4','🏅',5],['b5','🏆',100]];
+function checkBadges(){
+if(DB.total>=10)DB.badges.b1=1;
+if(DB.total>=25)DB.badges.b2=1;
+if(DB.best>=5)DB.badges.b3=1;
+if(DB.level>=5)DB.badges.b4=1;
+if(DB.total>=100)DB.badges.b5=1;
+}
+function renderBadges(){const box=$('badgeRow');if(!box)return;box.innerHTML='';BADGES.forEach(function(bd){const id=bd[0],ic=bd[1],on=!!DB.badges[id];const s=document.createElement('span');s.title=t('badge.'+id);s.style.cssText='display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;border:1px solid var(--border);font-size:12px;color:'+(on?'var(--gold)':'var(--dim)')+';background:'+(on?'linear-gradient(135deg,#2a2210,#241d0e)':'var(--bg3)')+';opacity:'+(on?1:.5);s.innerHTML='<span style="font-size:15px">'+ic+'</span><span>'+t('badge.'+id)+'</span>';box.appendChild(s)})}
+/* ============ Navigation ============ */
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-page')===id));
+document.querySelectorAll('#mobnav .mobtab').forEach(b=>b.classList.toggle('active',b.getAttribute('data-mob')===id));
+window.scrollTo(0,0);
+}
+function bindNav(){
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.getAttribute('data-page'))));
+document.querySelectorAll('#mobnav .mobtab').forEach(b=>b.addEventListener('click',()=>showPage(b.getAttribute('data-mob'))));
+$('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+}
+/* ============ Schnellcheck (10 Wahr/Falsch) ============ */
+const QZ=[true,true,true,false,true,true,false,true,true,false];
+function renderQuiz(){const box=$('quickQuiz');if(!box)return;box.innerHTML='';
+for(let n=1;n<=10;n++){
+const it=document.createElement('div');it.className='quiz-item'+(DB.quiz[n]!=null?' solved':'');
+const qt=document.createElement('div');qt.className='qt';qt.textContent=t('qq'+n);it.appendChild(qt);
+const bs=document.createElement('div');bs.className='btns';
+[[true,'q.true'],[false,'q.false']].forEach(function(pr){
+const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t(pr[1]);
+const ans=DB.quiz[n];
+if(ans!=null){b.disabled=true;if(pr[0]===QZ[n-1])b.classList.add('right');else if(ans===pr[0])b.classList.add('wrong')}
+b.addEventListener('click',()=>{if(DB.quiz[n]!=null)return;DB.quiz[n]=pr[0];checkBadges();saveDB();snd(pr[0]===QZ[n-1]);renderQuiz();renderStats();renderBadges()});
+bs.appendChild(b)});
+it.appendChild(bs);
+if(DB.quiz[n]!=null){const ex=document.createElement('div');ex.className='expl';ex.innerHTML='<b class="'+(DB.quiz[n]===QZ[n-1]?'ok':'no')+'">'+(DB.quiz[n]===QZ[n-1]?t('fb.ok'):t('fb.no'))+'</b> '+t('qqx'+n);it.appendChild(ex)}
+box.appendChild(it)}
+const done=Object.keys(DB.quiz).length;
+if(done===10){const sc=document.createElement('div');sc.className='muted';sc.style.marginTop='8px';sc.textContent=t('quiz.score',{n:Object.keys(DB.quiz).filter(k=>DB.quiz[k]===QZ[k-1]).length})+' · ';const rb=document.createElement('button');rb.type='button';rb.className='qopt';rb.textContent=t('quiz.again');rb.addEventListener('click',()=>{DB.quiz={};saveDB();renderQuiz();renderStats()});sc.appendChild(rb);box.appendChild(sc)}
+}
+/* ============ Basis-Widgets ============ */
+function bindWriteTest(){$('btnRead1').addEventListener('click',()=>{$('writetest').textContent=t('wtest.read')+' '+t('wtest.again');snd(false)});$('btnWrite1').addEventListener('click',()=>{$('writetest').textContent=t('wtest.write')+' '+t('wtest.again');snd(true)})}
+let STORY=[];
+function renderStoryOut(){const o=$('storyOut');if(!o)return;if(STORY.length===3){o.textContent=t('acc2.done');o.style.borderStyle='solid';o.style.borderColor='var(--green)'}else if(STORY.length){o.textContent=STORY.map(b=>b.textContent).join(' → ');o.style.borderStyle='dashed';o.style.borderColor='var(--border)'}else{o.textContent=t('acc2.empty');o.style.borderStyle='dashed';o.style.borderColor='var(--border)'}}
+function bindStory(){document.querySelectorAll('#storyChips .qopt').forEach(b=>b.addEventListener('click',()=>{const w=Number(b.getAttribute('data-w'));if(w===STORY.length){STORY.push(b);snd(true);renderStoryOut()}else{STORY=[];snd(false);renderStoryOut()}}));renderStoryOut()}
+let lociSel=-1;const lociMap={};
+function renderVillaList(){const ul=$('lociList');if(!ul)return;ul.innerHTML='';Object.keys(lociMap).map(Number).sort((a,b)=>a-b).forEach(i=>{const li=document.createElement('li');li.textContent=t('villa.s'+i)+': '+lociMap[i];ul.appendChild(li)})}
+function bindVilla(){
+document.querySelectorAll('.loci-g').forEach(g=>g.addEventListener('click',()=>{lociSel=Number(g.getAttribute('data-loci'));document.querySelectorAll('.loci-g').forEach(x=>x.classList.toggle('sel',x===g));$('lociSlot').value=String(lociSel);$('villaMsg').textContent=t('villa.msg'+lociSel)}));
+$('lociSlot').addEventListener('change',e=>{lociSel=Number(e.target.value);document.querySelectorAll('.loci-g').forEach(x=>x.classList.toggle('sel',Number(x.getAttribute('data-loci'))===lociSel));$('villaMsg').textContent=t('villa.msg'+lociSel)});
+$('btnLociAdd').addEventListener('click',()=>{const f=$('lociFact').value.trim();if(!f)return;if(lociSel<0)lociSel=Number($('lociSlot').value);lociMap[lociSel]=f;$('lociFact').value='';renderVillaList();snd(true);$('villaMsg').textContent=Object.keys(lociMap).length===5?t('villa.full'):t('villa.msg'+lociSel)});
+}
+let pomoTimer=null,pomoLeft=25*60;
+function pomoLabel(){$('pomoTime').textContent=String(Math.floor(pomoLeft/60)).padStart(2,'0')+':'+String(pomoLeft%60).padStart(2,'0')}
+function bindPomo(){
+$('btnPomo').addEventListener('click',()=>{if(pomoTimer)return;pomoLeft=25*60;pomoLabel();$('btnPomo').disabled=true;$('pomoMsg').textContent='';pomoTimer=setInterval(()=>{pomoLeft--;pomoLabel();if(pomoLeft<=0){clearInterval(pomoTimer);pomoTimer=null;$('btnPomo').disabled=false;$('pomoTime').textContent='00:00';$('pomoMsg').textContent=t('acc7.done');snd(true)}},1000)});
+$('btnPomoReset').addEventListener('click',()=>{if(pomoTimer){clearInterval(pomoTimer);pomoTimer=null}$('btnPomo').disabled=false;pomoLeft=25*60;pomoLabel();$('pomoMsg').textContent=t('acc7.hint')});
+}
+let chunkOn=false;
+function bindChunk(){const box=$('chunkBox');box.style.cursor='pointer';box.addEventListener('click',()=>{chunkOn=!chunkOn;box.textContent=chunkOn?'0176 · 123456 · 7':'0176 1234567';$('chunkMsg').textContent=chunkOn?t('l4.c1'):t('acc8.hint');snd(true)})}
+/* ============ Trainingsstufen ============ */
+let CUR=null,winRun=0,loseRun=0,hintStep=0;
+const L1S=[
+{s:'l1.s1',c:'l1.t1',w:['l1.w1','l1.w4']},
+{s:'l1.s2',c:'l1.t2',w:['l1.w1','l1.w2']},
+{s:'l1.s3',c:'l1.t3',w:['l1.w3','l1.w1']},
+{s:'l1.s4',c:'l1.t4',w:['l1.w4','l1.w2']}
+];
+const EMO=['🔥','🌳','🏰','👑','🐘','🎈','🌙','⭐','🍕','🎩','🐟','🚪','🛋️','🪟','🚲','🌵','🍄','🎁','🧲','🐢'];
+const NUMS=[{k:'l3.n1',v:'3,14'},{k:'l3.n2',v:'1,41'},{k:'l3.n3',v:'2,72'},{k:'l3.n4',v:'1,73'},{k:'l3.n5',v:'6,63'},{k:'l3.n6',v:'0,58'},{k:'l3.n7',v:'4,24'},{k:'l3.n8',v:'9,79'}];
+const NUMV={'l3.n1':['3,14','3.14','π','pi'],'l3.n2':['√2','sqrt2','1,41','1.41'],'l3.n3':['e','euler'],'l3.n4':['φ','phi','1,61','1.61'],'l3.n5':['1','eins','one'],'l3.n6':['2','zwei','two'],'l3.n7':['3','drei','three'],'l3.n8':['5','fünf','fuenf','five']};
+function normAns(s){return String(s).toLowerCase().trim().replace(/\s+/g,'')}
+function genL1(){const d=rnd(L1S);const opts=shuffle([d.c].concat(d.w));return{area:'options',prompt:t('l1.q',{sit:t(d.s)}),opts:opts.map(k=>t(k)),ans:t(d.c)}}
+function genL2(){const base=shuffle(EMO).slice(0,5);const opts=[base.slice()];for(let i=0;i<3;i++){const c=base.slice();const p=randi(0,4);let n;do{n=rnd(EMO)}while(n===c[p]);c[p]=n;opts.push(c)}return{area:'chain',prompt:t('l2.q'),base:base.join(' '),opts:opts.map(o=>o.join(' ')),ans:randi(0,3)}}
+function genL3(){const st=randi(0,4);const corr=rnd(NUMS);const others=shuffle(NUMS.filter(n=>n!==corr)).slice(0,4);const map=new Array(5);map[st]=corr;let oi=0;for(let i=0;i<5;i++)if(i!==st)map[i]=others[oi++];return{area:'text',prompt:fmt(t('l3.q'),{st:t('villa.s'+st)}),map:map.map(n=>n.k),ans:corr.k,answers:NUMV[corr.k]}}
+function genL4(){const n=randi(100000000,999999999);const s=String(n);const blocks=[s.slice(0,3),s.slice(3,6),s.slice(6)];return{area:'text',prompt:t('l4.q'),num:s,sep:t('l4.sep'),ans:blocks.join('|'),blocks:blocks}}
+function genL5(){const q=rnd([genL1,genL2,genL3,genL4])();q.prompt='<b>'+t('l5.mix')+'</b><br>'+q.prompt;return q}
+function newQuestion(lvl){CUR=lvl===5?genL5():lvl===4?genL4():lvl===3?genL3():lvl===2?genL2():genL1();hintStep=0;renderQuestion()}
+function feedback(ok){const fb=$('qFeedback');fb.textContent=ok?t('fb.ok'):t('fb.no');fb.className='feedback '+(ok?'ok':'no');$('btnNext').style.display='';DB.total++;if(ok){DB.ok++;DB.streak++;if(DB.streak>DB.best)DB.best=DB.streak;winRun++;loseRun=0}else{DB.streak=0;loseRun++;winRun=0}checkBadges();saveDB();renderStats();renderBadges();renderMinibar();updateProg()}
+function updateProg(){const w=$('trainProg');if(w)w.style.width=(Math.min(5,DB.level)/5*100)+'%'}
+function renderMinibar(){$('cLevel').textContent=DB.level;$('cStreak').textContent=DB.streak;$('cSolved').textContent=DB.total;updateProg()}
+function showBanner(up,level){const el=$(up?'trainUp':'trainDown');el.textContent=t(up?'level.up':'level.down',{level:level});el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3500)}
+function resolveAnswer(ok){feedback(ok);const before=DB.level;if(ok&&DB.level<5&&winRun>=5){DB.level++;showBanner(true,DB.level)}if(loseRun>=3){DB.level=Math.max(1,DB.level-1);showBanner(false,DB.level)}if(DB.level!==before){winRun=0;loseRun=0}saveDB();renderStats();renderBadges();renderMinibar()}
+function checkText(q,user){const u=normAns(user);if(!u)return;if(NUMV[q.ans]){if(NUMV[q.ans].some(v=>normAns(v)===u))return resolveAnswer(true);return resolveAnswer(false)}const parts=u.split(/[·|,;\s]+/).filter(Boolean);resolveAnswer(parts.join('|')===q.ans)}
+function renderQuestion(){
+const q=CUR;
+$('qPrompt').innerHTML=q.prompt;
+$('qArea').innerHTML='';$('qFeedback').textContent='';$('qFeedback').className='feedback';
+$('hintBox').innerHTML='';$('btnNext').style.display='none';$('hintBar').style.display='none';hintStep=0;
+if(q.area==='options'){
+const grid=document.createElement('div');grid.className='optgrid';
+q.opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='optbtn';b.textContent=o;
+b.addEventListener('click',()=>{if(q.done)return;q.done=true;const ok=o===q.ans;snd(ok);
+Array.prototype.forEach.call(grid.children,(x,j)=>{x.disabled=true;if(q.opts[j]===q.ans)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+resolveAnswer(ok)});
+grid.appendChild(b)});
+$('qArea').appendChild(grid);
+}else if(q.area==='chain'){
+const mb=document.createElement('div');mb.className='membox';mb.textContent=q.base;$('qArea').appendChild(mb);
+const row=document.createElement('div');row.className='row';row.style.justifyContent='center';
+q.opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=o;
+b.addEventListener('click',()=>{if(q.done)return;q.done=true;const ok=i===q.ans;snd(ok);
+Array.prototype.forEach.call(row.children,(x,j)=>{x.disabled=true;if(j===q.ans)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+resolveAnswer(ok);$('qFeedback').textContent=(ok?t('fb.ok')+' ':t('fb.no')+' ')+t(ok?'l2.same':'l2.diff')});
+row.appendChild(b)});
+$('qArea').appendChild(row);
+}else{
+const mb=document.createElement('div');mb.className='membox';
+if(q.map){mb.innerHTML=q.map.map((k,i)=>t('villa.s'+i)+' = '+t(k)).join('<br>')}else{mb.textContent=q.num}
+$('qArea').appendChild(mb);
+const ar=document.createElement('div');ar.className='answer-row';
+const inp=document.createElement('input');inp.type='text';inp.className='ui';inp.setAttribute('inputmode','text');inp.autocomplete='off';
+if(q.sep)inp.placeholder='z. B. 123'+q.sep+'456'+q.sep+'789';
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!q.done)checkText(q,inp.value)});
+ar.appendChild(inp);
+const cb=document.createElement('button');cb.type='button';cb.className='ui primary';cb.textContent=t('btn.check');
+cb.addEventListener('click',()=>{if(q.done)return;checkText(q,inp.value)});
+ar.appendChild(cb);$('qArea').appendChild(ar);
+}
+$('hintBar').style.display='';
+$('btnHint').textContent=t('btn.hint');
+}
+function showHint(){const q=CUR;if(hintStep>=3){$('hintBox').innerHTML='<div class="hint">'+t('fb.none')+'</div>';return}hintStep++;DB.hints++;saveDB();renderStats();
+$('btnHint').textContent=t('btn.hint').replace('1/3',hintStep+'/3');
+const lvl=q.area==='options'?1:q.area==='chain'?2:q.map?3:q.blocks?4:5;
+$('hintBox').innerHTML='<div class="hint"><b>'+t('fb.hint',{n:hintStep})+'</b> '+t('h'+lvl+'.'+(hintStep===2?'no':'ok'))+'</div>'}
+$('btnHint').addEventListener('click',showHint);
+$('btnNext').addEventListener('click',()=>newQuestion(DB.level));
+$('levelSelect').addEventListener('change',e=>{DB.level=Math.min(5,Math.max(1,parseInt(e.target.value,10)||1));saveDB();renderStats();renderMinibar()});
+$('btnGoTrain').addEventListener('click',()=>{showPage('train');newQuestion(DB.level)});
+$('btnExport').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({module:'lernen-lernen',lang:LANG,db:DB},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lernen-lernen-fortschritt.json';a.click();URL.revokeObjectURL(a.href)});
+$('btnReset').addEventListener('click',()=>{if(!confirm(t('confirm.reset')))return;DB=defaultDB();saveDB();renderStats();renderBadges();renderQuiz();renderMinibar();$('writetest').textContent='';STORY=[];renderStoryOut();$('lociList').innerHTML='';$('villaMsg').textContent='';chunkOn=false;$('chunkBox').textContent='0176 1234567';$('chunkMsg').textContent=t('acc8.hint');if(pomoTimer){clearInterval(pomoTimer);pomoTimer=null}$('btnPomo').disabled=false;pomoLeft=25*60;pomoLabel();$('pomoMsg').textContent=t('acc7.hint');CUR=null;$('qPrompt').innerHTML='';$('qArea').innerHTML='';$('qFeedback').textContent='';$('hintBox').innerHTML='';$('btnNext').style.display='none';$('hintBar').style.display='none'});
+$('btnInstallLang').addEventListener('click',()=>$('langFile').click());
+$('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)installLangPack(f);e.target.value=''});
+$('btnExportLang').addEventListener('click',exportLangTemplate);
+$('langSelect').addEventListener('change',e=>pickLang(e.target.value));
+function init(){
+bindNav();bindWriteTest();bindStory();bindVilla();bindPomo();bindChunk();
+$('levelSelect').value=String(DB.level);
+applyLang();
+}
+init();
+</script>
+</body>
+</html>

@@ -21,6 +21,7 @@
         "nav.griech": "αβγ Símbolos gregos",
         "nav.funktionen": "𝑓 Funções e pré-cálculo",
         "nav.trig2": "∡ Trigonometria II",
+        "nav.llernen": "🧠 Aprender a aprender",
         "main.h2": "./math-lab --visao",
         "main.lead": "Treinos de matemática interativos, gratuitos e offline, no estilo da referência suíça « Formules et tableaux » (DMK/DPK) – com bases compreensíveis, um quiz de verificação rápida, um sistema de dicas em 3 etapas e níveis adaptativos.",
         "c1.title": "Fundamentos",
@@ -131,6 +132,8 @@
         "c17.desc": "Conceito de função e teste da reta vertical, funções lineares e quadráticas, transformações, funções exponencial e logarítmica, assíntotas e leis dos expoentes – com 6 widgets exploradores, teste rápido, 5 níveis adaptativos e modo professor.",
         "c18.title": "Trigonometria II",
         "c18.desc": "Graus e radianos, valores exatos, lei dos senos e dos cossenos, fórmula da área, teoremas de adição, fórmulas de arco duplo e equações trigonométricas – com 6 widgets exploradores, teste rápido e 5 níveis adaptativos.",
+        "c19.title": "Aprender a aprender & truques de memória",
+        "c19.desc": "Oito métodos de memória – histórias com imagens, palácio da memória romano, recordação ativa, Feynman, Pomodoro, chunking & regras mnemônicas – com widgets interativos, teste rápido verdadeiro/falso e 5 níveis adaptativos.",
         "search.ph": "Pesquise um tema ou termo (ex.: valor absoluto, módulo, n!, Pitágoras …)",
         "search.none": "Nenhum resultado – tente outro termo ou símbolo.",
         "search.open": "Abrir →"

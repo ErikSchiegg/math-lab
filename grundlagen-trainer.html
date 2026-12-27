@@ -99,7 +99,38 @@ button.mt-f:hover{border-color:var(--teal)}
 @media(prefers-reduced-motion:reduce){.mt-cell.on,.mt-cell.fin{animation:none}}
 @media(max-width:760px){#blitzTask{font-size:32px}#blitzInput{width:160px;font-size:22px}}
 
+/* ---------- Neue Grundlagen-Widgets (Reihenfolge, Gesetze, Vorzeichen, Klammern) ---------- */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+.pyr .lvl{border:1px solid var(--border);border-radius:10px;padding:10px 16px;text-align:center;background:var(--bg3);width:100%;max-width:560px}
+.pyr .lvl b{display:block;font-size:15px}
+.pyr .lvl .ex{font-size:13px;color:var(--dim);margin-top:4px}
+.pyr .lvl.l1{border-color:var(--blue)}.pyr .lvl.l1 b{color:var(--blue)}
+.pyr .lvl.l2{border-color:var(--purple)}.pyr .lvl.l2 b{color:var(--purple)}
+.pyr .lvl.l3{border-color:var(--orange)}.pyr .lvl.l3 b{color:var(--orange)}
+.pyr .lvl.l4{border-color:var(--green2)}.pyr .lvl.l4 b{color:var(--green2)}
+.pyr .arrow{color:var(--dim);font-size:16px;line-height:1}
+.stepbox{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}
+.stepbox .expr{font-size:19px;text-align:center;letter-spacing:1px;min-height:30px;white-space:nowrap;overflow-x:auto}
+.stepbox .expr .mark{background:rgba(240,136,62,.25);border:1px solid var(--orange);border-radius:6px;padding:1px 5px;color:var(--fg)}
+.stepbox .expr .done{color:var(--green2)}
+.stepbox .note{font-size:13px;color:var(--dim);text-align:center;margin-top:8px;min-height:20px}
+.stepbox .ctrl{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.exchip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:13px;padding:7px 12px;border-radius:20px;cursor:pointer;transition:all .15s}
+.exchip:hover:not(:disabled){border-color:var(--orange);color:var(--fg)}
+.exchip.on{border-color:var(--orange);color:var(--orange);background:linear-gradient(135deg,#2a1c12,#241a10)}
+.area-svg{display:block;margin:10px auto;max-width:100%;height:auto}
+.area-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--dim);margin-top:8px}
+.area-legend b{color:var(--fg)}
+.sg-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.sg-table th,.sg-table td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+.sg-table th{background:var(--bg3);color:var(--accent2)}
+.sg-table td b{color:var(--teal)}
+.sg-table tr.trap td{background:#2d1416;border-color:var(--red)}
+.sg-table tr.trap td b{color:var(--red)}
+@media(max-width:760px){.stepbox .expr{font-size:16px}}
+
 /* Mobile Schnell-Navigation (<=820px) */
+
 #mobnav{display:none}
 @media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 
@@ -249,7 +280,7 @@ updateSoundButton();
 <div class="dot-eq" id="candyEq">12 : 3 = ?</div>
 </div>
 <p data-i18n="acc4.p3"><b>Division mit Rest:</b> Nicht alles geht ohne Überreste auf: <b>14 : 4 = 3 Rest 2</b> – jedes Kind bekommt 3 Kekse (3 · 4 = 12), und <b>2 Kekse bleiben übrig</b>, für die es nicht reicht. Der Rest ist immer kleiner als die Zahl, durch die geteilt wird.</p>
-<div class="rule-example" data-i18n="acc4.mod">📌 <b>Fachbegriff: Modulo (Rest-Rechnung)</b> – das „mod“-Zeichen ist die Kurzschreibweise für Division mit Rest: <b>14 mod 4 = 2</b> (der Rest von 14 : 4). Alltagsbeispiel Uhrzeit: Nach 12 Stunden zeigt die Uhr wieder von vorn an – <b>15 Uhr = 3 Uhr mod 12</b>. Diese „Uhr-Rechnung“ heißt Fachsprachlich <b>Restklassenrechnung</b> (im Modul „Zahlenbereiche“ kommt sie mit dem Zeichen ≡ noch einmal).</div>
+<div class="rule-example" data-i18n="acc4.mod">📌 <b>Fachbegriff: Modulo (Rest-Rechnung)</b> – das „mod“-Zeichen ist die Kurzschreibweise für Division mit Rest: <b>14 mod 4 = 2</b> (der Rest von 14 : 4). Alltagsbeispiel Uhrzeit: Nach 12 Stunden zeigt die Uhr wieder von vorn an – <b>15 Uhr = 3 Uhr mod 12</b>. Diese „Uhr-Rechnung“ heißt fachsprachlich <b>Restklassenrechnung</b> (im Modul „Zahlenbereiche“ kommt sie mit dem Zeichen ≡ noch einmal).</div>
 <p data-i18n="acc4.p4"><b>Wichtige Regel – Teilen durch 0 geht nicht!</b> Stell dir vor, du sollst 12 Gummibärchen an <b>0 Kinder</b> verteilen: Da niemand da ist, kannst du nichts verteilen – die Frage ergibt keinen Sinn. Deshalb: <b>Division durch 0 ist verboten</b> (und führt zu keinem Ergebnis).</p>
 </div>
 </details><details class="acc">
@@ -282,6 +313,110 @@ updateSoundButton();
 </div>
 </div>
 </details>
+<details class="acc">
+<summary data-i18n="acc7.title">7. Reihenfolge der Rechenoperationen – Klammern → Potenzen → Punkt → Strich</summary>
+<div class="acc-body">
+<p data-i18n="acc7.lead">Wenn in einer Aufgabe mehrere Rechenarten vorkommen, gilt ein fester Fahrplan. Ohne ihn kann dieselbe Aufgabe zwei verschiedene Ergebnisse haben – mit ihm immer nur eines:</p>
+<div class="svgwrap">
+<svg width="560" height="340" viewBox="0 0 560 340" role="img" aria-label="Reihenfolge der Rechenoperationen als Pyramide">
+<path d="M 210 10 L 350 10 L 372 80 L 188 80 Z" fill="#12233b" stroke="#58a6ff" stroke-width="2"/>
+<text x="280" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#58a6ff" data-i18n="acc7.l1">1. Klammern</text>
+<text x="280" y="64" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l1ex">( ) · [ ] · { } – von innen nach außen!</text>
+<path d="M 183 88 L 377 88 L 403 158 L 157 158 Z" fill="#241a33" stroke="#bc8cff" stroke-width="2"/>
+<text x="280" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#bc8cff" data-i18n="acc7.l2">2. Potenzen &amp; Wurzeln</text>
+<text x="280" y="142" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l2ex">aⁿ · √a – von links nach rechts</text>
+<path d="M 152 166 L 408 166 L 438 236 L 122 236 Z" fill="#2a1f10" stroke="#f0883e" stroke-width="2"/>
+<text x="280" y="198" text-anchor="middle" font-size="16" font-weight="bold" fill="#f0883e" data-i18n="acc7.l3">3. Mal &amp; Geteilt</text>
+<text x="280" y="220" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l3ex">· und : – von links nach rechts</text>
+<path d="M 117 244 L 443 244 L 478 314 L 82 314 Z" fill="#12291c" stroke="#56d364" stroke-width="2"/>
+<text x="280" y="276" text-anchor="middle" font-size="16" font-weight="bold" fill="#56d364" data-i18n="acc7.l4">4. Plus &amp; Minus</text>
+<text x="280" y="298" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l4ex">+ und − – von links nach rechts</text>
+</svg>
+</div>
+<p class="lead" data-i18n="acc7.trap">⚠ Typische Falle: 2 + 3 · 4 ist nicht 20, sondern 14! Der Punkt rechnet zuerst. Und 12 : 3 · 2 ist nicht 2, sondern 8 – bei gleichem Level gilt: von links nach rechts.</p>
+<div class="widget">
+<h4 data-i18n="acc7.widget">🎮 Schritt-für-Schritt-Rechner – wähle ein Beispiel und klicke „Nächster Schritt“!</h4>
+<div class="row" id="exChips" style="justify-content:center"></div>
+<div class="stepbox">
+<div class="expr" id="exExpr"></div>
+<div class="note" id="exNote"></div>
+<div class="ctrl">
+<button class="ui" id="btnExStep" data-i18n="widget.nextStep">→ Nächster Schritt</button>
+<button class="ui" id="btnExReset" data-i18n="widget.reset">↺ Zurücksetzen</button>
+</div>
+</div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc8.title">8. Die drei großen Rechengesetze – Kommutativ, Assoziativ, Distributiv</summary>
+<div class="acc-body">
+<p data-i18n="acc8.lead">Gesetze sind Tricks, die das Rechnen leichter machen. Die drei wichtigsten gelten für Plus und Mal – aber Vorsicht: bei Minus und Geteilt gibt es so eine Freiheit nicht!</p>
+<div class="rule-grid">
+<div class="rule-card"><b data-i18n="acc8.c1">Kommutativgesetz (Tauschgesetz)</b><p data-i18n="acc8.c1p">Bei der Addition und Multiplikation darf sich die Reihenfolge ändern – das Ergebnis bleibt gleich. Stell dir vor: erst 5 Tüten à 3 Bänder oder erst 3 Tüten à 5 Bänder – gleich viele!</p><div class="formula">a + b = b + a · a · b = b · a</div></div>
+<div class="rule-card"><b data-i18n="acc8.c2">Assoziativgesetz (Gruppierung)</b><p data-i18n="acc8.c2p">Bei nur Plus oder nur Mal darfst du die Zahlen gruppieren, wie du willst. Klammern setzen oder weglassen ändert das Ergebnis nicht.</p><div class="formula">(a + b) + c = a + (b + c) · (a · b) · c = a · (b · c)</div></div>
+<div class="rule-card"><b data-i18n="acc8.c3">Distributivgesetz (Ausmultiplizieren)</b><p data-i18n="acc8.c3p">Wenn eine Zahl vor einer Klammer mit Plus steht, „verteilt“ sie sich auf jeden Teil. So wird 7 · 102 leicht: 7 · 100 + 7 · 2.</p><div class="formula">a · (b + c) = a · b + a · c</div></div>
+</div>
+<p class="lead" data-i18n="acc8.trap">⚠ Typische Falle: Das Kommutativgesetz gilt NICHT für Subtraktion und Division! 5 − 3 ist nicht 3 − 5 und 12 : 3 ist nicht 3 : 12. Beim Minusklammer-Zeichen: a − (b + c) = a − b − c – beide Vorzeichen kippen!</p>
+<div class="widget">
+<h4 data-i18n="acc8.widget">🎮 Flächenmodell zum Distributivgesetz – schiebe die Regler und sieh die Teile!</h4>
+<div class="ctl-row"><span>a</span><input type="range" id="areaA" min="1" max="9" value="4" aria-label="a"><span id="areaAV">4</span><span>b</span><input type="range" id="areaB" min="1" max="9" value="3" aria-label="b"><span id="areaBV">3</span><span>c</span><input type="range" id="areaC" min="1" max="9" value="5" aria-label="c"><span id="areaCV">5</span></div>
+<svg id="areaSvg" class="area-svg" width="460" height="190" viewBox="0 0 460 190" role="img" aria-label="Flächenmodell des Distributivgesetzes"></svg>
+<div class="area-legend"><span data-i18n="acc8.legend1">Gesamt:</span><b id="areaEq">4 · (3 + 5) = 32</b><span data-i18n="acc8.legend2">Teile:</span><b id="areaParts">12 + 20 = 32</b></div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc9.title">9. Vorzeichenregeln &amp; die große Potenz-Falle: −3² oder (−3)²?</summary>
+<div class="acc-body">
+<p data-i18n="acc9.lead">Minus mal Minus ergibt Plus – das ist die wichtigste Vorzeichenregel. Aber Vorsicht: sie gilt nur, wenn das Minus wirklich an der Rechnung teilnimmt!</p>
+<table class="sg-table"><thead><tr><th data-i18n="acc9.th">Rechnung</th><th data-i18n="acc9.th2">Regel</th><th data-i18n="acc9.th3">Beispiel</th></tr></thead><tbody>
+<tr><td><b>+ · + = +</b></td><td data-i18n="acc9.r1">Plus mal Plus</td><td>3 · 4 = 12</td></tr>
+<tr><td><b>− · − = +</b></td><td data-i18n="acc9.r2">Minus mal Minus = Plus!</td><td>(−3) · (−4) = 12</td></tr>
+<tr><td><b>+ · − = −</b></td><td data-i18n="acc9.r3">Plus mal Minus</td><td>3 · (−4) = −12</td></tr>
+<tr><td><b>− · + = −</b></td><td data-i18n="acc9.r4">Minus mal Plus</td><td>(−3) · 4 = −12</td></tr>
+<tr class="trap"><td><b>−3² = −9</b></td><td data-i18n="acc9.trap">Die Falle: Das Minus steht VOR der Potenz und rechnet nicht mit!</td><td>−3² = −(3²) = −9</td></tr>
+<tr class="trap"><td><b>(−3)² = 9</b></td><td data-i18n="acc9.trap2">In der Klammer ist das Minus Teil der Basis – es wird mitquadriert.</td><td>(−3)² = (−3)·(−3) = 9</td></tr>
+</tbody></table>
+<p class="lead" data-i18n="acc9.tip">💡 Merkhilfe: Die Klammer ist wie eine Schutzklausel – (−3)² schützt das Minus und quadriert es mit. Ohne Klammer bleibt das Minus ein „Zusatz“ vor der Rechnung: erst quadrieren, dann das Vorzeichen drauflegen.</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc10.title">10. Klammern auflösen – Plus- und Minus-Klammer</summary>
+<div class="acc-body">
+<p data-i18n="acc10.lead">Klammern sind wie Umschläge: Was drinnen steht, wird zuerst ausgerechnet. Aber wenn du die Klammer auflösen willst, musst du auf das Vorzeichen davor achten!</p>
+<div class="rule-grid">
+<div class="rule-card"><b data-i18n="acc10.p1">Plus-Klammer: alles bleibt, wie es ist</b><p data-i18n="acc10.p1p">Vor einer Plus-Klammer kannst du sie einfach weglassen – alle Vorzeichen dahinter bleiben gleich. Plus-Klammern darf man auch weglassen, wenn dahinter nur Plus oder Mal steht.</p><div class="formula">a + (b + c) = a + b + c · a + (b · c) = a + b · c</div></div>
+<div class="rule-card"><b data-i18n="acc10.p2">Minus-Klammer: alle Vorzeichen kippen!</b><p data-i18n="acc10.p2p">Vor einer Minus-Klammer wird JEDES Vorzeichen dahinter umgedreht: Plus wird Minus und Minus wird Plus. Das ist die häufigste Fehlerquelle überhaupt!</p><div class="formula">a − (b + c) = a − b − c · a − (b − c) = a − b + c</div></div>
+</div>
+<p class="lead" data-i18n="acc10.tip">💡 Beispiel mit Zahlen: 10 − (3 − 7) = 10 − 3 + 7 = 14. Probe mit der Klammer: 3 − 7 = −4, also 10 − (−4) = 14. ✓</p>
+<p class="lead" data-i18n="acc10.trap">⚠ Typische Falle: a − (b + c) ist NICHT a − b + c. Beim Minuszeichen vor der Klammer kippen beide Vorzeichen im Inneren!</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc11.title">11. Neutrale &amp; inverse Elemente – die Unsichtbaren der Rechnung</summary>
+<div class="acc-body">
+<p data-i18n="acc11.lead">Manche Zahlen sind wie Zauberhelfer: Sie lassen andere Zahlen unverändert (neutrale Elemente) oder heben sie wieder auf (inverse Elemente). Kennst du sie, wird Knobeln überflüssig!</p>
+<div class="rule-grid">
+<div class="rule-card"><b data-i18n="acc11.n1">Neutrale Elemente</b><p data-i18n="acc11.n1p">Die 0 bei der Addition und die 1 bei der Multiplikation verändern nichts: plus 0 bleibt wie es ist, mal 1 bleibt wie es ist. Sie sind die Unauffälligen der Rechnung.</p><div class="formula">a + 0 = a · a · 1 = a</div></div>
+<div class="rule-card"><b data-i18n="acc11.n2">Inverse Elemente (Gegenstück)</b><p data-i18n="acc11.n2p">Jede Zahl hat ein Gegenstück, das sie wieder aufhebt: das Gegenelement bei der Addition (a + (−a) = 0) und das Kehrwert-Element bei der Multiplikation (a · 1/a = 1, für a ≠ 0).</p><div class="formula">a + (−a) = 0 · a · (1/a) = 1</div></div>
+</div>
+<p class="lead" data-i18n="acc11.div0">⚠ Division durch 0 ist verboten! Es gibt keine Zahl, die du mit 0 multiplizieren kannst, um ein anderes Ergebnis zu bekommen: 12 : 0 ist nicht definiert. Aber: 0 : 12 = 0 ist erlaubt – Null geteilt durch etwas gibt wieder Null.</p>
+<p class="lead" data-i18n="acc11.nullprod">💡 Nullprodukt-Regel: Wenn ein Produkt 0 ist, muss MINDESTENS EIN Faktor 0 sein. Beispiel: (x − 3) · (x + 5) = 0 bedeutet x = 3 oder x = −5. Diese Regel ist die Basis für späteres Lösen von Gleichungen!</p>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc12.title">12. Brücke zur nächsten Stufe: Brüche, Betrag &amp; Überschlagsrechnung</summary>
+<div class="acc-body">
+<p data-i18n="acc12.lead">Drei Themen bereiten die nächste Stufe vor – und alle bauen auf dem auf, was du hier gelernt hast:</p>
+<div class="rule-grid">
+<div class="rule-card"><b data-i18n="acc12.f1">Brüche: Teilen als Anteil</b><p data-i18n="acc12.f1p">Ein Bruch ist eine geschriebene Division: 3/4 bedeutet 3 : 4. Der Bruchstrich ist ein Klammer-Kleber – alles über dem Strich wird zusammen gerechnet, alles unter dem Strich auch. Beim Kürzen gilt: nur Faktoren darf man streichen, nie Summen-Glieder!</p><div class="formula">3/4 = 3 : 4 · (6 + 3)/6 ≠ 1 + 3</div></div>
+<div class="rule-card"><b data-i18n="acc12.f2">Betrag: der Abstand ohne Vorzeichen</b><p data-i18n="acc12.f2p">Der Betrag |x| ist der Abstand einer Zahl von der 0 auf der Zahlengerade – immer positiv oder null. |−5| = 5 und |5| = 5. Er sagt „wie weit weg“, nicht „in welche Richtung“.</p><div class="formula">|−5| = 5 · |3| = 3 · |0| = 0</div></div>
+<div class="rule-card"><b data-i18n="acc12.f3">Überschlagsrechnung: grob prüfen</b><p data-i18n="acc12.f3p">Runde Zahlen auf und rechne im Kopf: 47 · 21 ≈ 50 · 20 = 1000. So prüfst du, ob ein Ergebnis plausibel ist – z. B. ist 47 · 21 = 987, und 987 ist nah an 1000. ✓</p><div class="formula">47 · 21 ≈ 50 · 20 = 1000</div></div>
+</div>
+<p class="lead" data-i18n="acc12.trap">⚠ Typische Falle beim Kürzen: (6 + 3)/6 ist NICHT 1 + 3 = 4. Richtig: (6 + 3)/6 = 9/6 = 1,5 = 1 + 3/6. Man darf nur gemeinsame Faktoren streichen, wenn sie vor und nach dem Bruchstrich als Faktor stehen!</p>
+</div>
+</details>
 <div class="card">
 <h3 data-i18n="symbols.h2">⭐ Merkblick: Rundungs- &amp; Vergleichszeichen</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="symbols.lead">Diese Zeichen siehst du überall in der Mathematik – eine kompakte Merk-Tabelle mit Alltagsbeispielen:</p>
@@ -296,8 +431,8 @@ updateSoundButton();
 <p class="lead" style="margin-top:10px;margin-bottom:0" data-i18n="symbols.tip">💡 Merk-Tipp: Die offene Spitze des Zeigers zeigt immer zur <b>kleineren</b> Zahl – „die kleine Seite schaut zur kleinen Zahl“.</p>
 </div>
 <div class="card">
-<h3 data-i18n="quiz.title">7. Interaktiver Schnellcheck (10 Fragen)</h3>
-<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Zehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich und negativen Zahlen – mit freundlicher Begründung.</p>
+<h3 data-i18n="quiz.title">13. Interaktiver Schnellcheck (16 Fragen)</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Sechzehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich, negativen Zahlen, Rechengesetzen, Vorzeichen und Klammern – mit freundlicher Begründung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
 </div>
@@ -509,8 +644,70 @@ de:{
 'acc6.rule':'Die goldene Regel: −8 &lt; −2 – links ist immer kleiner als rechts!',
 'acc6.abs':'<b>Gegenzahl &amp; Betrag:</b> Die Gegenzahl von +4 ist −4 – gleich weit von 0 entfernt, nur auf der anderen Seite. Der <b>Betrag</b> |−4| = 4 ist die Entfernung zur 0 und immer positiv.',
 'acc6.widget':'🎮 Interaktive Zahlengerade – schiebe die Regler und springe zwischen den Zahlen!',
+'acc7.title':'7. Reihenfolge der Rechenoperationen – Klammern → Potenzen → Punkt → Strich',
+'acc7.lead':'Wenn in einer Aufgabe mehrere Rechenarten vorkommen, gilt ein fester Fahrplan. Ohne ihn kann dieselbe Aufgabe zwei verschiedene Ergebnisse haben – mit ihm immer nur eines:',
+'acc7.l1':'1. Klammern','acc7.l1ex':'( ) · [ ] · { } – von innen nach außen!',
+'acc7.l2':'2. Potenzen & Wurzeln','acc7.l2ex':'aⁿ · √a – von links nach rechts',
+'acc7.l3':'3. Mal & Geteilt','acc7.l3ex':'· und : – von links nach rechts',
+'acc7.l4':'4. Plus & Minus','acc7.l4ex':'+ und − – von links nach rechts',
+'acc7.trap':'⚠ Typische Falle: 2 + 3 · 4 ist nicht 20, sondern 14! Der Punkt rechnet zuerst. Und 12 : 3 · 2 ist nicht 2, sondern 8 – bei gleichem Level gilt: von links nach rechts.',
+'acc7.widget':'🎮 Schritt-für-Schritt-Rechner – wähle ein Beispiel und klicke „Nächster Schritt“!',
+'acc7.start':'Was ist als Erstes dran? Klammern zuerst – aber innen!',
+'acc7.n.pow':'Erst die Potenz: {0}','acc7.n.kl':'Klammer zu: {0}','acc7.n.mul':'Punkt vor Strich – Mal: {0}','acc7.n.div':'Punkt vor Strich – Geteilt: {0}','acc7.n.l2r':'Gleiches Level – von links nach rechts: {0}','acc7.n.add':'Zum Schluss der Strich: {0}','acc7.n.done':'Fertig: {0}',
+'acc8.title':'8. Die drei großen Rechengesetze – Kommutativ, Assoziativ, Distributiv',
+'acc8.lead':'Gesetze sind Tricks, die das Rechnen leichter machen. Die drei wichtigsten gelten für Plus und Mal – aber Vorsicht: bei Minus und Geteilt gibt es so eine Freiheit nicht!',
+'acc8.c1':'Kommutativgesetz (Tauschgesetz)','acc8.c1p':'Bei der Addition und Multiplikation darf sich die Reihenfolge ändern – das Ergebnis bleibt gleich. Stell dir vor: erst 5 Tüten à 3 Bänder oder erst 3 Tüten à 5 Bänder – gleich viele!',
+'acc8.c2':'Assoziativgesetz (Gruppierung)','acc8.c2p':'Bei nur Plus oder nur Mal darfst du die Zahlen gruppieren, wie du willst. Klammern setzen oder weglassen ändert das Ergebnis nicht.',
+'acc8.c3':'Distributivgesetz (Ausmultiplizieren)','acc8.c3p':'Wenn eine Zahl vor einer Klammer mit Plus steht, „verteilt“ sie sich auf jeden Teil. So wird 7 · 102 leicht: 7 · 100 + 7 · 2.',
+'acc8.trap':'⚠ Typische Falle: Das Kommutativgesetz gilt NICHT für Subtraktion und Division! 5 − 3 ist nicht 3 − 5 und 12 : 3 ist nicht 3 : 12. Beim Minusklammer-Zeichen: a − (b + c) = a − b − c – beide Vorzeichen kippen!',
+'acc8.widget':'🎮 Flächenmodell zum Distributivgesetz – schiebe die Regler und sieh die Teile!',
+'acc8.legend1':'Gesamt:','acc8.legend2':'Teile:',
+'acc9.title':'9. Vorzeichenregeln & die große Potenz-Falle: −3² oder (−3)²?',
+'acc9.lead':'Minus mal Minus ergibt Plus – das ist die wichtigste Vorzeichenregel. Aber Vorsicht: sie gilt nur, wenn das Minus wirklich an der Rechnung teilnimmt!',
+'acc9.th':'Rechnung','acc9.th2':'Regel','acc9.th3':'Beispiel',
+'acc9.r1':'Plus mal Plus','acc9.r2':'Minus mal Minus = Plus!','acc9.r3':'Plus mal Minus','acc9.r4':'Minus mal Plus',
+'acc9.trap':'Die Falle: Das Minus steht VOR der Potenz und rechnet nicht mit!',
+'acc9.trap2':'In der Klammer ist das Minus Teil der Basis – es wird mitquadriert.',
+'acc9.tip':'💡 Merkhilfe: Die Klammer ist wie eine Schutzklausel – (−3)² schützt das Minus und quadriert es mit. Ohne Klammer bleibt das Minus ein „Zusatz“ vor der Rechnung: erst quadrieren, dann das Vorzeichen drauflegen.',
+'acc10.title':'10. Klammern auflösen – Plus- und Minus-Klammer',
+'acc10.lead':'Klammern sind wie Umschläge: Was drinnen steht, wird zuerst ausgerechnet. Aber wenn du die Klammer auflösen willst, musst du auf das Vorzeichen davor achten!',
+'acc10.p1':'Plus-Klammer: alles bleibt, wie es ist','acc10.p1p':'Vor einer Plus-Klammer kannst du sie einfach weglassen – alle Vorzeichen dahinter bleiben gleich. Plus-Klammern darf man auch weglassen, wenn dahinter nur Plus oder Mal steht.',
+'acc10.p2':'Minus-Klammer: alle Vorzeichen kippen!','acc10.p2p':'Vor einer Minus-Klammer wird JEDES Vorzeichen dahinter umgedreht: Plus wird Minus und Minus wird Plus. Das ist die häufigste Fehlerquelle überhaupt!',
+'acc10.tip':'💡 Beispiel mit Zahlen: 10 − (3 − 7) = 10 − 3 + 7 = 14. Probe mit der Klammer: 3 − 7 = −4, also 10 − (−4) = 14. ✓',
+'acc10.trap':'⚠ Typische Falle: a − (b + c) ist NICHT a − b + c. Beim Minuszeichen vor der Klammer kippen beide Vorzeichen im Inneren!',
+'acc11.title':'11. Neutrale & inverse Elemente – die Unsichtbaren der Rechnung',
+'acc11.lead':'Manche Zahlen sind wie Zauberhelfer: Sie lassen andere Zahlen unverändert (neutrale Elemente) oder heben sie wieder auf (inverse Elemente). Kennst du sie, wird Knobeln überflüssig!',
+'acc11.n1':'Neutrale Elemente','acc11.n1p':'Die 0 bei der Addition und die 1 bei der Multiplikation verändern nichts: plus 0 bleibt wie es ist, mal 1 bleibt wie es ist. Sie sind die Unauffälligen der Rechnung.',
+'acc11.n2':'Inverse Elemente (Gegenstück)','acc11.n2p':'Jede Zahl hat ein Gegenstück, das sie wieder aufhebt: das Gegenelement bei der Addition (a + (−a) = 0) und das Kehrwert-Element bei der Multiplikation (a · 1/a = 1, für a ≠ 0).',
+'acc11.div0':'⚠ Division durch 0 ist verboten! Es gibt keine Zahl, die du mit 0 multiplizieren kannst, um ein anderes Ergebnis zu bekommen: 12 : 0 ist nicht definiert. Aber: 0 : 12 = 0 ist erlaubt – Null geteilt durch etwas gibt wieder Null.',
+'acc11.nullprod':'💡 Nullprodukt-Regel: Wenn ein Produkt 0 ist, muss MINDESTENS EIN Faktor 0 sein. Beispiel: (x − 3) · (x + 5) = 0 bedeutet x = 3 oder x = −5. Diese Regel ist die Basis für späteres Lösen von Gleichungen!',
+'acc12.title':'12. Brücke zur nächsten Stufe: Brüche, Betrag & Überschlagsrechnung',
+'acc12.lead':'Drei Themen bereiten die nächste Stufe vor – und alle bauen auf dem auf, was du hier gelernt hast:',
+'acc12.f1':'Brüche: Teilen als Anteil','acc12.f1p':'Ein Bruch ist eine geschriebene Division: 3/4 bedeutet 3 : 4. Der Bruchstrich ist ein Klammer-Kleber – alles über dem Strich wird zusammen gerechnet, alles unter dem Strich auch. Beim Kürzen gilt: nur Faktoren darf man streichen, nie Summen-Glieder!',
+'acc12.f2':'Betrag: der Abstand ohne Vorzeichen','acc12.f2p':'Der Betrag |x| ist der Abstand einer Zahl von der 0 auf der Zahlengerade – immer positiv oder null. |−5| = 5 und |5| = 5. Er sagt „wie weit weg“, nicht „in welche Richtung“.',
+'acc12.f3':'Überschlagsrechnung: grob prüfen','acc12.f3p':'Runde Zahlen auf und rechne im Kopf: 47 · 21 ≈ 50 · 20 = 1000. So prüfst du, ob ein Ergebnis plausibel ist – z. B. ist 47 · 21 = 987, und 987 ist nah an 1000. ✓',
+'acc12.trap':'⚠ Typische Falle beim Kürzen: (6 + 3)/6 ist NICHT 1 + 3 = 4. Richtig: (6 + 3)/6 = 9/6 = 1,5 = 1 + 3/6. Man darf nur gemeinsame Faktoren streichen, wenn sie vor und nach dem Bruchstrich als Faktor stehen!',
+'quiz.q11':'12 : 3 · 2 = 2.','quiz.e11':'<b class="no">Falsch!</b> Geteilt und Mal sind gleichwertig – von links nach rechts: 12 : 3 = 4, dann 4 · 2 = 8.',
+'quiz.q12':'5 − 3 ist dasselbe wie 3 − 5.','quiz.e12':'<b class="no">Falsch!</b> Das Tauschgesetz (Kommutativgesetz) gilt nur für Plus und Mal, nicht für Minus. 5 − 3 = 2, aber 3 − 5 = −2.',
+'quiz.q13':'4 · (10 + 3) = 4 · 10 + 4 · 3.','quiz.e13':'<b class="ok">Wahr!</b> Das ist das Distributivgesetz: 4 · 13 = 40 + 12 = 52.',
+'quiz.q14':'5 − (3 − 1) = 5 − 3 − 1.','quiz.e14':'<b class="no">Falsch!</b> Vor der Minus-Klammer kippen alle Vorzeichen: 5 − (3 − 1) = 5 − 3 + 1 = 3.',
+'quiz.q15':'−3² ist dasselbe wie (−3)².','quiz.e15':'<b class="no">Falsch!</b> −3² = −9, aber (−3)² = 9. In der Klammer wird das Minus mitquadriert!',
+'quiz.q16':'(6 + 3) : 6 = 1 + 3.','quiz.e16':'<b class="no">Falsch!</b> (6 + 3) : 6 = 9 : 6 = 1,5. Die 6 darf nicht einfach weggekürzt werden – sie steht vor der ganzen Summe.',
+'q.dist':'Multipliziere aus und rechne: {a} · ({b} + {c}) = ?',
+'h1.dist':'Erst der Teil in der Klammer: {b} + {c} = {sum}.','h2.dist':'Oder ausmultiplizieren: {a} · {b} + {a} · {c} = {part1} + {part2}.','h3.dist':'Beide Wege geben dasselbe: {ans}.',
+'q.lnr':'Rechnen von links nach rechts: {lhs} = ?',
+'h1.lnr':'Gleiches Level (Punkt oder Strich)? Dann immer von links nach rechts.','h2.lnr':'Erster Schritt: {first} = {r1}.','h3.lnr':'Weiter: {lhs} = {ans}.',
+'q.signmul':'Rechne mit Vorzeichen: ({a}) · ({b}) = ?',
+'h1.signmul':'Gleiche Vorzeichen? Dann wird das Ergebnis PLUS.','h2.signmul':'Beide Zahlen ohne Vorzeichen multiplizieren: {ab} = {p}.','h3.signmul':'Mit Vorzeichen: ({a}) · ({b}) = {ans}.',
+'q.minkl':'Klammer auflösen und ausrechnen: {lhs} = ?',
+'h1.minkl':'Vor der Minus-Klammer kippen alle Vorzeichen im Inneren.','h2.minkl':'Erst kippen: {inner} wird zu {flipped}.','h3.minkl':'Dann rechnen: {lhs} = {ans}.',
+'q.pown':'Pass auf – Potenz-Falle: {lhs} = ?',
+'h1.pown':'Ohne Klammer rechnet die Potenz VOR dem Minuszeichen!','h2.pown':'Erst die Potenz: {base}² = {sq}, dann das Minus drauf: −{sq}.','h3.pown':'Mit Klammer wäre es anders: (−{base})² = {sq2}.',
+'q.missdist':'Fehlzahl suchen: {a} · {x} + {a} · {b} = {c}. Was ist {x}?',
+'h1.missdist':'Das ist das Distributivgesetz rückwärts: {a} · ({x} + {b}) = {c}.','h2.missdist':'{a} · {b} = {ab}. Also {a} · {x} = {c} − {ab} = {rest}.','h3.missdist':'{x} = {ans}. Probe: {a} · ({x} + {b}) = {c}. ✓',
+'widget.nextStep':'→ Nächster Schritt','widget.reset':'↺ Zurücksetzen',
 'widget.start':'Startzahl','widget.step':'Schritt',
-'acc4.mod':'📌 <b>Fachbegriff: Modulo (Rest-Rechnung)</b> – das „mod“-Zeichen ist die Kurzschreibweise für Division mit Rest: <b>14 mod 4 = 2</b> (der Rest von 14 : 4). Alltagsbeispiel Uhrzeit: Nach 12 Stunden zeigt die Uhr wieder von vorn an – <b>15 Uhr = 3 Uhr mod 12</b>. Diese „Uhr-Rechnung“ heißt Fachsprachlich <b>Restklassenrechnung</b> (im Modul „Zahlenbereiche“ kommt sie mit dem Zeichen ≡ noch einmal).',
+'acc4.mod':'📌 <b>Fachbegriff: Modulo (Rest-Rechnung)</b> – das „mod“-Zeichen ist die Kurzschreibweise für Division mit Rest: <b>14 mod 4 = 2</b> (der Rest von 14 : 4). Alltagsbeispiel Uhrzeit: Nach 12 Stunden zeigt die Uhr wieder von vorn an – <b>15 Uhr = 3 Uhr mod 12</b>. Diese „Uhr-Rechnung“ heißt fachsprachlich <b>Restklassenrechnung</b> (im Modul „Zahlenbereiche“ kommt sie mit dem Zeichen ≡ noch einmal).',
 'acc6.modbox':'📌 <b>Der Betrag |x| in Kürze:</b> |−5| = 5 · |5| = 5 · |0| = 0 – der Betrag ist der <b>Abstand zur 0</b> auf der Zahlengeraden, deshalb immer positiv (oder 0). Beispiel: −5 °C ist 5 Grad kalt unter Null, +5 °C ist 5 Grad warm über Null – der Betrag |−5| = 5 zählt nur „wie weit weg“, nie „welche Richtung“.',
 'symbols.h2':'⭐ Merkblick: Rundungs- &amp; Vergleichszeichen',
 'symbols.lead':'Diese Zeichen siehst du überall in der Mathematik – eine kompakte Merk-Tabelle mit Alltagsbeispielen:',
@@ -522,9 +719,9 @@ de:{
 'symbols.r5':'kleiner oder gleich','symbols.ex5':'x ≤ 5 – du darfst höchstens 5 sein (5 selbst zählt!).',
 'symbols.r6':'grösser oder gleich','symbols.ex6':'ab 18 Jahren ≥ 18 – wer 18 oder älter ist, bekommt das Ticket.',
 'symbols.tip':'💡 Merk-Tipp: Die offene Spitze des Zeigers zeigt immer zur <b>kleineren</b> Zahl – „die kleine Seite schaut zur kleinen Zahl“.',
-'quiz.title':'7. Interaktiver Schnellcheck (10 Fragen)',
-'quiz.lead':'Zehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich und negativen Zahlen – mit freundlicher Begründung.',
-'quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'Richtig: {n} / 10 – {msg}',
+'quiz.title':'13. Interaktiver Schnellcheck (16 Fragen)',
+'quiz.lead':'Sechzehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich, negativen Zahlen, Rechengesetzen, Vorzeichen und Klammern – mit freundlicher Begründung.',
+'quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'Richtig: {n} / 16 – {msg}',
 'quiz.score1':'Super, alles klar! 🌟','quiz.score2':'Gut gemacht! 👍','quiz.score3':'Übe weiter – die Grundlagen-Seite hilft! 📚',
 'train.h2':'./train --aufgabe',
 'train.lead':'Wähle deine Stufe oder lass die adaptive Stufung arbeiten. Der erste Tipp kommt erst nach einem Fehler – tippe erneut, wenn du mehr Hilfe brauchst.',
@@ -556,7 +753,7 @@ de:{
 'lvl.desc.2':'Addieren &amp; Subtrahieren: mit und ohne Zehnerübergang, mit schlauen Strategien.',
 'lvl.desc.3':'Kleines Einmaleins: Mal-Aufgaben bis 10×10 und fehlende Faktoren.',
 'lvl.desc.4':'Dividieren: gerechtes Verteilen, mit und ohne Rest, Umkehraufgaben.',
-'lvl.desc.5':'Gemischt: alles zusammen, Punkt vor Strich und kleine Sachaufgaben.',
+'lvl.desc.5':'Gemischt: alles zusammen, Punkt vor Strich, Rechengesetze, Vorzeichen und Klammern.',
 'weak.title':'Schwerpunkte (meiste Fehler):','weak.none':'Noch keine Fehler – stark! 💪','weak.more':'({n} Fehler)',
 'b1.i':'🍬','b1.n':'Süßstarter','b1.d':'10 Aufgaben gelöst',
 'b2.i':'🚀','b2.n':'Denkauftrieb','b2.d':'25 Aufgaben gelöst',
@@ -689,6 +886,68 @@ de:{
 'acc6.rule':'The golden rule: −8 &lt; −2 – left is always smaller than right!',
 'acc6.abs':'<b>Opposite &amp; absolute value:</b> The opposite of +4 is −4 – the same distance from 0, just on the other side. The <b>absolute value</b> |−4| = 4 is the distance to 0 and always positive.',
 'acc6.widget':'🎮 Interactive number line – move the sliders and jump between the numbers!',
+'acc7.title':'7. Order of operations – brackets → powers → multiply/divide → add/subtract',
+'acc7.lead':'When a task has several operations, there is a fixed plan. Without it the same task could have two different results – with it, always exactly one:',
+'acc7.l1':'1. Brackets','acc7.l1ex':'( ) · [ ] · { } – from the inside out!',
+'acc7.l2':'2. Powers & roots','acc7.l2ex':'aⁿ · √a – from left to right',
+'acc7.l3':'3. Multiply & divide','acc7.l3ex':'· and : – from left to right',
+'acc7.l4':'4. Add & subtract','acc7.l4ex':'+ and − – from left to right',
+'acc7.trap':'⚠ Typical trap: 2 + 3 · 4 is not 20, but 14! Multiplication comes first. And 12 : 3 · 2 is not 2, but 8 – at the same level: left to right.',
+'acc7.widget':'🎮 Step-by-step calculator – pick an example and click "Next step"!',
+'acc7.start':'What comes first? Brackets first – but on the inside!',
+'acc7.n.pow':'Power first: {0}','acc7.n.kl':'Bracket closed: {0}','acc7.n.mul':'Multiply before add: {0}','acc7.n.div':'Divide before add: {0}','acc7.n.l2r':'Same level – left to right: {0}','acc7.n.add':'Finally the plus: {0}','acc7.n.done':'Done: {0}',
+'acc8.title':'8. The three big laws – commutative, associative, distributive',
+'acc8.lead':'Laws are tricks that make calculating easier. The three most important apply to plus and times – but beware: for minus and divide there is no such freedom!',
+'acc8.c1':'Commutative law (swap offer)','acc8.c1p':'When adding and multiplying you may change the order – the result stays the same. Imagine: 5 bags of 3 ribbons or 3 bags of 5 ribbons – the same amount!',
+'acc8.c2':'Associative law (grouping)','acc8.c2p':'With only plus or only times you may group the numbers as you like. Adding or removing brackets does not change the result.',
+'acc8.c3':'Distributive law (expanding)','acc8.c3p':'When a number stands before a bracket with plus, it "shares out" to every part. That makes 7 · 102 easy: 7 · 100 + 7 · 2.',
+'acc8.trap':'⚠ Typical trap: the commutative law does NOT apply to subtraction and division! 5 − 3 is not 3 − 5 and 12 : 3 is not 3 : 12. Minus bracket: a − (b + c) = a − b − c – both signs flip!',
+'acc8.widget':'🎮 Area model of the distributive law – move the sliders and see the parts!',
+'acc8.legend1':'Total:','acc8.legend2':'Parts:',
+'acc9.title':'9. Sign rules & the big power trap: −3² or (−3)²?',
+'acc9.lead':'Minus times minus gives plus – the most important sign rule. But beware: it only applies when the minus really takes part in the calculation!',
+'acc9.th':'Calculation','acc9.th2':'Rule','acc9.th3':'Example',
+'acc9.r1':'Plus times plus','acc9.r2':'Minus times minus = plus!','acc9.r3':'Plus times minus','acc9.r4':'Minus times plus',
+'acc9.trap':'The trap: the minus stands BEFORE the power and does not take part!',
+'acc9.trap2':'In the bracket the minus is part of the base – it gets squared too.',
+'acc9.tip':'💡 Tip: the bracket is like a protective clause – (−3)² protects the minus and squares it too. Without brackets the minus stays an "add-on" before the calculation: square first, then put the sign on.',
+'acc10.title':'10. Removing brackets – plus and minus brackets',
+'acc10.lead':'Brackets are like envelopes: whatever is inside gets calculated first. But when you want to remove the bracket, you must watch the sign in front of it!',
+'acc10.p1':'Plus bracket: everything stays as it is','acc10.p1p':'Before a plus bracket you can simply drop it – all signs behind it stay the same. You may also drop a plus bracket when only plus or times follows inside.',
+'acc10.p2':'Minus bracket: every sign flips!','acc10.p2p':'Before a minus bracket EVERY sign behind it is turned around: plus becomes minus and minus becomes plus. This is the most common source of errors at all!',
+'acc10.tip':'💡 Example with numbers: 10 − (3 − 7) = 10 − 3 + 7 = 14. Check with the bracket: 3 − 7 = −4, so 10 − (−4) = 14. ✓',
+'acc10.trap':'⚠ Typical trap: a − (b + c) is NOT a − b + c. With a minus sign before the bracket, both signs inside flip!',
+'acc11.title':'11. Neutral & inverse elements – the invisible helpers of calculation',
+'acc11.lead':'Some numbers are like magic helpers: they leave other numbers unchanged (neutral elements) or lift them again (inverse elements). Know them and guessing becomes unnecessary!',
+'acc11.n1':'Neutral elements','acc11.n1p':'The 0 in addition and the 1 in multiplication change nothing: plus 0 stays as it is, times 1 stays as it is. They are the unassuming ones of calculation.',
+'acc11.n2':'Inverse elements (opposites)','acc11.n2p':'Every number has an opposite that cancels it: the opposite element in addition (a + (−a) = 0) and the reciprocal element in multiplication (a · 1/a = 1, for a ≠ 0).',
+'acc11.div0':'⚠ Dividing by 0 is forbidden! There is no number you can multiply with 0 to get a different result: 12 : 0 is undefined. But: 0 : 12 = 0 is allowed – zero divided by something gives zero again.',
+'acc11.nullprod':'💡 Zero-product rule: if a product is 0, at least ONE factor must be 0. Example: (x − 3) · (x + 5) = 0 means x = 3 or x = −5. This rule is the basis for solving equations later!',
+'acc12.title':'12. Bridge to the next level: fractions, absolute value & estimating',
+'acc12.lead':'Three topics prepare the next level – and all of them build on what you learned here:',
+'acc12.f1':'Fractions: dividing as a part','acc12.f1p':'A fraction is a division written down: 3/4 means 3 : 4. The fraction bar is a bracket-glue – everything above the bar is calculated together, everything below it too. When cancelling: you may only cancel factors, never terms of a sum!',
+'acc12.f2':'Absolute value: the distance without sign','acc12.f2p':'The absolute value |x| is the distance of a number from 0 on the number line – always positive or zero. |−5| = 5 and |5| = 5. It says "how far away", not "in which direction".',
+'acc12.f3':'Estimating: check roughly','acc12.f3p':'Round numbers up and calculate in your head: 47 · 21 ≈ 50 · 20 = 1000. That is how you check whether a result is plausible – for example 47 · 21 = 987, and 987 is close to 1000. ✓',
+'acc12.trap':'⚠ Typical cancelling trap: (6 + 3)/6 is NOT 1 + 3 = 4. Correct: (6 + 3)/6 = 9/6 = 1.5 = 1 + 3/6. You may only cancel common factors when they stand as factors before and after the fraction bar!',
+'quiz.q11':'12 : 3 · 2 = 2.','quiz.e11':'<b class="no">False!</b> Dividing and multiplying are equal – left to right: 12 : 3 = 4, then 4 · 2 = 8.',
+'quiz.q12':'5 − 3 is the same as 3 − 5.','quiz.e12':'<b class="no">False!</b> The swap law (commutative law) only applies to plus and times, not to minus. 5 − 3 = 2, but 3 − 5 = −2.',
+'quiz.q13':'4 · (10 + 3) = 4 · 10 + 4 · 3.','quiz.e13':'<b class="ok">True!</b> That is the distributive law: 4 · 13 = 40 + 12 = 52.',
+'quiz.q14':'5 − (3 − 1) = 5 − 3 − 1.','quiz.e14':'<b class="no">False!</b> Before a minus bracket all signs flip: 5 − (3 − 1) = 5 − 3 + 1 = 3.',
+'quiz.q15':'−3² is the same as (−3)².','quiz.e15':'<b class="no">False!</b> −3² = −9, but (−3)² = 9. In the bracket the minus gets squared too!',
+'quiz.q16':'(6 + 3) : 6 = 1 + 3.','quiz.e16':'<b class="no">False!</b> (6 + 3) : 6 = 9 : 6 = 1.5. The 6 may not simply be cancelled – it stands before the whole sum.',
+'q.dist':'Expand and calculate: {a} · ({b} + {c}) = ?',
+'h1.dist':'First the part in the bracket: {b} + {c} = {sum}.','h2.dist':'Or expand: {a} · {b} + {a} · {c} = {part1} + {part2}.','h3.dist':'Both ways give the same: {ans}.',
+'q.lnr':'Calculate from left to right: {lhs} = ?',
+'h1.lnr':'Same level (dot or line)? Then always left to right.','h2.lnr':'First step: {first} = {r1}.','h3.lnr':'Continue: {lhs} = {ans}.',
+'q.signmul':'Calculate with signs: ({a}) · ({b}) = ?',
+'h1.signmul':'Same signs? Then the result is PLUS.','h2.signmul':'Multiply both numbers without signs: {ab} = {p}.','h3.signmul':'With signs: ({a}) · ({b}) = {ans}.',
+'q.minkl':'Remove the bracket and calculate: {lhs} = ?',
+'h1.minkl':'Before a minus bracket all signs inside flip.','h2.minkl':'First flip: {inner} becomes {flipped}.','h3.minkl':'Then calculate: {lhs} = {ans}.',
+'q.pown':'Watch out – power trap: {lhs} = ?',
+'h1.pown':'Without brackets the power is calculated BEFORE the minus sign!','h2.pown':'First the power: {base}² = {sq}, then the minus on top: −{sq}.','h3.pown':'With brackets it would be different: (−{base})² = {sq2}.',
+'q.missdist':'Find the missing number: {a} · {x} + {a} · {b} = {c}. What is {x}?',
+'h1.missdist':'That is the distributive law backwards: {a} · ({x} + {b}) = {c}.','h2.missdist':'{a} · {b} = {ab}. So {a} · {x} = {c} − {ab} = {rest}.','h3.missdist':'{x} = {ans}. Check: {a} · ({x} + {b}) = {c}. ✓',
+'widget.nextStep':'→ Next step','widget.reset':'↺ Reset',
 'widget.start':'Start number','widget.step':'Step',
 'acc4.mod':'📌 <b>Jargon term: modulo (remainder arithmetic)</b> – the “mod” sign is shorthand for division with remainder: <b>14 mod 4 = 2</b> (the remainder of 14 : 4). Everyday example, clock time: after 12 hours the clock starts again from the front – <b>3 pm = 3 o’clock mod 12</b>. In technical language this “clock arithmetic” is called <b>residue class arithmetic</b> (the module “number sets” revisits it with the ≡ sign).',
 'acc6.modbox':'📌 <b>Absolute value |x| in a nutshell:</b> |−5| = 5 · |5| = 5 · |0| = 0 – the absolute value is the <b>distance to 0</b> on the number line, hence always positive (or 0). Example: −5 °C is five degrees cold below zero, +5 °C is five degrees warm above zero – |−5| = 5 only counts “how far away”, never “which direction”.',
@@ -702,9 +961,9 @@ de:{
 'symbols.r5':'less than or equal to','symbols.ex5':'x ≤ 5 – you may be at most 5 (5 itself counts!).',
 'symbols.r6':'greater than or equal to','symbols.ex6':'18 years and over ≥ 18 – whoever is 18 or older gets the ticket.',
 'symbols.tip':'💡 Memory tip: the open tip of the sign always points to the <b>smaller</b> number – “the small side looks at the small number”.',
-'quiz.title':'7. Interactive quick check (10 questions)',
-'quiz.lead':'Ten short true/false questions about place value, partners of ten, times tables, dividing by 0, remainders, order of operations and negative numbers – with friendly explanations.',
-'quiz.reset':'↺ Reset quick check','quiz.true':'True','quiz.false':'False','quiz.score':'Correct: {n} / 10 – {msg}',
+'quiz.title':'13. Interactive quick check (16 questions)',
+'quiz.lead':'Sixteen short true/false questions about place value, partners of ten, times tables, dividing by 0, remainders, order of operations, negative numbers, laws, signs and brackets – with friendly explanations.',
+'quiz.reset':'↺ Reset quick check','quiz.true':'True','quiz.false':'False','quiz.score':'Correct: {n} / 16 – {msg}',
 'quiz.score1':'Great, all clear! 🌟','quiz.score2':'Well done! 👍','quiz.score3':'Keep practising – the basics page helps! 📚',
 'train.h2':'./train --task',
 'train.lead':'Pick your level or let the adaptive levels work. The first hint appears only after a wrong answer – click again if you need more help.',
@@ -736,7 +995,7 @@ de:{
 'lvl.desc.2':'Add &amp; subtract: with and without crossing ten, using smart strategies.',
 'lvl.desc.3':'Times tables: multiplication tasks up to 10×10 and missing factors.',
 'lvl.desc.4':'Dividing: fair sharing, with and without remainders, inverse tasks.',
-'lvl.desc.5':'Mixed: everything together, order of operations and small word problems.',
+'lvl.desc.5':'Mixed: everything together, order of operations, laws, signs and brackets.',
 'weak.title':'Focus areas (most errors):','weak.none':'No errors yet – strong! 💪','weak.more':'({n} errors)',
 'b1.i':'🍬','b1.n':'Sweet starter','b1.d':'10 tasks solved',
 'b2.i':'🚀','b2.n':'Thinking rocket','b2.d':'25 tasks solved',
@@ -835,7 +1094,7 @@ document.documentElement.lang=LANG;
 document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute('data-i18n'));if(v!=null)el.innerHTML=v});
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=t(el.getAttribute('data-i18n-ph'));if(v!=null)el.placeholder=v});
 renderLangButtons();
-renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderNumberline();renderBlitzSetup();if(MT.a)mtRender(MT.a,MT.b);if(TASK)renderTask();
+renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderNumberline();renderArea();renderBlitzSetup();if(MT.a)mtRender(MT.a,MT.b);if(TASK)renderTask();
 try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks();
 }
 /* ================= Language packs ================= */
@@ -939,8 +1198,64 @@ h+='<circle cx="'+x0(a)+'" cy="'+(y-14)+'" r="7" fill="var(--blue)"/>';
 h+='<circle cx="'+x0(tgt)+'" cy="'+(y-14)+'" r="7" fill="var(--green2)"/>';
 svg.innerHTML=h;}
 function nlInit(){$('nlA').addEventListener('input',renderNumberline);$('nlS').addEventListener('input',renderNumberline);renderNumberline()}
+/* ================= Widget: Schritt-Rechner (Reihenfolge der Operationen) ================= */
+const EXS=[
+{ex:'2 + 3 · (4² − 6) : 5',steps:[
+{html:'2 + 3 · (<span class="mark">4²</span> − 6) : 5',note:'acc7.start'},
+{html:'2 + 3 · (<span class="mark">16</span> − 6) : 5',note:'acc7.n.pow',v:'4² = 16'},
+{html:'2 + 3 · <span class="mark">10</span> : 5',note:'acc7.n.kl',v:'16 − 6 = 10'},
+{html:'2 + <span class="mark">3 · 10</span> : 5',note:'acc7.n.mul',v:'3 · 10 = 30'},
+{html:'2 + <span class="mark">30 : 5</span>',note:'acc7.n.div',v:'30 : 5 = 6'},
+{html:'<span class="mark done">8</span>',note:'acc7.n.done',v:'2 + 6 = 8'}]},
+{ex:'12 : 3 · 2 + 4',steps:[
+{html:'<span class="mark">12 : 3</span> · 2 + 4',note:'acc7.start'},
+{html:'<span class="mark">4</span> · 2 + 4',note:'acc7.n.l2r',v:'12 : 3 = 4'},
+{html:'<span class="mark">4 · 2</span> + 4',note:'acc7.n.l2r',v:'4 · 2 = 8'},
+{html:'<span class="mark">8 + 4</span>',note:'acc7.n.add',v:'8 + 4 = 12'},
+{html:'<span class="mark done">12</span>',note:'acc7.n.done',v:'8 + 4 = 12'}]},
+{ex:'(8 + 4) : 2 − 2²',steps:[
+{html:'(<span class="mark">8 + 4</span>) : 2 − 2²',note:'acc7.start'},
+{html:'(<span class="mark">12</span>) : 2 − 2²',note:'acc7.n.kl',v:'8 + 4 = 12'},
+{html:'12 : 2 − <span class="mark">2²</span>',note:'acc7.n.pow',v:'2² = 4'},
+{html:'<span class="mark">12 : 2</span> − 4',note:'acc7.n.div',v:'12 : 2 = 6'},
+{html:'<span class="mark">6 − 4</span>',note:'acc7.n.add',v:'6 − 4 = 2'},
+{html:'<span class="mark done">2</span>',note:'acc7.n.done',v:'6 − 4 = 2'}]}];
+let EXI=0,EXS_i=0;
+function renderEx(){
+const ex=EXS[EXI],st=ex.steps[EXS_i];
+$('exExpr').innerHTML=st.html;
+$('exNote').innerHTML=st.v?fmt(t(st.note),{0:st.v}):t(st.note);
+$('btnExStep').disabled=EXS_i>=ex.steps.length-1;
+document.querySelectorAll('#exChips .exchip').forEach((b,i)=>{b.classList.toggle('on',i===EXI)});
+}
+function exInit(){
+const box=$('exChips');
+EXS.forEach((ex,i)=>{const b=document.createElement('button');b.type='button';b.className='exchip';b.textContent=ex.ex;
+b.addEventListener('click',()=>{EXI=i;EXS_i=0;renderEx()});box.appendChild(b)});
+$('btnExStep').addEventListener('click',()=>{if(EXS_i<EXS[EXI].steps.length-1){EXS_i++;renderEx()}});
+$('btnExReset').addEventListener('click',()=>{EXS_i=0;renderEx()});
+renderEx();
+}
+/* ================= Widget: Flächenmodell (Distributivgesetz) ================= */
+function renderArea(){
+const a=+$('areaA').value,b=+$('areaB').value,c=+$('areaC').value;
+$('areaAV').textContent=a;$('areaBV').textContent=b;$('areaCV').textContent=c;
+const svg=$('areaSvg');if(!svg)return;
+const x0=45,y0=45,h=110,u=22,bw=b*u,cw=c*u;
+let s='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+h+'" fill="#2d5f8a" stroke="#58a6ff" stroke-width="2" rx="4"/>';
+s+='<rect x="'+(x0+bw)+'" y="'+y0+'" width="'+cw+'" height="'+h+'" fill="#1f6e43" stroke="#56d364" stroke-width="2" rx="4"/>';
+s+='<text x="'+(x0+bw/2)+'" y="'+(y0-8)+'" text-anchor="middle" font-size="13" fill="#8b98b8">b = '+b+'</text>';
+s+='<text x="'+(x0+bw+cw/2)+'" y="'+(y0-8)+'" text-anchor="middle" font-size="13" fill="#8b98b8">c = '+c+'</text>';
+s+='<text x="'+(x0-10)+'" y="'+(y0+h/2+5)+'" text-anchor="end" font-size="13" fill="#8b98b8">a = '+a+'</text>';
+s+='<text x="'+(x0+bw/2)+'" y="'+(y0+h+22)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#cfe6ff">'+a+'·'+b+' = '+(a*b)+'</text>';
+s+='<text x="'+(x0+bw+cw/2)+'" y="'+(y0+h+22)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#c9f0d8">'+a+'·'+c+' = '+(a*c)+'</text>';
+svg.innerHTML=s;
+$('areaEq').textContent=a+' · ('+b+' + '+c+') = '+(a*(b+c));
+$('areaParts').textContent=(a*b)+' + '+(a*c)+' = '+(a*b+a*c);
+}
+function areaInit(){$('areaA').addEventListener('input',renderArea);$('areaB').addEventListener('input',renderArea);$('areaC').addEventListener('input',renderArea);renderArea()}
 /* ================= Schnellcheck ================= */
-const QDEF=[['quiz.q1',1,'quiz.e1'],['quiz.q2',0,'quiz.e2'],['quiz.q3',0,'quiz.e3'],['quiz.q4',0,'quiz.e4'],['quiz.q5',1,'quiz.e5'],['quiz.q6',1,'quiz.e6'],['quiz.q7',0,'quiz.e7'],['quiz.q8',1,'quiz.e8'],['quiz.q9',1,'quiz.e9'],['quiz.q10',0,'quiz.e10']];
+const QDEF=[['quiz.q1',1,'quiz.e1'],['quiz.q2',0,'quiz.e2'],['quiz.q3',0,'quiz.e3'],['quiz.q4',0,'quiz.e4'],['quiz.q5',1,'quiz.e5'],['quiz.q6',1,'quiz.e6'],['quiz.q7',0,'quiz.e7'],['quiz.q8',1,'quiz.e8'],['quiz.q9',1,'quiz.e9'],['quiz.q10',0,'quiz.e10'],['quiz.q11',0,'quiz.e11'],['quiz.q12',0,'quiz.e12'],['quiz.q13',1,'quiz.e13'],['quiz.q14',0,'quiz.e14'],['quiz.q15',0,'quiz.e15'],['quiz.q16',0,'quiz.e16']];
 function renderQuiz(){
 $('quizList').innerHTML=QDEF.map((q,i)=>{const done=DB.quiz[i]!=null;
 let btns='';for(const a of[1,0]){let cls='qopt';
@@ -948,8 +1263,8 @@ if(done){if(a===q[1])cls+=' right';else if(a===DB.quiz[i])cls+=' wrong'}
 btns+='<button class="'+cls+'" data-q="'+i+'" data-a="'+a+'"'+(done?' disabled':'')+'>'+t(a?'quiz.true':'quiz.false')+'</button>'}
 return '<div class="quiz-item'+(done?' solved':'')+'"><div class="qt"><b>'+(i+1)+'.</b> '+t(q[0])+'</div><div class="btns">'+btns+'</div><div class="expl">'+t(q[2])+'</div></div>'}).join('');
 let n=0,done=0;QDEF.forEach((q,i)=>{if(DB.quiz[i]!=null){done++;if(DB.quiz[i]===q[1])n++}});
-const msg=n>=10?t('quiz.score1'):n>=8?t('quiz.score2'):t('quiz.score3');
-$('quizScore').innerHTML=fmt(t('quiz.score'),{n:n,msg:done<10?'…':msg});
+const msg=n>=QDEF.length?t('quiz.score1'):n>=QDEF.length-3?t('quiz.score2'):t('quiz.score3');
+$('quizScore').innerHTML=fmt(t('quiz.score'),{n:n,msg:done<QDEF.length?'…':msg});
 }
 function quizInit(){
 $('quizList').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(!b||b.disabled)return;
@@ -962,7 +1277,7 @@ if(r===0){const a=ri(0,6)*10,b=a+10;
 return{type:'tens',a:a,b:b,ans:b+10,prompt:fmt(t('q.tens'),{a:a,b:b})+' = ?',hints:['h1.tens','h2.tens','h3.tens'],hm:{step:10}};}
 if(r===1){const h=ri(1,9),z=ri(0,9),e=ri(0,9),ans=h*100+z*10+e;
 return{type:'decomp',a:ans,ans:ans,prompt:t('q.decomp').replace('{h}',h).replace('{z}',z).replace('{e}',e),hints:['h1.decomp','h2.decomp','h3.decomp'],hm:{h:h,hh:h*100,z:z,zz:z*10,e:e}};}
-if(r===2){const a=ri(1,9),b=ri(1,9);while(b===a)b=ri(1,9);
+if(r===2){const a=ri(1,9);let b=ri(1,9);while(b===a)b=ri(1,9);
 return{type:'negCmp',a:-a,b:-b,ans:Math.max(-a,-b),prompt:fmt(t('q.cmp'),{a:-a,b:-b}),hints:['h1.negCmp','h2.negCmp','h3.negCmp'],hm:{}};}
 let a=ri(11,99),b=ri(11,99);while(b===a)b=ri(11,99);
 const ans=Math.max(a,b),ta=Math.floor(a/10),tb=Math.floor(b/10);
@@ -986,13 +1301,17 @@ return{type:'word',a:a,b:b,ans:a+b,op:'+',prompt:fmt(t('q.word1'),{name:name,a:a
 const a=ri(5,15),b=ri(3,12);
 return{type:'word',a:a,b:b,ans:a+b,op:'+',prompt:fmt(t('q.word2'),{name:name,a:a,b:b}),hints:['h1.word','h2.word','h3.word'],hm:{op:'+'}};
 }function genL3(){
-const r=ri(0,3);
+const r=ri(0,5);
 if(r===0){const a=ri(2,10),b=ri(2,10);
 return{type:'mul',a:a,b:b,ans:a*b,prompt:fmt(t('q.mul'),{a:a,b:b}),hints:['h1.mul','h2.mul','h3.mul'],hm:{step:b}};}
 if(r===1){const a=ri(2,10),ans=ri(2,10),c=a*ans;
 return{type:'missMul',a:a,c:c,ans:ans,prompt:fmt(t('q.missMul'),{a:a,c:c}),hints:['h1.missMul','h2.missMul','h3.missMul'],hm:{}};}
 if(r===2){const a=ri(2,50),ans=2*a;
 return{type:'double',a:a,ans:ans,prompt:fmt(t('q.double'),{a:a}),hints:['h1.double','h2.double','h3.double'],hm:{base:Math.floor(a/10)*10,rest:a%10}};}
+if(r===3){const a=ri(2,6),b=ri(2,9),c=ri(2,9);const sum=b+c,ans=a*sum;
+return{type:'dist',a:a,b:b,c:c,ans:ans,prompt:fmt(t('q.dist'),{a:a,b:b,c:c}),hints:['h1.dist','h2.dist','h3.dist'],hm:{sum:sum,part1:a*b,part2:a*c}};}
+if(r===4){const a=ri(2,6),x=ri(2,9),b=ri(2,9);const ab=a*b,c=a*x+ab;
+return{type:'missdist',a:a,b:b,x:x,ans:x,prompt:fmt(t('q.missdist'),{a:a,x:'__',b:b,c:c}),hints:['h1.missdist','h2.missdist','h3.missdist'],hm:{ab:ab,rest:a*x,x:'__'}};}
 const a=ri(2,25)*2,ans=a/2;
 return{type:'half',a:a,ans:ans,prompt:fmt(t('q.half'),{a:a}),hints:['h1.half','h2.half','h3.half'],hm:{}};
 }
@@ -1007,7 +1326,7 @@ return{type:'missDiv',a:a,c:c,ans:ans,prompt:fmt(t('q.missDiv'),{a:a,c:c}),hints
 const name=pick(names),b=ri(2,4),q=ri(2,6),a=b*q;
 return{type:'word',a:a,b:b,ans:q,op:':',prompt:fmt(t('q.word3'),{name:name,a:a,b:b}),hints:['h1.word','h2.word','h3.word'],hm:{op:':'}};
 }function genL5(){
-const r=ri(0,4),names=t('q.names').split(',');
+const r=ri(0,8),names=t('q.names').split(',');
 if(r===0){const a=ri(2,9),b=ri(2,9),c=ri(2,9);
 const lhs=a+' + '+b+' · '+c,ans=a+b*c;
 return{type:'pps',a:a,b:b,c:c,ans:ans,prompt:lhs+' = ?',hints:['h1.pps','h2.pps','h3.pps'],hm:{op1:'·',x:b,y:c,prod:b*c,op2:'+',lhs:lhs}};}
@@ -1020,6 +1339,22 @@ if(r===3){let a=ri(1,9);if(ri(0,1))a=-a;const b=ri(1,9),warm=ri(0,1),th=ri(0,1);
 const ans=a+(warm?b:-b),op=warm?'+':'−',dir=t(warm?'dir.right':'dir.left');
 if(th)return{type:warm?'tempWarm':'tempCold',a:a,b:b,ans:ans,op:op,prompt:fmt(t(warm?'q.tempWarm':'q.tempCold'),{a:a,b:b}),hints:['h1.temp','h2.temp','h3.temp'],hm:{op:op,dir:dir}};
 return{type:'negCalc',a:a,b:b,ans:ans,op:op,prompt:fmt(t(warm?'q.negAdd':'q.negSub'),{a:a,b:b}),hints:['h1.negCalc','h2.negCalc','h3.negCalc'],hm:{op:op,dir:dir}};}
+if(r===4){if(ri(0,1)){const b=ri(2,9),c=ri(2,9),k=ri(2,9),a=b*k;
+const lhs=a+' : '+b+' · '+c,ans=k*c,first=a+' : '+b,r1=k;
+return{type:'lnr',a:a,b:b,c:c,ans:ans,prompt:fmt(t('q.lnr'),{lhs:lhs}),hints:['h1.lnr','h2.lnr','h3.lnr'],hm:{lhs:lhs,first:first,r1:r1}};}
+const a=ri(5,20),b=ri(1,9),c=ri(1,9);
+const lhs=a+' − '+b+' + '+c,ans=a-b+c,first=a+' − '+b,r1=a-b;
+return{type:'lnr',a:a,b:b,c:c,ans:ans,prompt:fmt(t('q.lnr'),{lhs:lhs}),hints:['h1.lnr','h2.lnr','h3.lnr'],hm:{lhs:lhs,first:first,r1:r1}};}
+if(r===5){let a=ri(2,9),b=ri(2,9);if(ri(0,1))a=-a;if(ri(0,1))b=-b;
+return{type:'signmul',a:a,b:b,ans:a*b,prompt:fmt(t('q.signmul'),{a:a,b:b}),hints:['h1.signmul','h2.signmul','h3.signmul'],hm:{ab:Math.abs(a)+' · '+Math.abs(b),p:Math.abs(a*b)}};}
+if(r===6){const a=ri(5,15),b=ri(1,9),c=ri(1,9);
+if(ri(0,1)){const lhs=a+' − ('+b+' + '+c+')',ans=a-b-c,inner=b+' + '+c,flipped='−'+b+' − '+c;
+return{type:'minkl',a:a,b:b,c:c,ans:ans,prompt:fmt(t('q.minkl'),{lhs:lhs}),hints:['h1.minkl','h2.minkl','h3.minkl'],hm:{lhs:lhs,inner:inner,flipped:flipped}};}
+const lhs=a+' − ('+b+' − '+c+')',ans=a-b+c,inner=b+' − '+c,flipped='−'+b+' + '+c;
+return{type:'minkl',a:a,b:b,c:c,ans:ans,prompt:fmt(t('q.minkl'),{lhs:lhs}),hints:['h1.minkl','h2.minkl','h3.minkl'],hm:{lhs:lhs,inner:inner,flipped:flipped}};}
+if(r===7){const base=ri(2,9);
+const lhs='−'+base+'²',ans=-(base*base);
+return{type:'pown',a:-base,b:base,ans:ans,prompt:fmt(t('q.pown'),{lhs:lhs}),hints:['h1.pown','h2.pown','h3.pown'],hm:{base:base,sq:base*base,sq2:base*base}};}
 const gens=[genL1,genL2,genL3,genL4];
 return pick(gens)();
 }
@@ -1038,7 +1373,7 @@ function renderTask(){
 if(!TASK)return;
 $('taskPrompt').innerHTML='<span class="tag">Stufe '+TASK.lvl+'</span> '+TASK.prompt;
 const pin=$('ansInput');
-const textTypes=['divRest','negCmp','negCalc','tempWarm','tempCold'];
+const textTypes=['divRest','negCmp','negCalc','tempWarm','tempCold','signmul','minkl','pown'];
 pin.inputMode=textTypes.indexOf(TASK.type)>=0?'text':'numeric';
 pin.placeholder=TASK.type==='divRest'?t('ans.hint'):t('ans.ph');
 $('progInner').style.width=Math.min(100,DB.streak/5*100)+'%';
@@ -1329,7 +1664,7 @@ $('btnCheck').addEventListener('click',check);
 $('btnNew').addEventListener('click',newTask);
 $('btnHint').addEventListener('click',showHint);
 $('ansInput').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
-pvInit();dotsInit();candyInit();nlInit();quizInit();blitzInit();mtInit();
+pvInit();dotsInit();candyInit();nlInit();exInit();areaInit();quizInit();blitzInit();mtInit();
 applyLang();
 if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 newTask();

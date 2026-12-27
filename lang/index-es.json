@@ -20,6 +20,7 @@
         "nav.binom": "𝑥² Binomios y ec. de 2º grado",
         "nav.griech": "αβγ Símbolos griegos",
         "nav.funktionen": "𝑓 Funciones y precálculo",
+        "nav.trig2": "∡ Trigonometría II",
         "main.h2": "./math-lab --resumen",
         "main.lead": "Entrenadores interactivos y gratuitos de matemáticas sin conexión al estilo de la referencia escolar suiza (DMK/DPK «Fórmulas y tablas») – con fundamentos comprensibles, cuestionarios rápidos, un sistema de pistas de 3 niveles y niveles adaptativos.",
         "c1.title": "Fundamentos",
@@ -128,6 +129,8 @@
         "c16.desc": "Las 24 letras griegas de las matemáticas – nombres, significados, ángulos, número π, sumas y estadística – con tabla de consulta, prueba rápida y 5 niveles adaptativos.",
         "c17.title": "Funciones y precálculo",
         "c17.desc": "Concepto de función y prueba de la recta vertical, funciones lineales y cuadráticas, transformaciones, funciones exponencial y logarítmica, asíntotas y leyes de exponentes – con 6 widgets exploradores, prueba rápida, 5 niveles adaptativos y modo profesor.",
+        "c18.title": "Trigonometría II",
+        "c18.desc": "Grados y radianes, valores exactos, teorema del seno y del coseno, fórmula del área, teoremas de suma, fórmulas del ángulo doble y ecuaciones trigonométricas – con 6 widgets exploradores, prueba rápida y 5 niveles adaptativos.",
         "search.ph": "Busca un tema o término (p. ej. valor absoluto, módulo, n!, Pitágoras …)",
         "search.none": "Sin resultados – prueba con otro término o símbolo.",
         "search.open": "Abrir →"

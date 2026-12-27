@@ -1,8 +1,8 @@
 # Math Lab
 
-> Math Lab (by Erik Schiegg) – 14 free, ad-free, offline single-file HTML math trainers for Swiss secondary school (DMK/DPK reference) and primary school. 100% offline, no trackers or cookies, 8 languages, sound feedback, 3-level hints, adaptive levels, gamification and a printable teacher mode.
+> Math Lab (by Erik Schiegg) – 15 free, ad-free, offline single-file HTML math trainers for Swiss secondary school (DMK/DPK reference) and primary school. 100% offline, no trackers or cookies, 8 languages, sound feedback, 3-level hints, adaptive levels, gamification and a printable teacher mode.
 
-**Kurzfassung (Deutsch):** Math Lab (von Erik Schiegg) – 14 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
+**Kurzfassung (Deutsch):** Math Lab (von Erik Schiegg) – 15 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
 
 ## Features
 
@@ -25,6 +25,7 @@
 - [Fehler-Finder-Trainer](https://erikschiegg.github.io/math-lab/fehler-finder-trainer.html): Find the mistakes in fractions, percent, terms and powers (Fehler finden)
 - [Dreiecke & Pythagoras-Trainer](https://erikschiegg.github.io/math-lab/dreiecke-pythagoras-trainer.html): Triangles, altitude theorem and Pythagoras in 5 levels (Höhensatz · Pythagoras · 5 Stufen)
 - [Trigonometrie-Trainer](https://erikschiegg.github.io/math-lab/trigonometrie-trainer.html): Sine, cosine, tangent with SOH-CAH-TOA live triangle in 5 levels
+- [Trigonometrie-II-Trainer](https://erikschiegg.github.io/math-lab/trigonometrie-2-trainer.html): Radians & degrees, exact values, law of sines & cosines, area formula, addition & double-angle theorems, trig equations – 6 explorer widgets, quick-check quiz, 5 adaptive levels (Bogenmaß · Sinussatz · Kosinussatz · Additionstheoreme)
 - [Algebra-Trainer](https://erikschiegg.github.io/math-lab/algebra-trainer.html): Terms, equations and linear equation systems (Terme · Gleichungen · LGS)
 - [Potenzen- & Wurzeltrainer](https://erikschiegg.github.io/math-lab/potenzen-wurzeln-trainer.html): Powers and roots (Potenzen · Wurzeln)
 - [Mittelwerte-Trainer](https://erikschiegg.github.io/math-lab/mittelwerte-trainer.html): Mean, median, mode, quartiles and range (Mittelwerte · H · G · A · Q · DMK/DPK)

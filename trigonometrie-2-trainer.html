@@ -226,7 +226,7 @@ const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const D2R=Math.PI/180, R2D=180/Math.PI;
 function round2(x){return Math.round(x*100)/100}
 function fmt(x){let r=Math.round(x*100)/100;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG!=='en'?s.replace('.',','):s}
-function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:cm²|cm|m²|m|°|grad)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if((m=s.match(/^([-+]?)((?:\d+(?:\.\d+)?)?)π(?:\/(\d+(?:\.\d+)?))?$/))){const sign=m[1]==='-'?-1:1;const num=(m[2]===''||m[2]==='+')?1:+m[2];const den=m[3]?+m[3]:1;return sign*num*Math.PI/den}if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?(\d+(?:\.\d+)?)?)\/([-+]?(?:\d+(?:\.\d+)?|\d*\/\d+)$/))){const num=m[1]===''||m[1]==='+'?1:(m[1]==='-'?-1:+m[1]);const den=parseNum(m[3]);if(den)return num/den}if(/^[-+]?π$/i.test(s))return Math.PI;if(/^[-+]?(\d+(?:\.\d+)?|\.\d+)$/.test(s))return parseFloat(s);return null}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:cm²|cm|m²|m|°|grad)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if((m=s.match(/^([-+]?)((?:\d+(?:\.\d+)?)?)π(?:\/(\d+(?:\.\d+)?))?$/))){const sign=m[1]==='-'?-1:1;const num=(m[2]===''||m[2]==='+')?1:+m[2];const den=m[3]?+m[3]:1;return sign*num*Math.PI/den}if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?(\d+(?:\.\d+)?)?)\/([-+]?(?:\d+(?:\.\d+)?|\d*\/\d+))$/))){const num=m[1]===''||m[1]==='+'?1:(m[1]==='-'?-1:+m[1]);const den=parseNum(m[3]);if(den)return num/den}if(/^[-+]?π$/i.test(s))return Math.PI;if(/^[-+]?(\d+(?:\.\d+)?|\.\d+)$/.test(s))return parseFloat(s);return null}
 function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
 /* ---------- i18n ---------- */
 const I18N={de:{},en:{}};
@@ -262,7 +262,7 @@ function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks
 function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
 function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}DB.maxLvl=Math.max(DB.maxLvl||1,DB.level);if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}checkBadges()}
 /* ---------- badges ---------- */
-const BADGES=[['b1',()=>DB.total>=10],['b2',()=>DB.total>=25],['b3',()=>DB.best>=5],['b4',(DB.maxLvl||DB.level)>=5],['b5',()=>DB.total>=100]];
+const BADGES=[['b1',()=>DB.total>=10],['b2',()=>DB.total>=25],['b3',()=>DB.best>=5],['b4',()=>(DB.maxLvl||DB.level)>=5],['b5',()=>DB.total>=100]];
 function checkBadges(){const row=$('badgeRow');if(!row)return;row.innerHTML=BADGES.map(([k,f])=>{const on=!!f();return '<span class="bitem'+(on?' on':'')+'">'+(on?'🏅 ':'🔒 ')+t('badge.'+k)+'</span>'}).join('')}
 /* ---------- training engine ---------- */
 let CUR=null,hintOpen=[false,false,false],hintCounted=[false,false,false];

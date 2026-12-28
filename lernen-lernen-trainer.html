@@ -139,7 +139,7 @@ updateSoundButton();
 <text x="150" y="120" fill="#8b98b8" font-size="11" text-anchor="middle">Ohne Wiederholung verwelkt der Pfad wieder.</text>
 <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e3b341"/></marker></defs>
 </svg>
-<div class="cap" data-i18n="acc1.cap">Von kurzzeit zu langzeit: nur mit Wiederholung, Schlaf und Pausen.</div>
+<div class="cap" data-i18n="acc1.cap">Von Kurzzeit zu Langzeit: nur mit Wiederholung, Schlaf und Pausen.</div>
 </div>
 <div class="svgcard">
 <svg viewBox="0 0 300 150" width="300" role="img" aria-label="Vergessen-Kurve">
@@ -155,7 +155,7 @@ updateSoundButton();
 </div>
 <div class="widget">
 <h4 data-i18n="acc1.wtitle">Selftest: „1× lesen vs. 1× aufschreiben“</h4>
-<p class="muted" data-i18n="acc1.wtext"> Lies dir den Satz einmal durch und dann einmal auf. Welcher bleibt besser hängen?</p>
+<p class="muted" data-i18n="acc1.wtext"> Lies dir den Satz einmal durch und schreib ihn dann einmal auf.</p>
 <div class="membox" data-i18n="acc1.sent">„Der Elefant tanzt auf dem Heißluftballon.“</div>
 <div class="row">
 <button class="ui" id="btnRead1" data-i18n="acc1.bread">Nur gelesen</button>
@@ -267,7 +267,7 @@ updateSoundButton();
 <summary data-i18n="acc6.title">6. Feynman-Technik (Einfach erklären)</summary>
 <div class="acc-body">
 <p data-i18n="acc6.p1">„Wenn du es einem 8-jährigen Kind erklären kannst, hast du es wirklich verstanden.“ Nimm ein Thema und erkläre es so, dass ein Kind es versteht – ohne Fachwörter. Wo du stockst, ist eine Lücke: geh zurück ins Buch und fülle sie.</p>
-<p data-i18n="acc6.p2">Tipp: Erkläre laut, nutze Beispiele aus deinem Alltag und male kleine Bilder. Wenn du es einem imaginary Kind mit Spielzeug erklärst, bleibt es doppelt hängen.</p>
+<p data-i18n="acc6.p2">Tipp: Erkläre laut, nutze Beispiele aus deinem Alltag und male kleine Bilder. Wenn du es einem imaginären Kind mit Spielzeug erklärst, bleibt es doppelt hängen.</p>
 </div>
 </details>
 
@@ -383,10 +383,10 @@ de:{
 'acc1.title':'1. Wie unser Gehirn merkt (Kurzzeit vs. Langzeit)',
 'acc1.p1':'Dein Gehirn hat zwei Speicher: die <b>Kurzzeit</b> (merkt sich nur wenige Dinge für kurze Zeit – wie eine Telefonnummer, die du gerade gehört hast) und die <b>Langzeit</b> (ein fast unbegrenzter Speicher für alles, was du wirklich verstanden und geübt hast).',
 'acc1.p2':'Nur durchlesen ist fast wirkungslos: Deine Augen gleiten über die Zeilen, aber die Verbindungen im Kopf bleiben dünn. Erst wenn du <b>wiederholst, schläfst und Pausen machst</b>, werden die Verbindungen richtig stark – wie ein Pfad im Wald, der immer breiter wird, je öfter du ihn gehst.',
-'acc1.cap':'Von kurzzeit zu langzeit: nur mit Wiederholung, Schlaf und Pausen.',
+'acc1.cap':'Von Kurzzeit zu Langzeit: nur mit Wiederholung, Schlaf und Pausen.',
 'acc1.cap2':'Ohne Wiederholung vergisst du schnell – mit Wiederholung bleibt es.',
 'acc1.wtitle':'Selftest: „1× lesen vs. 1× aufschreiben“',
-'acc1.wtext':'Lies dir den Satz einmal durch und dann einmal auf. Welcher bleibt besser hängen?',
+'acc1.wtext':'Lies dir den Satz einmal durch und schreib ihn dann einmal auf.',
 'acc1.sent':'„Der Elefant tanzt auf dem Heißluftballon.“',
 'acc1.bread':'Nur gelesen','acc1.bwrite':'Gelesen + aufgeschrieben',
 'wtest.read':'Nur gelesen: Dein Gehirn hat den Satz nur kurz gestreift. Nach 30 Sekunden ist meist nichts mehr da.',
@@ -419,7 +419,7 @@ de:{
 'acc5.wtitle':'Wiederholungs-Zeitplan','acc5.cap':'Karteikarten: erst selbst sagen, dann umdrehen und prüfen.',
 'acc6.title':'6. Feynman-Technik (Einfach erklären)',
 'acc6.p1':'„Wenn du es einem 8-jährigen Kind erklären kannst, hast du es wirklich verstanden.“ Nimm ein Thema und erkläre es so, dass ein Kind es versteht – ohne Fachwörter. Wo du stockst, ist eine Lücke: geh zurück ins Buch und fülle sie.',
-'acc6.p2':'Tipp: Erkläre laut, nutze Beispiele aus deinem Alltag und male kleine Bilder. Wenn du es einem imaginary Kind mit Spielzeug erklärst, bleibt es doppelt hängen.',
+'acc6.p2':'Tipp: Erkläre laut, nutze Beispiele aus deinem Alltag und male kleine Bilder. Wenn du es einem imaginären Kind mit Spielzeug erklärst, bleibt es doppelt hängen.',
 'acc7.title':'7. Pausen, Fokus &amp; Pomodoro',
 'acc7.p1':'Zwei Stunden Marathon am Stück bringen fast nichts – dein Kopf wird müde und merkt sich wenig. Viel besser: kurze Blöcke mit <b>echten Pausen</b>. Der klassische Rhythmus: <b>20–25 Min. lernen + 5 Min. Pause</b> (ohne Handy-Scrollen – steh auf, streck dich, schau aus dem Fenster).',
 'acc7.p2':'Nach 3–4 Blöcken ist eine längere Pause dran. So bleibt dein Fokus frisch und du merkst dir mehr in weniger Zeit.',
@@ -681,6 +681,7 @@ if(DB.total>=100)DB.badges.b5=1;
 function renderBadges(){const box=$('badgeRow');if(!box)return;box.innerHTML='';BADGES.forEach(function(bd){const id=bd[0],ic=bd[1],on=!!DB.badges[id];const s=document.createElement('span');s.title=t('badge.'+id);s.style.cssText='display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;border:1px solid var(--border);font-size:12px;color:'+(on?'var(--gold)':'var(--dim)')+';background:'+(on?'linear-gradient(135deg,#2a2210,#241d0e)':'var(--bg3)')+';opacity:'+(on?1:.5);s.innerHTML='<span style="font-size:15px">'+ic+'</span><span>'+t('badge.'+id)+'</span>';box.appendChild(s)})}
 /* ============ Navigation ============ */
 function showPage(id){
+if(id==='train'&&!CUR)newQuestion(DB.level);
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
 document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-page')===id));
 document.querySelectorAll('#mobnav .mobtab').forEach(b=>b.classList.toggle('active',b.getAttribute('data-mob')===id));
@@ -743,7 +744,7 @@ const NUMS=[{k:'l3.n1',v:'3,14'},{k:'l3.n2',v:'1,41'},{k:'l3.n3',v:'2,72'},{k:'l
 const NUMV={'l3.n1':['3,14','3.14','π','pi'],'l3.n2':['√2','sqrt2','1,41','1.41'],'l3.n3':['e','euler'],'l3.n4':['φ','phi','1,61','1.61'],'l3.n5':['1','eins','one'],'l3.n6':['2','zwei','two'],'l3.n7':['3','drei','three'],'l3.n8':['5','fünf','fuenf','five']};
 function normAns(s){return String(s).toLowerCase().trim().replace(/\s+/g,'')}
 function genL1(){const d=rnd(L1S);const opts=shuffle([d.c].concat(d.w));return{area:'options',prompt:t('l1.q',{sit:t(d.s)}),opts:opts.map(k=>t(k)),ans:t(d.c)}}
-function genL2(){const base=shuffle(EMO).slice(0,5);const opts=[base.slice()];for(let i=0;i<3;i++){const c=base.slice();const p=randi(0,4);let n;do{n=rnd(EMO)}while(n===c[p]);c[p]=n;opts.push(c)}return{area:'chain',prompt:t('l2.q'),base:base.join(' '),opts:opts.map(o=>o.join(' ')),ans:randi(0,3)}}
+function genL2(){const base=shuffle(EMO).slice(0,5);const opts=[base.slice()];for(let i=0;i<3;i++){const c=base.slice();const p=randi(0,4);let n;do{n=rnd(EMO)}while(n===c[p]);c[p]=n;opts.push(c)}const order=shuffle([0,1,2,3]);return{area:'chain',prompt:t('l2.q'),base:base.join(' '),opts:order.map(i=>opts[i].join(' ')),ans:order.indexOf(0)}}
 function genL3(){const st=randi(0,4);const corr=rnd(NUMS);const others=shuffle(NUMS.filter(n=>n!==corr)).slice(0,4);const map=new Array(5);map[st]=corr;let oi=0;for(let i=0;i<5;i++)if(i!==st)map[i]=others[oi++];return{area:'text',prompt:fmt(t('l3.q'),{st:t('villa.s'+st)}),map:map.map(n=>n.k),ans:corr.k,answers:NUMV[corr.k]}}
 function genL4(){const n=randi(100000000,999999999);const s=String(n);const blocks=[s.slice(0,3),s.slice(3,6),s.slice(6)];return{area:'text',prompt:t('l4.q'),num:s,sep:t('l4.sep'),ans:blocks.join('|'),blocks:blocks}}
 function genL5(){const q=rnd([genL1,genL2,genL3,genL4])();q.prompt='<b>'+t('l5.mix')+'</b><br>'+q.prompt;return q}

@@ -22,6 +22,7 @@
         "nav.funktionen": "𝑓 Funzioni e pre-calcolo",
         "nav.trig2": "∡ Trigonometria II",
         "nav.llernen": "🧠 Imparare a imparare",
+        "nav.folgen": "∑ Successioni, serie & numeri complessi",
         "main.h2": "./math-lab --panoramica",
         "main.lead": "Trainer di matematica interattivi, gratuiti e offline nello stile del riferimento scolastico svizzero (DMK/DPK «Formeln und Tafeln») – con fondamenti chiari, quiz di verifica rapida, sistema di suggerimenti a 3 livelli e livelli adattivi.",
         "c1.title": "Fondamenti",
@@ -134,6 +135,8 @@
         "c18.desc": "Gradi e radianti, valori esatti, teorema del seno e del coseno, formula dell’area, teoremi di somma, formule di doppio angolo ed equazioni trigonometriche – con 6 widget esplorativi, quiz veloce e 5 livelli adattivi.",
         "c19.title": "Imparare a imparare & trucchi per la memoria",
         "c19.desc": "Otto metodi di memoria – storie a immagini, palazzo della memoria romano, richiamo attivo, Feynman, Pomodoro, chunking & regole mnemoniche – con widget interattivi, verifica rapida vero/falso e 5 livelli adattivi.",
+        "c21.title": "Successioni, serie & numeri complessi",
+        "c21.desc": "Successioni aritmetiche & geometriche, serie & formule di somma, convergenza, numeri complessi in forma cartesiana & polare, quattro operazioni, modulo & argomento nonché de Moivre – con widget di esplorazione SVG, quiz di verifica rapida e 5 livelli adattivi.",
         "search.ph": "Cerca un argomento o un termine (es. valore assoluto, modulo, n!, Pitagora …)",
         "search.none": "Nessun risultato – prova con un altro termine o simbolo.",
         "search.open": "Apri →"

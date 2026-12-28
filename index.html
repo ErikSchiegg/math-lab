@@ -263,6 +263,7 @@ h2::before{content:"$ ";color:var(--dim)}
   <a class="nav-link" style="--na:var(--teal)" href="./griechisch-symbole-trainer.html" data-i18n="nav.griech">αβγ Griechische Symbole</a>
   <a class="nav-link" style="--na:var(--purple)" href="./funktionen-trainer.html" data-i18n="nav.funktionen">𝑓 Funktionen &amp; Pre-Calculus</a>
   <a class="nav-link" style="--na:var(--pink)" href="./lernen-lernen-trainer.html" data-i18n="nav.llernen">🧠 Lernen lernen</a>
+  <a class="nav-link" style="--na:var(--orange)" href="./folgen-komplex-trainer.html" data-i18n="nav.folgen">∑ Folgen &amp; Komplexe Zahlen</a>
   <div class="sidebar-logo">
     <img src="./Logoohnetext.png" alt="Xi Logo">
   </div>
@@ -498,6 +499,15 @@ h2::before{content:"$ ";color:var(--dim)}
       <div class="progline" id="pg-ll"></div>
       <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
     </a>
+
+    <a class="tcard" style="--ca:var(--orange)" href="./folgen-komplex-trainer.html">
+      <div class="icon">∑</div>
+      <h3 data-i18n="c21.title">Folgen, Reihen &amp; Komplexe Zahlen</h3>
+      <p data-i18n="c21.desc">Arithmetische &amp; geometrische Folgen, Reihen &amp; Summenformeln, Konvergenz, komplexe Zahlen in kartesischer &amp; polarer Form, Grundrechenarten, Betrag &amp; Argument sowie de Moivre – mit SVG-Explore-Widgets, Schnellcheck-Quiz und 5 adaptiven Stufen.</p>
+      <div class="tags"><span class="tag">DE / EN</span><span class="tag" data-i18n="tag.offline">Offline</span><span class="tag" data-i18n="tag.levels5">5 adaptive Stufen</span></div>
+      <div class="progline" id="pg-fkc"></div>
+      <span class="btn-open" data-i18n="btn.open">Trainer öffnen →</span>
+    </a>
   </div>
 
   <div class="info-card">
@@ -532,6 +542,7 @@ const I18N={
     'nav.funktionen':'𝑓 Funktionen & Pre-Calculus',
     'nav.trig2':'∡ Trigonometrie II',
     'nav.llernen':'🧠 Lernen lernen',
+    'nav.folgen':'∑ Folgen & Komplexe Zahlen',
     'main.h2':'./math-lab --übersicht',
     'main.lead':'Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.',
     'search.ph':'Suche nach Thema oder Begriff (z. B. Betrag, Modulo, n!, Pythagoras …)','search.none':'Keine Treffer – versuch es mit einem anderen Begriff oder Symbol.','search.open':'Öffnen →',
@@ -554,6 +565,7 @@ const I18N={
     'c17.title':'Funktionen & Pre-Calculus','c17.desc':'Funktionsbegriff & Vertikaltest, lineare & quadratische Funktionen, Transformationen, Exponential- & Logarithmusfunktionen, Asymptoten & Rechengesetze – mit 6 Explore-Widgets, Schnellcheck-Quiz, 5 adaptiven Stufen und Lehrer-Modus.',
     'c18.title':'Trigonometrie II','c18.desc':'Grad & Bogenmaß, exakte Werte, Sinus- & Kosinussatz, Flächenformel, Additionstheoreme, Doppelwinkelformeln & trig. Gleichungen – mit 6 Explore-Widgets, Schnellcheck-Quiz und 5 adaptiven Stufen.',
     'c19.title':'Lernen lernen & Gedächtnistricks','c19.desc':'Acht Gedächtnismethoden – Bildergeschichten, Römischer Loci-Palast, Active Recall, Feynman, Pomodoro, Chunking & Eselsbrücken – mit interaktiven Widgets, Wahr/Falsch-Schnellcheck und 5 adaptiven Stufen.',
+    'c21.title':'Folgen, Reihen & Komplexe Zahlen','c21.desc':'Arithmetische & geometrische Folgen, Reihen & Summenformeln, Konvergenz, komplexe Zahlen in kartesischer & polarer Form, Grundrechenarten, Betrag & Argument sowie de Moivre – mit SVG-Explore-Widgets, Schnellcheck-Quiz und 5 adaptiven Stufen.',
     'tag.offline':'Offline','tag.hints':'3-Stufen-Tipps','tag.levels5':'5 adaptive Stufen',
     'sec1.title':'Grundschule & Einstieg','sec2.title':'Sekundarstufe I','sec3.title':'Vertiefung / Mittelschule & Gymnasium',
     'daily.title':'🎯 Tages-Challenge','daily.unit':'Aufgaben heute','daily.done':'✓ Tages-Challenge geschafft!',
@@ -602,6 +614,7 @@ const I18N={
     'nav.funktionen':'𝑓 Functions & Pre-Calculus',
     'nav.trig2':'∡ Trigonometry II',
     'nav.llernen':'🧠 Learn to Learn',
+    'nav.folgen':'∑ Sequences, Series & Complex Numbers',
     'main.h2':'./math-lab --overview',
     'main.lead':'Interactive, free offline math trainers inspired by the Swiss secondary-school reference (DMK/DPK “Formulas and Tables”) – with clear basics, quick-check quizzes, 3-stage hints and adaptive leveling.',
     'search.ph':'Search for a topic or term (e.g. absolute value, modulo, n!, Pythagoras …)','search.none':'No results – try another term or symbol.','search.open':'Open →',
@@ -624,6 +637,7 @@ const I18N={
     'c17.title':'Functions & Pre-Calculus','c17.desc':'Concept of a function & vertical line test, linear & quadratic functions, transformations, exponential & logarithmic functions, asymptotes & laws of exponents – with 6 explorer widgets, quick-check quiz, 5 adaptive levels and teacher mode.',
     'c18.title':'Trigonometry II','c18.desc':'Degrees & radians, exact values, law of sines & cosines, area formula, addition theorems, double-angle formulas & trig equations – with 6 explorer widgets, quick-check quiz and 5 adaptive levels.',
     'c19.title':'Learn to Learn & Memory Tricks','c19.desc':'Eight memory methods – picture stories, Roman loci palace, active recall, Feynman, Pomodoro, chunking & mnemonics – with interactive widgets, true/false quick check and 5 adaptive levels.',
+    'c21.title':'Sequences, Series & Complex Numbers','c21.desc':'Arithmetic & geometric sequences, series & sum formulas, convergence, complex numbers in cartesian & polar form, four operations, modulus & argument and de Moivre – with SVG explorer widgets, quick-check quiz and 5 adaptive levels.',
     'tag.offline':'Offline','tag.hints':'3-stage hints','tag.levels5':'5 adaptive levels',
     'sec1.title':'Primary School & Getting Started','sec2.title':'Secondary Level I','sec3.title':'Advanced / Middle & High School',
     'daily.title':'🎯 Daily Challenge','daily.unit':'tasks today','daily.done':'✓ Daily challenge completed!',
@@ -705,8 +719,8 @@ $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||typeof obj.code!=='string'||!obj.name||typeof obj.messages!=='object')throw new Error('bad');EXTERNAL_LANGS[obj.code]=obj;try{localStorage.setItem('mathLabExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();applyLang(obj.code);langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
 $('btnExportLang').addEventListener('click',async()=>{try{const res=await fetch('./lang/all-en-template.json',{cache:'no-store'});if(!res.ok)throw 0;const txt=await res.text();const blob=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='all-en-template.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100);return}catch(e){}downloadJSON({code:LANG==='de'?'sprache':'language',name:LANG==='de'?'Neue Sprache':'New language',messages:I18N[LANG]},'sprach-vorlage.json')});
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
-const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1',dp:'dreieckePythagorasTrainerV1',trig:'trigTrainerV1',kvm:'kvmTrainerV1',prim:'primTrainerV1',binom:'binomQuadratischTrainerV1',griech:'griechischTrainerV1',fn:'funktionenTrainerV1',trig2:'trig2TrainerV1',ll:'lernenLernenTrainerV1'};
-const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang','dreieckePythagorasTrainerLang','trigTrainerLang','kvmTrainerLang','primTrainerLang','binomQuadratischTrainerLang','griechischTrainerLang','funktionenTrainerLang','trig2TrainerLang','lernenLernenTrainerLang'];
+const TRAINER_KEYS={glt:'glt-db',bruch:'bruchTrainerV1',dreisatz:'dreisatzTrainerV1',prozent:'prozentTrainerV1',fv:'flaechenVolumenTrainerV1',ff:'fehlerFinderTrainerV1',alg:'algebraTrainerV1',pw:'pwTrainerV1',mw:'mwTrainerV1',zbi:'zbiTrainerV1',dp:'dreieckePythagorasTrainerV1',trig:'trigTrainerV1',kvm:'kvmTrainerV1',prim:'primTrainerV1',binom:'binomQuadratischTrainerV1',griech:'griechischTrainerV1',fn:'funktionenTrainerV1',trig2:'trig2TrainerV1',ll:'lernenLernenTrainerV1',fkc:'folgenKomplexTrainerV1'};
+const LANG_KEYS=['mathLabLang','glt-lang','bruchTrainerLang','dreisatzTrainerLang','prozentTrainerLang','flaechenVolumenTrainerLang','fehlerFinderTrainerLang','algebraTrainerLang','pwTrainerLang','mwTrainerLang','zbiTrainerLang','dreieckePythagorasTrainerLang','trigTrainerLang','kvmTrainerLang','primTrainerLang','binomQuadratischTrainerLang','griechischTrainerLang','funktionenTrainerLang','trig2TrainerLang','lernenLernenTrainerLang','folgenKomplexTrainerLang'];
 const USED_LANGS_KEY='mathLabUsedLangs';
 function usedLangsGet(){let a=null;try{a=JSON.parse(localStorage.getItem(USED_LANGS_KEY)||'null')}catch(e){}return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x):[]}
 function usedLangsAdd(code){if(!code)return;const a=usedLangsGet();if(a.indexOf(code)<0){a.push(code);try{localStorage.setItem(USED_LANGS_KEY,JSON.stringify(a))}catch(e){}}}
@@ -889,7 +903,8 @@ const SEARCH_INDEX=[
   {href:'./griechisch-symbole-trainer.html',titleKey:'c16.title',icon:'αβγ',keywords:'griechische buchstaben symbol alpha beta gamma delta pi sigma mu theta phi lambda omega nachschlage tabelle greek letters symbols alphabet Winkel Kreiszahl Summe Standardabweichung Mittelwert Winkelgeschwindigkeit Dichte Frequenz Wellenlaenge krümmung angle circle pi sum mean standard deviation density frequency wavelength curvature'},
   {href:'./funktionen-trainer.html',titleKey:'c17.title',icon:'𝑓',keywords:'funktionen pre-calculus vertikaltest nullstelle steigung y-achsenabschnitt linear quadratisch transformation verschiebung stauchung spiegelung exponentialfunktion logarithmusfunktion asymptote definitionsbereich wertebereich rechengesetze potenzgesetze functions vertical line test root slope intercept linear quadratic transformation shift stretch reflection exponential logarithm asymptote domain range power laws'},
   {href:'./trigonometrie-2-trainer.html',titleKey:'c18.title',icon:'∡',keywords:'trigonometrie 2 erweitert bogenmaß grad rad quadranten exakte Werte sinussatz kosinussatz flächenformel additionstheorem doppelwinkelformel trigonometrische Gleichungen trigonometry radians degrees quadrants exact values law of sines cosines area formula addition theorem double angle equations'},
-  {href:'./lernen-lernen-trainer.html',titleKey:'c19.title',icon:'🧠',keywords:'lernen lernen gedächtnis gedächtnistricks eselsbrücken merkhilfe merksprüche loci gedächtnispalast bildergeschichte aktive recall karteikarten spaced repetition pomodoro chunking feynman lerntipps prüfungsangst learn to learn memory memorization mnemonics memory palace loci story method active recall flashcards spaced repetition pomodoro chunking feynman study tips exam'}
+  {href:'./lernen-lernen-trainer.html',titleKey:'c19.title',icon:'🧠',keywords:'lernen lernen gedächtnis gedächtnistricks eselsbrücken merkhilfe merksprüche loci gedächtnispalast bildergeschichte aktive recall karteikarten spaced repetition pomodoro chunking feynman lerntipps prüfungsangst learn to learn memory memorization mnemonics memory palace loci story method active recall flashcards spaced repetition pomodoro chunking feynman study tips exam'},
+  {href:'./folgen-komplex-trainer.html',titleKey:'c21.title',icon:'∑',keywords:'folgen reihen komplexe zahlen arithmetisch geometrisch differenz quotient summenformel konvergenz divergence gauss plane polarform de moivre wurzeln betrag argument imaginär sequences series complex numbers arithmetic geometric difference ratio sum formula convergence divergence gauss plane polar form de moivre roots modulus argument imaginary'}
 ];
 const searchInput=$('searchInput'),searchResults=$('searchResults');
 function searchModules(q){

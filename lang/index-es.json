@@ -22,6 +22,7 @@
         "nav.funktionen": "𝑓 Funciones y precálculo",
         "nav.trig2": "∡ Trigonometría II",
         "nav.llernen": "🧠 Aprender a aprender",
+        "nav.folgen": "∑ Sucesiones, series & números complejos",
         "main.h2": "./math-lab --resumen",
         "main.lead": "Entrenadores interactivos y gratuitos de matemáticas sin conexión al estilo de la referencia escolar suiza (DMK/DPK «Fórmulas y tablas») – con fundamentos comprensibles, cuestionarios rápidos, un sistema de pistas de 3 niveles y niveles adaptativos.",
         "c1.title": "Fundamentos",
@@ -134,6 +135,8 @@
         "c18.desc": "Grados y radianes, valores exactos, teorema del seno y del coseno, fórmula del área, teoremas de suma, fórmulas del ángulo doble y ecuaciones trigonométricas – con 6 widgets exploradores, prueba rápida y 5 niveles adaptativos.",
         "c19.title": "Aprender a aprender & trucos de memoria",
         "c19.desc": "Ocho métodos de memoria – historias con imágenes, palacio de la memoria romano, recuerdo activo, Feynman, Pomodoro, chunking & reglas mnemotécnicas – con widgets interactivos, prueba rápida verdadero/falso y 5 niveles adaptativos.",
+        "c21.title": "Sucesiones, series & números complejos",
+        "c21.desc": "Sucesiones aritméticas & geométricas, series & fórmulas de suma, convergencia, números complejos en forma cartesiana & polar, cuatro operaciones, módulo & argumento así como de Moivre – con widgets de exploración SVG, quiz de control rápido y 5 niveles adaptativos.",
         "search.ph": "Busca un tema o término (p. ej. valor absoluto, módulo, n!, Pitágoras …)",
         "search.none": "Sin resultados – prueba con otro término o símbolo.",
         "search.open": "Abrir →"

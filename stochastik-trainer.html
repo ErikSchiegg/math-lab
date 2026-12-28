@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Stochastik – Kombinatorik, Wahrscheinlichkeit &amp; Statistik – Trainer</title>
+<meta name="description" content="Interaktiver Offline-Trainer: Zählprinzipien &amp; Fakultät, Permutation, Variation &amp; Kombination, Binomialkoeffizient &amp; binomischer Lehrsatz, Laplace-Wahrscheinlichkeit, Baumdiagramme, Erwartungswert, Varianz &amp; Standardabweichung – in 8 Sprachen.">
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--teal);--accent2:var(--purple);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(57,210,192,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(57,210,192,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--teal)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}#sidebar{width:289px;min-width:289px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:56px 12px 18px;position:sticky;top:0;height:auto;min-height:100dvh;overflow-y:visible;transition:margin-left .25s}#sidebar.hidden{margin-left:-289px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle .lflag{font-size:17px;line-height:1}.lang-toggle button span:not(.lflag){font-size:12px}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.lang-panel a.lguide{flex:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 6px}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--teal)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px;margin-top:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+#hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.ui,.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}button.ui:hover{border-color:var(--blue);color:var(--blue)}button.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}button.ui.primary:hover{border-color:var(--green2);color:var(--green2)}button.ui.big{font-size:15px;padding:12px 20px}button.ui:disabled{opacity:.45;cursor:default}select.ui,input.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 10px;border-radius:8px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}label.ck input[type="checkbox"]{accent-color:var(--blue);width:16px;height:16px}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0}.answer-row label{color:var(--dim);font-size:13px}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red)}.formula.gold{border-left-color:var(--gold)}
+.svgrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}.svgcard{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.svgcard .cap{font-size:12px;color:var(--dim);margin-top:6px}.svgcard svg{max-width:100%;height:auto}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cheat .cc{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px;font-size:13px}.cheat .cc b{color:var(--gold)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}.frac .top{border-bottom:1.5px solid currentColor;padding:0 6px 2px}.frac .bot{padding:2px 6px 0}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}.tbl th,.tbl td{border:1px solid var(--border);padding:7px 10px;text-align:center}.tbl th{background:var(--bg3);color:var(--gold)}.tbl td:first-child{color:var(--teal);font-weight:bold}
+.explorer{margin-top:10px}.ctl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.slab{font-size:13px;color:var(--dim);min-width:190px;display:inline-flex;align-items:center;gap:8px}.slab b{color:var(--fg);min-width:52px;text-align:right}.slab input[type="range"]{flex:1;min-width:130px;accent-color:var(--blue)}.plotinfo{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pchip{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--dim)}.pchip b{color:var(--fg)}.bchip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:all .15s}.bchip:hover{border-color:var(--blue);color:var(--fg)}.bchip.on{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c)}
+.brow{display:flex;gap:8px;flex-wrap:wrap}.bitem{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--dim);opacity:.45;filter:grayscale(.6)}.bitem.on{opacity:1;filter:none;border-color:var(--gold);color:var(--gold)}
+.diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;min-height:0;overflow-y:auto;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.slab{min-width:100%}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}.sidebar-logo img:hover{opacity:1}
+#mobnav{display:none}
+.hamburger{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:50;background:var(--bg2);border:1px solid var(--border);color:var(--fg);font-size:20px;line-height:1;padding:8px 12px;border-radius:8px;cursor:pointer}.hamburger:hover{border-color:var(--blue)}@media(max-width:760px){.hamburger{display:block}}
+@media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+</style>
+</head><body>
+<button class="hamburger" id="hamburger" type="button" aria-label="Menü öffnen/schließen">☰</button>
+<nav id="sidebar">
+<h1>Stochastik</h1><div class="sub" data-i18n="stoch.app.sub">Kombinatorik · Wahrscheinlichkeit · Statistik · Offline · v1.0</div><div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
+<a class="nav-btn home-link" href="./index.html" data-i18n="stoch.nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="stoch.nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="stoch.nav.basics">📚 Grundlagen &amp; Explorer</button>
+<button class="nav-btn" data-page="train" data-i18n="stoch.nav.train">🎯 Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="stoch.nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="stoch.ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="stoch.ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="stoch.ui.exportLang">⇩ Vorlage</button><a class="ui lguide" href="./TRANSLATION_GUIDE.txt" download data-i18n="stoch.ui.guide">📘 Guide</a></div><input id="langFile" type="file" accept="application/json,.json"></div>
+</nav><main>
+<section class="page active" id="page-start">
+<h2 data-i18n="stoch.page.start.title">Start &amp; Fortschritt</h2>
+<p class="lead" data-i18n="stoch.page.start.lead">Wähle dein Level, sieh deinen Fortschritt und sammle Abzeichen. Alles läuft offline in deinem Browser.</p>
+<div class="banner" id="levelBanner"></div>
+<div class="card">
+<h3 data-i18n="stoch.page.start.level">Dein Level</h3>
+<div class="row" style="margin-bottom:10px">
+<select id="levelSelect" class="ui"></select>
+<span class="chip" data-i18n="stoch.page.start.levelhint">Je besser du abschaltest, desto höher dein Level.</span>
+</div>
+<div class="statgrid" id="statGrid">
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="stoch.page.start.st.level">Level</div></div>
+<div class="stat"><div class="v" id="stSolved">0</div><div class="l" data-i18n="stoch.page.start.st.solved">Gelöst</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="stoch.page.start.st.streak">Serien</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="stoch.page.start.st.best">Bestserie</div></div>
+<div class="stat"><div class="v" id="stBadges">0</div><div class="l" data-i18n="stoch.page.start.st.badges">Abzeichen</div></div>
+<div class="stat"><div class="v" id="stAcc">–</div><div class="l" data-i18n="stoch.page.start.st.acc">Trefferquote</div></div>
+</div>
+</div>
+<div class="card">
+<h3 data-i18n="stoch.page.start.badges">Abzeichen</h3>
+<div class="brow" id="badgeRow"></div>
+</div>
+<div class="card">
+<h3 data-i18n="stoch.page.start.actions">Schnellzugriff</h3>
+<div class="row">
+<button class="ui primary big" id="btnGoTrain" data-i18n="stoch.page.start.goTrain">🎯 Weiter trainieren</button>
+<button class="ui" id="btnGoBasics" data-i18n="stoch.page.start.goBasics">📚 Grundlagen öffnen</button>
+<button class="ui" id="btnReset" data-i18n="stoch.page.start.reset">♻ Fortschritt zurücksetzen</button>
+</div>
+</div>
+</section>
+<section class="page" id="page-basics">
+<h2 data-i18n="stoch.page.basics.title">Grundlagen &amp; Explorer</h2>
+<p class="lead" data-i18n="stoch.page.basics.lead">Klicke die Kapitel auf und probiere die interaktiven Explorer aus.</p>
+<details class="acc" open>
+<summary data-i18n="stoch.basics.a1.sum">1 · Zählprinzip &amp; Fakultät</summary>
+<div class="acc-body">
+<p data-i18n="stoch.basics.a1.p1">Das Zählprinzip: Wenn ein Schritt auf <i>m</i> Möglichkeiten und der nächste auf <i>n</i> Möglichkeiten kommt, gibt es insgesamt <b>m·n</b> Möglichkeiten. Die Fakultät <span class="formula">n! = n·(n−1)·…·2·1,&nbsp;&nbsp;0! = 1</span> zählt die Anordnungen von n verschiedenen Objekten.</p>
+<div class="explorer">
+<h3 data-i18n="stoch.basics.a1.exp">Explorer: Fakultät</h3>
+<div class="ctl-row"><label class="slab">n = <input type="range" id="faN" min="0" max="12" value="5"><b id="faNv">5</b></label><button class="bchip" id="faBinom" data-i18n="stoch.basics.a1.binom">Zeige Binomialkoeffizient-Tabelle</button></div>
+<div class="svgrow"><div class="svgcard"><div id="faOut"></div><div class="cap" data-i18n="stoch.basics.a1.facap">n! wächst extrem schnell.</div></div></div>
+<div class="plotinfo" id="faInfo"></div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="stoch.basics.a2.sum">2 · Permutation, Variation &amp; Kombination</summary>
+<div class="acc-body">
+<p data-i18n="stoch.basics.a2.p1">Outcomes aller Anordnungen: <b>Permutation</b> = n!. Aus n Elementen k in <i>Reihenfolge</i>: <b>Variation</b> V(n,k) = n!/(n−k)!. Ohne Reihenfolge: <b>Kombination</b> C(n,k) = <span class="frac"><span class="top">n!</span><span class="bot">k!(n−k)!</span></span> = Binomialkoeffizient.</p>
+<span class="formula gold">C(n,k) = C(n, n−k) &nbsp;·&nbsp; V(n,k) = C(n,k)·k! &nbsp;·&nbsp; C(n,1) = n</span>
+<div class="explorer">
+<h3 data-i18n="stoch.basics.a2.exp">Explorer: Entscheidungsbaum der Zählart</h3>
+<p class="muted" data-i18n="stoch.basics.a2.explead">Wähle die Situation – der Baum zeigt, welche Formel gilt.</p>
+<div class="ctl-row">
+<button class="bchip on" id="ctPerm" data-i18n="stoch.basics.a2.perm">Alle n ordnen (Permutation)</button>
+<button class="bchip" id="ctVar" data-i18n="stoch.basics.a2.var">k aus n, Reihenfolge wichtig (Variation)</button>
+<button class="bchip" id="ctComb" data-i18n="stoch.basics.a2.comb">k aus n, Reihenfolge egal (Kombination)</button>
+</div>
+<div class="svgrow"><div class="svgcard"><div id="ctOut"></div><div class="cap" id="ctCap"></div></div></div>
+<div class="plotinfo" id="ctInfo"></div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="stoch.basics.a3.sum">3 · Laplace-Wahrscheinlichkeit &amp; Baumdiagramm</summary>
+<div class="acc-body">
+<p data-i18n="stoch.basics.a3.p1">Gleich wahrscheinliche Outcomes: <span class="formula">P(E) = <span class="frac"><span class="top">günstige Fälle</span><span class="bot">alle Fälle</span></span>, &nbsp; 0 ≤ P(E) ≤ 1</span> Bei mehrstufigen Versuchen: <b>Pfadregel</b> (malnehmen) und <b>Zielregel</b> (addieren). Zurücklegen => gleiche Wahrscheinlichkeiten; ohne Zurücklegen => ändern sich.</p>
+<div class="explorer">
+<h3 data-i18n="stoch.basics.a3.exp">Explorer: 2-stufiges Baumdiagramm (Urne)</h3>
+<div class="ctl-row">
+<label class="slab">Kugeln gesamt: <input type="range" id="urnN" min="2" max="10" value="6"><b id="urnNv">6</b></label>
+<label class="slab">davon rot: <input type="range" id="urnR" min="0" max="6" value="3"><b id="urnRv">3</b></label>
+<button class="bchip on" id="urnRep" data-i18n="stoch.basics.a3.with">mit Zurücklegen</button>
+<button class="bchip" id="urnNoRep" data-i18n="stoch.basics.a3.without">ohne Zurücklegen</button>
+</div>
+<div class="svgrow"><div class="svgcard"><div id="urnOut"></div><div class="cap" data-i18n="stoch.basics.a3.tree">P(RR), P(RW), P(WR), P(WW) – Pfade multiplizieren sich.</div></div></div>
+<div class="plotinfo" id="urnInfo"></div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="stoch.basics.a4.sum">4 · Binomialverteilung &amp; Pascal'sches Dreieck</summary>
+<div class="acc-body">
+<p data-i18n="stoch.basics.a4.p1">n unabhängige Versuche mit Trefferwahrscheinlichkeit p: <span class="formula">P(X=k) = C(n,k)·p<sup>k</sup>·(1−p)<sup>n−k</sup></span> Der Binomialkoeffizient sitzt in Zeile n des Pascal'schen Dreiecks; jede Zahl ist die Summe der zwei darüber.</p>
+<div class="explorer">
+<h3 data-i18n="stoch.basics.a4.exp">Explorer: Binomial-Verteilung</h3>
+<div class="ctl-row">
+<label class="slab">n = <input type="range" id="bnN" min="1" max="20" value="10"><b id="bnNv">10</b></label>
+<label class="slab">p = <input type="range" id="bnP" min="0" max="100" value="50"><b id="bnPv">0.50</b></label>
+</div>
+<div class="svgrow"><div class="svgcard"><div id="bnOut"></div><div class="cap" data-i18n="stoch.basics.a4.barcap">Balkendiagramm: P(X=k) für k = 0…n.</div></div></div>
+<div class="plotinfo" id="bnInfo"></div>
+</div>
+<div class="explorer">
+<h3 data-i18n="stoch.basics.a4.pascal">Pascal'sches Dreieck (n = 0…8)</h3>
+<div class="svgrow"><div class="svgcard"><div id="paOut"></div><div class="cap" data-i18n="stoch.basics.a4.pascalcap">Zeile n enthält C(n,0)…C(n,n).</div></div></div>
+</div>
+</div>
+</details>
+</section>
+<section class="page" id="page-train">
+<h2 data-i18n="stoch.page.train.title">Trainer</h2>
+<p class="lead" data-i18n="stoch.page.train.lead">Beantworte Aufgaben nach deinem Level. Nutze die Hilfen, wenn du nicht weiterkommst.</p>
+<div class="minibar">
+<span class="chip" data-i18n="stoch.page.train.level">Level: <b id="trLevel">1</b></span>
+<span class="chip" data-i18n="stoch.page.train.streak">Serie: <b id="trStreak">0</b></span>
+<span class="chip" data-i18n="stoch.page.train.solved">Gelöst: <b id="trSolved">0</b></span>
+</div>
+<div class="progress-outer"><div class="progress-inner" id="trProgress"></div></div>
+<div class="card qbox">
+<div class="prompt" id="trPrompt"></div>
+<div class="answer-row" id="trAnswerRow"></div>
+<div class="row" style="justify-content:center">
+<button class="ui primary" id="trCheck" data-i18n="stoch.page.train.check">✓ Prüfen</button>
+<button class="ui" id="trNew" data-i18n="stoch.page.train.new">↻ Neue Aufgabe</button>
+</div>
+<div class="hintbar">
+<button class="ui" id="trHint1" data-i18n="stoch.page.train.hint1">💡 Tipp 1</button>
+<button class="ui" id="trHint2" data-i18n="stoch.page.train.hint2">💡 Tipp 2</button>
+<button class="ui" id="trHint3" data-i18n="stoch.page.train.hint3">💡 Lösung</button>
+</div>
+<div id="trHintBox"></div>
+<div class="feedback" id="trFeedback"></div>
+</div>
+<div class="card">
+<h3 data-i18n="stoch.page.train.quiz">Schnellcheck: Wahr oder Falsch?</h3>
+<p class="muted" data-i18n="stoch.page.train.quizlead">10 Aussagen – entscheide schnell.</p>
+<div id="quizList"></div>
+</div>
+</section>
+<section class="page" id="page-info">
+<h2 data-i18n="stoch.page.info.title">Architektur &amp; Info</h2>
+<p class="lead" data-i18n="stoch.page.info.lead">Dieses Tool ist eine einzelne HTML-Datei ohne Abhängigkeiten und läuft komplett offline.</p>
+<div class="card">
+<h3 data-i18n="stoch.page.info.tech">Technik</h3>
+<table class="tbl">
+<tr><th data-i18n="stoch.page.info.th.area">Bereich</th><th data-i18n="stoch.page.info.th.detail">Detail</th></tr>
+<tr><td data-i18n="stoch.page.info.r1">Speicherung</td><td>localStorage-Schlüssel <code>stochastikTrainerV1</code> (Level, Serien, Abzeichen)</td></tr>
+<tr><td data-i18n="stoch.page.info.r2">Sprachen</td><td>DE &amp; EN eingebaut; 6 Sprachen installierbar (<code>lang/stochastik-*.json</code>)</td></tr>
+<tr><td data-i18n="stoch.page.info.r3">Sound</td><td>Web Audio API, kein Audio-File nötig; Stummschalter <code>mathLabSound</code></td></tr>
+<tr><td data-i18n="stoch.page.info.r4">Level-Logik</td><td>5 Siege => Level hoch; 3 Niederlagen => Level runter (min 1, max 5)</td></tr>
+</table>
+</div>
+<div class="card">
+<h3 data-i18n="stoch.page.info.formulas">Formelübersicht</h3>
+<div class="cheat">
+<div class="cc"><b>n!</b> <span data-i18n="stoch.page.info.f1">Anordnungen aller n Objekte.</span></div>
+<div class="cc"><b>V(n,k)</b> <span data-i18n="stoch.page.info.f2">k aus n, Reihenfolge zählt.</span></div>
+<div class="cc"><b>C(n,k)</b> <span data-i18n="stoch.page.info.f3">k aus n, ohne Reihenfolge.</span></div>
+<div class="cc"><b>P(E)</b> <span data-i18n="stoch.page.info.f4">günstige / alle Fälle.</span></div>
+<div class="cc"><b>P(X=k)</b> <span data-i18n="stoch.page.info.f5">Binomialverteilung C(n,k)p^k(1−p)^(n−k).</span></div>
+<div class="cc"><b>E(X)</b> <span data-i18n="stoch.page.info.f6">Erwartungswert; bei Binomial n·p.</span></div>
+<div class="cc"><b>Var(X)</b> <span data-i18n="stoch.page.info.f7">Varianz; bei Binomial n·p·(1−p).</span></div>
+<div class="cc"><b>σ</b> <span data-i18n="stoch.page.info.f8">Standardabweichung = √Varianz.</span></div>
+</div>
+</div>
+<div class="card">
+<h3 data-i18n="stoch.page.info.about">Über</h3>
+<p data-i18n="stoch.page.info.aboutp">Modul 20 der Math-Lab-Reihe: Kombinatorik, Wahrscheinlichkeit &amp; Statistik. Teil von <a href="./index.html">math-lab</a>.</p>
+</div>
+</section>
+</main>
+<nav id="mobnav">
+<button class="mobtab active" data-page="start"><span class="mi">🏠</span><span class="ml" data-i18n="stoch.nav.start">Start</span></button>
+<button class="mobtab" data-page="basics"><span class="mi">📚</span><span class="ml" data-i18n="stoch.nav.basics">Grundlagen</span></button>
+<button class="mobtab" data-page="train"><span class="mi">🎯</span><span class="ml" data-i18n="stoch.nav.train">Trainer</span></button>
+<button class="mobtab" data-page="info"><span class="mi">📐</span><span class="ml" data-i18n="stoch.nav.info">Info</span></button>
+</nav>
+<script>
+'use strict';
+const DBKEY='stochastikTrainerV1',LANGKEY='stochastikTrainerLang',LANG_PREFIX='stochastik';
+const I18N={
+de:{
+'stoch.app.sub':'Kombinatorik · Wahrscheinlichkeit · Statistik · Offline · v1.0',
+'stoch.nav.home':'← Zur Übersicht','stoch.nav.start':'🏠 Start &amp; Fortschritt','stoch.nav.basics':'📚 Grundlagen &amp; Explorer','stoch.nav.train':'🎯 Trainer','stoch.nav.info':'📐 Architektur &amp; Info',
+'stoch.nav.start.s':'Start','stoch.nav.basics.s':'Grundlagen','stoch.nav.train.s':'Trainer','stoch.nav.info.s':'Info',
+'stoch.ui.language':'Sprache','stoch.ui.install':'＋ Sprache installieren','stoch.ui.exportLang':'⇩ Vorlage','stoch.ui.guide':'📘 Guide',
+'stoch.page.start.title':'Start &amp; Fortschritt','stoch.page.start.lead':'Wähle dein Level, sieh deinen Fortschritt und sammle Abzeichen. Alles läuft offline in deinem Browser.',
+'stoch.page.start.level':'Dein Level','stoch.page.start.levelhint':'Je besser du abschaltest, desto höher dein Level.','stoch.page.start.badges':'Abzeichen','stoch.page.start.actions':'Schnellzugriff',
+'stoch.page.start.st.level':'Level','stoch.page.start.st.solved':'Gelöst','stoch.page.start.st.streak':'Serie','stoch.page.start.st.best':'Bestserie','stoch.page.start.st.badges':'Abzeichen','stoch.page.start.st.acc':'Trefferquote',
+'stoch.page.start.goTrain':'🎯 Weiter trainieren','stoch.page.start.goBasics':'📚 Grundlagen öffnen','stoch.page.start.reset':'♻ Fortschritt zurücksetzen',
+'stoch.page.basics.title':'Grundlagen &amp; Explorer','stoch.page.basics.lead':'Klicke die Kapitel auf und probiere die interaktiven Explorer aus.',
+'stoch.basics.a1.sum':'1 · Zählprinzip &amp; Fakultät','stoch.basics.a1.p1':'Das Zählprinzip: Wenn ein Schritt auf <i>m</i> Möglichkeiten und der nächste auf <i>n</i> Möglichkeiten kommt, gibt es insgesamt <b>m·n</b> Möglichkeiten. Die Fakultät <span class="formula">n! = n·(n−1)·…·2·1,&nbsp;&nbsp;0! = 1</span> zählt die Anordnungen von n verschiedenen Objekten.','stoch.basics.a1.exp':'Explorer: Fakultät','stoch.basics.a1.binom':'Zeige Binomialkoeffizient-Tabelle','stoch.basics.a1.facap':'n! wächst extrem schnell.',
+'stoch.basics.a2.sum':'2 · Permutation, Variation &amp; Kombination','stoch.basics.a2.p1':'Outcomes aller Anordnungen: <b>Permutation</b> = n!. Aus n Elementen k in <i>Reihenfolge</i>: <b>Variation</b> V(n,k) = n!/(n−k)!. Ohne Reihenfolge: <b>Kombination</b> C(n,k) = <span class="frac"><span class="top">n!</span><span class="bot">k!(n−k)!</span></span> = Binomialkoeffizient.','stoch.basics.a2.exp':'Explorer: Entscheidungsbaum der Zählart','stoch.basics.a2.explead':'Wähle die Situation – der Baum zeigt, welche Formel gilt.','stoch.basics.a2.perm':'Alle n ordnen (Permutation)','stoch.basics.a2.var':'k aus n, Reihenfolge wichtig (Variation)','stoch.basics.a2.comb':'k aus n, Reihenfolge egal (Kombination)',
+'stoch.basics.a3.sum':'3 · Laplace-Wahrscheinlichkeit &amp; Baumdiagramm','stoch.basics.a3.p1':'Gleich wahrscheinliche Outcomes: <span class="formula">P(E) = <span class="frac"><span class="top">günstige Fälle</span><span class="bot">alle Fälle</span></span>, &nbsp; 0 ≤ P(E) ≤ 1</span> Bei mehrstufigen Versuchen: <b>Pfadregel</b> (malnehmen) und <b>Zielregel</b> (addieren). Zurücklegen =&gt; gleiche Wahrscheinlichkeiten; ohne Zurücklegen =&gt; ändern sich.','stoch.basics.a3.exp':'Explorer: 2-stufiges Baumdiagramm (Urne)','stoch.basics.a3.with':'mit Zurücklegen','stoch.basics.a3.without':'ohne Zurücklegen','stoch.basics.a3.tree':'P(RR), P(RW), P(WR), P(WW) – Pfade multiplizieren sich.',
+'stoch.basics.a4.sum':'4 · Binomialverteilung &amp; Pascal\'sches Dreieck','stoch.basics.a4.p1':'n unabhängige Versuche mit Trefferwahrscheinlichkeit p: <span class="formula">P(X=k) = C(n,k)·p<sup>k</sup>·(1−p)<sup>n−k</sup></span> Der Binomialkoeffizient sitzt in Zeile n des Pascal\'schen Dreiecks; jede Zahl ist die Summe der zwei darüber.','stoch.basics.a4.exp':'Explorer: Binomial-Verteilung','stoch.basics.a4.barcap':'Balkendiagramm: P(X=k) für k = 0…n.','stoch.basics.a4.pascal':'Pascal\'sches Dreieck (n = 0…8)','stoch.basics.a4.pascalcap':'Zeile n enthält C(n,0)…C(n,n).',
+'stoch.page.train.title':'Trainer','stoch.page.train.lead':'Beantworte Aufgaben nach deinem Level. Nutze die Hilfen, wenn du nicht weiterkommst.',
+'stoch.page.train.level':'Level:','stoch.page.train.streak':'Serie:','stoch.page.train.solved':'Gelöst:','stoch.page.train.check':'✓ Prüfen','stoch.page.train.new':'↻ Neue Aufgabe','stoch.page.train.hint1':'💡 Tipp 1','stoch.page.train.hint2':'💡 Tipp 2','stoch.page.train.hint3':'💡 Lösung','stoch.page.train.quiz':'Schnellcheck: Wahr oder Falsch?','stoch.page.train.quizlead':'10 Aussagen – entscheide schnell.',
+'stoch.page.info.title':'Architektur &amp; Info','stoch.page.info.lead':'Dieses Tool ist eine einzelne HTML-Datei ohne Abhängigkeiten und läuft komplett offline.',
+'stoch.page.info.tech':'Technik','stoch.page.info.th.area':'Bereich','stoch.page.info.th.detail':'Detail','stoch.page.info.r1':'Speicherung','stoch.page.info.r2':'Sprachen','stoch.page.info.r3':'Sound','stoch.page.info.r4':'Level-Logik',
+'stoch.page.info.formulas':'Formelübersicht','stoch.page.info.f1':'Anordnungen aller n Objekte.','stoch.page.info.f2':'k aus n, Reihenfolge zählt.','stoch.page.info.f3':'k aus n, ohne Reihenfolge.','stoch.page.info.f4':'günstige / alle Fälle.','stoch.page.info.f5':'Binomialverteilung C(n,k)p^k(1−p)^(n−k).','stoch.page.info.f6':'Erwartungswert; bei Binomial n·p.','stoch.page.info.f7':'Varianz; bei Binomial n·p·(1−p).','stoch.page.info.f8':'Standardabweichung = √Varianz.','stoch.page.info.about':'Über','stoch.page.info.aboutp':'Modul 20 der Math-Lab-Reihe: Kombinatorik, Wahrscheinlichkeit &amp; Statistik. Teil von <a href="./index.html">math-lab</a>.',
+'lv.1':'Level 1 · Fakultäten','lv.2':'Level 2 · Laplace-Grundlagen','lv.3':'Level 3 · Zählen (P/V/K)','lv.4':'Level 4 · Baumdiagramme &amp; Binomial','lv.5':'Level 5 · Erwartungswert, Varianz &amp; σ',
+'fb.ok':'Richtig! Super.','fb.no':'Leider falsch.','fb.answer':'Die richtige Lösung wäre:','fb.na':'Bitte gib eine Zahl ein.','fb.quizDone':'Bereits gelöst.',
+'hint.tipp':'Tipp','hint.loesung':'Lösung','hint.step':'Schritt',
+'badge.first':'Erster Erfolg','badge.streak3':'Serie 3','badge.streak5':'Serie 5','badge.streak10':'Serie 10','badge.lvl3':'Level 3 erreicht','badge.lvl5':'Level 5 erreicht','badge.solved25':'25 Aufgaben gelöst','badge.quiz':'Schnellcheck komplett',
+'up.banner':'Level aufgestiegen!','down.banner':'Level abgesackt –bleib dran!',
+'gen.fact':'Berechne {n}! (Fakultät).',
+'gen.laplace1':'Ein Würfel wird geworfen. Wie groß ist die Wahrscheinlichkeit für eine {ev}? (Dezimal, z.B. 0,5)',
+'gen.laplace2':'Eine Urne enthält {r} rote und {w} weiße Kugeln. Wie groß ist P(ziehen: {ev})? (Dezimal)',
+'gen.pvk':'Berechne {formula} mit n={n}, k={k}. (Ganzzahl)',
+'gen.tree':'Eine Urne enthält {r} rote und {w} weiße Kugeln. Es wird {m}× gezogen, {rep}. Wie groß ist P({ev})? (Dezimal)',
+'gen.binom':'In {n} unabhängigen Versuchen trifft ein Ereignis mit Wahrscheinlichkeit p={p}. Wie groß ist P(genau {k} Treffer)? (Dezimal, ±0,02)',
+'gen.exp':'Ein Zufallsversuch nimmt die Werte {vals} mit den Wahrscheinlichkeiten {probs} an. Berechne E(X). (Dezimal, ±0,02)',
+'gen.var':'Ein Zufallsversuch nimmt die Werte {vals} mit den Wahrscheinlichkeiten {probs} an. Berechne Var(X). (Dezimal, ±0,02)',
+'gen.std':'Ein Zufallsversuch nimmt die Werte {vals} mit den Wahrscheinlichkeiten {probs} an. Berechne die Standardabweichung σ(X). (Dezimal, ±0,02)',
+'tree.with':'mit Zurücklegen','tree.without':'ohne Zurücklegen',
+'urn.ev.rr':'zwei Rote','urn.ev.rw':'erst Rot, dann Weiß','urn.ev.wr':'erst Weiß, dann Rot','urn.ev.ww':'zwei Weiße','urn.ev.r':'Rot','urn.ev.w':'Weiß','urn.ev.exact1':'genau {k} Rote',
+'lang.loaded':'Sprache "{code}" geladen.','lang.failed':'Sprache konnte nicht geladen werden (offline?).','lang.installed':'Installiert','lang.none':'Keine Zusatzsprache installiert.',
+'quiz.w':'Wahr','quiz.f':'Falsch','quiz.ok':'Richtig.','quiz.no':'Falsch.','quiz.expl':'Erklärung: ',
+'confirm.reset':'Wirklich gesamten Fortschritt löschen?',
+'ui.newprob':'Neue Aufgabe generieren...',
+},
+en:{
+'stoch.app.sub':'Combinatorics · Probability · Statistics · Offline · v1.0',
+'stoch.nav.home':'← Back to overview','stoch.nav.start':'🏠 Start &amp; Progress','stoch.nav.basics':'📚 Basics &amp; Explorer','stoch.nav.train':'🎯 Trainer','stoch.nav.info':'📐 Architecture &amp; Info',
+'stoch.nav.start.s':'Start','stoch.nav.basics.s':'Basics','stoch.nav.train.s':'Trainer','stoch.nav.info.s':'Info',
+'stoch.ui.language':'Language','stoch.ui.install':'＋ Install language','stoch.ui.exportLang':'⇩ Template','stoch.ui.guide':'📘 Guide',
+'stoch.page.start.title':'Start &amp; Progress','stoch.page.start.lead':'Pick your level, track your progress and collect badges. Everything runs offline in your browser.',
+'stoch.page.start.level':'Your level','stoch.page.start.levelhint':'The better you answer, the higher your level.','stoch.page.start.badges':'Badges','stoch.page.start.actions':'Quick access',
+'stoch.page.start.st.level':'Level','stoch.page.start.st.solved':'Solved','stoch.page.start.st.streak':'Streak','stoch.page.start.st.best':'Best streak','stoch.page.start.st.badges':'Badges','stoch.page.start.st.acc':'Hit rate',
+'stoch.page.start.goTrain':'🎯 Keep training','stoch.page.start.goBasics':'📚 Open basics','stoch.page.start.reset':'♻ Reset progress',
+'stoch.page.basics.title':'Basics &amp; Explorer','stoch.page.basics.lead':'Open the chapters and try the interactive explorers.',
+'stoch.basics.a1.sum':'1 · Counting principle &amp; factorial','stoch.basics.a1.p1':'Counting principle: if one step has <i>m</i> options and the next has <i>n</i>, the total is <b>m·n</b>. The factorial <span class="formula">n! = n·(n−1)·…·2·1,&nbsp;&nbsp;0! = 1</span> counts the arrangements of n distinct objects.','stoch.basics.a1.exp':'Explorer: factorial','stoch.basics.a1.binom':'Show binomial coefficient table','stoch.basics.a1.facap':'n! grows extremely fast.',
+'stoch.basics.a2.sum':'2 · Permutation, variation &amp; combination','stoch.basics.a2.p1':'Arrangements of all outcomes: <b>permutation</b> = n!. Choose k from n <i>with order</i>: <b>variation</b> V(n,k) = n!/(n−k)!. Without order: <b>combination</b> C(n,k) = <span class="frac"><span class="top">n!</span><span class="bot">k!(n−k)!</span></span> = binomial coefficient.','stoch.basics.a2.exp':'Explorer: decision tree of counting types','stoch.basics.a2.explead':'Pick the situation – the tree shows which formula applies.','stoch.basics.a2.perm':'Arrange all n (permutation)','stoch.basics.a2.var':'k from n, order matters (variation)','stoch.basics.a2.comb':'k from n, order irrelevant (combination)',
+'stoch.basics.a3.sum':'3 · Laplace probability &amp; tree diagram','stoch.basics.a3.p1':'Equally likely outcomes: <span class="formula">P(E) = <span class="frac"><span class="top">favourable cases</span><span class="bot">all cases</span></span>, &nbsp; 0 ≤ P(E) ≤ 1</span> For multi-step experiments: <b>multiplication rule</b> (paths) and <b>addition rule</b> (targets). With replacement =&gt; same probabilities; without replacement =&gt; they change.','stoch.basics.a3.exp':'Explorer: 2-step tree diagram (urn)','stoch.basics.a3.with':'with replacement','stoch.basics.a3.without':'without replacement','stoch.basics.a3.tree':'P(RR), P(RW), P(WR), P(WW) – paths multiply.',
+'stoch.basics.a4.sum':'4 · Binomial distribution &amp; Pascal\'s triangle','stoch.basics.a4.p1':'n independent trials with success probability p: <span class="formula">P(X=k) = C(n,k)·p<sup>k</sup>·(1−p)<sup>n−k</sup></span> The binomial coefficient sits in row n of Pascal\'s triangle; each number is the sum of the two above it.','stoch.basics.a4.exp':'Explorer: binomial distribution','stoch.basics.a4.barcap':'Bar chart: P(X=k) for k = 0…n.','stoch.basics.a4.pascal':'Pascal\'s triangle (n = 0…8)','stoch.basics.a4.pascalcap':'Row n contains C(n,0)…C(n,n).',
+'stoch.page.train.title':'Trainer','stoch.page.train.lead':'Answer tasks matching your level. Use the hints if you get stuck.',
+'stoch.page.train.level':'Level:','stoch.page.train.streak':'Streak:','stoch.page.train.solved':'Solved:','stoch.page.train.check':'✓ Check','stoch.page.train.new':'↻ New task','stoch.page.train.hint1':'💡 Hint 1','stoch.page.train.hint2':'💡 Hint 2','stoch.page.train.hint3':'💡 Solution','stoch.page.train.quiz':'Quick check: True or False?','stoch.page.train.quizlead':'10 statements – decide fast.',
+'stoch.page.info.title':'Architecture &amp; Info','stoch.page.info.lead':'This tool is a single HTML file with no dependencies and runs completely offline.',
+'stoch.page.info.tech':'Technology','stoch.page.info.th.area':'Area','stoch.page.info.th.detail':'Detail','stoch.page.info.r1':'Storage','stoch.page.info.r2':'Languages','stoch.page.info.r3':'Sound','stoch.page.info.r4':'Level logic',
+'stoch.page.info.formulas':'Formula overview','stoch.page.info.f1':'Arrangements of all n objects.','stoch.page.info.f2':'k from n, order counts.','stoch.page.info.f3':'k from n, no order.','stoch.page.info.f4':'favourable / all cases.','stoch.page.info.f5':'Binomial distribution C(n,k)p^k(1−p)^(n−k).','stoch.page.info.f6':'Expected value; for binomial n·p.','stoch.page.info.f7':'Variance; for binomial n·p·(1−p).','stoch.page.info.f8':'Standard deviation = √variance.','stoch.page.info.about':'About','stoch.page.info.aboutp':'Module 20 of the math-lab series: combinatorics, probability &amp; statistics. Part of <a href="./index.html">math-lab</a>.',
+'lv.1':'Level 1 · Factorials','lv.2':'Level 2 · Laplace basics','lv.3':'Level 3 · Counting (P/V/K)','lv.4':'Level 4 · Tree diagrams &amp; binomial','lv.5':'Level 5 · Expectation, variance &amp; σ',
+'fb.ok':'Correct! Nice.','fb.no':'Sorry, wrong.','fb.answer':'The correct answer would be:','fb.na':'Please enter a number.','fb.quizDone':'Already solved.',
+'hint.tipp':'Hint','hint.loesung':'Solution','hint.step':'Step',
+'badge.first':'First success','badge.streak3':'Streak 3','badge.streak5':'Streak 5','badge.streak10':'Streak 10','badge.lvl3':'Level 3 reached','badge.lvl5':'Level 5 reached','badge.solved25':'25 tasks solved','badge.quiz':'Quick check complete',
+'up.banner':'Level up!','down.banner':'Level down – keep going!',
+'gen.fact':'Compute {n}! (factorial).',
+'gen.laplace1':'A die is rolled. What is the probability of rolling a {ev}? (decimal, e.g. 0.5)',
+'gen.laplace2':'An urn contains {r} red and {w} white balls. What is P(draw: {ev})? (decimal)',
+'gen.pvk':'Compute {formula} with n={n}, k={k}. (integer)',
+'gen.tree':'An urn contains {r} red and {w} white balls. Draw {m}×, {rep}. What is P({ev})? (decimal)',
+'gen.binom':'In {n} independent trials an event with probability p={p} occurs. What is P(exactly {k} successes)? (decimal, ±0.02)',
+'gen.exp':'A random variable takes the values {vals} with probabilities {probs}. Compute E(X). (decimal, ±0.02)',
+'gen.var':'A random variable takes the values {vals} with probabilities {probs}. Compute Var(X). (decimal, ±0.02)',
+'gen.std':'A random variable takes the values {vals} with probabilities {probs}. Compute the standard deviation σ(X). (decimal, ±0.02)',
+'tree.with':'with replacement','tree.without':'without replacement',
+'urn.ev.rr':'two red','urn.ev.rw':'first red, then white','urn.ev.wr':'first white, then red','urn.ev.ww':'two white','urn.ev.r':'red','urn.ev.w':'white','urn.ev.exact1':'exactly {k} red',
+'lang.loaded':'Language "{code}" loaded.','lang.failed':'Language could not be loaded (offline?).','lang.installed':'Installed','lang.none':'No extra language installed.',
+'quiz.w':'True','quiz.f':'False','quiz.ok':'Correct.','quiz.no':'Wrong.','quiz.expl':'Explanation: ',
+'confirm.reset':'Really delete all progress?',
+'ui.newprob':'Generating new task...',
+},
+};
+const QUIZ=[
+{de:'0! = 1',en:'0! = 1',ok:true,ede:'Per Definition ist 0! = 1 (leere Anordnung).',een:'By definition 0! = 1 (the empty arrangement).'},
+{de:'C(10,3) = 120',en:'C(10,3) = 120',ok:true,ede:'C(10,3) = 10·9·8/(3·2·1) = 120.',een:'C(10,3) = 10·9·8/(3·2·1) = 120.'},
+{de:'V(5,2) = 20',en:'V(5,2) = 20',ok:true,ede:'V(5,2) = 5·4 = 20.',een:'V(5,2) = 5·4 = 20.'},
+{de:'Eine Wahrscheinlichkeit kann 1,2 betragen.',en:'A probability can be 1.2.',ok:false,ede:'0 ≤ P ≤ 1; 1,2 ist unmöglich.',een:'0 ≤ P ≤ 1; 1.2 is impossible.'},
+{de:'In einem Laplace-Experiment summieren sich alle Outcome-Wahrscheinlichkeiten zu 1.',en:'In a Laplace experiment all outcome probabilities sum to 1.',ok:true,ede:'Genau eine Outcome tritt ein, also Summe = 1.',een:'Exactly one outcome occurs, so the sum is 1.'},
+{de:'Bei einem fairen Würfel ist P(gerade) = 0,5.',en:'For a fair die P(even) = 0.5.',ok:true,ede:'3 gerade Zahlen von 6: 3/6 = 0,5.',een:'3 even numbers out of 6: 3/6 = 0.5.'},
+{de:'C(n,k) = C(n, n−k) für alle n, k.',en:'C(n,k) = C(n, n−k) for all n, k.',ok:true,ede:'Symmetrie: k wählen oder die restlichen n−k weglassen.',een:'Symmetry: choose k or leave out the other n−k.'},
+{de:'Bei Binomialverteilung mit n=10 und p=0,5 ist E(X) = 2,5.',en:'For a binomial distribution with n=10 and p=0.5, E(X) = 2.5.',ok:false,ede:'E(X) = n·p = 10·0,5 = 5.',een:'E(X) = n·p = 10·0.5 = 5.'},
+{de:'Die Standardabweichung ist die Wurzel aus der Varianz.',en:'The standard deviation is the square root of the variance.',ok:true,ede:'σ = √Var(X).',een:'σ = √Var(X).'},
+{de:'Ohne Zurücklegen bleiben die Zugwahrscheinlichkeiten im zweiten Schritt gleich.',en:'Without replacement, the draw probabilities stay the same in the second step.',ok:false,ede:'Sie ändern sich: die Urne ist kleiner und die Zusammensetzung anders.',een:'They change: the urn is smaller and its composition differs.'}
+];
+let DB=(function(){try{const r=JSON.parse(localStorage.getItem(DBKEY));if(r&&typeof r==='object'){const d=Object.assign({level:1,solved:0,attempts:0,streak:0,best:0,wins:0,losses:0,badges:{},quiz:{}},r);d.badges=d.badges||{};d.quiz=d.quiz||{};return d}}catch(e){}return{level:1,solved:0,attempts:0,streak:0,best:0,wins:0,losses:0,badges:{},quiz:{}}})();
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+const BADGES=[['first','🎉',d=>d.solved>=1],['streak3','🔥',d=>d.best>=3],['streak5','⚡',d=>d.best>=5],['streak10','💫',d=>d.best>=10],['lvl3','⭐',d=>d.level>=3],['lvl5','🌟',d=>d.level>=5],['solved25','🏆',d=>d.solved>=25],['quiz','📝',d=>Object.keys(d.quiz).length>=QUIZ.length]];
+function checkBadges(){let gained=null;for(const b of BADGES){if(!DB.badges[b[0]]&&b[2](DB)){DB.badges[b[0]]=true;gained=b}}if(gained){saveDB();toast(t('badge.'+gained[0])+' '+gained[1])}renderBadges();return gained}
+function checkLevel(){let msg=null,cls='banner';if(DB.wins>=5&&DB.level<5){DB.level++;DB.wins=0;msg=t('up.banner')+' → '+t('lv.'+DB.level)}else if(DB.losses>=3&&DB.level>1){DB.level--;DB.losses=0;msg=t('down.banner')+' → '+t('lv.'+DB.level);cls='banner down'}if(msg){const b=document.getElementById('levelBanner');b.className=cls+' show';b.textContent=msg;setTimeout(()=>{b.className='banner'},4000)}saveDB()}
+function record(ok){DB.attempts++;if(ok){DB.solved++;DB.streak++;DB.wins++;if(DB.streak>DB.best)DB.best=DB.streak}else{DB.streak=0;DB.losses++}checkLevel();checkBadges();saveDB();renderStats()}
+const PRESET_LANGS=[{code:'de',flag:'🇩🇪',label:'Deutsch'},{code:'en',flag:'🇬🇧',label:'English'},{code:'fr',flag:'🇫🇷',label:'Français',comingSoon:true},{code:'it',flag:'🇮🇹',label:'Italiano',comingSoon:true},{code:'es',flag:'🇪🇸',label:'Español',comingSoon:true},{code:'uk',flag:'🇺🇦',label:'Українська',comingSoon:true},{code:'pt',flag:'🇵🇹',label:'Português',comingSoon:true},{code:'ja',flag:'🇯🇵',label:'日本語',comingSoon:true}];
+let curLang=(function(){const s=localStorage.getItem(LANGKEY);return(s==='de'||s==='en')?s:'de'})();
+const packs={de:I18N.de,en:I18N.en};
+function installedList(){try{return JSON.parse(localStorage.getItem(LANGKEY+'.installed'))||[]}catch(e){return[]}}
+function setInstalled(a){try{localStorage.setItem(LANGKEY+'.installed',JSON.stringify(a))}catch(e){}}
+function t(key){const p=packs[curLang]||{};if(p[key]!==undefined)return p[key];const e=I18N.en;if(e[key]!==undefined)return e[key];return I18N.de[key]!==undefined?I18N.de[key]:key}
+let toastEl=null,toastTimer=null;
+function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--blue);color:var(--fg);padding:10px 16px;border-radius:10px;font-size:13px;z-index:99;max-width:90vw;box-shadow:0 6px 18px rgba(0,0,0,.4)';document.body.appendChild(toastEl)}toastEl.textContent=msg;toastEl.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastEl.style.display='none'},2600)}
+function applyLang(code){curLang=code;try{localStorage.setItem(LANGKEY,code)}catch(e){}document.documentElement.lang=code;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');const v=t(k);if(v!==undefined)el.innerHTML=v});renderLangToggle();renderStats();renderBadges();renderQuiz();renderPrompt();renderExplorers()}
+function renderLangToggle(){const box=document.getElementById('langToggle');if(!box)return;box.innerHTML='';for(const L of PRESET_LANGS){const b=document.createElement('button');b.type='button';b.className='lang-toggle-btn';if(L.comingSoon)b.classList.add('soon');if(curLang===L.code)b.classList.add('active');b.innerHTML='<span class="lflag">'+L.flag+'</span><span>'+L.code.toUpperCase()+'</span>';b.title=L.label+(L.comingSoon?' (coming soon)':'');b.addEventListener('click',()=>{if(L.comingSoon){tryInstallLang(L.code)}else{applyLang(L.code)}});box.appendChild(b)}const sel=document.getElementById('langSelect');if(sel)sel.value=(curLang==='de'||curLang==='en')?curLang:curLang}
+function tryInstallLang(code){const url='./lang/'+LANG_PREFIX+'-'+code+'.json';fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(pack=>{packs[code]=pack;const list=installedList();if(list.indexOf(code)<0){list.push(code);setInstalled(list)}applyLang(code);toast(t('lang.loaded').replace('{code}',code))}).catch(()=>{toast(t('lang.failed'))})}
+function loadInstalled(){const list=installedList();if(!list.length)return;list.forEach(code=>{if(packs[code])return;fetch('./lang/'+LANG_PREFIX+'-'+code+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(pack=>{packs[code]=pack;if(curLang===code)applyLang(code)}).catch(()=>{})})}
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function binom(n,k){if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function bi(de,en){return{de,en}}
+function tplLang(lang,key,vars){const p=packs[lang]||I18N[lang]||{};let s=p[key]!==undefined?p[key]:(I18N[lang]||{})[key]||key;for(const k in vars)s=s.split('{'+k+'}').join(String(vars[k]));return s}
+function P(de,en,a,tol,hints){return{de,en,a,tol,hints}}
+const GENS={
+1:function(){
+const n=rnd(3,8),a=fact(n);
+return P(tplLang('de','gen.fact',{n}),tplLang('en','gen.fact',{n}),a,0,[
+bi('n! = n·(n−1)·…·2·1','n! = n·(n−1)·…·2·1'),
+bi('Multipliziere der Reihe nach: '+n+'·'+(n-1)+'·'+(n-2)+'·…·1','Multiply in order: '+n+'·'+(n-1)+'·'+(n-2)+'·…·1'),
+bi(n+'! = '+a,n+'! = '+a)]);
+},
+2:function(){
+if(Math.random()<0.5){
+const ev=pick([{de:'eine gerade Zahl',en:'an even number',p:0.5},{de:'eine 4',en:'a 4',p:1/6},{de:'eine 2 oder weniger',en:'a 2 or less',p:1/3}]);
+return P(tplLang('de','gen.laplace1',{ev:ev.de}),tplLang('en','gen.laplace1',{ev:ev.en}),ev.p,0.02,[
+bi('P(E) = günstige Fälle / alle Fälle. Beim Würfel: 6 Fälle.','P(E) = favourable / all cases. For a die: 6 cases.'),
+bi('Zähle die günstigen Fälle und teile durch 6.','Count the favourable cases and divide by 6.'),
+bi('P = '+(Math.round(ev.p*10000)/10000),'P = '+(Math.round(ev.p*10000)/10000))]);
+}else{
+const r=rnd(1,5),w=rnd(1,5),a=r/(r+w);
+return P(tplLang('de','gen.laplace2',{r,r,w,ev:tplLang('de','urn.ev.r',{})}),tplLang('en','gen.laplace2',{r,r,w,ev:tplLang('en','urn.ev.r',{})}),a,0.02,[
+bi('Alle Fälle = r + w Kugeln; günstige Fälle = r.','All cases = r + w balls; favourable = r.'),
+bi('P = r/(r+w) = '+r+'/'+(r+w)+' = '+(Math.round(a*10000)/10000),'P = r/(r+w) = '+r+'/'+(r+w)+' = '+(Math.round(a*10000)/10000)),
+bi('P = '+(Math.round(a*10000)/10000),'P = '+(Math.round(a*10000)/10000))]);
+}
+},
+3:function(){
+const kind=pick(['n!','V','C']);
+if(kind==='n!'){const n=rnd(4,7),a=fact(n);
+return P(tplLang('de','gen.pvk',{formula:'n!',n,k:'–'}),tplLang('en','gen.pvk',{formula:'n!',n,k:'–'}),a,0,[
+bi('n! = n·(n−1)·…·2·1','n! = n·(n−1)·…·2·1'),
+bi(n+'! = '+Array.from({length:n},(_,i)=>n-i).join('·'),n+'! = '+Array.from({length:n},(_,i)=>n-i).join('·')),
+bi(n+'! = '+a,n+'! = '+a)]);}
+const n=rnd(5,9),k=rnd(2,4);
+if(kind==='V'){let a=1;for(let i=0;i<k;i++)a*=n-i;
+return P(tplLang('de','gen.pvk',{formula:'V(n,k) = n!/(n−k)!',n,k}),tplLang('en','gen.pvk',{formula:'V(n,k) = n!/(n−k)!',n,k}),a,0,[
+bi('V(n,k) = n·(n−1)·…·(n−k+1) — k Faktoren.','V(n,k) = n·(n−1)·…·(n−k+1) — k factors.'),
+bi('V('+n+','+k+') = '+Array.from({length:k},(_,i)=>n-i).join('·'),'V('+n+','+k+') = '+Array.from({length:k},(_,i)=>n-i).join('·')),
+bi('V('+n+','+k+') = '+a,'V('+n+','+k+') = '+a)]);}
+const a=binom(n,k);
+return P(tplLang('de','gen.pvk',{formula:'C(n,k) = n!/(k!(n−k)!)',n,k}),tplLang('en','gen.pvk',{formula:'C(n,k) = n!/(k!(n−k)!)',n,k}),a,0,[
+bi('C(n,k) = n·(n−1)·…·(n−k+1) / k!','C(n,k) = n·(n−1)·…·(n−k+1) / k!'),
+bi('Zähler: '+Array.from({length:k},(_,i)=>n-i).join('·')+'; Nenner: '+k+'! = '+fact(k),'Numerator: '+Array.from({length:k},(_,i)=>n-i).join('·')+'; denominator: '+k+'! = '+fact(k)),
+bi('C('+n+','+k+') = '+a,'C('+n+','+k+') = '+a)]);
+},
+4:function(){
+if(Math.random()<0.5){
+const r=rnd(2,4),w=rnd(1,4),rep=Math.random()<0.5,N=r+w;
+const ev=pick([['urn.ev.rr',null],['urn.ev.exact1',1]]);
+let a,evDE,evEN;
+if(ev[0]==='urn.ev.rr'){
+if(rep){a=(r/N)*(r/N);evDE=t('urn.ev.rr');evEN='two red'}else{a=(r/N)*((r-1)/(N-1));evDE='zwei Rote (ohne Zurücklegen)';evEN='two red (without replacement)'}
+}else{
+if(rep){a=2*(r/N)*(w/N);evDE='genau eine Rote';evEN='exactly one red'}else{a=2*r*w/(N*(N-1));evDE='genau eine Rote (ohne Zurücklegen)';evEN='exactly one red (without replacement)'}
+}
+const repDE=rep?t('tree.with'):t('tree.without'),repEN=rep?'with replacement':'without replacement';
+return P(tplLang('de','gen.tree',{r,w,m:2,rep:repDE,ev:evDE}),tplLang('en','gen.tree',{r,w,m:2,rep:repEN,ev:evEN}),a,0.02,[
+bi('Pfadregel: Wahrscheinlichkeiten entlang des Pfades multiplizieren.','Multiplication rule: multiply probabilities along the path.'),
+bi(rep?'Zweiter Zug: gleiche Urne ('+r+'/'+N+' bzw. '+w+'/'+N+').':'Zweiter Zug: Urne ist kleiner ('+(N-1)+' Kugeln).',rep?'Second draw: same urn ('+r+'/'+N+' resp. '+w+'/'+N+').':'Second draw: urn is smaller ('+(N-1)+' balls).'),
+bi('P = '+(Math.round(a*10000)/10000),'P = '+(Math.round(a*10000)/10000))]);
+}else{
+const n=rnd(4,12),p=pick([0.3,0.4,0.5,0.6,0.7]),k=rnd(0,n);
+const a=binom(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);
+return P(tplLang('de','gen.binom',{n,p:String(p).replace('.',','),k}),tplLang('en','gen.binom',{n,p:String(p),k}),a,0.02,[
+bi('P(X=k) = C(n,k)·p^k·(1−p)^(n−k)','P(X=k) = C(n,k)·p^k·(1−p)^(n−k)'),
+bi('C('+n+','+k+') = '+binom(n,k)+'; p^'+k+' = '+(Math.pow(p,k)).toFixed(4)+'; (1−p)^'+(n-k)+' = '+(Math.pow(1-p,n-k)).toFixed(4),'C('+n+','+k+') = '+binom(n,k)+'; p^'+k+' = '+(Math.pow(p,k)).toFixed(4)+'; (1−p)^'+(n-k)+' = '+(Math.pow(1-p,n-k)).toFixed(4)),
+bi('P(X='+k+') ≈ '+(Math.round(a*10000)/10000),'P(X='+k+') ≈ '+(Math.round(a*10000)/10000))]);
+}
+},
+5:function(){
+const dist=pick([
+{vals:[1,2,3],probs:[0.2,0.5,0.3]},
+{vals:[0,1,2],probs:[0.25,0.5,0.25]},
+{vals:[2,4,6],probs:[0.1,0.6,0.3]},
+{vals:[1,3,5,7],probs:[0.25,0.25,0.25,0.25]},
+{vals:[-1,0,1],probs:[0.2,0.6,0.2]}]);
+const E=dist.vals.reduce((s,x,i)=>s+x*dist.probs[i],0);
+const V=dist.vals.reduce((s,x,i)=>s+(x-E)*(x-E)*dist.probs[i],0);
+const kind=pick(['E','Var','std']);
+const a=kind==='E'?E:(kind==='Var'?V:Math.sqrt(V));
+const valsDE=dist.vals.join('; '),probsDE=dist.probs.map(p=>String(p).replace('.',',')).join('; ');
+const probsEN=dist.probs.map(p=>String(p)).join('; ');
+const key=kind==='E'?'gen.exp':(kind==='Var'?'gen.var':'gen.std');
+const hints=[
+bi('E(X) = Σ xᵢ·P(xᵢ); Var(X) = Σ (xᵢ−E)²·P(xᵢ); σ = √Var.','E(X) = Σ xᵢ·P(xᵢ); Var(X) = Σ (xᵢ−E)²·P(xᵢ); σ = √Var.'),
+bi(kind==='E'?('E = '+dist.vals.map((x,i)=>x+'·'+dist.probs[i]).join(' + ')):('Var = Σ(xᵢ−'+(Math.round(E*100)/100)+')²·P(xᵢ); σ = √Var'),kind==='E'?('E = '+dist.vals.map((x,i)=>x+'·'+dist.probs[i]).join(' + ')):('Var = Σ(xᵢ−'+(Math.round(E*100)/100)+')²·P(xᵢ); σ = √Var')),
+bi((kind==='E'?'E(X) = ':kind==='Var'?'Var(X) = ':'σ(X) = ')+(Math.round(a*10000)/10000),(kind==='E'?'E(X) = ':kind==='Var'?'Var(X) = ':'σ(X) = ')+(Math.round(a*10000)/10000))];
+return P(tplLang('de',key,{vals:valsDE,probs:probsDE}),tplLang('en',key,{vals:valsDE,probs:probsEN}),a,0.02,hints);
+}
+};
+let cur=null,hintStage=0;
+function newProblem(){cur=GENS[Math.min(5,Math.max(1,DB.level))]();hintStage=0;document.getElementById('trHintBox').innerHTML='';document.getElementById('trFeedback').className='feedback';document.getElementById('trFeedback').textContent='';renderPrompt()}
+function renderPrompt(){const el=document.getElementById('trPrompt');const row=document.getElementById('trAnswerRow');if(!cur){el.textContent=t('ui.newprob');row.innerHTML='';return}el.innerHTML=(curLang==='en'?cur.en:cur.de);row.innerHTML='<label for="trAns">'+(curLang==='en'?'Your answer:':'Deine Antwort:')+'</label><input id="trAns" class="ui" type="text" inputmode="text" autocomplete="off" style="width:160px">';const inp=document.getElementById('trAns');inp.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});inp.focus()}
+function parseAns(s){if(!s)return NaN;return parseFloat(String(s).replace(',','.').trim())}
+function checkAnswer(){if(!cur)return;const inp=document.getElementById('trAns');const v=parseAns(inp?inp.value:'');const fb=document.getElementById('trFeedback');if(isNaN(v)){fb.className='feedback info';fb.textContent=t('fb.na');return}const ok=Math.abs(v-cur.a)<=Math.max(cur.tol,1e-9);if(ok){fb.className='feedback ok';fb.textContent=t('fb.ok');window.playSound&&window.playSound(true)}else{fb.className='feedback no';fb.textContent=t('fb.no')+' '+t('fb.answer')+' '+(Math.round(cur.a*10000)/10000);window.playSound&&window.playSound(false)}record(ok);updateTrainChips()}
+function showHint(stage){if(!cur)return;hintStage=Math.max(hintStage,stage);const box=document.getElementById('trHintBox');let html='';for(let i=0;i<hintStage;i++){const h=cur.hints[i];const de=curLang==='de'?h.de:h.en;html+='<div class="hint"><b>'+(i<hintStage-1?t('hint.tipp')+' '+(i+1):t('hint.loesung'))+':</b> '+de+'</div>'}box.innerHTML=html}
+function updateTrainChips(){const a=document.getElementById('trLevel'),b=document.getElementById('trStreak'),c=document.getElementById('trSolved');if(a)a.textContent=DB.level;if(b)b.textContent=DB.streak;if(c)c.textContent=DB.solved;const pr=document.getElementById('trProgress');if(pr)pr.style.width=Math.min(100,DB.solved*2)+'%'}
+function renderQuiz(){const box=document.getElementById('quizList');if(!box)return;box.innerHTML='';QUIZ.forEach((q,i)=>{const item=document.createElement('div');item.className='quiz-item';if(DB.quiz[i])item.classList.add('solved');const qt=document.createElement('div');qt.className='qt';qt.innerHTML=(curLang==='en'?q.en:q.de);const btns=document.createElement('div');btns.className='btns';const bw=document.createElement('button');bw.className='qopt';bw.textContent=t('quiz.w');const bf=document.createElement('button');bf.className='qopt';bf.textContent=t('quiz.f');if(DB.quiz[i]){if(DB.quiz[i]===q.ok)bw.classList.add('right');else bf.classList.add('wrong');bw.disabled=true;bf.disabled=true}const answer=(val)=>{if(DB.quiz[i])return;DB.quiz[i]=val;const right=(val===q.ok);if(right)bw.classList.add('right');else bf.classList.add('wrong');bw.disabled=true;bf.disabled=true;item.classList.add('solved');const ex=document.createElement('div');ex.className='expl';ex.innerHTML='<b class="'+(right?'ok':'no')+'">'+(right?t('quiz.ok'):t('quiz.no'))+'</b> '+t('quiz.expl')+(curLang==='en'?q.een:q.ede);item.appendChild(ex);window.playSound&&window.playSound(right);record(right);checkBadges()};bw.addEventListener('click',()=>answer(true));bf.addEventListener('click',()=>answer(false));btns.appendChild(bw);btns.appendChild(bf);item.appendChild(qt);item.appendChild(btns);if(DB.quiz[i]){const ex=document.createElement('div');ex.className='expl';ex.innerHTML='<b class="'+(DB.quiz[i]===q.ok?'ok':'no')+'">'+(DB.quiz[i]===q.ok?t('quiz.ok'):t('quiz.no'))+'</b> '+t('quiz.expl')+(curLang==='en'?q.een:q.ede);item.appendChild(ex)}box.appendChild(item)})}
+function renderStats(){const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};set('stLevel',DB.level);set('stSolved',DB.solved);set('stStreak',DB.streak);set('stBest',DB.best);set('stBadges',Object.keys(DB.badges).length);set('stAcc',DB.attempts?Math.round(DB.solved/DB.attempts*100)+'%':'–');const sel=document.getElementById('levelSelect');if(sel){if(!sel.options.length){for(let i=1;i<=5;i++){const o=document.createElement('option');o.value=i;o.textContent=t('lv.'+i);sel.appendChild(o)}}sel.value=DB.level}updateTrainChips()}
+function renderBadges(){const box=document.getElementById('badgeRow');if(!box)return;box.innerHTML='';for(const b of BADGES){const it=document.createElement('div');it.className='bitem';if(DB.badges[b[0]])it.classList.add('on');it.innerHTML=b[1]+' '+t('badge.'+b[0]);it.title=t('badge.'+b[0]);box.appendChild(it)}}
+function fmtInt(n,lang){try{return n.toLocaleString(lang==='de'?'de-DE':'en-US')}catch(e){return String(n)}}
+function fmtP(x){const r=Math.round(x*10000)/10000;return String(r).replace('.',curLang==='de'?',':'.')}
+let showBinomTable=false;
+function renderFactorial(){const nEl=document.getElementById('faN');if(!nEl)return;const n=parseInt(nEl.value,10);const vEl=document.getElementById('faNv');if(vEl)vEl.textContent=n;const out=document.getElementById('faOut');const f=fact(n);const expand=Array.from({length:n},(_,i)=>n-i).join('·');const maxLog=Math.log10(fact(12)+1);const w=Math.round(Math.log10(f+1)/maxLog*220);if(showBinomTable){let html='<table class="tbl"><tr><th>k</th>';for(let k=0;k<=n;k++)html+='<th>'+k+'</th>';html+='</tr><tr><td>C(n,k)</td>';for(let k=0;k<=n;k++)html+='<td>'+binom(n,k)+'</td>';html+='</tr></table>';out.innerHTML=html}else{out.innerHTML='<div style="font-size:15px">'+n+'! = '+(n>0?expand:'1 (Definition)')+'</div><div style="font-size:24px;color:var(--teal);margin-top:6px">= '+fmtInt(f,curLang)+'</div><div style="margin-top:8px;height:10px;background:var(--bg3);border-radius:5px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:linear-gradient(90deg,var(--teal),var(--purple))"></div></div>'}const info=document.getElementById('faInfo');if(info){info.innerHTML='<span class="pchip">n = <b>'+n+'</b></span><span class="pchip">n! = <b>'+fmtInt(f,curLang)+'</b></span><span class="pchip">Ziffern: <b>'+String(f).length+'</b></span>'}}
+let ctMode='perm';
+function renderCountTree(){const out=document.getElementById('ctOut');const cap=document.getElementById('ctCap');const info=document.getElementById('ctInfo');if(!out)return;const n=5,k=2;let node,formula,example;
+if(ctMode==='perm'){node=curLang==='en'?'Arrange all n objects':'Alle n Objekte anordnen';formula='n!';example=n+'! = '+fmtInt(fact(n),curLang)}
+else if(ctMode==='var'){node=curLang==='en'?'Choose k from n, order matters':'k aus n wählen, Reihenfolge zählt';formula='V(n,k) = n!/(n−k)!';example='V('+n+','+k+') = '+fmtInt(fact(n)/fact(n-k),curLang)}
+else{node=curLang==='en'?'Choose k from n, order irrelevant':'k aus n wählen, Reihenfolge egal';formula='C(n,k) = n!/(k!(n−k)!)';example='C('+n+','+k+') = '+fmtInt(binom(n,k),curLang)}
+out.innerHTML='<div class="diagram"><div class="dnode">'+node+'</div><div class="darrow">↓</div><div class="dnode small"><b>'+formula+'</b></div><div class="darrow">↓</div><div class="dnode small">Beispiel n='+n+', k='+k+': <b>'+example+'</b></div></div>';
+if(cap)cap.textContent=formula;
+if(info){info.innerHTML='<span class="pchip">n! = <b>'+fmtInt(fact(n),curLang)+'</b></span><span class="pchip">V('+n+','+k+') = <b>'+fmtInt(fact(n)/fact(n-k),curLang)+'</b></span><span class="pchip">C('+n+','+k+') = <b>'+fmtInt(binom(n,k),curLang)+'</b></span><span class="pchip">V = C·k! = <b>'+fmtInt(binom(n,k)*fact(k),curLang)+'</b></span>'}}
+let urnRep=true;
+function renderUrn(){const nEl=document.getElementById('urnN'),rEl=document.getElementById('urnR');if(!nEl)return;let N=parseInt(nEl.value,10);let R=Math.min(parseInt(rEl.value,10),N);if(rEl.max!==String(N))rEl.max=N;rEl.value=R;const nV=document.getElementById('urnNv'),rV=document.getElementById('urnRv');if(nV)nV.textContent=N;if(rV)rV.textContent=R;const out=document.getElementById('urnOut');const W=N-R;const pR=N?R/N:0,pW=N?W/N:0;let pRR,pRW,pWR,pWW;
+if(urnRep){pRR=pR*pR;pRW=pR*pW;pWR=pW*pR;pWW=pW*pW}
+else{pRR=N>1?(R/N)*((R-1)/(N-1)):0;pRW=N>1?(R/N)*(W/(N-1)):0;pWR=N>1?(W/N)*(R/(N-1)):0;pWW=N>1?(W/N)*((W-1)/(N-1)):0}
+const ball=(c)=>c==='r'?'🔴':'⚪';
+out.innerHTML='<div class="diagram"><div class="dnode">Urne: '+ball('r')+'×'+R+' &nbsp; '+ball('w')+'×'+W+' &nbsp; (N='+N+') · '+(urnRep?t('tree.with'):t('tree.without'))+'</div><div class="drow" style="margin-top:8px"><div class="diagram"><div class="dnode small">'+ball('r')+' P='+fmtP(pR)+'</div><div class="drow"><div class="diagram"><div class="dnode small">'+ball('r')+' '+fmtP(pRR)+'</div></div><div class="diagram"><div class="dnode small">'+ball('w')+' '+fmtP(pRW)+'</div></div></div></div><div class="diagram"><div class="dnode small">'+ball('w')+' P='+fmtP(pW)+'</div><div class="drow"><div class="diagram"><div class="dnode small">'+ball('r')+' '+fmtP(pWR)+'</div></div><div class="diagram"><div class="dnode small">'+ball('w')+' '+fmtP(pWW)+'</div></div></div></div></div></div>';
+const info=document.getElementById('urnInfo');if(info){info.innerHTML='<span class="pchip">P(RR) = <b>'+fmtP(pRR)+'</b></span><span class="pchip">P(RW) = <b>'+fmtP(pRW)+'</b></span><span class="pchip">P(WR) = <b>'+fmtP(pWR)+'</b></span><span class="pchip">P(WW) = <b>'+fmtP(pWW)+'</b></span><span class="pchip">Σ = <b>'+fmtP(pRR+pRW+pWR+pWW)+'</b></span>'}}
+function renderBinom(){const nEl=document.getElementById('bnN'),pEl=document.getElementById('bnP');if(!nEl)return;const n=parseInt(nEl.value,10);const p=parseInt(pEl.value,10)/100;const nV=document.getElementById('bnNv'),pV=document.getElementById('bnPv');if(nV)nV.textContent=n;if(pV)pV.textContent=fmtP(p);const out=document.getElementById('bnOut');const probs=[];let maxP=0;for(let k=0;k<=n;k++){const pk=binom(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);probs.push(pk);if(pk>maxP)maxP=pk}const barW=26,gap=6,W=n*(barW+gap)+20,H=200,base=170;let bars='';for(let k=0;k<=n;k++){const h=maxP>0?Math.round(probs[k]/maxP*140):0;const x=10+k*(barW+gap);const y=base-h;bars+='<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h+'" rx="3" fill="'+(k===Math.round(n*p)?'var(--gold)':'var(--teal)')+'" opacity="0.9"></rect><text x="'+(x+barW/2)+'" y="'+(base+16)+'" fill="var(--dim)" font-size="11" text-anchor="middle">'+k+'</text>'}out.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img"><line x1="6" y1="'+base+'" x2="'+(W-6)+'" y2="'+base+'" stroke="var(--border)"/>'+bars+'</svg>';const info=document.getElementById('bnInfo');if(info){const E=n*p,V=n*p*(1-p),sd=Math.sqrt(V);info.innerHTML='<span class="pchip">E(X) = n·p = <b>'+fmtP(E)+'</b></span><span class="pchip">Var(X) = <b>'+fmtP(V)+'</b></span><span class="pchip">σ = <b>'+fmtP(sd)+'</b></span><span class="pchip">max bei k ≈ <b>'+Math.round(n*p)+'</b></span><span class="pchip">Σ P = <b>'+fmtP(probs.reduce((s,x)=>s+x,0))+'</b></span>'}}
+function renderPascal(){const out=document.getElementById('paOut');if(!out)return;let html='<div style="display:flex;flex-direction:column;align-items:center;gap:4px">';for(let n=0;n<=8;n++){let row='<div style="display:flex;gap:8px;justify-content:center">';for(let k=0;k<=n;k++){row+='<span style="min-width:34px;text-align:center;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:2px 4px;font-size:12px;color:'+(n===8?'var(--gold)':'var(--fg)')+'">'+binom(n,k)+'</span>'}row+='</div>';html+=row}html+='</div>';out.innerHTML=html}
+function renderExplorers(){renderFactorial();renderCountTree();renderUrn();renderBinom();renderPascal()}
+function showPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('#mobnav .mobtab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(window.innerWidth<=760)document.getElementById('sidebar').classList.add('hidden');window.scrollTo(0,0)}
+function chipGroup(ids,fn){const btns=ids.map(id=>document.getElementById(id)).filter(Boolean);btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.id)}))}
+function wire(){
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('#mobnav .mobtab').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const hb=document.getElementById('hamburger');if(hb)hb.addEventListener('click',()=>{document.getElementById('sidebar').classList.toggle('hidden')});
+const on=(id,ev,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener(ev,fn)};
+on('faN','input',renderFactorial);
+on('faBinom','click',()=>{showBinomTable=!showBinomTable;document.getElementById('faBinom').classList.toggle('on',showBinomTable);renderFactorial()});
+chipGroup(['ctPerm','ctVar','ctComb'],id=>{ctMode=id==='ctPerm'?'perm':(id==='ctVar'?'var':'comb');renderCountTree()});
+on('urnN','input',renderUrn);on('urnR','input',renderUrn);
+chipGroup(['urnRep','urnNoRep'],id=>{urnRep=(id==='urnRep');renderUrn()});
+on('bnN','input',renderBinom);on('bnP','input',renderBinom);
+on('trCheck','click',checkAnswer);on('trNew','click',newProblem);
+on('trHint1','click',()=>showHint(1));on('trHint2','click',()=>showHint(2));on('trHint3','click',()=>showHint(3));
+on('levelSelect','change',e=>{DB.level=Math.min(5,Math.max(1,parseInt(e.target.value,10)||1));saveDB();renderStats();checkBadges();newProblem()});
+on('btnGoTrain','click',()=>showPage('train'));on('btnGoBasics','click',()=>showPage('basics'));
+on('btnReset','click',()=>{if(confirm(t('confirm.reset'))){try{localStorage.removeItem(DBKEY)}catch(e){}DB={level:1,solved:0,attempts:0,streak:0,best:0,wins:0,losses:0,badges:{},quiz:{}};saveDB();renderStats();renderBadges();renderQuiz();newProblem();toast('♻ '+t('stoch.page.start.reset'))}});
+on('langSelect','change',e=>{if(e.target.value==='de'||e.target.value==='en')applyLang(e.target.value)});
+on('btnInstallLang','click',()=>{const f=document.getElementById('langFile');if(f)f.click()});
+on('langFile','change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const pack=JSON.parse(rd.result);if(!pack||typeof pack!=='object')throw 0;let code=pack.code||f.name.replace(/\.json$/i,'');code=String(code).toLowerCase().slice(0,8);packs[code]=pack;const list=installedList();if(list.indexOf(code)<0){list.push(code);setInstalled(list)}applyLang(code);toast(t('lang.loaded').replace('{code}',code))}catch(err){toast(t('lang.failed'))}e.target.value=''};rd.onerror=()=>toast(t('lang.failed'));rd.readAsText(f)});
+on('btnExportLang','click',()=>{const tpl={code:'xx',_guide:'Replace values with translations. Keep all keys.'};Object.keys(I18N.de).forEach(k=>{tpl[k]=I18N.de[k]});const blob=new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=LANG_PREFIX+'-lang-vorlage.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400)});
+}
+wire();
+renderLangToggle();renderStats();renderBadges();renderQuiz();newProblem();renderExplorers();loadInstalled();
+if(window.innerWidth<=760)document.getElementById('sidebar').classList.add('hidden');
+</script>
+</body></html>

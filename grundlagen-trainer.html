@@ -23,8 +23,8 @@ main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{d
 .hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.hint .steps{margin:8px 0 0 20px}.hint .steps li{margin:5px 0}
 .quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
 details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
-.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
-.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}.rule-card h3{color:var(--orange)!important}.rule-example{margin-top:8px;padding:8px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal)}.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;line-height:1.6;overflow-x:visible;overflow-wrap:break-word;word-break:normal;white-space:normal}.formula.trap{border-left-color:var(--red);color:#ffb4ad}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.rule-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;line-height:1.6}.rule-card h3{color:var(--orange)!important;margin-bottom:8px}.rule-card p{margin-top:6px}.rule-example{margin-top:8px;padding:10px 12px;background:#080c14;border-radius:7px;border-left:3px solid var(--teal);line-height:1.6}.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:8px 10px;text-align:left}.cmp-table th{background:var(--bg3);color:var(--accent2)}.cmp-table td b{color:var(--teal)}
 .diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}
 /* ---------- interaktive Widgets ---------- */
 .widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:14px}
@@ -41,6 +41,16 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 .pv-num{text-align:center;font-size:24px;color:var(--gold);margin-top:12px;letter-spacing:2px}
 .pv-decomp{text-align:center;font-size:14px;color:var(--dim);margin-top:4px}
 .svgwrap{text-align:center;margin-top:12px;overflow-x:auto}
+.op7-layout{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+.op7-pyramid{flex:0 1 auto;max-width:380px;width:100%;min-width:260px}
+.op7-pyramid .op7-svg{display:block;width:100%;max-width:100%;height:auto}
+.op7-text{flex:1;min-width:260px}
+.op7-text h4{font-size:14px;color:var(--teal);margin-bottom:10px}
+.op7-text ol{margin:0 0 12px 20px;line-height:1.6}
+.op7-text ol li{margin-bottom:8px}
+.op7-text ol li b{color:var(--fg)}
+.op7-rule{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:7px;padding:10px 14px;line-height:1.6;font-size:14px}
+@media(max-width:760px){.op7-layout{flex-direction:column}.op7-pyramid{max-width:100%;min-width:0}}
 .dotgrid{display:grid;gap:5px;justify-content:center;margin:10px 0}
 .dotgrid i{width:17px;height:17px;border-radius:50%;display:block}
 .ctl-row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--dim)}
@@ -319,21 +329,33 @@ updateSoundButton();
 <summary data-i18n="acc7.title">7. Reihenfolge der Rechenoperationen – Klammern → Potenzen → Punkt → Strich</summary>
 <div class="acc-body">
 <p data-i18n="acc7.lead">Wenn in einer Aufgabe mehrere Rechenarten vorkommen, gilt ein fester Fahrplan. Ohne ihn kann dieselbe Aufgabe zwei verschiedene Ergebnisse haben – mit ihm immer nur eines:</p>
-<div class="svgwrap">
-<svg width="560" height="340" viewBox="0 0 560 340" role="img" aria-label="Reihenfolge der Rechenoperationen als Pyramide">
-<path d="M 210 10 L 350 10 L 372 80 L 188 80 Z" fill="#12233b" stroke="#58a6ff" stroke-width="2"/>
-<text x="280" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#58a6ff" data-i18n="acc7.l1">1. Klammern</text>
-<text x="280" y="64" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l1ex">( ) · [ ] · { } – von innen nach außen!</text>
-<path d="M 183 88 L 377 88 L 403 158 L 157 158 Z" fill="#241a33" stroke="#bc8cff" stroke-width="2"/>
-<text x="280" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#bc8cff" data-i18n="acc7.l2">2. Potenzen &amp; Wurzeln</text>
-<text x="280" y="142" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l2ex">aⁿ · √a – von links nach rechts</text>
-<path d="M 152 166 L 408 166 L 438 236 L 122 236 Z" fill="#2a1f10" stroke="#f0883e" stroke-width="2"/>
-<text x="280" y="198" text-anchor="middle" font-size="16" font-weight="bold" fill="#f0883e" data-i18n="acc7.l3">3. Mal &amp; Geteilt</text>
-<text x="280" y="220" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l3ex">· und : – von links nach rechts</text>
-<path d="M 117 244 L 443 244 L 478 314 L 82 314 Z" fill="#12291c" stroke="#56d364" stroke-width="2"/>
-<text x="280" y="276" text-anchor="middle" font-size="16" font-weight="bold" fill="#56d364" data-i18n="acc7.l4">4. Plus &amp; Minus</text>
-<text x="280" y="298" text-anchor="middle" font-size="12" fill="#8b98b8" data-i18n="acc7.l4ex">+ und − – von links nach rechts</text>
+<div class="op7-layout">
+<div class="op7-pyramid">
+<svg class="op7-svg" width="680" height="350" viewBox="0 0 680 350" role="img" aria-label="Reihenfolge der Rechenoperationen als Pyramide">
+<path d="M 225 10 L 455 10 L 530 80 L 150 80 Z" fill="#12233b" stroke="#58a6ff" stroke-width="2"/>
+<text x="340" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#58a6ff" data-i18n="acc7.l1">1. Klammern</text>
+<text x="340" y="64" text-anchor="middle" font-size="10" fill="#8b98b8" data-i18n="acc7.l1ex">( ) · [ ] · { } – von innen nach außen!</text>
+<path d="M 165 88 L 515 88 L 560 158 L 120 158 Z" fill="#241a33" stroke="#bc8cff" stroke-width="2"/>
+<text x="340" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#bc8cff" data-i18n="acc7.l2">2. Potenzen &amp; Wurzeln</text>
+<text x="340" y="142" text-anchor="middle" font-size="10" fill="#8b98b8" data-i18n="acc7.l2ex">aⁿ · √a – von links nach rechts</text>
+<path d="M 118 166 L 562 166 L 612 236 L 68 236 Z" fill="#2a1f10" stroke="#f0883e" stroke-width="2"/>
+<text x="340" y="198" text-anchor="middle" font-size="16" font-weight="bold" fill="#f0883e" data-i18n="acc7.l3">3. Mal &amp; Geteilt</text>
+<text x="340" y="220" text-anchor="middle" font-size="10" fill="#8b98b8" data-i18n="acc7.l3ex">· und : – von links nach rechts</text>
+<path d="M 66 244 L 614 244 L 668 314 L 12 314 Z" fill="#12291c" stroke="#56d364" stroke-width="2"/>
+<text x="340" y="276" text-anchor="middle" font-size="16" font-weight="bold" fill="#56d364" data-i18n="acc7.l4">4. Plus &amp; Minus</text>
+<text x="340" y="298" text-anchor="middle" font-size="10" fill="#8b98b8" data-i18n="acc7.l4ex">+ und − – von links nach rechts</text>
 </svg>
+</div>
+<div class="op7-text">
+<h4>📐 Die 4 Stufen – immer in dieser Reihenfolge rechnen</h4>
+<ol>
+<li><b>Klammern</b> <span>( ) · [ ] · { } – von innen nach außen!</span></li>
+<li><b>Potenzen &amp; Wurzeln</b> <span>aⁿ · √a – von links nach rechts</span></li>
+<li><b>Mal &amp; Geteilt</b> <span>· und : – von links nach rechts</span></li>
+<li><b>Plus &amp; Minus</b> <span>+ und − – von links nach rechts</span></li>
+</ol>
+<div class="op7-rule">💡 Eselsbrücke: „KL-P-M-P“ – Klammern, Potenzen, Mal/Geteilt, Plus/Minus. Und bei Gleichwertigem (· und :, + und −) gilt: <b>von links nach rechts</b> rechnen.</div>
+</div>
 </div>
 <p class="lead" data-i18n="acc7.trap">⚠ Typische Falle: 2 + 3 · 4 ist nicht 20, sondern 14! Der Punkt rechnet zuerst. Und 12 : 3 · 2 ist nicht 2, sondern 8 – bei gleichem Level gilt: von links nach rechts.</p>
 <div class="widget">
@@ -355,8 +377,8 @@ updateSoundButton();
 <div class="acc-body">
 <p data-i18n="acc8.lead">Gesetze sind Tricks, die das Rechnen leichter machen. Die drei wichtigsten gelten für Plus und Mal – aber Vorsicht: bei Minus und Geteilt gibt es so eine Freiheit nicht!</p>
 <div class="rule-grid">
-<div class="rule-card"><b data-i18n="acc8.c1">Kommutativgesetz (Tauschgesetz)</b><p data-i18n="acc8.c1p">Bei der Addition und Multiplikation darf sich die Reihenfolge ändern – das Ergebnis bleibt gleich. Stell dir vor: erst 5 Tüten à 3 Bänder oder erst 3 Tüten à 5 Bänder – gleich viele!</p><div class="formula">a + b = b + a · a · b = b · a</div></div>
-<div class="rule-card"><b data-i18n="acc8.c2">Assoziativgesetz (Gruppierung)</b><p data-i18n="acc8.c2p">Bei nur Plus oder nur Mal darfst du die Zahlen gruppieren, wie du willst. Klammern setzen oder weglassen ändert das Ergebnis nicht.</p><div class="formula">(a + b) + c = a + (b + c) · (a · b) · c = a · (b · c)</div></div>
+<div class="rule-card"><b data-i18n="acc8.c1">Kommutativgesetz (Tauschgesetz)</b><p data-i18n="acc8.c1p">Bei der Addition und Multiplikation darf sich die Reihenfolge ändern – das Ergebnis bleibt gleich. Stell dir vor: erst 5 Tüten à 3 Bänder oder erst 3 Tüten à 5 Bänder – gleich viele!</p><div class="formula">a + b = b + a<br>a · b = b · a</div></div>
+<div class="rule-card"><b data-i18n="acc8.c2">Assoziativgesetz (Gruppierung)</b><p data-i18n="acc8.c2p">Bei nur Plus oder nur Mal darfst du die Zahlen gruppieren, wie du willst. Klammern setzen oder weglassen ändert das Ergebnis nicht.</p><div class="formula">(a + b) + c = a + (b + c)<br>(a · b) · c = a · (b · c)</div></div>
 <div class="rule-card"><b data-i18n="acc8.c3">Distributivgesetz (Ausmultiplizieren)</b><p data-i18n="acc8.c3p">Wenn eine Zahl vor einer Klammer mit Plus steht, „verteilt“ sie sich auf jeden Teil. So wird 7 · 102 leicht: 7 · 100 + 7 · 2.</p><div class="formula">a · (b + c) = a · b + a · c</div></div>
 </div>
 <p class="lead" data-i18n="acc8.trap">⚠ Typische Falle: Das Kommutativgesetz gilt NICHT für Subtraktion und Division! 5 − 3 ist nicht 3 − 5 und 12 : 3 ist nicht 3 : 12. Beim Minusklammer-Zeichen: a − (b + c) = a − b − c – beide Vorzeichen kippen!</p>
@@ -388,8 +410,8 @@ updateSoundButton();
 <div class="acc-body">
 <p data-i18n="acc10.lead">Klammern sind wie Umschläge: Was drinnen steht, wird zuerst ausgerechnet. Aber wenn du die Klammer auflösen willst, musst du auf das Vorzeichen davor achten!</p>
 <div class="rule-grid">
-<div class="rule-card"><b data-i18n="acc10.p1">Plus-Klammer: alles bleibt, wie es ist</b><p data-i18n="acc10.p1p">Vor einer Plus-Klammer kannst du sie einfach weglassen – alle Vorzeichen dahinter bleiben gleich. Plus-Klammern darf man auch weglassen, wenn dahinter nur Plus oder Mal steht.</p><div class="formula">a + (b + c) = a + b + c · a + (b · c) = a + b · c</div></div>
-<div class="rule-card"><b data-i18n="acc10.p2">Minus-Klammer: alle Vorzeichen kippen!</b><p data-i18n="acc10.p2p">Vor einer Minus-Klammer wird JEDES Vorzeichen dahinter umgedreht: Plus wird Minus und Minus wird Plus. Das ist die häufigste Fehlerquelle überhaupt!</p><div class="formula">a − (b + c) = a − b − c · a − (b − c) = a − b + c</div></div>
+<div class="rule-card"><b data-i18n="acc10.p1">Plus-Klammer: alles bleibt, wie es ist</b><p data-i18n="acc10.p1p">Vor einer Plus-Klammer kannst du sie einfach weglassen – alle Vorzeichen dahinter bleiben gleich. Plus-Klammern darf man auch weglassen, wenn dahinter nur Plus oder Mal steht.</p><div class="formula">a + (b + c) = a + b + c<br>a + (b · c) = a + b · c</div></div>
+<div class="rule-card"><b data-i18n="acc10.p2">Minus-Klammer: alle Vorzeichen kippen!</b><p data-i18n="acc10.p2p">Vor einer Minus-Klammer wird JEDES Vorzeichen dahinter umgedreht: Plus wird Minus und Minus wird Plus. Das ist die häufigste Fehlerquelle überhaupt!</p><div class="formula">a − (b + c) = a − b − c<br>a − (b − c) = a − b + c</div></div>
 </div>
 <p class="lead" data-i18n="acc10.tip">💡 Beispiel mit Zahlen: 10 − (3 − 7) = 10 − 3 + 7 = 14. Probe mit der Klammer: 3 − 7 = −4, also 10 − (−4) = 14. ✓</p>
 <p class="lead" data-i18n="acc10.trap">⚠ Typische Falle: a − (b + c) ist NICHT a − b + c. Beim Minuszeichen vor der Klammer kippen beide Vorzeichen im Inneren!</p>
@@ -400,8 +422,8 @@ updateSoundButton();
 <div class="acc-body">
 <p data-i18n="acc11.lead">Manche Zahlen sind wie Zauberhelfer: Sie lassen andere Zahlen unverändert (neutrale Elemente) oder heben sie wieder auf (inverse Elemente). Kennst du sie, wird Knobeln überflüssig!</p>
 <div class="rule-grid">
-<div class="rule-card"><b data-i18n="acc11.n1">Neutrale Elemente</b><p data-i18n="acc11.n1p">Die 0 bei der Addition und die 1 bei der Multiplikation verändern nichts: plus 0 bleibt wie es ist, mal 1 bleibt wie es ist. Sie sind die Unauffälligen der Rechnung.</p><div class="formula">a + 0 = a · a · 1 = a</div></div>
-<div class="rule-card"><b data-i18n="acc11.n2">Inverse Elemente (Gegenstück)</b><p data-i18n="acc11.n2p">Jede Zahl hat ein Gegenstück, das sie wieder aufhebt: das Gegenelement bei der Addition (a + (−a) = 0) und das Kehrwert-Element bei der Multiplikation (a · 1/a = 1, für a ≠ 0).</p><div class="formula">a + (−a) = 0 · a · (1/a) = 1</div></div>
+<div class="rule-card"><b data-i18n="acc11.n1">Neutrale Elemente</b><p data-i18n="acc11.n1p">Die 0 bei der Addition und die 1 bei der Multiplikation verändern nichts: plus 0 bleibt wie es ist, mal 1 bleibt wie es ist. Sie sind die Unauffälligen der Rechnung.</p><div class="formula">a + 0 = a<br>a · 1 = a</div></div>
+<div class="rule-card"><b data-i18n="acc11.n2">Inverse Elemente (Gegenstück)</b><p data-i18n="acc11.n2p">Jede Zahl hat ein Gegenstück, das sie wieder aufhebt: das Gegenelement bei der Addition (a + (−a) = 0) und das Kehrwert-Element bei der Multiplikation (a · 1/a = 1, für a ≠ 0).</p><div class="formula">a + (−a) = 0<br>a · (1/a) = 1</div></div>
 </div>
 <p class="lead" data-i18n="acc11.div0">⚠ Division durch 0 ist verboten! Es gibt keine Zahl, die du mit 0 multiplizieren kannst, um ein anderes Ergebnis zu bekommen: 12 : 0 ist nicht definiert. Aber: 0 : 12 = 0 ist erlaubt – Null geteilt durch etwas gibt wieder Null.</p>
 <p class="lead" data-i18n="acc11.nullprod">💡 Nullprodukt-Regel: Wenn ein Produkt 0 ist, muss MINDESTENS EIN Faktor 0 sein. Beispiel: (x − 3) · (x + 5) = 0 bedeutet x = 3 oder x = −5. Diese Regel ist die Basis für späteres Lösen von Gleichungen!</p>
@@ -412,8 +434,8 @@ updateSoundButton();
 <div class="acc-body">
 <p data-i18n="acc12.lead">Drei Themen bereiten die nächste Stufe vor – und alle bauen auf dem auf, was du hier gelernt hast:</p>
 <div class="rule-grid">
-<div class="rule-card"><b data-i18n="acc12.f1">Brüche: Teilen als Anteil</b><p data-i18n="acc12.f1p">Ein Bruch ist eine geschriebene Division: 3/4 bedeutet 3 : 4. Der Bruchstrich ist ein Klammer-Kleber – alles über dem Strich wird zusammen gerechnet, alles unter dem Strich auch. Beim Kürzen gilt: nur Faktoren darf man streichen, nie Summen-Glieder!</p><div class="formula">3/4 = 3 : 4 · (6 + 3)/6 ≠ 1 + 3</div></div>
-<div class="rule-card"><b data-i18n="acc12.f2">Betrag: der Abstand ohne Vorzeichen</b><p data-i18n="acc12.f2p">Der Betrag |x| ist der Abstand einer Zahl von der 0 auf der Zahlengerade – immer positiv oder null. |−5| = 5 und |5| = 5. Er sagt „wie weit weg“, nicht „in welche Richtung“.</p><div class="formula">|−5| = 5 · |3| = 3 · |0| = 0</div></div>
+<div class="rule-card"><b data-i18n="acc12.f1">Brüche: Teilen als Anteil</b><p data-i18n="acc12.f1p">Ein Bruch ist eine geschriebene Division: 3/4 bedeutet 3 : 4. Der Bruchstrich ist ein Klammer-Kleber – alles über dem Strich wird zusammen gerechnet, alles unter dem Strich auch. Beim Kürzen gilt: nur Faktoren darf man streichen, nie Summen-Glieder!</p><div class="formula">3/4 = 3 : 4<br>(6 + 3)/6 ≠ 1 + 3</div></div>
+<div class="rule-card"><b data-i18n="acc12.f2">Betrag: der Abstand ohne Vorzeichen</b><p data-i18n="acc12.f2p">Der Betrag |x| ist der Abstand einer Zahl von der 0 auf der Zahlengerade – immer positiv oder null. |−5| = 5 und |5| = 5. Er sagt „wie weit weg“, nicht „in welche Richtung“.</p><div class="formula">|−5| = 5<br>|3| = 3<br>|0| = 0</div></div>
 <div class="rule-card"><b data-i18n="acc12.f3">Überschlagsrechnung: grob prüfen</b><p data-i18n="acc12.f3p">Runde Zahlen auf und rechne im Kopf: 47 · 21 ≈ 50 · 20 = 1000. So prüfst du, ob ein Ergebnis plausibel ist – z. B. ist 47 · 21 = 987, und 987 ist nah an 1000. ✓</p><div class="formula">47 · 21 ≈ 50 · 20 = 1000</div></div>
 </div>
 <p class="lead" data-i18n="acc12.trap">⚠ Typische Falle beim Kürzen: (6 + 3)/6 ist NICHT 1 + 3 = 4. Richtig: (6 + 3)/6 = 9/6 = 1,5 = 1 + 3/6. Man darf nur gemeinsame Faktoren streichen, wenn sie vor und nach dem Bruchstrich als Faktor stehen!</p>
@@ -1243,7 +1265,7 @@ function renderArea(){
 const a=+$('areaA').value,b=+$('areaB').value,c=+$('areaC').value;
 $('areaAV').textContent=a;$('areaBV').textContent=b;$('areaCV').textContent=c;
 const svg=$('areaSvg');if(!svg)return;
-const x0=45,y0=45,h=110,u=22,bw=b*u,cw=c*u;
+const x0=60,y0=45,h=110,u=22,bw=b*u,cw=c*u;
 let s='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+h+'" fill="#2d5f8a" stroke="#58a6ff" stroke-width="2" rx="4"/>';
 s+='<rect x="'+(x0+bw)+'" y="'+y0+'" width="'+cw+'" height="'+h+'" fill="#1f6e43" stroke="#56d364" stroke-width="2" rx="4"/>';
 s+='<text x="'+(x0+bw/2)+'" y="'+(y0-8)+'" text-anchor="middle" font-size="13" fill="#8b98b8">b = '+b+'</text>';

@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Folgen, Reihen &amp; Komplexe Zahlen – Trainer</title>
+<meta name="description" content="Interaktiver Offline-Trainer: Arithmetische &amp; geometrische Folgen, Teilsummen, Konvergenz, unendliche geometrische Reihe, komplexe Zahlen, Gausssche Zahlenebene, Polarform, de Moivre &amp; n-te Wurzeln – in 8 Sprachen.">
+<style>
+:root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--teal);--accent2:var(--purple);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(57,210,192,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(57,210,192,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--teal)}#page-train{--pa:var(--orange)}#page-info{--pa:var(--purple)}#sidebar{width:289px;min-width:289px;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:56px 12px 18px;position:sticky;top:0;height:auto;min-height:100dvh;overflow-y:visible;transition:margin-left .25s}#sidebar.hidden{margin-left:-289px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle .lflag{font-size:17px;line-height:1}.lang-toggle button span:not(.lflag){font-size:12px}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
+.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.lang-panel a.lguide{flex:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 6px}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--teal)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px;margin-top:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.ui,.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}button.ui:hover{border-color:var(--blue);color:var(--blue)}button.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}button.ui.primary:hover{border-color:var(--green2);color:var(--green2)}button.ui.big{font-size:15px;padding:12px 20px}button.ui:disabled{opacity:.45;cursor:default}select.ui,input.ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 10px;border-radius:8px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.stat .v{font-size:26px;color:var(--accent)}.stat .l{font-size:11px;color:var(--dim)}.statgrid .stat:nth-child(1) .v{color:var(--blue)}.statgrid .stat:nth-child(2) .v{color:var(--green2)}.statgrid .stat:nth-child(3) .v{color:var(--orange)}.statgrid .stat:nth-child(4) .v{color:var(--gold)}.statgrid .stat:nth-child(5) .v{color:var(--purple)}.statgrid .stat:nth-child(6) .v{color:var(--teal)}.banner{background:linear-gradient(135deg,#1a2a12,#152418);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:none}.banner.down{background:linear-gradient(135deg,#2d1416,#241518);border-color:var(--red)}.banner.show{display:block}.muted{color:var(--dim);font-size:12px}
+.qbox{text-align:center;padding:26px 10px}.prompt{font-size:17px;color:var(--fg);margin-bottom:14px;line-height:1.7}.prompt b{color:var(--blue)}.feedback{min-height:58px;font-size:14px;margin-top:14px;text-align:left}.feedback.ok{color:var(--green2)}.feedback.no{color:var(--red)}.feedback.info{color:var(--gold)}.progress-outer{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0;border:1px solid var(--border)}.progress-inner{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue),var(--green));width:0%;transition:width .3s}
+.minibar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--dim)}.chip b{color:var(--fg)}
+.brow{display:flex;gap:10px;flex-wrap:wrap}.badge{flex:1 1 120px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;opacity:.35;filter:grayscale(1);transition:all .2s}.badge .bi{font-size:22px}.badge .bl{font-size:10px;color:var(--dim);margin-top:4px}.badge.on{opacity:1;filter:none;border-color:var(--gold);box-shadow:0 0 12px rgba(227,179,65,.25)}
+.quiz-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.quiz-item .qt{flex:1;min-width:200px}.quiz-item .btns{display:flex;gap:8px}.qopt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}.qopt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.qopt.right{border-color:var(--green);background:#12261a;color:var(--green2)}.qopt.wrong{border-color:var(--red);background:#2d1416;color:var(--red)}.quiz-item.solved{opacity:.75}.quiz-item .expl{flex-basis:100%;font-size:13px;color:var(--dim);display:none}.quiz-item.solved .expl{display:block}.quiz-item .expl b.ok{color:var(--green2)}.quiz-item .expl b.no{color:var(--red)}
+details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}details.acc summary{cursor:pointer;padding:14px 18px;font-size:15px;color:var(--pa,var(--accent2));font-weight:bold;list-style:none;user-select:none}details.acc summary::-webkit-details-marker{display:none}details.acc summary::before{content:"▸ ";color:var(--dim)}details.acc[open] summary::before{content:"▾ "}details.acc summary:hover{color:var(--fg);background:rgba(255,255,255,.03)}details.acc .acc-body{padding:2px 18px 16px;border-top:1px solid var(--border)}details.acc .acc-body>p{margin-top:12px}
+.formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red)}.formula.gold{border-left-color:var(--gold)}
+.svgrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}.svgcard{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.svgcard .cap{font-size:12px;color:var(--dim);margin-top:6px}.svgcard svg{max-width:100%;height:auto}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cheat .cc{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px;font-size:13px}.cheat .cc b{color:var(--gold)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}.frac .top{border-bottom:1.5px solid currentColor;padding:0 6px 2px}.frac .bot{padding:2px 6px 0}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}.tbl th,.tbl td{border:1px solid var(--border);padding:7px 10px;text-align:center}.tbl th{background:var(--bg3);color:var(--gold)}.tbl td:first-child{color:var(--teal);font-weight:bold}
+.explorer{margin-top:10px}.ctl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.slab{font-size:13px;color:var(--dim);min-width:190px;display:inline-flex;align-items:center;gap:8px}.slab b{color:var(--fg);min-width:52px;text-align:right}.slab input[type="range"]{flex:1;min-width:130px;accent-color:var(--blue)}.plotinfo{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pchip{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--dim)}.pchip b{color:var(--fg)}.bchip{background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:all .15s}.bchip:hover{border-color:var(--blue);color:var(--fg)}.bchip.on{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c)}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}.sidebar-logo img:hover{opacity:1}
+.hintbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}.hint{background:#080c14;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-size:14px}.hint b{color:var(--gold)}.answer-row{display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0}.answer-row label{color:var(--dim);font-size:13px}
+@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;min-height:0;overflow-y:auto;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.row>*{max-width:100%}.slab{min-width:100%}}@media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#mobnav{display:none}
+.hamburger{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:50;background:var(--bg2);border:1px solid var(--border);color:var(--fg);font-size:20px;line-height:1;padding:8px 12px;border-radius:8px;cursor:pointer}.hamburger:hover{border-color:var(--blue)}@media(max-width:760px){.hamburger{display:block}}
+@media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<button class="hamburger" id="hamburger" type="button" aria-label="Menü öffnen/schließen">☰</button>
+<nav id="sidebar">
+<h1>Folgen · Reihen · ℂ</h1>
+<div class="sub" data-i18n="fkc.app.sub">Folgen · Reihen · Komplexe Zahlen · Modul 21 · Offline · v1.0</div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten">🔊</button></div>
+<script>
+/* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
+(function(){
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(freq,type,at,dur,vol){var c=ctx();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+at;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}catch(e){}}
+function soundOn(){try{return localStorage.getItem('mathLabSound')!=='off'}catch(e){return true}}
+window.playSound=function(ok){if(!soundOn())return;if(ok){tone(523.25,'sine',0,0.18,0.15);tone(659.25,'sine',0.12,0.18,0.15);tone(783.99,'sine',0.24,0.28,0.15)}else{tone(329.63,'triangle',0,0.2,0.12);tone(311.13,'triangle',0.16,0.2,0.12);tone(261.63,'triangle',0.32,0.28,0.12)}};
+function updateSoundButton(){var b=document.getElementById('mlSoundBtn');if(!b)return;var on=soundOn();b.textContent=on?'🔊':'🔇';b.title=on?'Sound: an – klicken zum Stummschalten':'Sound: aus – klicken zum Einschalten';b.setAttribute('aria-pressed',on?'true':'false')}
+window.updateSoundButton=updateSoundButton;
+var b=document.getElementById('mlSoundBtn');
+if(b)b.addEventListener('click',function(){try{localStorage.setItem('mathLabSound',soundOn()?'off':'on')}catch(e){}updateSoundButton()});
+updateSoundButton();
+})();
+</script>
+<a class="nav-btn home-link" href="./index.html" data-i18n="fkc.nav.home">← Zur Übersicht</a>
+<button class="nav-btn active" data-page="start" data-i18n="fkc.nav.start">🏠 Start &amp; Fortschritt</button>
+<button class="nav-btn" data-page="basics" data-i18n="fkc.nav.basics">📚 Grundlagen &amp; Explorer</button>
+<button class="nav-btn" data-page="train" data-i18n="fkc.nav.train">🎯 Trainer</button>
+<button class="nav-btn" data-page="info" data-i18n="fkc.nav.info">📐 Architektur &amp; Info</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+<div class="lang-panel">
+<label for="langSelect" data-i18n="fkc.ui.language">Sprache</label>
+<select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select>
+<div class="row"><button class="ui" id="btnInstallLang" data-i18n="fkc.ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="fkc.ui.exportLang">⇩ Vorlage</button><a class="ui lguide" href="./TRANSLATION_GUIDE.txt" download data-i18n="fkc.ui.guide">📘 Guide</a></div>
+<input id="langFile" type="file" accept="application/json,.json">
+</div>
+</nav>
+<main>
+<!-- ============ START ============ -->
+<section id="page-start" class="page active">
+<h2 data-i18n="fkc.h2.start">Start &amp; Fortschritt</h2>
+<p class="lead" data-i18n="fkc.lead.start">Modul 21: Arithmetische &amp; geometrische Folgen, Teilsummen, Konvergenz, unendliche geometrische Reihe sowie komplexe Zahlen mit Gaussscher Zahlenebene, Polarform, de Moivre &amp; n-ten Wurzeln.</p>
+<div class="banner" id="banner"></div>
+<div class="minibar">
+<span class="chip"><span data-i18n="fkc.chip.level">Stufe</span>: <b id="mbLevel">1</b>/5</span>
+<span class="chip"><span data-i18n="fkc.chip.score">Punkte</span>: <b id="mbScore">0</b></span>
+<span class="chip"><span data-i18n="fkc.chip.streak">Serie</span>: <b id="mbStreak">0</b> 🔥</span>
+<span class="chip"><span data-i18n="fkc.chip.best">Beste Serie</span>: <b id="mbBest">0</b></span>
+<span class="chip"><span data-i18n="fkc.chip.quiz">Schnellcheck</span>: <b id="mbQuiz">0</b>/10</span>
+</div>
+<div class="card">
+<h3 data-i18n="fkc.h3.stats">Deine Statistiken</h3>
+<div class="statgrid">
+<div class="stat"><div class="v" id="stScore">0</div><div class="l" data-i18n="fkc.stat.score">Gesamtpunkte</div></div>
+<div class="stat"><div class="v" id="stSolved">0</div><div class="l" data-i18n="fkc.stat.solved">Gelöst</div></div>
+<div class="stat"><div class="v" id="stWrong">0</div><div class="l" data-i18n="fkc.stat.wrong">Falschversuche</div></div>
+<div class="stat"><div class="v" id="stStreak">0</div><div class="l" data-i18n="fkc.stat.streak">Aktuelle Serie</div></div>
+<div class="stat"><div class="v" id="stBest">0</div><div class="l" data-i18n="fkc.stat.best">Beste Serie</div></div>
+<div class="stat"><div class="v" id="stLevel">1</div><div class="l" data-i18n="fkc.stat.level">Aktuelle Stufe</div></div>
+</div>
+<div class="progress-outer"><div class="progress-inner" id="progLine"></div></div>
+<p class="muted" id="pg-fkc" data-i18n="fkc.progress.line">Fortschritt: 0 von 5 Stufen meistern · 0 Aufgaben gelöst</p>
+<div class="row" style="margin-top:12px">
+<button class="ui primary big" id="btnStartTrain" data-i18n="fkc.btn.train">▶ Weiter mit dem Trainer</button>
+<button class="ui" id="btnStartBasics" data-i18n="fkc.btn.basics">📚 Grundlagen lesen</button>
+<button class="ui" id="btnReset" data-i18n="fkc.btn.reset">⟲ Fortschritt zurücksetzen</button>
+</div>
+</div>
+<div class="card">
+<h3 data-i18n="fkc.h3.badges">Abzeichen</h3>
+<div class="brow" id="badgeRow"></div>
+</div>
+</section>
+<!-- ============ BASICS ============ -->
+<section id="page-basics" class="page">
+<h2 data-i18n="fkc.h2.basics">Grundlagen &amp; Explorer</h2>
+<p class="lead" data-i18n="fkc.lead.basics">Klicke auf ein Thema, um es zu öffnen. Die Explorer-Widgets lassen sich mit den Reglern live testen – alles offline.</p>
+
+<details class="acc" open>
+<summary data-i18n="fkc.acc1.title">1 · Arithmetische Folge – aₙ = a₁ + (n−1)·d</summary>
+<div class="acc-body">
+<p data-i18n="fkc.acc1.p1">Eine arithmetische Folge hat eine konstante Differenz d zwischen aufeinanderfolgenden Gliedern. Jede Gliedzahl entsteht aus der vorherigen um d.</p>
+<span class="formula">aₙ = a₁ + (n−1)·d &nbsp;&nbsp;·&nbsp;&nbsp; sₙ = n·(a₁ + aₙ)/2 = n/2·[2a₁ + (n−1)·d]</span>
+<div class="explorer">
+<div class="ctl-row">
+<label class="slab"><span>a₁</span><input type="range" id="arA1" min="-10" max="10" step="1" value="2"><b id="arA1v">2</b></label>
+<label class="slab"><span>d</span><input type="range" id="arD" min="-5" max="5" step="0.5" value="3"><b id="arDv">3</b></label>
+<label class="slab"><span>n</span><input type="range" id="arN" min="1" max="20" step="1" value="10"><b id="arNv">10</b></label>
+</div>
+<div class="svgrow">
+<div class="svgcard"><svg id="seqPlotArith" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Plotter arithmetische Folge"></svg><div class="cap" data-i18n="fkc.cap.seqplot">Glieder aₙ über n – bei d&gt;0 wächst die Folge linear</div></div>
+</div>
+<div class="plotinfo">
+<span class="pchip" id="arTerm"><b>a₁₀ = ?</b></span>
+<span class="pchip" id="arSum"><b>s₁₀ = ?</b></span>
+<span class="pchip" id="arDir"><b>?</b></span>
+</div>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="fkc.acc2.title">2 · Geometrische Folge – aₙ = a₁ · qⁿ⁻¹</summary>
+<div class="acc-body">
+<p data-i18n="fkc.acc2.p1">Eine geometrische Folge hat einen konstanten Quotienten q zwischen aufeinanderfolgenden Gliedern. Für |q|&lt;1 konvergiert die Folge gegen 0, für |q|&gt;1 divergiert sie (betragsmäßig).</p>
+<span class="formula">aₙ = a₁ · qⁿ⁻¹ &nbsp;&nbsp;·&nbsp;&nbsp; sₙ = a₁·(1−qⁿ)/(1−q) &nbsp;(q≠1)</span>
+<span class="formula trap" data-i18n="fkc.acc2.trap">Achtung: Die Formel sₙ = a₁/(1−q) gilt nur für die UNENDLICHE Reihe mit |q|&lt;1!</span>
+<div class="explorer">
+<div class="ctl-row">
+<label class="slab"><span>a₁</span><input type="range" id="geA1" min="-10" max="10" step="1" value="8"><b id="geA1v">8</b></label>
+<label class="slab"><span>q</span><input type="range" id="geQ" min="-2" max="2" step="0.1" value="0.5"><b id="geQv">0.5</b></label>
+<label class="slab"><span>n</span><input type="range" id="geN" min="1" max="20" step="1" value="10"><b id="geNv">10</b></label>
+</div>
+<div class="svgrow">
+<div class="svgcard"><svg id="seqPlotGeom" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Plotter geometrische Folge"></svg><div class="cap" data-i18n="fkc.cap.seqplot">Glieder aₙ über n – q steigt Wachstum oder Abfall</div></div>
+</div>
+<div class="plotinfo">
+<span class="pchip" id="geTerm"><b>a₁₀ = ?</b></span>
+<span class="pchip" id="geSum"><b>s₁₀ = ?</b></span>
+<span class="pchip" id="geConv"><b>?</b></span>
+</div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="fkc.acc3.title">3 · Unendliche geometrische Reihe – S = a₁/(1−q)</summary>
+<div class="acc-body">
+<p data-i18n="fkc.acc3.p1">Die Teilsummen sₙ einer geometrischen Reihe nähern sich einem Grenzwert an, solange |q|&lt;1. Der Grenzwert ist S = a₁/(1−q). Bei |q|≥1 „explodiert“ die Reihe – sie divergiert.</p>
+<span class="formula gold">S = Σ a₁·qⁿ⁻¹ (n=1…∞) = a₁/(1−q) &nbsp;für |q|&lt;1</span>
+<div class="explorer">
+<div class="ctl-row">
+<label class="slab"><span>a₁</span><input type="range" id="seA1" min="-10" max="10" step="1" value="6"><b id="seA1v">6</b></label>
+<label class="slab"><span>q</span><input type="range" id="seQ" min="-0.95" max="0.95" step="0.05" value="0.5"><b id="seQv">0.5</b></label>
+<label class="slab"><span>n</span><input type="range" id="seN" min="1" max="30" step="1" value="15"><b id="seNv">15</b></label>
+</div>
+<div class="svgrow">
+<div class="svgcard"><svg id="seriesPlot" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Teilsummen der geometrischen Reihe"></svg><div class="cap" data-i18n="fkc.cap.seriesplot">Teilsummen sₙ – die gestrichelte Linie ist der Grenzwert S</div></div>
+</div>
+<div class="plotinfo">
+<span class="pchip" id="seLimit"><b>S = ?</b></span>
+<span class="pchip" id="seS15"><b>s₁₅ = ?</b></span>
+<span class="pchip" id="seState"><b>?</b></span>
+</div>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="fkc.acc4.title">4 · Komplexe Zahlen – Rechnen mit z = a + b·i</summary>
+<div class="acc-body">
+<p data-i18n="fkc.acc4.p1">Mit i² = −1 lassen sich komplexe Zahlen addieren, multiplizieren und konjugieren. Das Konjugierte z̄ = a − b·i spiegelt z an der reellen Achse.</p>
+<span class="formula">z = a + b·i &nbsp;·&nbsp; z̄ = a − b·i &nbsp;·&nbsp; z·z̄ = a² + b² = |z|²</span>
+<div class="explorer">
+<div class="ctl-row">
+<label class="slab"><span>a</span><input type="range" id="cxRe" min="-6" max="6" step="0.5" value="3"><b id="cxRev">3</b></label>
+<label class="slab"><span>b</span><input type="range" id="cxIm" min="-6" max="6" step="0.5" value="2"><b id="cxImv">2</b></label>
+</div>
+<div class="plotinfo">
+<span class="pchip" id="cxZ"><b>z = ?</b></span>
+<span class="pchip" id="cxConj"><b>z̄ = ?</b></span>
+<span class="pchip" id="cxSum"><b>z + z̄ = ?</b></span>
+<span class="pchip" id="cxProd"><b>z · z̄ = ?</b></span>
+<span class="pchip" id="cxAbs"><b>|z| = ?</b></span>
+</div>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="fkc.acc5.title">5 · Gausssche Zahlenebene – kartesisch ⇔ Polarform</summary>
+<div class="acc-body">
+<p data-i18n="fkc.acc5.p1">Jede komplexe Zahl ist ein Punkt (a|b) in der Ebene. Umgekehrt beschreibt sie Betrag r und Winkel φ: z = r·(cos φ + i·sin φ) = r·e^(iφ). Der Modus-Wechsler zeigt beide Darstellungen live.</p>
+<span class="formula gold">z = a + b·i = r·cos φ + i·r·sin φ &nbsp;·&nbsp; r = |z| = √(a²+b²) &nbsp;·&nbsp; tan φ = b/a</span>
+<div class="explorer">
+<div class="row" style="margin-bottom:8px">
+<button class="bchip on" id="modeCart" data-i18n="fkc.mode.cart">kartesisch (a, b)</button>
+<button class="bchip" id="modePolar" data-i18n="fkc.mode.polar">polar (r, φ)</button>
+</div>
+<div class="ctl-row" id="ctlCart">
+<label class="slab"><span>a</span><input type="range" id="gzA" min="-6" max="6" step="0.5" value="3"><b id="gzAv">3</b></label>
+<label class="slab"><span>b</span><input type="range" id="gzB" min="-6" max="6" step="0.5" value="4"><b id="gzBv">4</b></label>
+</div>
+<div class="ctl-row" id="ctlPolar" style="display:none">
+<label class="slab"><span>r</span><input type="range" id="gzR" min="0" max="8" step="0.5" value="5"><b id="gzRv">5</b></label>
+<label class="slab"><span>φ°</span><input type="range" id="gzPhi" min="0" max="350" step="5" value="53"><b id="gzPhiv">53</b></label>
+</div>
+<div class="svgrow">
+<div class="svgcard"><svg id="gaussPlane" viewBox="0 0 340 340" width="340" height="340" role="img" aria-label="Gausssche Zahlenebene"></svg><div class="cap" data-i18n="fkc.cap.gauss">Punkt, Ortsvektor und Winkel φ in der complexen Ebene</div></div>
+</div>
+<div class="plotinfo">
+<span class="pchip" id="gzCart"><b>?</b></span>
+<span class="pchip" id="gzPolar"><b>?</b></span>
+<span class="pchip" id="gzExp"><b>?</b></span>
+</div>
+</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="fkc.acc6.title">6 · de Moivre &amp; n-te Wurzeln</summary>
+<div class="acc-body">
+<p data-i18n="fkc.acc6.p1">Mit z = r·e^(iφ) gilt zⁿ = rⁿ·e^(i·nφ). Die n-ten Wurzeln teilen die Ebene in n gleiche Winkel – es gibt genau n verschiedene Lösungen.</p>
+<span class="formula gold">zⁿ = rⁿ·(cos nφ + i·sin nφ) &nbsp;·&nbsp; ⁿ√z = ⁿ√r·e^(i(φ+2kπ)/n), k = 0…n−1</span>
+<div class="explorer">
+<div class="ctl-row">
+<label class="slab"><span>r</span><input type="range" id="moR" min="1" max="4" step="0.5" value="2"><b id="moRv">2</b></label>
+<label class="slab"><span>φ°</span><input type="range" id="moPhi" min="0" max="350" step="10" value="40"><b id="moPhiv">40</b></label>
+<label class="slab"><span>n</span><input type="range" id="moN" min="2" max="8" step="1" value="3"><b id="moNv">3</b></label>
+</div>
+<div class="svgrow">
+<div class="svgcard"><svg id="moivrePlot" viewBox="0 0 340 340" width="340" height="340" role="img" aria-label="de-Moivre-Potenz und n-te Wurzeln"></svg><div class="cap" data-i18n="fkc.cap.moivre">zⁿ (Pfeil) und die n-ten Wurzeln auf dem Einheitskreis-skaliert</div></div>
+</div>
+<div class="plotinfo">
+<span class="pchip" id="moPow"><b>z³ = ?</b></span>
+<span class="pchip" id="moRoots"><b>?</b></span>
+</div>
+</div>
+</div>
+</details>
+
+<details class="acc">
+<summary data-i18n="fkc.acc7.title">7 · Schnellcheck – Wahr oder Falsch?</summary>
+<div class="acc-body">
+<p data-i18n="fkc.acc7.p1">Zehn Aussagen aus dem Modul. Entscheide Wahr oder Falsch – nach jeder Antwort erscheint eine kurze Erklärung. Die Antworten gelten nur für diesen Check (kein Punkteeffekt).</p>
+<div id="quizList"></div>
+<div class="row" style="margin-top:12px">
+<button class="ui" id="btnQuizReset" data-i18n="fkc.btn.quizReset">⟲ Quiz zurücksetzen</button>
+<span class="muted" id="quizScore" data-i18n="fkc.quiz.score">0 / 10</span>
+</div>
+</div>
+</details>
+</section>
+<!-- ============ TRAIN ============ -->
+<section id="page-train" class="page">
+<h2 data-i18n="fkc.h2.train">Trainer</h2>
+<p class="lead" data-i18n="fkc.lead.train">Adaptive Aufgaben in 5 Stufen. Tippe dein Ergebnis ein und prüfe. Toleranz ±0,02. Fünf Siege heben eine Stufe, drei Niederlagen senken eine.</p>
+<div class="minibar">
+<span class="chip"><span data-i18n="fkc.chip.level">Stufe</span>: <b id="trLevel">1</b>/5</span>
+<span class="chip"><span data-i18n="fkc.chip.score">Punkte</span>: <b id="trScore">0</b></span>
+<span class="chip"><span data-i18n="fkc.chip.streak">Serie</span>: <b id="trStreak">0</b> 🔥</span>
+</div>
+<div class="card">
+<div class="qbox">
+<div class="prompt" id="trPrompt">…</div>
+<div class="answer-row">
+<label for="trAnswer" data-i18n="fkc.lbl.answer">Deine Antwort:</label>
+<input id="trAnswer" class="ui" type="text" inputmode="decimal" autocomplete="off" placeholder="z.B. 27 oder 3+4i">
+</div>
+<div class="row" style="justify-content:center">
+<button class="ui primary" id="btnCheck" data-i18n="fkc.btn.check">✓ Prüfen</button>
+<button class="ui" id="btnSkip" data-i18n="fkc.btn.skip">↷ Neue Aufgabe</button>
+</div>
+<div class="feedback" id="trFeedback"></div>
+<div class="hintbar">
+<button class="ui" id="btnHint1" data-i18n="fkc.btn.hint1">💡 Tipp 1</button>
+<button class="ui" id="btnHint2" data-i18n="fkc.btn.hint2">💡 Tipp 2</button>
+<button class="ui" id="btnHint3" data-i18n="fkc.btn.hint3">💡 Tipp 3</button>
+</div>
+<div id="hintBox"></div>
+</div>
+</div>
+</section>
+
+<!-- ============ INFO ============ -->
+<section id="page-info" class="page">
+<h2 data-i18n="fkc.h2.info">Architektur &amp; Info</h2>
+<p class="lead" data-i18n="fkc.lead.info">Dieses Training ist eine eigenständige, komplett offline lauffähige HTML-Datei.</p>
+<div class="card">
+<h3 data-i18n="fkc.h3.arch">Wie das Modul aufgebaut ist</h3>
+<p data-i18n="fkc.info.arch">Einer Seite, kein Framework, keine externen Abhängigkeiten: Eine einzige <code>.html</code> enthält HTML-Struktur, CSS (Dark Theme) und Vanilla-JavaScript. Der Speicher nutzt <code>localStorage</code> (Schlüssel <code>folgenKomplexTrainerV1</code> für den Fortschritt, <code>folgenKomplexTrainerLang</code> für die Sprache, <code>mathLabSound</code> für den Sound). Alle Grafiken werden als Inline-SVG gerendert, kein Canvas, keine Bibliothek.</p>
+</div>
+<div class="card">
+<h3 data-i18n="fkc.h3.i18n">Sprachsystem</h3>
+<p data-i18n="fkc.info.i18n">Deutsch und Englisch sind fest eingebaut. Weitere Sprachen (Französisch, Italienisch, Spanisch, Ukrainisch, Portugiesisch, Japanisch) werden als JSON-Dateien nach <code>lang/</code> installiert. Jede Sprachdatei folgt dem Schema <code>{code, name, messages}</code> mit denselben <code>fkc.*</code>-Schlüsseln wie <code>I18N.de</code>. Über „Vorlage exportieren“ erhältst du eine leere Datei mit allen Schlüsseln zum Übersetzen.</p>
+</div>
+<div class="card">
+<h3 data-i18n="fkc.h3.formulas">Formelübersicht</h3>
+<div class="cheat">
+<div class="cc"><b data-i18n="fkc.cheat.arith">Arithmetische Folge</b><br>aₙ = a₁ + (n−1)·d<br>sₙ = n/2·[2a₁ + (n−1)·d]</div>
+<div class="cc"><b data-i18n="fkc.cheat.geom">Geometrische Folge</b><br>aₙ = a₁·qⁿ⁻¹<br>sₙ = a₁·(1−qⁿ)/(1−q)</div>
+<div class="cc"><b data-i18n="fkc.cheat.inf">Unendliche Reihe</b><br>S = a₁/(1−q) nur für |q| &lt; 1</div>
+<div class="cc"><b data-i18n="fkc.cheat.cx">Komplexe Zahlen</b><br>z = a+bi, z̄ = a−bi, |z| = √(a²+b²)</div>
+<div class="cc"><b data-i18n="fkc.cheat.polar">Polarform</b><br>z = r·(cos φ + i·sin φ) = r·e^(iφ)</div>
+<div class="cc"><b data-i18n="fkc.cheat.moivre">de Moivre</b><br>zⁿ = rⁿ·(cos nφ + i·sin nφ)</div>
+</div>
+</div>
+<div class="card">
+<h3 data-i18n="fkc.h3.badges">Abzeichen-System</h3>
+<p data-i18n="fkc.info.badges">Acht Abzeichen: <code>firstWin</code> (erste Aufgabe gelöst), <code>streak5</code> (5er-Serie), <code>streak10</code> (10er-Serie), <code>level2</code>–<code>level5</code> (Stufen erreicht), <code>quizAll</code> (Schnellcheck komplett gelöst). Abzeichen werden dauerhaft im <code>localStorage</code> gespeichert.</p>
+</div>
+</section>
+</main>
+
+<nav id="mobnav">
+<button class="mobtab active" data-page="start" style="--na:var(--green)"><span class="ml" data-i18n="fkc.nav.start">🏠 Start &amp; Fortschritt</span></button>
+<button class="mobtab" data-page="basics" style="--na:var(--teal)"><span class="ml" data-i18n="fkc.nav.basics">📚 Grundlagen &amp; Explorer</span></button>
+<button class="mobtab" data-page="train" style="--na:var(--orange)"><span class="ml" data-i18n="fkc.nav.train">🎯 Trainer</span></button>
+<button class="mobtab" data-page="info" style="--na:var(--purple)"><span class="ml" data-i18n="fkc.nav.info">📐 Architektur &amp; Info</span></button>
+</nav>
+<script>
+"use strict";
+/* ================= STORAGE ================= */
+var DBKEY='folgenKomplexTrainerV1',LANGKEY='folgenKomplexTrainerLang';
+var DEF_DB={score:0,total:0,ok:0,streak:0,best:0,level:1,win:0,lose:0,badges:{},quiz:{},quizDone:0};
+var BADGES=['firstWin','streak5','streak10','level2','level3','level4','level5','quizAll'];
+function loadDB(){try{var r=localStorage.getItem(DBKEY);if(r){var d=JSON.parse(r);for(var k in DEF_DB)if(d[k]===undefined)d[k]=DEF_DB[k];return d}}catch(e){}return JSON.parse(JSON.stringify(DEF_DB))}
+function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
+var DB=loadDB();
+var PRESET_LANGS=['fr','it','es','uk','pt','ja'];
+var LANG_NAMES={de:'Deutsch',en:'English',fr:'Français',it:'Italiano',es:'Español',uk:'Українська',pt:'Português',ja:'日本語'};
+var LANG_FLAGS={de:'🇩🇪',en:'🇬🇧',fr:'🇫🇷',it:'🇮🇹',es:'🇪🇸',uk:'🇺🇦',pt:'🇧🇷',ja:'🇯🇵'};
+var LANG_PREFIX='folgen-komplex';
+function installedLangs(){var out=[];try{var keys=Object.keys(localStorage);for(var i=0;i<keys.length;i++){if(keys[i].indexOf('fkcLang.')===0)out.push(keys[i].slice(7))}}catch(e){}return out}
+function loadLang(code){try{var r=localStorage.getItem('fkcLang.'+code);if(r)return JSON.parse(r)}catch(e){}return null}
+function getLang(){var c='de';try{c=localStorage.getItem(LANGKEY)||'de'}catch(e){}if(c!=='de'&&c!=='en'&&!installedLangs().includes(c))c='de';return c}
+function setLang(code){try{localStorage.setItem(LANGKEY,code)}catch(e){}applyI18n()}
+function toast(msg){var d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border);color:var(--fg);padding:10px 16px;border-radius:8px;z-index:99;font-size:13px;max-width:90%';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function t(key){var lang=getLang(),dict=I18N.de;
+if(lang==='en')dict=I18N.en;else if(lang!=='de'){var p=loadLang(lang);if(p&&p.messages)dict=p.messages}
+if(dict[key]!==undefined)return dict[key];
+if(I18N.de[key]!==undefined)return I18N.de[key];
+return key}
+function tf(key,vars){var s=t(key);if(!vars)return s;for(var g in vars)s=String(s).split('{'+g+'}').join(vars[g]);return s}
+/* ================= I18N ================= */
+var I18N={de:{},en:{}};
+function applyI18n(){
+var lang=getLang();
+document.documentElement.lang=lang;
+var els=document.querySelectorAll('[data-i18n]');
+for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i18n');els[i].textContent=t(k)}
+var ph=document.querySelectorAll('[data-i18n-ph]');
+for(var j=0;j<ph.length;j++){ph[j].setAttribute('placeholder',t(ph[j].getAttribute('data-i18n-ph')))}
+renderLangToggle();renderStats();renderBadges();renderQuiz();updateProgress();renderTask();
+}
+function renderLangToggle(){
+var box=document.getElementById('langToggle');if(!box)return;box.innerHTML='';
+var inst=installedLangs();
+var all=['de','en'].concat(PRESET_LANGS);
+all.forEach(function(c){
+var b=document.createElement('button');b.type='button';
+var have=(c==='de'||c==='en'||inst.indexOf(c)>=0);
+b.className='langbtn'+(c===getLang()?' active':'')+(have?'':' soon');
+b.title=have?(LANG_NAMES[c]||c):t('fkc.lang.soon');
+b.innerHTML='<span class="lflag">'+(LANG_FLAGS[c]||'🌐')+'</span><span>'+(LANG_NAMES[c]||c)+'</span>';
+b.addEventListener('click',function(){if(have)setLang(c);else tryFetchLang(c)});
+box.appendChild(b)});
+var sel=document.getElementById('langSelect');if(sel){sel.innerHTML='';all.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=LANG_NAMES[c]||c;sel.appendChild(o)});sel.value=getLang()}
+}
+function installLangPack(obj){
+if(!obj||!obj.code||!obj.messages){toast(t('fkc.lang.badfile'));return false}
+try{localStorage.setItem('fkcLang.'+obj.code,JSON.stringify(obj));toast(tf('fkc.lang.installed',{name:obj.name||obj.code}));return true}catch(e){toast(t('fkc.lang.badfile'));return false}
+}
+function exportLangTemplate(){
+var keys=Object.keys(I18N.de);
+var msgs={};for(var i=0;i<keys.length;i++){msgs[keys[i]]=''}
+var blob=new Blob([JSON.stringify({code:'xx',name:'Neue Sprache',messages:msgs},null,2)],{type:'application/json'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=LANG_PREFIX+'-xx.json';document.body.appendChild(a);a.click();a.remove();
+toast(t('fkc.lang.exported'));
+}
+function tryFetchLang(code){
+var url='./lang/'+LANG_PREFIX+'-'+code+'.json';
+fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+if(j&&j.code&&j.messages){installLangPack(j);setLang(j.code)}else{toast(t('fkc.lang.badfile'))}
+}).catch(function(){toast(t('fkc.lang.fetchfail'))});
+}
+/* ============================ DEUTSCHES WOERTERBUCH ============================ */
+Object.assign(I18N.de,{
+"fkc.app.sub":"Folgen, Reihen & Komplexe Zahlen · DE/EN · Offline",
+"fkc.nav.home":"🏠 Startseite",
+"fkc.nav.start":"🏠 Start & Fortschritt",
+"fkc.nav.basics":"📚 Grundlagen & Explorer",
+"fkc.nav.train":"🎯 Training",
+"fkc.nav.info":"📐 Architektur & Info",
+"fkc.ui.language":"Sprache",
+"fkc.ui.install":"📂 Sprache installieren",
+"fkc.ui.exportLang":"⬇️ Sprachvorlage exportieren",
+"fkc.ui.guide":"📖 Sprachguide (README)",
+"fkc.h2.start":"Start & Fortschritt",
+"fkc.lead.start":"Wähle ein Thema, teste dein Wissen im Training und verfolge deinen Fortschritt – alles offline im Browser.",
+"fkc.chip.level":"Level",
+"fkc.chip.score":"Punkte",
+"fkc.chip.streak":"Serie",
+"fkc.chip.best":"Beste Serie",
+"fkc.chip.quiz":"Quiz",
+"fkc.h3.stats":"Statistik",
+"fkc.stat.score":"Gesamtpunkte",
+"fkc.stat.solved":"Gelöste Aufgaben",
+"fkc.stat.wrong":"Fehlversuche",
+"fkc.stat.streak":"Aktuelle Serie",
+"fkc.stat.best":"Beste Serie",
+"fkc.stat.level":"Aktuelles Level",
+"fkc.progress.line":"Fortschritt: {done}/{total} Aufgaben · {pct} % · Level {level}",
+"fkc.btn.train":"▶️ Training starten",
+"fkc.btn.basics":"📚 Grundlagen ansehen",
+"fkc.btn.reset":"🗑️ Fortschritt zurücksetzen",
+"fkc.h3.badges":"Abzeichen",
+"fkc.h2.basics":"Grundlagen & interaktive Explorer",
+"fkc.lead.basics":"Die Theorie kompakt erklärt – mit eingebauten Visualisierungen zum Selbsttest.",
+"fkc.acc1.title":"1 · Arithmetische Folge",
+"fkc.acc1.p1":"Eine arithmetische Folge hat eine konstante Differenz d zwischen zwei aufeinanderfolgenden Gliedern. Gliedformel: a_n = a₁ + (n−1)·d. Teilsumme: s_n = n/2 · (a₁ + a_n).",
+"fkc.acc2.title":"2 · Geometrische Folge",
+"fkc.acc2.p1":"Eine geometrische Folge multipliziert jedes Glied mit dem festen Faktor q. Gliedformel: a_n = a₁ · q^(n−1). Teilsumme (q≠1): s_n = a₁ · (1−q^n)/(1−q).",
+"fkc.acc2.trap":"⚠️ Typische Falle: Bei q mit |q|≥1 divergiert die Folge (bzw. die Reihe). Nur für |q|<1 konvergiert die unendliche Reihe.",
+"fkc.cap.seqplot":"Folgenglieder als Balken (n = 1 … 12)",
+"fkc.acc3.title":"3 · Unendliche geometrische Reihe",
+"fkc.acc3.p1":"Für |q|<1 konvergiert die unendliche geometrische Reihe gegen S = a₁/(1−q). Für |q|≥1 divergiert sie.",
+"fkc.cap.seriesplot":"Partialsummen s_n der Reihe",
+"fkc.acc4.title":"4 · Komplexe Zahlen",
+"fkc.acc4.p1":"Eine komplexe Zahl z = a + b·i besteht aus Realteil a und Imaginärteil b mit i² = −1. Konjugiert: z̄ = a − b·i. Betrag: |z| = √(a²+b²).",
+"fkc.acc5.title":"5 · Gaussebene & Polarform",
+"fkc.acc5.p1":"In der Gaussebene wird z = a + b·i als Punkt (a|b) dargestellt. Polarform: z = r·(cos φ + i·sin φ) mit r = |z| und φ = arg(z).",
+"fkc.mode.cart":"Kartesisch (a + b·i)",
+"fkc.mode.polar":"Polar (r, φ)",
+"fkc.cap.gauss":"Punkt in der Gaussebene",
+"fkc.acc6.title":"6 · De Moivre & Wurzeln",
+"fkc.acc6.p1":"Formel von de Moivre: (cos φ + i·sin φ)^n = cos(nφ) + i·sin(nφ). Damit lassen sich Potenzen und n-te Wurzeln komplexer Zahlen berechnen.",
+"fkc.cap.moivre":"Einheitskreis mit de-Moivre-Potenz",
+"fkc.acc7.title":"7 · Schnell-Quiz (10 Fragen)",
+"fkc.acc7.p1":"Wahr oder falsch? Teste dein Wissen über Folgen, Reihen und komplexe Zahlen.",
+"fkc.btn.quizReset":"Quiz zurücksetzen",
+"fkc.quiz.score":"Ergebnis: {ok}/10 richtig",
+"fkc.h2.train":"Training",
+"fkc.lead.train":"Adaptives Level-System: 5 richtige Antworten bringen dich auf, 3 falsche führen hinunter. Nutze die 3 Tipp-Stufen, wenn du nicht weiterkommst.",
+"fkc.lbl.answer":"Deine Antwort",
+"fkc.btn.check":"✓ Prüfen",
+"fkc.btn.skip":"↷ Überspringen",
+"fkc.btn.hint1":"💡 Tipp 1",
+"fkc.btn.hint2":"💡 Tipp 2",
+"fkc.btn.hint3":"💡 Tipp 3",
+"fkc.h2.info":"Architektur & Info",
+"fkc.lead.info":"Alles in einer Datei – ohne Abhängigkeiten, ohne Server, ohne Tracking.",
+"fkc.h3.arch":"Aufbau",
+"fkc.info.arch":"Dieser Trainer ist eine einzelne HTML-Datei mit eingebettetem CSS und JavaScript. Fortschritt und Sprache werden lokal im Browser (localStorage) gespeichert. Es gibt keine externen Tracker und keine Cookies.",
+"fkc.h3.i18n":"Mehrsprachigkeit",
+"fkc.info.i18n":"Deutsch und Englisch sind eingebaut. Weitere Sprachen (Französisch, Italienisch, Spanisch, Ukrainisch, Portugiesisch, Japanisch) kannst du als JSON-Paket installieren oder per Download-Link laden.",
+"fkc.h3.formulas":"Formelübersicht",
+"fkc.cheat.arith":"Arithmetisch: a_n = a₁ + (n−1)·d · s_n = n/2·(a₁+a_n)",
+"fkc.cheat.geom":"Geometrisch: a_n = a₁·q^(n−1) · s_n = a₁·(1−q^n)/(1−q)",
+"fkc.cheat.inf":"Unendliche Reihe: S = a₁/(1−q) für |q|<1",
+"fkc.cheat.cx":"Komplex: z = a+bi · z̄ = a−bi · |z| = √(a²+b²)",
+"fkc.cheat.polar":"Polar: z = r(cos φ + i sin φ) · r=|z|, φ=arg(z)",
+"fkc.cheat.moivre":"De Moivre: (cos φ + i sin φ)^n = cos(nφ) + i sin(nφ)",
+"fkc.info.badges":"Abzeichen-System"
+});
+Object.assign(I18N.de,{
+"fkc.lang.soon":"Noch nicht installiert – klicken zum Laden",
+"fkc.lang.badfile":"Ungültiges Sprachpaket (erwartet JSON mit code, name, messages)",
+"fkc.lang.installed":"Sprache installiert: {name}",
+"fkc.lang.exported":"Sprachvorlage heruntergeladen",
+"fkc.lang.fetchfail":"Sprachdatei konnte nicht geladen werden. Bitte über die Datei-Installation laden.",
+"fkc.badge.firstWin":"Erster Sieg",
+"fkc.badge.firstWin.d":"Erste richtige Antwort",
+"fkc.badge.streak5":"Fünf in Folge",
+"fkc.badge.streak5.d":"5 richtige Antworten in Folge",
+"fkc.badge.streak10":"Zehn in Folge",
+"fkc.badge.streak10.d":"10 richtige Antworten in Folge",
+"fkc.badge.level2":"Level 2",
+"fkc.badge.level2.d":"Level 2 erreicht",
+"fkc.badge.level3":"Level 3",
+"fkc.badge.level3.d":"Level 3 erreicht",
+"fkc.badge.level4":"Level 4",
+"fkc.badge.level4.d":"Level 4 erreicht",
+"fkc.badge.level5":"Level 5",
+"fkc.badge.level5.d":"Level 5 erreicht",
+"fkc.badge.quizAll":"Quiz-Meister",
+"fkc.badge.quizAll.d":"Alle 10 Quizfragen richtig",
+"fkc.quiz.q1":"Eine arithmetische Folge hat zwischen benachbarten Gliedern stets dieselbe Differenz.",
+"fkc.quiz.q2":"Bei einer geometrischen Folge entsteht das nächste Glied durch Addieren eines festen Werts.",
+"fkc.quiz.q3":"Eine unendliche geometrische Reihe konvergiert genau dann, wenn |q| < 1.",
+"fkc.quiz.q4":"Die Summe der unendlichen geometrischen Reihe mit a₁ = 1 und q = 1/2 ist 2.",
+"fkc.quiz.q5":"Für die imaginäre Einheit gilt i² = −1.",
+"fkc.quiz.q6":"Die konjugierte Zahl zu z = 3 + 4i ist 3 − 4i.",
+"fkc.quiz.q7":"Der Betrag |3 + 4i| ist 5.",
+"fkc.quiz.q8":"Die Gaussebene hat eine reelle und eine imaginäre Achse.",
+"fkc.quiz.q9":"Nach de Moivre gilt (cos φ + i·sin φ)² = cos(2φ) + i·sin(2φ).",
+"fkc.quiz.q10":"Eine arithmetische Folge mit d ≠ 0 kann konvergieren.",
+"fkc.quiz.e1":"Richtig: Genau das ist die Definition einer arithmetischen Folge (Differenz d).",
+"fkc.quiz.e2":"Falsch: Bei einer geometrischen Folge wird das nächste Glied multipliziert, nicht addiert (Faktor q).",
+"fkc.quiz.e3":"Richtig: Nur für |q| < 1 konvergiert die unendliche geometrische Reihe gegen a₁/(1−q).",
+"fkc.quiz.e4":"Richtig: S = 1/(1−1/2) = 1/(1/2) = 2.",
+"fkc.quiz.e5":"Richtig: i² = −1 ist die Definition der imaginären Einheit.",
+"fkc.quiz.e6":"Richtig: Die Konjugierte kehrt das Vorzeichen des Imaginärteils um: 3 + 4i → 3 − 4i.",
+"fkc.quiz.e7":"Richtig: |3 + 4i| = √(3² + 4²) = √25 = 5.",
+"fkc.quiz.e8":"Richtig: Horizontal liegt der Realteil, vertikal der Imaginärteil.",
+"fkc.quiz.e9":"Richtig: Das ist die Formel von de Moivre für n = 2.",
+"fkc.quiz.e10":"Falsch: Mit d ≠ 0 wächst oder fällt eine arithmetische Folge ins Unendliche – sie divergiert."
+});
+Object.assign(I18N.de,{
+"fkc.quiz.true":"Wahr",
+"fkc.quiz.false":"Falsch",
+"fkc.quiz.right":"✓ Richtig!",
+"fkc.quiz.wrong":"✗ Falsch!",
+"fkc.quiz.reset":"Quiz zurücksetzen",
+"fkc.banner.welcome":"Willkommen! Starte das Training oder lies zuerst die Grundlagen.",
+"fkc.quiz.done":"Quiz abgeschlossen",
+"fkc.fb.correct":"Richtig! +{pts} Punkte · Serie {streak}",
+"fkc.fb.wrong":"Leider falsch. Richtige Lösung: {ans}",
+"fkc.fb.skip":"Übersprungen. Richtige Lösung: {ans}",
+"fkc.fb.input":"Bitte gib eine Antwort ein.",
+"fkc.lv.up":"Level aufgestiegen! 🎉 Jetzt Level {level}",
+"fkc.lv.down":"Level gesunken. Jetzt Level {level}",
+"fkc.reset.confirm":"Wirklich den gesamten Fortschritt zurücksetzen?",
+"fkc.answer.ph":"z. B. 12, 2.5 oder 3+4i",
+"fkc.hint.label":"Tipp {n}",
+"fkc.t.arith.p":"Arithmetische Folge: a₁ = {a1}, Differenz d = {d}. Wie groß ist a_n für n = {n}?",
+"fkc.t.arith.h1":"Gliedformel einer arithmetischen Folge: a_n = a₁ + (n−1)·d.",
+"fkc.t.arith.h2":"Einsetzen: a_n = {a1} + ({n}−1)·{d}.",
+"fkc.t.arith.h3":"Berechne zuerst (n−1)·{d}, dann addiere {a1}.",
+"fkc.t.geom.p":"Geometrische Folge: a₁ = {a1}, Faktor q = {q}. Wie groß ist a_n für n = {n}?",
+"fkc.t.geom.h1":"Gliedformel einer geometrischen Folge: a_n = a₁ · q^(n−1).",
+"fkc.t.geom.h2":"Einsetzen: a_n = {a1} · {q}^({n}−1).",
+"fkc.t.geom.h3":"Berechne zuerst {q}^({n}−1), dann multipliziere mit {a1}.",
+"fkc.t.arithsum.p":"Arithmetische Folge: a₁ = {a1}, Differenz d = {d}. Wie groß ist die Teilsumme s_n für n = {n}?",
+"fkc.t.arithsum.h1":"Teilsummenformel: s_n = n/2 · (a₁ + a_n).",
+"fkc.t.arithsum.h2":"Berechne zuerst das n-te Glied: a_n = {a1} + ({n}−1)·{d}.",
+"fkc.t.arithsum.h3":"Setze dann s_n = {n}/2 · ({a1} + a_n) ein.",
+"fkc.t.geomsum.p":"Geometrische Folge: a₁ = {a1}, Faktor q = {q}. Wie groß ist die Teilsumme s_n für n = {n}?",
+"fkc.t.geomsum.h1":"Teilsummenformel (für q ≠ 1): s_n = a₁ · (1−q^n)/(1−q).",
+"fkc.t.geomsum.h2":"Einsetzen: s_n = {a1} · (1 − {q}^{n}) / (1 − {q}).",
+"fkc.t.geomsum.h3":"Berechne {q}^{n}, dann Zähler und Nenner der Formel.",
+"fkc.t.infseries.p":"Unendliche geometrische Reihe: a₁ = {a1}, q = {q} (|q| < 1). Wie groß ist der Grenzwert S?",
+"fkc.t.infseries.h1":"Für |q| < 1 konvergiert die Reihe gegen S = a₁/(1−q).",
+"fkc.t.infseries.h2":"Einsetzen: S = {a1} / (1 − {q}).",
+"fkc.t.infseries.h3":"Berechne 1 − {q}, dann dividiere {a1} durch dieses Ergebnis."
+});
+Object.assign(I18N.de,{
+"fkc.t.cxadd.p":"Komplexe Zahlen: z₁ = {z1} und z₂ = {z2}. Berechne z₁ + z₂ in der Form a + b·i.",
+"fkc.t.cxadd.h1":"Beim Addieren werden Real- und Imaginärteil getrennt addiert.",
+"fkc.t.cxadd.h2":"(a + b·i) + (c + d·i) = (a + c) + (b + d)·i.",
+"fkc.t.cxadd.h3":"Addiere die Realteile und die Imaginärteile von {z1} und {z2} getrennt.",
+"fkc.t.cxmul.p":"Komplexe Zahlen: z₁ = {z1} und z₂ = {z2}. Berechne z₁ · z₂ in der Form a + b·i.",
+"fkc.t.cxmul.h1":"Multipliziere wie ein Binom und beachte i² = −1.",
+"fkc.t.cxmul.h2":"(a + b·i)(c + d·i) = a·c + a·d·i + b·c·i + b·d·i².",
+"fkc.t.cxmul.h3":"Ersetze i² durch −1 und fasse Real- und Imaginärteil zusammen.",
+"fkc.t.cxabs.p":"Wie groß ist der Betrag |z| für z = {re} + {im}·i? (2 Nachkommastellen)",
+"fkc.t.cxabs.h1":"Der Betrag einer komplexen Zahl ist |z| = √(a² + b²).",
+"fkc.t.cxabs.h2":"Einsetzen: |z| = √({re}² + {im}²).",
+"fkc.t.cxabs.h3":"Quadriere Real- und Imaginärteil, addiere sie und ziehe die Wurzel.",
+"fkc.t.cxconj.p":"Für z = {re} + {im}·i: Gib die konjugierte Zahl z̄ in der Form a + b·i an.",
+"fkc.t.cxconj.h1":"Die Konjugierte kehrt nur das Vorzeichen des Imaginärteils um: z̄ = a − b·i.",
+"fkc.t.cxconj.h2":"Der Realteil bleibt {re}, der Imaginärteil wird {imNeg}.",
+"fkc.t.cxconj.h3":"Schreibe das Ergebnis als Realteil plus (neuer) Imaginärteil·i.",
+"fkc.t.polar.p":"Gegeben z = {re} + {im}·i (reell ≠ 0). Wie groß ist der Polarwinkel φ in Grad? (1 Nachkommastelle, −180° bis 180°)",
+"fkc.t.polar.h1":"Der Polarwinkel ist φ = arctan(b/a), unter Beachtung des Quadranten.",
+"fkc.t.polar.h2":"φ = arctan({im}/{re}); korrigiere um 180°, wenn der Realteil negativ ist.",
+"fkc.t.polar.h3":"Berechne arctan({im}/{re}) in Grad und passe den Quadranten an.",
+"fkc.t.moivre.p":"Sei z = {r}·(cos {phi}° + i·sin {phi}°). Wie groß ist |z^n| für n = {n}?",
+"fkc.t.moivre.h1":"Der Betrag einer komplex Zahl in Polarform ist r; beim Potenzieren gilt |z^n| = r^n.",
+"fkc.t.moivre.h2":"Einsetzen: |z^n| = {r}^{n}.",
+"fkc.t.moivre.h3":"Berechne {r} hoch {n}.",
+"fkc.t.mixed.p":"Gemischte Aufgabe aus allen Themenbereichen. Löse die angegebene Aufgabe.",
+"fkc.t.mixed.h1":"Überlege, welches Thema vorliegt, und wähle die passende Formel.",
+"fkc.t.mixed.h2":"Die konkrete Aufgabe steht oben – wende die entsprechende Glied- oder Lösungsformel an.",
+"fkc.t.mixed.h3":"Setze die Werte in die Formel ein und rechne Schritt für Schritt."
+});
+/* ============================ ENGLISH DICTIONARY ============================ */
+Object.assign(I18N.en,{
+"fkc.app.sub":"Sequences, Series & Complex Numbers · DE/EN · Offline",
+"fkc.nav.home":"🏠 Home",
+"fkc.nav.start":"🏠 Start & Progress",
+"fkc.nav.basics":"📚 Basics & Explorer",
+"fkc.nav.train":"🎯 Training",
+"fkc.nav.info":"📐 Architecture & Info",
+"fkc.ui.language":"Language",
+"fkc.ui.install":"📂 Install language",
+"fkc.ui.exportLang":"⬇️ Export language template",
+"fkc.ui.guide":"📖 Language guide (README)",
+"fkc.h2.start":"Start & Progress",
+"fkc.lead.start":"Pick a topic, test your knowledge in the training and track your progress – all offline in the browser.",
+"fkc.chip.level":"Level",
+"fkc.chip.score":"Points",
+"fkc.chip.streak":"Streak",
+"fkc.chip.best":"Best streak",
+"fkc.chip.quiz":"Quiz",
+"fkc.h3.stats":"Statistics",
+"fkc.stat.score":"Total points",
+"fkc.stat.solved":"Tasks solved",
+"fkc.stat.wrong":"Wrong attempts",
+"fkc.stat.streak":"Current streak",
+"fkc.stat.best":"Best streak",
+"fkc.stat.level":"Current level",
+"fkc.progress.line":"Progress: {done}/{total} tasks · {pct} % · Level {level}",
+"fkc.btn.train":"▶️ Start training",
+"fkc.btn.basics":"📚 View basics",
+"fkc.btn.reset":"🗑️ Reset progress",
+"fkc.h3.badges":"Badges",
+"fkc.h2.basics":"Basics & interactive explorer",
+"fkc.lead.basics":"The theory explained compactly – with built-in visualisations to test yourself.",
+"fkc.acc1.title":"1 · Arithmetic sequence",
+"fkc.acc1.p1":"An arithmetic sequence has a constant difference d between consecutive terms. Term formula: a_n = a₁ + (n−1)·d. Partial sum: s_n = n/2 · (a₁ + a_n).",
+"fkc.acc2.title":"2 · Geometric sequence",
+"fkc.acc2.p1":"A geometric sequence multiplies each term by the fixed factor q. Term formula: a_n = a₁ · q^(n−1). Partial sum (q≠1): s_n = a₁ · (1−q^n)/(1−q).",
+"fkc.acc2.trap":"⚠️ Classic trap: For q with |q|≥1 the sequence (and series) diverges. Only |q|<1 makes the infinite series converge.",
+"fkc.cap.seqplot":"Sequence terms as bars (n = 1 … 12)",
+"fkc.acc3.title":"3 · Infinite geometric series",
+"fkc.acc3.p1":"For |q|<1 the infinite geometric series converges to S = a₁/(1−q). For |q|≥1 it diverges.",
+"fkc.cap.seriesplot":"Partial sums s_n of the series",
+"fkc.acc4.title":"4 · Complex numbers",
+"fkc.acc4.p1":"A complex number z = a + b·i consists of real part a and imaginary part b with i² = −1. Conjugate: z̄ = a − b·i. Modulus: |z| = √(a²+b²).",
+"fkc.acc5.title":"5 · Gauss plane & polar form",
+"fkc.acc5.p1":"In the Gauss plane, z = a + b·i is shown as the point (a|b). Polar form: z = r·(cos φ + i·sin φ) with r = |z| and φ = arg(z).",
+"fkc.mode.cart":"Cartesian (a + b·i)",
+"fkc.mode.polar":"Polar (r, φ)",
+"fkc.cap.gauss":"Point in the Gauss plane",
+"fkc.acc6.title":"6 · De Moivre & roots",
+"fkc.acc6.p1":"De Moivre's formula: (cos φ + i·sin φ)^n = cos(nφ) + i·sin(nφ). It lets you compute powers and n-th roots of complex numbers.",
+"fkc.cap.moivre":"Unit circle with de Moivre power",
+"fkc.acc7.title":"7 · Quick quiz (10 questions)",
+"fkc.acc7.p1":"True or false? Test your knowledge about sequences, series and complex numbers.",
+"fkc.btn.quizReset":"Reset quiz",
+"fkc.quiz.score":"Result: {ok}/10 correct",
+"fkc.h2.train":"Training",
+"fkc.lead.train":"Adaptive level system: 5 correct answers level you up, 3 wrong ones level you down. Use the 3 hint stages when you get stuck.",
+"fkc.lbl.answer":"Your answer",
+"fkc.btn.check":"✓ Check",
+"fkc.btn.skip":"↷ Skip",
+"fkc.btn.hint1":"💡 Hint 1",
+"fkc.btn.hint2":"💡 Hint 2",
+"fkc.btn.hint3":"💡 Hint 3",
+"fkc.h2.info":"Architecture & Info",
+"fkc.lead.info":"Everything in a single file – no dependencies, no server, no tracking.",
+"fkc.h3.arch":"Architecture",
+"fkc.info.arch":"This trainer is a single HTML file with embedded CSS and JavaScript. Progress and language are stored locally in the browser (localStorage). There are no external trackers and no cookies.",
+"fkc.h3.i18n":"Multilingual",
+"fkc.info.i18n":"German and English are built in. More languages (French, Italian, Spanish, Ukrainian, Portuguese, Japanese) can be installed as a JSON pack or loaded via a download link.",
+"fkc.h3.formulas":"Formula overview",
+"fkc.cheat.arith":"Arithmetic: a_n = a₁ + (n−1)·d · s_n = n/2·(a₁+a_n)",
+"fkc.cheat.geom":"Geometric: a_n = a₁·q^(n−1) · s_n = a₁·(1−q^n)/(1−q)",
+"fkc.cheat.inf":"Infinite series: S = a₁/(1−q) for |q|<1",
+"fkc.cheat.cx":"Complex: z = a+bi · z̄ = a−bi · |z| = √(a²+b²)",
+"fkc.cheat.polar":"Polar: z = r(cos φ + i sin φ) · r=|z|, φ=arg(z)",
+"fkc.cheat.moivre":"De Moivre: (cos φ + i sin φ)^n = cos(nφ) + i sin(nφ)",
+"fkc.info.badges":"Badge system"
+});
+Object.assign(I18N.en,{
+"fkc.lang.soon":"Not installed yet – click to load",
+"fkc.lang.badfile":"Invalid language pack (expected JSON with code, name, messages)",
+"fkc.lang.installed":"Language installed: {name}",
+"fkc.lang.exported":"Language template downloaded",
+"fkc.lang.fetchfail":"Could not load the language file. Please install it via the file option.",
+"fkc.badge.firstWin":"First win",
+"fkc.badge.firstWin.d":"First correct answer",
+"fkc.badge.streak5":"Five in a row",
+"fkc.badge.streak5.d":"5 correct answers in a row",
+"fkc.badge.streak10":"Ten in a row",
+"fkc.badge.streak10.d":"10 correct answers in a row",
+"fkc.badge.level2":"Level 2",
+"fkc.badge.level2.d":"Reached level 2",
+"fkc.badge.level3":"Level 3",
+"fkc.badge.level3.d":"Reached level 3",
+"fkc.badge.level4":"Level 4",
+"fkc.badge.level4.d":"Reached level 4",
+"fkc.badge.level5":"Level 5",
+"fkc.badge.level5.d":"Reached level 5",
+"fkc.badge.quizAll":"Quiz master",
+"fkc.badge.quizAll.d":"All 10 quiz questions correct",
+"fkc.quiz.q1":"An arithmetic sequence always has the same difference between neighbouring terms.",
+"fkc.quiz.q2":"In a geometric sequence the next term is formed by adding a fixed value.",
+"fkc.quiz.q3":"An infinite geometric series converges exactly when |q| < 1.",
+"fkc.quiz.q4":"The sum of the infinite geometric series with a₁ = 1 and q = 1/2 is 2.",
+"fkc.quiz.q5":"For the imaginary unit, i² = −1 holds.",
+"fkc.quiz.q6":"The conjugate of z = 3 + 4i is 3 − 4i.",
+"fkc.quiz.q7":"The modulus |3 + 4i| is 5.",
+"fkc.quiz.q8":"The Gauss plane has a real and an imaginary axis.",
+"fkc.quiz.q9":"By de Moivre, (cos φ + i·sin φ)² = cos(2φ) + i·sin(2φ).",
+"fkc.quiz.q10":"An arithmetic sequence with d ≠ 0 can converge.",
+"fkc.quiz.e1":"True: that is exactly the definition of an arithmetic sequence (difference d).",
+"fkc.quiz.e2":"False: in a geometric sequence the next term is multiplied, not added (factor q).",
+"fkc.quiz.e3":"True: only for |q| < 1 the infinite geometric series converges to a₁/(1−q).",
+"fkc.quiz.e4":"True: S = 1/(1−1/2) = 1/(1/2) = 2.",
+"fkc.quiz.e5":"True: i² = −1 is the definition of the imaginary unit.",
+"fkc.quiz.e6":"True: the conjugate flips the sign of the imaginary part: 3 + 4i → 3 − 4i.",
+"fkc.quiz.e7":"True: |3 + 4i| = √(3² + 4²) = √25 = 5.",
+"fkc.quiz.e8":"True: the real part lies horizontally, the imaginary part vertically.",
+"fkc.quiz.e9":"True: this is de Moivre's formula for n = 2.",
+"fkc.quiz.e10":"False: with d ≠ 0 an arithmetic sequence grows or falls without bound – it diverges.",
+"fkc.quiz.true":"True",
+"fkc.quiz.false":"False",
+"fkc.quiz.right":"✓ Correct!",
+"fkc.quiz.wrong":"✗ Wrong!",
+"fkc.quiz.reset":"Reset quiz",
+"fkc.banner.welcome":"Welcome! Start the training or read the basics first.",
+"fkc.quiz.done":"Quiz completed",
+"fkc.fb.correct":"Correct! +{pts} points · streak {streak}",
+"fkc.fb.wrong":"Wrong. Correct solution: {ans}",
+"fkc.fb.skip":"Skipped. Correct solution: {ans}",
+"fkc.fb.input":"Please enter an answer.",
+"fkc.lv.up":"Level up! 🎉 Now level {level}",
+"fkc.lv.down":"Level down. Now level {level}",
+"fkc.reset.confirm":"Really reset all progress?",
+"fkc.answer.ph":"e.g. 12, 2.5 or 3+4i",
+"fkc.hint.label":"Hint {n}"
+});
+Object.assign(I18N.en,{
+"fkc.t.arith.p":"Arithmetic sequence: a₁ = {a1}, difference d = {d}. How large is a_n for n = {n}?",
+"fkc.t.arith.h1":"Term formula of an arithmetic sequence: a_n = a₁ + (n−1)·d.",
+"fkc.t.arith.h2":"Substitute: a_n = {a1} + ({n}−1)·{d}.",
+"fkc.t.arith.h3":"Compute (n−1)·{d} first, then add {a1}.",
+"fkc.t.geom.p":"Geometric sequence: a₁ = {a1}, factor q = {q}. How large is a_n for n = {n}?",
+"fkc.t.geom.h1":"Term formula of a geometric sequence: a_n = a₁ · q^(n−1).",
+"fkc.t.geom.h2":"Substitute: a_n = {a1} · {q}^({n}−1).",
+"fkc.t.geom.h3":"Compute {q}^({n}−1) first, then multiply by {a1}.",
+"fkc.t.arithsum.p":"Arithmetic sequence: a₁ = {a1}, difference d = {d}. How large is the partial sum s_n for n = {n}?",
+"fkc.t.arithsum.h1":"Partial sum formula: s_n = n/2 · (a₁ + a_n).",
+"fkc.t.arithsum.h2":"Compute the n-th term first: a_n = {a1} + ({n}−1)·{d}.",
+"fkc.t.arithsum.h3":"Then substitute s_n = {n}/2 · ({a1} + a_n).",
+"fkc.t.geomsum.p":"Geometric sequence: a₁ = {a1}, factor q = {q}. How large is the partial sum s_n for n = {n}?",
+"fkc.t.geomsum.h1":"Partial sum formula (for q ≠ 1): s_n = a₁ · (1−q^n)/(1−q).",
+"fkc.t.geomsum.h2":"Substitute: s_n = {a1} · (1 − {q}^{n}) / (1 − {q}).",
+"fkc.t.geomsum.h3":"Compute {q}^{n}, then the numerator and denominator of the formula.",
+"fkc.t.infseries.p":"Infinite geometric series: a₁ = {a1}, q = {q} (|q| < 1). How large is the limit S?",
+"fkc.t.infseries.h1":"For |q| < 1 the series converges to S = a₁/(1−q).",
+"fkc.t.infseries.h2":"Substitute: S = {a1} / (1 − {q}).",
+"fkc.t.infseries.h3":"Compute 1 − {q}, then divide {a1} by this result.",
+"fkc.t.cxadd.p":"Complex numbers: z₁ = {z1} and z₂ = {z2}. Compute z₁ + z₂ in the form a + b·i.",
+"fkc.t.cxadd.h1":"When adding, real and imaginary parts are added separately.",
+"fkc.t.cxadd.h2":"(a + b·i) + (c + d·i) = (a + c) + (b + d)·i.",
+"fkc.t.cxadd.h3":"Add the real parts and the imaginary parts of {z1} and {z2} separately.",
+"fkc.t.cxmul.p":"Complex numbers: z₁ = {z1} and z₂ = {z2}. Compute z₁ · z₂ in the form a + b·i.",
+"fkc.t.cxmul.h1":"Multiply like a binomial and remember i² = −1.",
+"fkc.t.cxmul.h2":"(a + b·i)(c + d·i) = a·c + a·d·i + b·c·i + b·d·i².",
+"fkc.t.cxmul.h3":"Replace i² with −1 and combine real and imaginary parts.",
+"fkc.t.cxabs.p":"How large is the modulus |z| for z = {re} + {im}·i? (2 decimal places)",
+"fkc.t.cxabs.h1":"The modulus of a complex number is |z| = √(a² + b²).",
+"fkc.t.cxabs.h2":"Substitute: |z| = √({re}² + {im}²).",
+"fkc.t.cxabs.h3":"Square both parts, add them and take the square root.",
+"fkc.t.cxconj.p":"For z = {re} + {im}·i: give the conjugate z̄ in the form a + b·i.",
+"fkc.t.cxconj.h1":"The conjugate flips only the sign of the imaginary part: z̄ = a − b·i.",
+"fkc.t.cxconj.h2":"The real part stays {re}, the imaginary part becomes {imNeg}.",
+"fkc.t.cxconj.h3":"Write the result as real part plus (new) imaginary part·i.",
+"fkc.t.polar.p":"Given z = {re} + {im}·i (real ≠ 0). How large is the polar angle φ in degrees? (1 decimal place, −180° to 180°)",
+"fkc.t.polar.h1":"The polar angle is φ = arctan(b/a), taking the quadrant into account.",
+"fkc.t.polar.h2":"φ = arctan({im}/{re}); correct by 180° if the real part is negative.",
+"fkc.t.polar.h3":"Compute arctan({im}/{re}) in degrees and adjust for the quadrant.",
+"fkc.t.moivre.p":"Let z = {r}·(cos {phi}° + i·sin {phi}°). How large is |z^n| for n = {n}?",
+"fkc.t.moivre.h1":"The modulus of a complex number in polar form is r; for powers |z^n| = r^n.",
+"fkc.t.moivre.h2":"Substitute: |z^n| = {r}^{n}.",
+"fkc.t.moivre.h3":"Compute {r} raised to {n}.",
+"fkc.t.mixed.p":"Mixed task from all topics. Solve the given task.",
+"fkc.t.mixed.h1":"Think about which topic applies and choose the matching formula.",
+"fkc.t.mixed.h2":"The concrete task is shown above – apply the corresponding term or solution formula.",
+"fkc.t.mixed.h3":"Substitute the values into the formula and compute step by step."
+});
+/* ================= NAVIGATION & PAGES ================= */
+function $(id){return document.getElementById(id)}
+var URL_LANG=(new URLSearchParams(location.search).get('lang'))||'';
+function showPage(id){
+var pages=['start','basics','train','info'];
+for(var i=0;i<pages.length;i++){var p=$('page-'+pages[i]);if(p)p.classList.toggle('active',pages[i]===id)}
+var nb=document.querySelectorAll('.nav-btn[data-page]');
+for(var j=0;j<nb.length;j++)nb[j].classList.toggle('active',nb[j].getAttribute('data-page')===id);
+var mt=document.querySelectorAll('#mobnav .mobtab');
+for(var k=0;k<mt.length;k++)mt[k].classList.toggle('active',mt[k].getAttribute('data-page')===id);
+window.scrollTo(0,0);
+var sb=$('sidebar');if(sb&&window.innerWidth<=820)sb.classList.add('hidden');
+}
+function syncNavLinks(){
+var links=document.querySelectorAll('a[href$=".html"], a[href*=".html?"]');
+var lang=getLang();
+for(var i=0;i<links.length;i++){var raw=links[i].getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))continue;
+var url=new URL(raw,location.href);url.searchParams.set('lang',lang);
+links[i].setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)}
+}
+/* ================= RENDER STATS / BADGES / PROGRESS ================= */
+function quizCorrectCount(){var c=0;for(var i=1;i<=10;i++){if(DB.quiz['q'+i]===true)c++}return c}
+function renderStats(){
+$('stScore').textContent=DB.score;$('stSolved').textContent=DB.total;$('stWrong').textContent=DB.total-DB.ok;
+$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;
+$('mbLevel').textContent=DB.level;$('mbScore').textContent=DB.score;$('mbStreak').textContent=DB.streak;$('mbBest').textContent=DB.best;$('mbQuiz').textContent=quizCorrectCount();
+$('trLevel').textContent=DB.level;$('trScore').textContent=DB.score;$('trStreak').textContent=DB.streak;
+var banner=$('banner');if(banner){banner.classList.add('show');banner.textContent=DB.total===0?t('fkc.banner.welcome'):tf('fkc.progress.line',{done:DB.ok,total:DB.total,pct:DB.total?Math.round(100*DB.ok/DB.total):0,level:DB.level})}
+}
+function renderBadges(){
+var row=$('badgeRow');if(!row)return;row.innerHTML='';
+for(var i=0;i<BADGES.length;i++){var id=BADGES[i];var has=!!DB.badges[id];
+var b=document.createElement('div');b.className='badge'+(has?' on':'');
+b.title=has?(t('fkc.badge.'+id)+' — '+t('fkc.badge.'+id+'.d')):t('fkc.badge.'+id);
+b.innerHTML='<div class="bi">'+(has?'🏅':'🔒')+'</div><div class="bl">'+esc(t('fkc.badge.'+id))+'</div>';
+row.appendChild(b)}
+}
+function updateProgress(){
+var pct=DB.level>1?Math.min(100,Math.round(100*(DB.level-1)/4)):0;
+var line=$('progLine');if(line)line.style.width=pct+'%';
+var pg=$('pg-fkc');if(pg)pg.textContent=tf('fkc.progress.line',{done:DB.ok,total:DB.total,pct:DB.total?Math.round(100*DB.ok/DB.total):0,level:DB.level});
+}
+function checkBadges(){
+function grant(id){if(!DB.badges[id]){DB.badges[id]=true;toast('🏅 '+t('fkc.badge.'+id))}}
+if(DB.ok>=1)grant('firstWin');
+if(DB.best>=5)grant('streak5');
+if(DB.best>=10)grant('streak10');
+if(DB.level>=2)grant('level2');
+if(DB.level>=3)grant('level3');
+if(DB.level>=4)grant('level4');
+if(DB.level>=5)grant('level5');
+if(quizCorrectCount()>=10)grant('quizAll');
+}
+/* ================= SVG EXPLORERS ================= */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmtN(x){var r=Math.round(x*100)/100;if(Object.is(r,-0))r=0;return String(r)}
+function svgBar(id,vals,color){
+var svg=$(id);if(!svg)return;
+var W=560,H=220,padL=34,padR=12,padT=14,padB=26;
+var n=vals.length;var lo=Math.min(0,Math.min.apply(null,vals)),hi=Math.max(0,Math.max.apply(null,vals));
+if(hi-lo<1e-9)hi=lo+1;
+var pw=W-padL-padR,ph=H-padT-padB;var zeroY=padT+ph*(hi-0)/(hi-lo);
+var bw=pw/n;var s='';
+s+='<line x1="'+padL+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+zeroY.toFixed(1)+'" stroke="var(--border)" stroke-width="1"/>';
+for(var i=0;i<n;i++){var v=vals[i];var h=ph*v/(hi-lo);var x=padL+i*bw+bw*0.18;var w=bw*0.64;var y=v>=0?zeroY-h:zeroY;
+s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.abs(h).toFixed(1)+'" fill="'+color+'" rx="2"><title>n='+(i+1)+': '+fmtN(v)+'</title></rect>';}
+if(n<=14){for(var i=0;i<n;i++){var x=padL+i*bw+bw/2;s+='<text x="'+x.toFixed(1)+'" y="'+(H-8)+'" fill="var(--dim)" font-size="10" text-anchor="middle">'+(i+1)+'</text>';}}
+svg.innerHTML=s;
+}
+function renderArith(){
+var a1=+$('arA1').value,d=+$('arD').value,n=+$('arN').value;
+$('arA1v').textContent=fmtN(a1);$('arDv').textContent=fmtN(d);$('arNv').textContent=n;
+var vals=[],terms=[];for(var i=1;i<=Math.min(n,12);i++){var a=a1+(i-1)*d;vals.push(a);terms.push(a)}
+svgBar('seqPlotArith',vals,'var(--green)');
+var an=a1+(n-1)*d;var sn=n/2*(2*a1+(n-1)*d);
+$('arTerm').innerHTML='<b>a'+sub(n)+' = '+fmtN(an)+'</b>';
+$('arSum').innerHTML='<b>s'+sub(n)+' = '+fmtN(sn)+'</b>';
+$('arDir').innerHTML='<b>'+(d>0?tf('fkc.x.rising'):(d<0?tf('fkc.x.falling'):tf('fkc.x.constant')))+'</b>';
+}
+function sub(n){var m={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};return String(n).split('').map(function(c){return m[c]||c}).join('')}
+function renderGeom(){
+var a1=+$('geA1').value,q=+$('geQ').value,n=+$('geN').value;
+$('geA1v').textContent=fmtN(a1);$('geQv').textContent=fmtN(q);$('geNv').textContent=n;
+var vals=[],a=a1;for(var i=1;i<=Math.min(n,12);i++){vals.push(a);a*=q}
+svgBar('seqPlotGeom',vals,'var(--blue)');
+var an=a1*Math.pow(q,n-1);var sn=(Math.abs(1-q)<1e-9)?a1*n:a1*(1-Math.pow(q,n))/(1-q);
+$('geTerm').innerHTML='<b>a'+sub(n)+' = '+fmtN(an)+'</b>';
+$('geSum').innerHTML='<b>s'+sub(n)+' = '+fmtN(sn)+'</b>';
+$('geConv').innerHTML='<b>'+(Math.abs(q)<1?tf('fkc.x.conv'):tf('fkc.x.div'))+'</b>';
+}
+function renderSeries(){
+var a1=+$('seA1').value,q=+$('seQ').value,n=+$('seN').value;
+$('seA1v').textContent=fmtN(a1);$('seQv').textContent=fmtN(q);$('seNv').textContent=n;
+var s=0,vals=[];for(var i=1;i<=n;i++){s+=a1*Math.pow(q,i-1);vals.push(s)}
+var W=560,H=220,padL=34,padR=12,padT=14,padB=26;var pw=W-padL-padR,ph=H-padT-padB;
+var lo=Math.min(0,Math.min.apply(null,vals)),hi=Math.max.apply(null,vals);
+var S=(Math.abs(1-q)<1e-9)?Infinity:a1/(1-q);
+if(S!==Infinity){hi=Math.max(hi,S);lo=Math.min(lo,S)}
+if(hi-lo<1e-9)hi=lo+1;
+var s='<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="var(--border)"/>';
+var bw=pw/n;
+for(var i=0;i<n;i++){var v=vals[i];var h=ph*(v-lo)/(hi-lo);var x=padL+i*bw+bw*0.18;var w=bw*0.64;var y=padT+ph-(h);
+s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="var(--teal)" rx="2"><title>s'+(i+1)+' = '+fmtN(v)+'</title></rect>';}
+if(S!==Infinity&&isFinite(S)){var yS=padT+ph*(hi-S)/(hi-lo);s+='<line x1="'+padL+'" y1="'+yS.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+yS.toFixed(1)+'" stroke="var(--gold)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(W-padR)+'" y="'+(yS-4).toFixed(1)+'" fill="var(--gold)" font-size="11" text-anchor="end">S = '+fmtN(S)+'</text>';}
+$('seriesPlot').innerHTML=s;
+$('seLimit').innerHTML='<b>S = '+(S===Infinity?'∞ (divergent)':fmtN(S))+'</b>';
+$('seS15').innerHTML='<b>s'+sub(n)+' = '+fmtN(vals[n-1])+'</b>';
+$('seState').innerHTML='<b>'+(Math.abs(q)<1?tf('fkc.x.convS'):tf('fkc.x.divS'))+'</b>';
+}
+Object.assign(I18N.de,{"fkc.x.rising":"steigend ↑","fkc.x.falling":"fallend ↓","fkc.x.constant":"konstant →","fkc.x.conv":"konvergiert (|q|<1)","fkc.x.div":"divergiert (|q|≥1)","fkc.x.convS":"konvergent","fkc.x.divS":"divergent"});
+Object.assign(I18N.en,{"fkc.x.rising":"rising ↑","fkc.x.falling":"falling ↓","fkc.x.constant":"constant →","fkc.x.conv":"converges (|q|<1)","fkc.x.div":"diverges (|q|≥1)","fkc.x.convS":"convergent","fkc.x.divS":"divergent"});
+function renderCx(){
+var a=+$('cxRe').value,b=+$('cxIm').value;
+$('cxRev').textContent=fmtN(a);$('cxImv').textContent=fmtN(b);
+$('cxZ').innerHTML='<b>z = '+fmtCx(a,b)+'</b>';
+$('cxConj').innerHTML='<b>z̄ = '+fmtCx(a,-b)+'</b>';
+$('cxSum').innerHTML='<b>z + z̄ = '+fmtN(2*a)+'</b>';
+$('cxProd').innerHTML='<b>z · z̄ = '+fmtN(a*a+b*b)+'</b>';
+$('cxAbs').innerHTML='<b>|z| = '+fmtN(Math.hypot(a,b))+'</b>';
+}
+function fmtCx(a,b){a=Math.round(a*100)/100;b=Math.round(b*100)/100;if(Object.is(a,-0))a=0;if(Object.is(b,-0))b=0;var bi=fmtN(Math.abs(b));if(a===0)return (b<0?'−':'')+bi+'·i';return fmtN(a)+' '+(b>=0?'+':'−')+' '+bi+'·i'}
+var gzMode='cart';
+function renderGauss(){
+$('gzAv').textContent=fmtN(+$('gzA').value);$('gzBv').textContent=fmtN(+$('gzB').value);
+$('gzRv').textContent=fmtN(+$('gzR').value);$('gzPhiv').textContent=fmtN(+$('gzPhi').value);
+var a,b,r,phi;
+if(gzMode==='cart'){a=+$('gzA').value;b=+$('gzB').value;r=Math.hypot(a,b);phi=Math.atan2(b,a)}
+else{r=+$('gzR').value;phi=(+$('gzPhi').value)*Math.PI/180;a=r*Math.cos(phi);b=r*Math.sin(phi)}
+var cx=170,cy=170,scale=26;var px=cx+a*scale,py=cy-b*scale;
+var s='<line x1="12" y1="170" x2="328" y2="170" stroke="var(--border)"/>';
+s+='<line x1="170" y1="12" x2="170" y2="328" stroke="var(--border)"/>';
+for(var g=-6;g<=6;g++){if(g===0)continue;var gx=cx+g*scale;s+='<line x1="'+gx+'" y1="166" x2="'+gx+'" y2="174" stroke="var(--border)"/>';var gy=cy-g*scale;s+='<line x1="166" y1="'+gy+'" x2="174" y2="'+gy+'" stroke="var(--border)"/>';}
+var phiN=((phi%(2*Math.PI))+2*Math.PI)%(2*Math.PI);var arcR=36;
+var ax=cx+arcR,ay=cy,ex=cx+arcR*Math.cos(phiN),ey=cy-arcR*Math.sin(phiN);
+var large=phiN>Math.PI?1:0;
+s+='<path d="M '+ax+' '+ay+' A '+arcR+' '+arcR+' 0 '+large+' 0 '+ex.toFixed(1)+' '+ey.toFixed(1)+'" fill="none" stroke="var(--gold)" stroke-width="1.5"/>';
+s+='<line x1="170" y1="170" x2="'+px.toFixed(1)+'" y2="'+py.toFixed(1)+'" stroke="var(--orange)" stroke-width="2"/>';
+s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="5" fill="var(--orange)"/>';
+s+='<text x="'+(px+8).toFixed(1)+'" y="'+(py-8).toFixed(1)+'" fill="var(--fg)" font-size="12">('+fmtN(a)+'|'+fmtN(b)+')</text>';
+$('gaussPlane').innerHTML=s;
+$('gzCart').innerHTML='<b>a + b·i = '+fmtCx(a,b)+'</b>';
+$('gzPolar').innerHTML='<b>r = '+fmtN(r)+', φ = '+fmtN(phiN*180/Math.PI)+'°</b>';
+$('gzExp').innerHTML='<b>r·e^(iφ) = '+fmtN(r)+'·e^(i·'+fmtN(phiN*180/Math.PI)+'°)</b>';
+}
+function renderMoivre(){
+var r=+$('moR').value,phiDeg=+$('moPhi').value,n=+$('moN').value;
+$('moRv').textContent=fmtN(r);$('moPhiv').textContent=fmtN(phiDeg);$('moNv').textContent=n;
+var phi=phiDeg*Math.PI/180;
+var cx=170,cy=170,scale=30;
+var s='<circle cx="170" cy="170" r="'+(scale*Math.max(r,1)).toFixed(1)+'" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>';
+s+='<line x1="12" y1="170" x2="328" y2="170" stroke="var(--border)"/><line x1="170" y1="12" x2="170" y2="328" stroke="var(--border)"/>';
+var zr=Math.pow(r,n),zphi=n*phi;
+var zx=cx+zr*scale*Math.cos(zphi),zy=cy-zr*scale*Math.sin(zphi);
+s+='<line x1="170" y1="170" x2="'+zx.toFixed(1)+'" y2="'+zy.toFixed(1)+'" stroke="var(--purple)" stroke-width="2.5"/>';
+s+='<circle cx="'+zx.toFixed(1)+'" cy="'+zy.toFixed(1)+'" r="5" fill="var(--purple)"/>';
+s+='<text x="'+(zx+6).toFixed(1)+'" y="'+(zy-8).toFixed(1)+'" fill="var(--purple)" font-size="12">z'+sup(n)+'</text>';
+var roots=[];for(var k=0;k<n;k++){var rk=Math.pow(r,1/n),pk=(phi+2*Math.PI*k)/n;var rx=cx+rk*scale*Math.cos(pk),ry=cy-rk*scale*Math.sin(pk);roots.push({re:rk*Math.cos(pk),im:rk*Math.sin(pk)});s+='<circle cx="'+rx.toFixed(1)+'" cy="'+ry.toFixed(1)+'" r="4" fill="var(--teal)"/>';}
+$('moivrePlot').innerHTML=s;
+var powRe=Math.pow(r,n)*Math.cos(zphi),powIm=Math.pow(r,n)*Math.sin(zphi);
+$('moPow').innerHTML='<b>z'+sup(n)+' = '+fmtCx(powRe,powIm)+'</b>';
+var rootStrs=[];for(var k=0;k<Math.min(n,4);k++)rootStrs.push(fmtCx(roots[k].re,roots[k].im));
+$('moRoots').innerHTML='<b>ⁿ√z: '+rootStrs.join(', ')+'</b>';
+}
+function sup(n){var m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(n).split('').map(function(c){return m[c]||c}).join('')}
+var QUIZ_ANS=[true,false,true,true,true,true,true,true,true,false];
+function renderQuiz(){
+var list=$('quizList');if(!list)return;list.innerHTML='';
+for(var i=1;i<=10;i++){
+(function(i){
+var key='q'+i,ans=QUIZ_ANS[i-1],chosen=DB.quiz[key],answered=chosen!==undefined;
+var item=document.createElement('div');item.className='quiz-item'+(answered?' solved':'');
+var qt=document.createElement('div');qt.className='qt';qt.innerHTML='<b>'+i+'.</b> '+esc(t('fkc.quiz.q'+i));
+item.appendChild(qt);
+var btns=document.createElement('div');btns.className='btns';
+[['true',true],['false',false]].forEach(function(pair){
+var lbl=pair[0],val=pair[1];
+var b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t('fkc.quiz.'+lbl);
+if(answered){b.disabled=true;if(val===ans)b.classList.add('right');if(chosen===val&&val!==ans)b.classList.add('wrong');}
+b.addEventListener('click',function(){
+if(DB.quiz[key]!==undefined)return;
+DB.quiz[key]=(val===ans);saveDB();
+toast((val===ans)?t('fkc.quiz.right'):t('fkc.quiz.wrong'));
+renderQuiz();renderStats();checkBadges();
+});
+btns.appendChild(b);
+});
+item.appendChild(btns);
+var ex=document.createElement('div');ex.className='expl';
+ex.innerHTML=(answered?'<b class="'+(chosen===ans?'ok':'no')+'">'+(chosen===ans?t('fkc.quiz.right'):t('fkc.quiz.wrong'))+'</b> ':'')+esc(t('fkc.quiz.e'+i));
+item.appendChild(ex);
+list.appendChild(item);
+})(i);
+}
+var sc=$('quizScore');if(sc)sc.textContent=tf('fkc.quiz.score',{ok:quizCorrectCount()});
+}
+function resetQuiz(){DB.quiz={};saveDB();renderQuiz();renderStats();toast(t('fkc.quiz.reset'));}
+/* ================= ADAPTIVE TASKS ================= */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+var TASKS={
+arith:{gen:function(){var a1=ri(-9,9),d=ri(-6,6)||3,n=ri(3,12);return{type:'arith',vars:{a1:a1,d:d,n:n},ans:a1+(n-1)*d}},tol:0.02},
+geom:{gen:function(){var a1=ri(1,6),q=pick([2,-2,3,-3,0.5,-0.5,1.5,-1.5]),n=ri(2,6);return{type:'geom',vars:{a1:a1,q:q,n:n},ans:a1*Math.pow(q,n-1)}},tol:0.02},
+arithsum:{gen:function(){var a1=ri(1,9),d=ri(1,5),n=ri(4,10);return{type:'arithsum',vars:{a1:a1,d:d,n:n},ans:n/2*(2*a1+(n-1)*d)}},tol:0.02},
+geomsum:{gen:function(){var a1=ri(1,6),q=pick([2,-2,0.5,-0.5,1.5,-1.5]),n=ri(3,6);return{type:'geomsum',vars:{a1:a1,q:q,n:n},ans:a1*(1-Math.pow(q,n))/(1-q)}},tol:0.02},
+infseries:{gen:function(){var a1=ri(1,9),q=pick([0.5,-0.5,0.25,-0.25,0.1,-0.1]);return{type:'infseries',vars:{a1:a1,q:q},ans:a1/(1-q)}},tol:0.02},
+cxadd:{gen:function(){var a=ri(-5,5),b=ri(-5,5),c=ri(-5,5),d=ri(-5,5);return{type:'cxadd',vars:{z1:fmtCx(a,b),z2:fmtCx(c,d)},ans:{re:a+c,im:b+d},isCx:true}},tol:0.02},
+cxmul:{gen:function(){var a=ri(-4,4),b=ri(-4,4),c=ri(-4,4),d=ri(-4,4);return{type:'cxmul',vars:{z1:fmtCx(a,b),z2:fmtCx(c,d)},ans:{re:a*c-b*d,im:a*d+b*c},isCx:true}},tol:0.02},
+cxabs:{gen:function(){var re=ri(-6,6),im=ri(-6,6);if(re===0&&im===0)im=3;return{type:'cxabs',vars:{re:re,im:im},ans:Math.hypot(re,im)}},tol:0.02},
+cxconj:{gen:function(){var re=ri(-6,6),im=ri(-6,6);if(im===0)im=4;return{type:'cxconj',vars:{re:re,im:im,imNeg:fmtN(-im)},ans:{re:re,im:-im},isCx:true}},tol:0.02},
+polar:{gen:function(){var re=ri(-6,6),im=ri(-6,6);if(re===0)re=3;if(im===0)im=2;var phi=Math.atan2(im,re)*180/Math.PI;return{type:'polar',vars:{re:re,im:im},ans:phi}},tol:0.3},
+moivre:{gen:function(){var r=pick([1,2,3,0.5]),n=ri(2,5),phi=ri(0,359);return{type:'moivre',vars:{r:r,phi:phi,n:n},ans:Math.pow(r,n)}},tol:0.02},
+mixed:{gen:function(){return pick([TASKS.arith,TASKS.geom,TASKS.arithsum,TASKS.geomsum,TASKS.infseries,TASKS.cxadd,TASKS.cxmul,TASKS.cxabs]).gen()},tol:0.02}
+};
+var LEVEL_TASKS=[['arith','arithsum'],['geom','geomsum'],['infseries','arithsum','geomsum'],['cxadd','cxmul','cxabs','cxconj'],['polar','moivre','mixed']];
+var curTask=null,hintStage=0;
+function newTask(){
+var lv=DB.level;var pool=LEVEL_TASKS[Math.min(lv,5)-1];
+var type=pick(pool);var task=TASKS[type].gen();
+task.tol=TASKS[type].tol;
+curTask=task;hintStage=0;
+renderTask();
+}
+function ansText(t){if(!t)return '';if(t.isCx)return fmtCx(t.ans.re,t.ans.im);return fmtN(t.ans)}
+function renderTask(){
+var p=$('trPrompt');if(p)p.innerHTML=curTask?tf('fkc.t.'+curTask.type+'.p',curTask.vars):'…';
+var inp=$('trAnswer');if(inp){inp.value='';inp.placeholder=t('fkc.answer.ph');}
+var fb=$('trFeedback');if(fb){fb.textContent='';fb.className='feedback';}
+var hb=$('hintBox');if(hb)hb.innerHTML='';
+var pl=$('progLine');if(pl)pl.style.width='0%';
+renderStats();updateProgress();
+}
+function parseNum(str){
+var s=String(str).trim().replace(/\s+/g,'').replace(',', '.');
+if(s==='')return null;
+var m=s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/([+-]?(?:\d+\.?\d*|\.\d+)))?$/);
+if(!m)return null;
+var num=parseFloat(m[1]);if(isNaN(num))return null;
+if(m[2]!==undefined){var den=parseFloat(m[2]);if(den===0)return null;return num/den}
+return num;
+}
+function parseCx(str){
+var s=String(str).trim().replace(/\s+/g,'').replace(/[·⋅]/g,'').replace(/,/g,'.').toLowerCase();
+if(s==='')return null;
+if(!/i$/.test(s)){var r=parseFloat(s);return isNaN(r)?null:{re:r,im:0}}
+var pure=s.match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)i$/);
+if(pure){var c=pure[1];var im=(c===''||c==='+'||c===undefined)?1:(c==='-'?-1:parseFloat(c));return {re:0,im:im}}
+var m=s.match(/^([+-]?\d*\.?\d+)([+-]\d*\.?\d*)?i$/);
+if(!m)return null;
+var re=parseFloat(m[1]);if(isNaN(re))return null;
+var im=(m[2]===undefined)?0:((m[2]==='+')?1:(m[2]==='-')?-1:parseFloat(m[2]));
+return {re:re,im:im};
+}
+function eqCx(a,b,tol){return Math.abs(a.re-b.re)<=tol&&Math.abs(a.im-b.im)<=tol}
+function showHint(n){
+if(!curTask)return;
+hintStage=Math.max(hintStage,n);
+var box=$('hintBox');if(!box)return;
+var html='';
+for(var i=1;i<=hintStage;i++){
+html+='<div class="hint"><b>'+tf('fkc.hint.label',{n:i})+':</b> '+esc(tf('fkc.t.'+curTask.type+'.h'+i,curTask.vars))+'</div>';
+}
+box.innerHTML=html;
+}
+function checkAnswer(){
+if(!curTask)return;
+var inp=$('trAnswer');var raw=inp?inp.value.trim():'';
+if(raw===''){var fb0=$('trFeedback');if(fb0){fb0.className='feedback info';fb0.textContent=t('fkc.fb.input')}return}
+var ok=false;
+if(curTask.isCx){var u=parseCx(raw);ok=!!(u&&eqCx(u,curTask.ans,curTask.tol||0.02))}
+else{var v=parseNum(raw);ok=(v!==null&&Math.abs(v-curTask.ans)<=(curTask.tol||0.02))}
+var fb=$('trFeedback');
+DB.total++;
+if(ok){
+DB.ok++;DB.win++;DB.streak++;if(DB.streak>DB.best)DB.best=DB.streak;
+var pts=10*DB.level;DB.score+=pts;
+if(fb){fb.className='feedback ok';fb.textContent=tf('fkc.fb.correct',{pts:pts,streak:DB.streak})}
+toast(t('fkc.quiz.right'));
+if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;toast(tf('fkc.lv.up',{level:DB.level}))}
+}else{
+DB.streak=0;DB.lose++;DB.win=0;
+if(fb){fb.className='feedback no';fb.textContent=tf('fkc.fb.wrong',{ans:ansText(curTask)})}
+if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;toast(tf('fkc.lv.down',{level:DB.level}))}
+}
+saveDB();renderStats();renderBadges();updateProgress();checkBadges();
+setTimeout(function(){newTask()},1400);
+}
+function resetAll(){
+if(!confirm(t('fkc.reset.confirm')))return;
+DB={score:0,total:0,ok:0,streak:0,best:0,level:1,win:0,lose:0,badges:{},quiz:{},quizDone:0};
+saveDB();renderStats();renderBadges();updateProgress();renderQuiz();newTask();
+toast(t('fkc.quiz.reset'));
+}
+/* ================= EVENT WIRING ================= */
+function bindSlider(id,fn){var el=$(id);if(el)el.addEventListener('input',fn)}
+bindSlider('arA1',renderArith);bindSlider('arD',renderArith);bindSlider('arN',renderArith);
+bindSlider('geA1',renderGeom);bindSlider('geQ',renderGeom);bindSlider('geN',renderGeom);
+bindSlider('seA1',renderSeries);bindSlider('seQ',renderSeries);bindSlider('seN',renderSeries);
+bindSlider('cxRe',renderCx);bindSlider('cxIm',renderCx);
+bindSlider('gzA',renderGauss);bindSlider('gzB',renderGauss);bindSlider('gzR',renderGauss);bindSlider('gzPhi',renderGauss);
+bindSlider('moR',renderMoivre);bindSlider('moPhi',renderMoivre);bindSlider('moN',renderMoivre);
+function setGzMode(m){gzMode=m;var mc=$('modeCart'),mp=$('modePolar'),cc=$('ctlCart'),cp=$('ctlPolar');
+if(mc)mc.classList.toggle('on',m==='cart');if(mp)mp.classList.toggle('on',m==='polar');
+if(cc)cc.style.display=(m==='cart')?'':'none';if(cp)cp.style.display=(m==='polar')?'':'none';
+renderGauss()}
+var _mc=$('modeCart');if(_mc)_mc.addEventListener('click',function(){setGzMode('cart')});
+var _mp=$('modePolar');if(_mp)_mp.addEventListener('click',function(){setGzMode('polar')});
+var _nb=document.querySelectorAll('.nav-btn[data-page]');
+for(var _i=0;_i<_nb.length;_i++){_nb[_i].addEventListener('click',function(){showPage(this.getAttribute('data-page'))})}
+var _mt=document.querySelectorAll('#mobnav .mobtab');
+for(var _j=0;_j<_mt.length;_j++){_mt[_j].addEventListener('click',function(){showPage(this.getAttribute('data-page'))})}
+var _hb=$('hamburger'),_sbar=$('sidebar');
+if(_hb&&_sbar)_hb.addEventListener('click',function(){_sbar.classList.toggle('hidden')});
+var _chk=$('btnCheck');if(_chk)_chk.addEventListener('click',checkAnswer);
+var _skp=$('btnSkip');if(_skp)_skp.addEventListener('click',newTask);
+var _h1=$('btnHint1');if(_h1)_h1.addEventListener('click',function(){showHint(1)});
+var _h2=$('btnHint2');if(_h2)_h2.addEventListener('click',function(){showHint(2)});
+var _h3=$('btnHint3');if(_h3)_h3.addEventListener('click',function(){showHint(3)});
+var _qr=$('btnQuizReset');if(_qr)_qr.addEventListener('click',resetQuiz);
+var _st=$('btnStartTrain');if(_st)_st.addEventListener('click',function(){showPage('train')});
+var _sb2=$('btnStartBasics');if(_sb2)_sb2.addEventListener('click',function(){showPage('basics')});
+var _rs=$('btnReset');if(_rs)_rs.addEventListener('click',resetAll);
+var _ls=$('langSelect');if(_ls)_ls.addEventListener('change',function(){setLang(this.value)});
+var _bi=$('btnInstallLang'),_lf=$('langFile');
+if(_bi&&_lf)_bi.addEventListener('click',function(){_lf.click()});
+if(_lf)_lf.addEventListener('change',function(){
+var f=this.files&&this.files[0];if(!f)return;
+var rd=new FileReader();
+rd.onload=function(){try{var obj=JSON.parse(rd.result);if(installLangPack(obj)){setLang(obj.code);if(_ls)_ls.value=obj.code}}catch(e){toast(t('fkc.lang.badfile'))}};
+rd.readAsText(f);this.value='';
+});
+var _ex=$('btnExportLang');if(_ex)_ex.addEventListener('click',exportLangTemplate);
+/* ================= BOOT ================= */
+applyI18n();
+syncNavLinks();
+renderArith();renderGeom();renderSeries();renderCx();renderGauss();renderMoivre();
+newTask();
+if(URL_LANG&&PRESET_LANGS.indexOf(URL_LANG)>=0){tryFetchLang(URL_LANG)}
+</script>
+</body>
+</html>

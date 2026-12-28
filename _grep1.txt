@@ -1,7 +1,0 @@
-lang/index-ja.json:27:    "main.lead": "スイスの参考書「Formules et tableaux」（DMK/DPK）スタイルの、無料でオフラインのインタラクティブな数学トレーニングです – わかりやすい基礎、クイック確認クイズ、3ステップのヒントシステム、そしてレベル調整つき。",
-lang/zahlenbereiche-induktion-ja.json:18:    "start.lead": "ℕ、ℤ、ℚ、ℝ、ℂ の数集合と完全帰納法による段階的トレーニング – スイスの教科書（DMK/DPK « Formules et tableaux »）準拠 – 問題、ステップ別ヒント、適応型レベル調整付き。",
-lang/zahlenbereiche-induktion-ja.json:59:    "basics.lead": "DMK/DPK « Formules et tableaux » 準拠のメモ：自然数から整数・有理数、そして実数まで – そして ℂ を少し覗く。子ども向けのイメージ（ドミノの連鎖、方程式を割る、挟み打ち）をトレーニング前に確認しよう。",
-trig2 keys: 198
-index ui.guide: "📘 Guide"
-binom ui.guide: "📘 Guide"
-griechisch ui.guide: "📘 Guide"

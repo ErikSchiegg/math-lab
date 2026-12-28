@@ -1,2 +1,0 @@
-MODULES: algebra binom bruch dreiecke-pythagoras dreisatz fehler-finder flaechen-volumen funktionen griechisch grundlagen index koordinaten-vektoren-matrizen lernen-lernen mittelwerte potenzen-wurzeln primzahlen prozent trigonometrie trigonometrie-2 zahlenbereiche-induktion
-COUNT: 20

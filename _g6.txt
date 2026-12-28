@@ -1,3 +1,0 @@
-237:const LANG_PREFIX='trig2';
-241:{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
-242:{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`},

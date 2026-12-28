@@ -1,7 +1,0 @@
-done
-fr: OK keys=138
-it: OK keys=138
-es: OK keys=138
-uk: OK keys=138
-pt: OK keys=138
-ja: OK keys=138

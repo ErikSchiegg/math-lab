@@ -1,6 +1,0 @@
-fr: nav.llernen@24 nav.folgen@25 (after=true) | c19.desc@137 c21.title@138 c21.desc@139 (after=true) lines=145
-it: nav.llernen@24 nav.folgen@25 (after=true) | c19.desc@137 c21.title@138 c21.desc@139 (after=true) lines=145
-es: nav.llernen@24 nav.folgen@25 (after=true) | c19.desc@137 c21.title@138 c21.desc@139 (after=true) lines=145
-uk: nav.llernen@24 nav.folgen@25 (after=true) | c19.desc@137 c21.title@138 c21.desc@139 (after=true) lines=145
-pt: nav.llernen@24 nav.folgen@25 (after=true) | c19.desc@137 c21.title@138 c21.desc@139 (after=true) lines=145
-ja: nav.llernen@24 nav.folgen@25 (after=true) | c19.desc@137 c21.title@138 c21.desc@139 (after=true) lines=145fr parse OK

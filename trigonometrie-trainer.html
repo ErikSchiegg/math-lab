@@ -15,7 +15,7 @@ button,a,.qopt{font-family:inherit;-webkit-tap-highlight-color:transparent;touch
 a{color:var(--blue)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
 #page-start{--pa:var(--teal)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--green)}#page-info{--pa:var(--gold)}
-#sidebar{position:sticky;top:0;width:289px;min-width:289px;height:auto;min-height:100dvh;overflow-y:visible;background:var(--bg2);border-right:1px solid var(--border);padding:18px 14px;transition:margin-left .2s}
+#sidebar{position:sticky;top:0;width:289px;min-width:289px;align-self:stretch;height:auto;min-height:100%;overflow-y:visible;background:var(--bg2);border-right:1px solid var(--border);padding:18px 14px;transition:margin-left .2s}
 #sidebar.hidden{margin-left:-289px}
 #sidebar h1{font-size:16px;color:var(--teal);margin-bottom:4px}
 #sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
@@ -24,7 +24,7 @@ a{color:var(--blue)}::selection{background:rgba(88,166,255,.35)}:focus-visible{o
 .lang-toggle .lflag{font-size:17px;line-height:1}.lang-toggle button span:not(.lflag){font-size:12px}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}
 .lang-toggle button.active{background:linear-gradient(135deg,#16283f,#151d2c);color:var(--blue);border-color:var(--blue)}
 .lang-toggle button.soon{opacity:.5}
-.lang-panel{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:14px;margin-bottom:0}
+.lang-panel{background:transparent;border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:14px;margin-bottom:0}
 .lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}
 .lang-panel select{width:100%;margin-bottom:8px}
 .lang-panel .row{display:flex;gap:6px}
@@ -125,7 +125,7 @@ button.ui{min-height:44px}
 .answer-row input{width:120px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}.sidebar-logo img:hover{opacity:1}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center;background:transparent}.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}.sidebar-logo img:hover{opacity:1}
 
 /* Mobile Schnell-Navigation (<=820px) */
 #mobnav{display:none}
@@ -158,6 +158,7 @@ updateSoundButton();
 <button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Trigonometrie-Trainer</button>
 <button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
 <a class="nav-btn" style="--na:var(--red);text-decoration:none" href="https://github.com/ErikSchiegg/math-lab/issues/new?template=bug_report.md&title=%5Bmath-lab%5D%20trigonometrie-trainer.html" target="_blank" rel="noopener">🐞 Fehler melden</a>
+<a class="nav-btn" style="--na:var(--blue);text-decoration:none" href="mailto:erik.schiegg@gmail.com?subject=%5Bmath-lab%5D%20Fehler%20in%20trigonometrie-trainer.html&body=Modul%3A%20trigonometrie-trainer.html%0ASprache%3A%20%0ALevel%20(1-5)%3A%20%0A%0AAufgabe%20%2F%20Was%20ist%20passiert%3F%0A">✉️ Fehler per E-Mail</a>
 <div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
 <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
 </nav>

@@ -39,10 +39,10 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 ::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
 
 #sidebar{
-  width:289px;min-width:289px;
+  width:289px;min-width:289px;align-self:stretch;
   background:linear-gradient(180deg,var(--bg2),#101623);
   border-right:1px solid var(--border);
-  padding:56px 12px 18px;position:sticky;top:0;height:auto;min-height:100dvh;
+  padding:56px 12px 18px;position:sticky;top:0;height:auto;min-height:100%;
   overflow-y:visible;transition:margin-left .25s
 }
 #sidebar.hidden{margin-left:-289px}
@@ -71,7 +71,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lang-toggle button.soon{opacity:.5}
 .lang-toggle button.soon:hover{opacity:.85}
 
-.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0}
+.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0;background:transparent}
 .lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}
 .lang-panel select{width:100%;margin-bottom:8px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:13px;padding:7px 8px;border-radius:8px}
 .lang-panel .row{display:flex;gap:6px;flex-wrap:nowrap}
@@ -90,7 +90,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .nav-link:hover{background:var(--bg3);color:var(--na,var(--blue));border-left-color:var(--na,var(--blue))}
 .nav-link.home{background:var(--bg3);border-color:var(--border);border-left-color:var(--green);color:var(--green2);margin-top:12px}
 
-.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center;background:transparent}
 .sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
 .sidebar-logo img:hover{opacity:1}
 
@@ -265,6 +265,7 @@ h2::before{content:"$ ";color:var(--dim)}
   <a class="nav-link" style="--na:var(--orange)" href="./folgen-komplex-trainer.html" data-i18n="nav.folgen">∑ Folgen &amp; Komplexe Zahlen</a>
   <a class="nav-link" style="--na:var(--pink)" href="./lernen-lernen-trainer.html" data-i18n="nav.llernen">🧠 Lernen lernen</a>
   <a class="nav-link" style="--na:var(--red)" href="https://github.com/ErikSchiegg/math-lab/issues/new?template=bug_report.md&title=%5Bmath-lab%5D%20" target="_blank" rel="noopener">🐞 Fehler melden</a>
+<a class="nav-link" style="--na:var(--blue);text-decoration:none" href="mailto:erik.schiegg@gmail.com?subject=%5Bmath-lab%5D%20Fehlermeldung&body=Modul%3A%20index.html%0ASprache%3A%20%0ABrowser%2FGer%C3%A4t%3A%20%0A%0AWas%20ist%20passiert%3F%0A">✉️ Fehler per E-Mail</a>
   <div class="sidebar-logo">
     <img src="./Logoohnetext.png" alt="Xi Logo">
   </div>

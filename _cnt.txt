@@ -1,0 +1,21 @@
+346
+--- de dict line range ---
+401:Object.assign(I18N.de,{
+479:Object.assign(I18N.de,{
+522:Object.assign(I18N.de,{
+558:Object.assign(I18N.de,{
+883:Object.assign(I18N.de,{"fkc.x.rising":"steigend ↑","fkc.x.falling":"fallend ↓","fkc.x.constant":"konstant →","fkc.x.conv":"konvergiert (|q|<1)","fkc.x.div":"divergiert (|q|≥1)","fkc.x.convS":"konvergent","fkc.x.divS":"divergent"});
+589:Object.assign(I18N.en,{
+667:Object.assign(I18N.en,{
+724:Object.assign(I18N.en,{
+884:Object.assign(I18N.en,{"fkc.x.rising":"rising ↑","fkc.x.falling":"falling ↓","fkc.x.constant":"constant →","fkc.x.conv":"converges (|q|<1)","fkc.x.div":"diverges (|q|≥1)","fkc.x.convS":"convergent","fkc.x.divS":"divergent"});
+478:});
+521:});
+557:});
+587:});
+666:});
+723:});
+773:});
+957:});
+959:});
+1103:});

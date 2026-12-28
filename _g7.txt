@@ -1,0 +1,35 @@
+./lang/all-en-template.json:2360:   "nav.trig2": "∡ Trigonometry II",
+./lang/index-es.json:23:        "nav.trig2": "∡ Trigonometría II",
+./lang/index-fr.json:23:        "nav.trig2": "∡ Trigonométrie II",
+./lang/index-it.json:23:        "nav.trig2": "∡ Trigonometria II",
+./lang/index-ja.json:23:    "nav.trig2": "∡ 三角比 II",
+./lang/index-pt.json:23:        "nav.trig2": "∡ Trigonometria II",
+./lang/index-uk.json:23:        "nav.trig2": "∡ Тригонометрія II",
+./index.html:254:  <a class="nav-link" style="--na:var(--teal)" href="./trigonometrie-2-trainer.html" data-i18n="nav.trig2">∡ Trigonometrie II</a>
+./index.html:490:      <div class="progline" id="pg-trig2"></div>
+./index.html:543:    'nav.trig2':'∡ Trigonometrie II',
+algebra-trainer.html:231:const LANG_PREFIX='algebra';
+algebra-trainer.html:235:{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
+algebra-trainer.html:236:{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
+algebra-trainer.html:237:{code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
+algebra-trainer.html:238:{code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
+algebra-trainer.html:239:{code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
+algebra-trainer.html:240:{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
+binom-quadratisch-trainer.html:476:const LANG_PREFIX='binom';
+binom-quadratisch-trainer.html:480:{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
+binom-quadratisch-trainer.html:481:{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`},
+binom-quadratisch-trainer.html:482:{code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
+binom-quadratisch-trainer.html:483:{code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
+binom-quadratisch-trainer.html:484:{code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
+binom-quadratisch-trainer.html:485:{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
+bruch-trainer.html:150:const LANG_PREFIX='bruch';
+bruch-trainer.html:154:{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
+bruch-trainer.html:155:{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`,comingSoon:true},
+bruch-trainer.html:156:{code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
+bruch-trainer.html:157:{code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
+bruch-trainer.html:158:{code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
+bruch-trainer.html:159:{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
+dreiecke-pythagoras-trainer.html:365:const LANG_PREFIX='dreiecke-pythagoras';
+dreiecke-pythagoras-trainer.html:369:{code:'fr',name:'Français',flag:'🇫🇷',file:`./lang/${LANG_PREFIX}-fr.json`},
+dreiecke-pythagoras-trainer.html:370:{code:'it',name:'Italiano',flag:'🇮🇹',file:`./lang/${LANG_PREFIX}-it.json`},
+dreiecke-pythagoras-trainer.html:371:{code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},

@@ -1,0 +1,8 @@
+CHECK DONE. suspicious: 52
+parsed OK: 20 FAIL: 0
+EN keys: 198 | JA keys: 198
+MISSING: []
+EXTRA: []
+values without JP chars: 23 (formulas expected)
+VERIFY DONE
+===END===

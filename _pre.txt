@@ -1,0 +1,2 @@
+--- files with key (should be empty) ---
+0

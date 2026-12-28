@@ -1,0 +1,16 @@
+script_lines=782
+script_first="use strict";
+syntax=OK
+runtime=RUN_OK
+de_count=188 en_count=188
+i18n_keys_used=76
+missing_in_DE=none
+missing_in_EN=none
+only_in_DE=none
+only_in_EN=none
+js_static_keys=26
+js_missing_in_DE=none
+js_missing_in_EN=none
+badge_missing=none
+sentinel_present=false
+has_closing_html=true

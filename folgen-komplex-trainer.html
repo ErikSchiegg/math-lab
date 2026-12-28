@@ -220,7 +220,7 @@ updateSoundButton();
 <label class="slab"><span>φ°</span><input type="range" id="gzPhi" min="0" max="350" step="5" value="53"><b id="gzPhiv">53</b></label>
 </div>
 <div class="svgrow">
-<div class="svgcard"><svg id="gaussPlane" viewBox="0 0 340 340" width="340" height="340" role="img" aria-label="Gausssche Zahlenebene"></svg><div class="cap" data-i18n="fkc.cap.gauss">Punkt, Ortsvektor und Winkel φ in der complexen Ebene</div></div>
+<div class="svgcard"><svg id="gaussPlane" viewBox="0 0 340 340" width="340" height="340" role="img" aria-label="Gausssche Zahlenebene"></svg><div class="cap" data-i18n="fkc.cap.gauss">Punkt, Ortsvektor und Winkel φ in der komplexen Ebene</div></div>
 </div>
 <div class="plotinfo">
 <span class="pchip" id="gzCart"><b>?</b></span>
@@ -579,7 +579,7 @@ Object.assign(I18N.de,{
 "fkc.t.polar.h2":"φ = arctan({im}/{re}); korrigiere um 180°, wenn der Realteil negativ ist.",
 "fkc.t.polar.h3":"Berechne arctan({im}/{re}) in Grad und passe den Quadranten an.",
 "fkc.t.moivre.p":"Sei z = {r}·(cos {phi}° + i·sin {phi}°). Wie groß ist |z^n| für n = {n}?",
-"fkc.t.moivre.h1":"Der Betrag einer komplex Zahl in Polarform ist r; beim Potenzieren gilt |z^n| = r^n.",
+"fkc.t.moivre.h1":"Der Betrag einer komplexen Zahl in Polarform ist r; beim Potenzieren gilt |z^n| = r^n.",
 "fkc.t.moivre.h2":"Einsetzen: |z^n| = {r}^{n}.",
 "fkc.t.moivre.h3":"Berechne {r} hoch {n}.",
 "fkc.t.mixed.p":"Gemischte Aufgabe aus allen Themenbereichen. Löse die angegebene Aufgabe.",
@@ -868,18 +868,18 @@ $('geConv').innerHTML='<b>'+(Math.abs(q)<1?tf('fkc.x.conv'):tf('fkc.x.div'))+'</
 function renderSeries(){
 var a1=+$('seA1').value,q=+$('seQ').value,n=+$('seN').value;
 $('seA1v').textContent=fmtN(a1);$('seQv').textContent=fmtN(q);$('seNv').textContent=n;
-var s=0,vals=[];for(var i=1;i<=n;i++){s+=a1*Math.pow(q,i-1);vals.push(s)}
+var sum=0,vals=[];for(var i=1;i<=n;i++){sum+=a1*Math.pow(q,i-1);vals.push(sum)}
 var W=560,H=220,padL=34,padR=12,padT=14,padB=26;var pw=W-padL-padR,ph=H-padT-padB;
 var lo=Math.min(0,Math.min.apply(null,vals)),hi=Math.max.apply(null,vals);
 var S=(Math.abs(1-q)<1e-9)?Infinity:a1/(1-q);
 if(S!==Infinity){hi=Math.max(hi,S);lo=Math.min(lo,S)}
 if(hi-lo<1e-9)hi=lo+1;
-var s='<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="var(--border)"/>';
+var svg='<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="var(--border)"/>';
 var bw=pw/n;
 for(var i=0;i<n;i++){var v=vals[i];var h=ph*(v-lo)/(hi-lo);var x=padL+i*bw+bw*0.18;var w=bw*0.64;var y=padT+ph-(h);
-s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="var(--teal)" rx="2"><title>s'+(i+1)+' = '+fmtN(v)+'</title></rect>';}
-if(S!==Infinity&&isFinite(S)){var yS=padT+ph*(hi-S)/(hi-lo);s+='<line x1="'+padL+'" y1="'+yS.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+yS.toFixed(1)+'" stroke="var(--gold)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(W-padR)+'" y="'+(yS-4).toFixed(1)+'" fill="var(--gold)" font-size="11" text-anchor="end">S = '+fmtN(S)+'</text>';}
-$('seriesPlot').innerHTML=s;
+svg+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="var(--teal)" rx="2"><title>s'+(i+1)+' = '+fmtN(v)+'</title></rect>';}
+if(S!==Infinity&&isFinite(S)){var yS=padT+ph*(hi-S)/(hi-lo);svg+='<line x1="'+padL+'" y1="'+yS.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+yS.toFixed(1)+'" stroke="var(--gold)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(W-padR)+'" y="'+(yS-4).toFixed(1)+'" fill="var(--gold)" font-size="11" text-anchor="end">S = '+fmtN(S)+'</text>';}
+$('seriesPlot').innerHTML=svg;
 $('seLimit').innerHTML='<b>S = '+(S===Infinity?'∞ (divergent)':fmtN(S))+'</b>';
 $('seS15').innerHTML='<b>s'+sub(n)+' = '+fmtN(vals[n-1])+'</b>';
 $('seState').innerHTML='<b>'+(Math.abs(q)<1?tf('fkc.x.convS'):tf('fkc.x.divS'))+'</b>';
@@ -1111,6 +1111,7 @@ applyI18n();
 syncNavLinks();
 renderArith();renderGeom();renderSeries();renderCx();renderGauss();renderMoivre();
 newTask();
+if(URL_LANG==='de'||URL_LANG==='en')setLang(URL_LANG);
 if(URL_LANG&&PRESET_LANGS.indexOf(URL_LANG)>=0){tryFetchLang(URL_LANG)}
 </script>
 </body>

@@ -1,0 +1,13 @@
+    "cheat.t3": "総和記号",
+    "cheat.t4": "統計",
+    "cheat.t5": "解析",
+    "cheat.t6": "幾何",
+    "cheat.t7": "物理",
+    "cheat.t8": "記憶のヒント"
+  }
+}    "quiz.right": "正解",
+    "quiz.wrong": "不正解",
+    "quiz.done": "全8問完了 – すごい！🎉",
+    "quiz.reset": "↺ クイックチェックをリセット"
+  }
+}

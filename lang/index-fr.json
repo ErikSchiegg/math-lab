@@ -139,6 +139,16 @@
         "c21.desc": "Suites arithmétiques & géométriques, séries & formules de somme, convergence, nombres complexes en forme cartésienne & polaire, quatre opérations, module & argument ainsi que de Moivre – avec des widgets d'exploration SVG, un quiz de contrôle rapide et 5 niveaux adaptatifs.",
         "search.ph": "Rechercher un thème ou un terme (ex. : valeur absolue, modulo, n!, Pythagore …)",
         "search.none": "Aucun résultat – essayez un autre terme ou symbole.",
-        "search.open": "Ouvrir →"
+        "search.open": "Ouvrir →",
+        "nav.stochastik": "🎲 Probabilités et statistiques",
+        "c20.title": "Probabilités et statistiques",
+        "c20.desc": "Permutations, variations et combinaisons, coefficients binomiaux et binôme de Newton, probabilité laplacienne, arbres de probabilités, espérance, variance et écart-type – avec widgets d’exploration, quiz de vérification et 5 niveaux adaptatifs.",
+        "path.title": "🧭 Parcours d’apprentissage recommandé",
+        "path.steps": "Fondamentaux → Calcul fractionnaire / Règle de trois / Pourcentages → Algèbre et puissances → Géométrie et trigonométrie → Fonctions et pré-calcul → Vecteurs et matrices → Suites et ℂ → Probabilités et statistiques → Ensembles de nombres et récurrence",
+        "info2.title": "📐 Conventions mathématiques",
+        "info2.l1": "Nombres naturels : ℕ = {1, 2, 3, …} (convention DMK/DPK, commence à 1).",
+        "info2.l2": "√x désigne la racine principale non négative.",
+        "info2.l3": "Angles et formules suivent la référence suisse DMK/DPK « Formules et tables ».",
+        "dash.export": "⇩ Exporter la progression en JSON"
     }
 }

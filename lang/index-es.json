@@ -139,6 +139,16 @@
         "c21.desc": "Sucesiones aritméticas & geométricas, series & fórmulas de suma, convergencia, números complejos en forma cartesiana & polar, cuatro operaciones, módulo & argumento así como de Moivre – con widgets de exploración SVG, quiz de control rápido y 5 niveles adaptativos.",
         "search.ph": "Busca un tema o término (p. ej. valor absoluto, módulo, n!, Pitágoras …)",
         "search.none": "Sin resultados – prueba con otro término o símbolo.",
-        "search.open": "Abrir →"
+        "search.open": "Abrir →",
+        "nav.stochastik": "🎲 Probabilidad y estadística",
+        "c20.title": "Probabilidad y estadística",
+        "c20.desc": "Permutaciones, variaciones y combinaciones, coeficientes binomiales y binomio de Newton, probabilidad laplaciana, árboles de probabilidad, valor esperado, varianza y desviación típica – con widgets exploratorios, prueba rápida y 5 niveles adaptativos.",
+        "path.title": "🧭 Ruta de aprendizaje recomendada",
+        "path.steps": "Fundamentos → Fracciones / Regla de tres / Porcentajes → Álgebra y potencias → Geometría y trigonometría → Funciones y precálculo → Vectores y matrices → Sucesiones y ℂ → Probabilidad y estadística → Conjuntos numéricos e inducción",
+        "info2.title": "📐 Convenciones matemáticas",
+        "info2.l1": "Números naturales: ℕ = {1, 2, 3, …} (convención DMK/DPK, empieza en 1).",
+        "info2.l2": "√x denota la raíz principal no negativa.",
+        "info2.l3": "Ángulos y fórmulas siguen la referencia suiza DMK/DPK « Fórmulas y tablas ».",
+        "dash.export": "⇩ Exportar progreso en JSON"
     }
 }

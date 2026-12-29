@@ -60,11 +60,13 @@ updateSoundButton();
 <button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
 <button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
 <button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Trainer</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px">
 <button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
 <a class="nav-btn" style="--na:var(--red);text-decoration:none" href="https://github.com/ErikSchiegg/math-lab/issues/new?template=bug_report.md&title=%5Bmath-lab%5D%20zahlenbereiche-induktion-trainer.html" target="_blank" rel="noopener">🐞 Fehler melden</a>
 <a class="nav-btn" style="--na:var(--blue);text-decoration:none" href="mailto:erik.schiegg@gmail.com?subject=%5Bmath-lab%5D%20Fehler%20in%20zahlenbereiche-induktion-trainer.html&body=Modul%3A%20zahlenbereiche-induktion-trainer.html%0ASprache%3A%20%0ALevel%20(1-5)%3A%20%0A%0AAufgabe%20%2F%20Was%20ist%20passiert%3F%0A">✉️ Fehler per E-Mail</a>
-<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
-<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+</div>
 </nav>
 <main>
 <section class="page active" id="page-start">

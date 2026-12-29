@@ -72,11 +72,13 @@ updateSoundButton();
 <button class="nav-btn active" data-page="start" data-i18n="nav.start">🏠 Start &amp; Fortschritt</button>
 <button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
 <button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Flächen- &amp; Volumen-Trainer</button>
+<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
+<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+<div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px">
 <button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
 <a class="nav-btn" style="--na:var(--red);text-decoration:none" href="https://github.com/ErikSchiegg/math-lab/issues/new?template=bug_report.md&title=%5Bmath-lab%5D%20flaechen-volumen-trainer.html" target="_blank" rel="noopener">🐞 Fehler melden</a>
 <a class="nav-btn" style="--na:var(--blue);text-decoration:none" href="mailto:erik.schiegg@gmail.com?subject=%5Bmath-lab%5D%20Fehler%20in%20flaechen-volumen-trainer.html&body=Modul%3A%20flaechen-volumen-trainer.html%0ASprache%3A%20%0ALevel%20(1-5)%3A%20%0A%0AAufgabe%20%2F%20Was%20ist%20passiert%3F%0A">✉️ Fehler per E-Mail</a>
-<div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
-<div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
+</div>
 </nav>
 <main>
 <section class="page active" id="page-start">
@@ -310,8 +312,8 @@ updateSoundButton();
 </svg></div>
 </div>
 <p class="muted" data-i18n="acc2.note">Legende: G = Grundfläche · h = Höhe · a, b, c = Kanten · r = Radius. Beim Prisma/Zylinder ist G jede der beiden parallelen Grundflächen.</p>
-<div class="rule-example" data-i18n="acc2.stack"><b>Kindgerechtes Bild 1: Grundfläche stapeln.</b> Ein Prisma (oder Zylinder) ist, als ob man die Grundfläche h-mal genau übereinanderstapelt – deshalb ist das Volumen einfach G · h. Stell dir einen Turm aus Spielkarten vor: jede Karte ist eine Lage mit der Fläche G.</div>
-<div class="rule-example" data-i18n="acc2.third"><b>Kindgerechtes Bild 2: dreimal passt genau hinein.</b> In eine Pyramide (oder einen Kegel) mit gleicher Grundfläche G und gleicher Höhe h passen <b>drei</b> gleiche Pyramiden genau in einen Quader (bzw. Zylinder). Deshalb ist ihr Volumen nur 1/3 · G · h – ein Drittel von G · h.</div>
+<div class="rule-example" data-i18n="acc2.stack"><b>Bild 1: Grundfläche stapeln.</b> Ein Prisma (oder Zylinder) ist, als ob man die Grundfläche h-mal genau übereinanderstapelt – deshalb ist das Volumen einfach G · h. Stell dir einen Turm aus Spielkarten vor: jede Karte ist eine Lage mit der Fläche G.</div>
+<div class="rule-example" data-i18n="acc2.third"><b>Bild 2: dreimal passt genau hinein.</b> In eine Pyramide (oder einen Kegel) mit gleicher Grundfläche G und gleicher Höhe h passen <b>drei</b> gleiche Pyramiden genau in einen Quader (bzw. Zylinder). Deshalb ist ihr Volumen nur 1/3 · G · h – ein Drittel von G · h.</div>
 </div>
 </details>
 <details class="acc">
@@ -331,7 +333,7 @@ updateSoundButton();
 <text x="296" y="140" fill="#8b98b8" font-size="12" text-anchor="middle" font-family="inherit">4 cm</text>
 </svg>
 <p class="muted" style="text-align:center" data-i18n="acc3.svg">Die gestrichelte Linie teilt die L-Form in die Teilrechtecke A₁ und A₂: A_ges = A₁ + A₂ (oder: gross 10 × 14 − Ecke 6 × 4).</p>
-<p data-i18n="acc3.p3"><b>Bei Körpern gilt genau dasselbe:</b> Ein zusammengesetzter Körper wird in Teilkörper zerlegt und die Volumina addiert – V_ges = V₁ + V₂. Passt ein Körper in einen anderen (z. B. ein Loch in einem Würfel), dann werden die Volumina subtrahiert: V_ges = V_aussen − V_innen.</p>
+<div style="margin-top:12px" data-i18n="acc3.p3"><b>Bei Körpern gilt genau dasselbe:</b><ul style="margin:8px 0 0;padding-left:22px;list-style:disc"><li style="margin:5px 0"><b>Zerlegen (addieren):</b> Ein zusammengesetzter Körper wird in Teilkörper zerlegt und die Volumina addiert – V_ges = V₁ + V₂.</li><li style="margin:5px 0"><b>Ergänzen / Loch abziehen:</b> Passt ein Körper in einen anderen (z. B. ein Loch in einem Würfel), dann werden die Volumina subtrahiert: V_ges = V_aussen − V_innen.</li></ul></div>
 </div>
 </details>
 <details class="acc">
@@ -542,13 +544,13 @@ Object.assign(I18N.de,{
 'acc2.th1':'Körper','acc2.th2':'Oberfläche O','acc2.th3':'Volumen V',
 'acc2.f1':'Würfel','acc2.f2':'Quader','acc2.f3':'Prisma','acc2.f4':'Zylinder','acc2.f5':'Pyramide','acc2.f6':'Kegel','acc2.f7':'Kugel',
 'acc2.note':'Legende: G = Grundfläche · h = Höhe · a, b, c = Kanten · r = Radius. Beim Prisma/Zylinder ist G jede der beiden parallelen Grundflächen.',
-'acc2.stack':'<b>Kindgerechtes Bild 1: Grundfläche stapeln.</b> Ein Prisma (oder Zylinder) ist, als ob man die Grundfläche h-mal genau übereinanderstapelt – deshalb ist das Volumen einfach G · h. Stell dir einen Turm aus Spielkarten vor: jede Karte ist eine Lage mit der Fläche G.',
-'acc2.third':'<b>Kindgerechtes Bild 2: dreimal passt genau hinein.</b> In eine Pyramide (oder einen Kegel) mit gleicher Grundfläche G und gleicher Höhe h passen <b>drei</b> gleiche Pyramiden genau in einen Quader (bzw. Zylinder). Deshalb ist ihr Volumen nur 1/3 · G · h – ein Drittel von G · h.',
+'acc2.stack':'<b>Bild 1: Grundfläche stapeln.</b> Ein Prisma (oder Zylinder) ist, als ob man die Grundfläche h-mal genau übereinanderstapelt – deshalb ist das Volumen einfach G · h. Stell dir einen Turm aus Spielkarten vor: jede Karte ist eine Lage mit der Fläche G.',
+'acc2.third':'<b>Bild 2: dreimal passt genau hinein.</b> In eine Pyramide (oder einen Kegel) mit gleicher Grundfläche G und gleicher Höhe h passen <b>drei</b> gleiche Pyramiden genau in einen Quader (bzw. Zylinder). Deshalb ist ihr Volumen nur 1/3 · G · h – ein Drittel von G · h.',
 'acc3.title':'3. Zusammengesetzte Figuren &amp; Körper',
 'acc3.p1':'<b>Methode 1 – Zerlegen:</b> Eine unregelmässige Figur (z. B. L-Form) in zwei (oder mehr) einfache Teile zerlegen, deren Flächen du einzeln berechnest, und die Teile addieren: A_ges = A₁ + A₂.',
 'acc3.p2':'<b>Methode 2 – Ergänzen:</b> Die Figur zum grossen Rechteck auffüllen, dessen Fläche du berechnest, und dann die ergänzte Ecke abziehen: A_ges = A_gross − A_Ecke.',
 'acc3.svg':'Die gestrichelte Linie teilt die L-Form in die Teilrechtecke A₁ und A₂: A_ges = A₁ + A₂ (oder: gross 10 × 14 − Ecke 6 × 4).',
-'acc3.p3':'<b>Bei Körpern gilt genau dasselbe:</b> Ein zusammengesetzter Körper wird in Teilkörper zerlegt und die Volumina addiert – V_ges = V₁ + V₂. Passt ein Körper in einen anderen (z. B. ein Loch in einem Würfel), dann werden die Volumina subtrahiert: V_ges = V_aussen − V_innen.',
+'acc3.p3':'<b>Bei Körpern gilt genau dasselbe:</b><ul style="margin:8px 0 0;padding-left:22px;list-style:disc"><li style="margin:5px 0"><b>Zerlegen (addieren):</b> Ein zusammengesetzter Körper wird in Teilkörper zerlegt und die Volumina addiert – V_ges = V₁ + V₂.</li><li style="margin:5px 0"><b>Ergänzen / Loch abziehen:</b> Passt ein Körper in einen anderen (z. B. ein Loch in einem Würfel), dann werden die Volumina subtrahiert: V_ges = V_aussen − V_innen.</li></ul>',
 'acc4.title':'4. Einheiten sicher umrechnen (Länge, Fläche, Volumen)',
 'acc4.p1':'<b>Beim Umrechnen zählt, wie viele Schritte du machst:</b> Jeder Schritt zu einer kleineren Einheit multipliziert, jeder Schritt zu einer grösseren Einheit dividiert. Bei der Länge ist ein Schritt Faktor 10 – bei der Fläche Faktor 100 (10 · 10) – beim Volumen Faktor 1000 (10 · 10 · 10).',
 'acc4.lenT':'Länge – Faktor 10','acc4.lenX':'Ein Schritt nach unten (m → dm → cm → mm): mal 10. Ein Schritt nach oben: durch 10. Beispiel: 2,5 m = 250 cm (zwei Schritte × 10).',
@@ -702,13 +704,13 @@ Object.assign(I18N.en,{
 'acc2.th1':'Solid','acc2.th2':'Surface O','acc2.th3':'Volume V',
 'acc2.f1':'Cube','acc2.f2':'Cuboid','acc2.f3':'Prism','acc2.f4':'Cylinder','acc2.f5':'Pyramid','acc2.f6':'Cone','acc2.f7':'Sphere',
 'acc2.note':'Legend: G = base area · h = height · a, b, c = edges · r = radius. For prism/cylinder, G is either of the two parallel base faces.',
-'acc2.stack':'<b>Kid-friendly picture 1: stacking the base.</b> A prism (or cylinder) is as if you stacked the base area exactly h times on top of each other – that is why the volume is simply G · h. Imagine a tower of playing cards: each card is one layer with area G.',
-'acc2.third':'<b>Kid-friendly picture 2: three fit exactly.</b> <b>Three</b> identical pyramids (or cones) with the same base area G and the same height h fit exactly into a cuboid (or cylinder). That is why their volume is only 1/3 · G · h – one third of G · h.',
+'acc2.stack':'<b>Picture 1: stacking the base.</b> A prism (or cylinder) is as if you stacked the base area exactly h times on top of each other – that is why the volume is simply G · h. Imagine a tower of playing cards: each card is one layer with area G.',
+'acc2.third':'<b>Picture 2: three fit exactly.</b> <b>Three</b> identical pyramids (or cones) with the same base area G and the same height h fit exactly into a cuboid (or cylinder). That is why their volume is only 1/3 · G · h – one third of G · h.',
 'acc3.title':'3. Composite figures &amp; solids',
 'acc3.p1':'<b>Method 1 – splitting:</b> Cut an irregular shape (e. g. an L-shape) into two (or more) simple parts, calculate their areas separately and add them up: A_total = A₁ + A₂.',
 'acc3.p2':'<b>Method 2 – completing:</b> Fill the shape up into a large rectangle, calculate its area, and then subtract the added corner: A_total = A_big − A_corner.',
 'acc3.svg':'The dashed line splits the L-shape into the rectangles A₁ and A₂: A_total = A₁ + A₂ (or: big 10 × 14 − corner 6 × 4).',
-'acc3.p3':'<b>The same applies to solids:</b> A composite solid is split into parts and the volumes are added – V_total = V₁ + V₂. If one solid fits inside another (e. g. a hole in a cube), the volumes are subtracted: V_total = V_outside − V_inside.',
+'acc3.p3':'<b>The same applies to solids:</b><ul style="margin:8px 0 0;padding-left:22px;list-style:disc"><li style="margin:5px 0"><b>Splitting (adding):</b> A composite solid is split into parts and the volumes are added – V_total = V₁ + V₂.</li><li style="margin:5px 0"><b>Completing / subtracting a hole:</b> If one solid fits inside another (e. g. a hole in a cube), the volumes are subtracted: V_total = V_outside − V_inside.</li></ul>',
 'acc4.title':'4. Converting units with confidence (length, area, volume)',
 'acc4.p1':'<b>When converting, what counts is how many steps you take:</b> Each step to a smaller unit multiplies, each step to a larger unit divides. For length one step is factor 10 – for area factor 100 (10 · 10) – for volume factor 1000 (10 · 10 · 10).',
 'acc4.lenT':'Length – factor 10','acc4.lenX':'One step down (m → dm → cm → mm): times 10. One step up: divide by 10. Example: 2.5 m = 250 cm (two steps × 10).',

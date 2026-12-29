@@ -170,8 +170,30 @@ updateSoundButton();
 <div class="rule-example" data-i18n="acc5.note">Merksatz: Gleichung = Waage. Was du auf einer Seite tust, musst du auf beiden tun – und am Ende lohnt sich immer die Probe.</div>
 </div>
 </details>
+<details class="acc">
+<summary data-i18n="acc6.title">6. Ungleichungen &amp; Beträge</summary>
+<div class="acc-body">
+<p data-i18n="acc6.p1">Eine <b>Ungleichung</b> wie 2x − 3 &lt; 7 wird fast wie eine Gleichung gelöst. Aber Achtung – die goldene Regel:</p>
+<span class="formula">Multipliziert oder dividiert man beide Seiten mit einer <b>negativen</b> Zahl, dreht sich das Ungleichheitszeichen um:  −2x &lt; 6  ⟺  x &gt; −3</span>
+<p data-i18n="acc6.p2">Der <b>Betrag</b> |x − a| ist die Entfernung von x zur Zahl a – er ist nie negativ. Daher gilt für b &gt; 0:</p>
+<span class="formula">|x − a| = b  ⟺  x = a + b  oder  x = a − b      |x − a| &lt; b  ⟺  a − b &lt; x &lt; a + b      |x − a| &gt; b  ⟺  x &lt; a − b  oder  x &gt; a + b</span>
+<p data-i18n="acc6.p3">Spezialfall: Eine Gleichung wie |x − 3| = −2 hat <b>keine Lösung</b> – ein Betrag ist nie negativ. Auch |x| &lt; −5 ist unlösbar, |x| &gt; −5 dagegen immer wahr.</p>
+<div class="rule-example" data-i18n="acc6.ex">Beispiel: |2x − 4| = 6  ⟺  2x − 4 = 6 oder 2x − 4 = −6  ⟺  x = 5 oder x = −1.</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc7.title">7. Faktorisieren, Vieta &amp; 3×3-Ausblick</summary>
+<div class="acc-body">
+<p data-i18n="acc7.p1"><b>Faktorisieren</b> ist das Zurückdrehen des Ausmultiplizierens. Drei Werkzeuge: <b>ausklammern</b> (6x + 9 = 3(2x + 3)), <b>binomische Formeln rückwärts</b> (x² + 6x + 9 = (x + 3)²) und <b>quadratische Terme</b> zerlegen (x² + 5x + 6 = (x + 2)(x + 3)).</p>
+<p data-i18n="acc7.p2"><b>Vieta-Formeln:</b> Bei x² + px + q = 0 mit den Lösungen x₁ und x₂ gilt ohne jede Rechnung:</p>
+<span class="formula">x₁ + x₂ = −p      und      x₁ · x₂ = q</span>
+<p data-i18n="acc7.p3">Beispiel: x² − 5x + 6 = 0 → Summe der Lösungen ist 5, Produkt ist 6 → x₁ = 2, x₂ = 3. Probe: 2 + 3 = 5 ✓ und 2 · 3 = 6 ✓. Mit Vieta checkst du jede Lösungsmenge in Sekunden.</p>
+<p data-i18n="acc7.p4"><b>Ausblick – 3×3-Systeme:</b> Drei Gleichungen mit drei Variablen löst man mit dem <b>Additionsverfahren</b> wie mit 2×2-Systemen – nur eine Variable wird nach der anderen eliminiert. Später kommt die <b>Determinante</b> als kompakte Lösungsformel (Cramers Regel) – genau das Thema des Koordinaten-, Vektoren- &amp; Matrizen-Trainers.</p>
+<div class="rule-example" data-i18n="acc7.ex">Beispiel: 2x + 4 = 2(x + 2) — Ausklammern ist die Umkehrung von 2(x + 2) = 2x + 4.</div>
+</div>
+</details>
 <div class="card">
-<h3 data-i18n="quiz.title">6. Schnellcheck: Terme, Umformungen &amp; Gleichungssysteme</h3>
+<h3 data-i18n="quiz.title">8. Schnellcheck: Terme, Umformungen &amp; Gleichungssysteme</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit Erklaerung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zuruecksetzen</button></div>
@@ -273,7 +295,7 @@ Object.assign(I18N.de,{
 'lvl.2':'Stufe 2 – Zweischritt-Gleichungen & Klammern (a·x + b = c, Variable auf beiden Seiten)',
 'lvl.3':'Stufe 3 – Brüche, Dezimalzahlen & Textaufgaben (Ergebnis auch als Bruch eingbar)',
 'lvl.4':'Stufe 4 – Lineare Gleichungssysteme: Gleich- & Einsetzungsverfahren (x und y)',
-'lvl.5':'Stufe 5 – LGS: Additionsverfahren & Textaufgaben (x und y)',
+'lvl.5':'Stufe 5 – LGS & Profi-Themen: Additionsverfahren, Textaufgaben, Ungleichungen, Beträge & Vieta',
 'weak.term-eval':'Term auswerten','weak.term-coef':'Terme zusammenfassen','weak.eq-einfach':'Einfache Gleichungen','weak.eq-zweischritt':'Zweischritt-Gleichungen','weak.eq-seitig':'Variable auf beiden Seiten','weak.eq-klammern':'Klammern & Gleichungen','weak.rat':'Brüche & Dezimalzahlen','weak.text':'Textaufgaben','weak.lgs-eq':'LGS: Gleich-/Einsetzen','weak.lgs-allg':'LGS: Additionsverfahren','weak.lgs-text':'LGS-Textaufgaben',
 'basics.h2':'grundlagen --theorie','basics.lead':'Algebra-Kurzreferenz: Terme, Klammern, Gleichungen, Gleichungssysteme – zum Nachschlagen vor dem Training.',
 'acc1.title':'1. Terme, Variablen, Koeffizienten & Konstanten','acc1.p1':'Eine <b>Variable</b> (z. B. x oder y) steht fuer eine unbekannte Zahl. Ein <b>Koeffizient</b> ist die Zahl direkt vor der Variablen (bei 3x ist es 3), eine <b>Konstante</b> ein Term ohne Variable (bei x + 5 ist es 5).','acc1.p2':'Nur <b>gleichartige Terme</b> – also Terme mit derselben Variablenkombination – duerfen addiert oder subtrahiert werden:','acc1.ex':'Beispiel: 5a + 3b + 2a − b = 7a + 2b',
@@ -283,7 +305,37 @@ Object.assign(I18N.de,{
 'acc5.title':'5. Typische Fehler & Tipps','acc5.t1':'Vorzeichenfehler bei Minusklammern','acc5.t1x':'−(x − 4) = −x + 4, nicht −x − 4. Das Minus vor der Klammer gilt fuer jedes Glied darin.','acc5.t2':'Term vergessen beim Ausmultiplizieren','acc5.t2x':'2(x + 3) = 2x + 6, nicht 2x + 3. Jeder Term in der Klammer wird multipliziert.','acc5.t3':'Division durch 0','acc5.t3x':'Division durch 0 ist nicht definiert. Pruefe immer, ob dein Divisor null werden kann.','acc5.note':'Merksatz: Gleichung = Waage. Was du auf einer Seite tust, musst du auf beiden tun – und am Ende lohnt sich immer die Probe.'
 });
 Object.assign(I18N.de,{
-'quiz.title':'6. Schnellcheck: Terme, Umformungen & Gleichungssysteme','quiz.lead':'Acht kurze Fragen – jede Antwort mit Erklaerung.','quiz.reset':'↺ Schnellcheck zuruecksetzen','quiz.score':'{ok} von {n} richtig','quiz.yes':'Ja','quiz.no':'Nein','quiz.right':'Richtig','quiz.wrong':'Falsch','quiz.one':'Genau eine','quiz.none':'Keine','quiz.inf':'Unendlich viele',
+'acc6.title':'6. Ungleichungen & Beträge',
+'acc6.p1':'Eine <b>Ungleichung</b> wie 2x − 3 &lt; 7 wird fast wie eine Gleichung gelöst. Aber Achtung – die goldene Regel:',
+'acc6.p2':'Der <b>Betrag</b> |x − a| ist die Entfernung von x zur Zahl a – er ist nie negativ. Daher gilt für b &gt; 0:',
+'acc6.p3':'Spezialfall: Eine Gleichung wie |x − 3| = −2 hat <b>keine Lösung</b> – ein Betrag ist nie negativ. Auch |x| &lt; −5 ist unlösbar, |x| &gt; −5 dagegen immer wahr.',
+'acc6.ex':'Beispiel: |2x − 4| = 6  ⟺  2x − 4 = 6 oder 2x − 4 = −6  ⟺  x = 5 oder x = −1.',
+'acc7.title':'7. Faktorisieren, Vieta & 3×3-Ausblick',
+'acc7.p1':'<b>Faktorisieren</b> ist das Zurückdrehen des Ausmultiplizierens. Drei Werkzeuge: <b>ausklammern</b> (6x + 9 = 3(2x + 3)), <b>binomische Formeln rückwärts</b> (x² + 6x + 9 = (x + 3)²) und <b>quadratische Terme</b> zerlegen (x² + 5x + 6 = (x + 2)(x + 3)).',
+'acc7.p2':'<b>Vieta-Formeln:</b> Bei x² + px + q = 0 mit den Lösungen x₁ und x₂ gilt ohne jede Rechnung:',
+'acc7.p3':'Beispiel: x² − 5x + 6 = 0 → Summe der Lösungen ist 5, Produkt ist 6 → x₁ = 2, x₂ = 3. Probe: 2 + 3 = 5 ✓ und 2 · 3 = 6 ✓. Mit Vieta checkst du jede Lösungsmenge in Sekunden.',
+'acc7.p4':'<b>Ausblick – 3×3-Systeme:</b> Drei Gleichungen mit drei Variablen löst man mit dem <b>Additionsverfahren</b> wie mit 2×2-Systemen – nur eine Variable wird nach der anderen eliminiert. Später kommt die <b>Determinante</b> als kompakte Lösungsformel (Cramers Regel) – genau das Thema des Koordinaten-, Vektoren- & Matrizen-Trainers.',
+'acc7.ex':'Beispiel: 2x + 4 = 2(x + 2) — Ausklammern ist die Umkehrung von 2(x + 2) = 2x + 4.',
+'t.ineq':'Löse die Ungleichung und gib die <b>kleinste ganzzahlige Lösung</b> an:<br><b>{eq}</b>',
+'h.ineq1':'Strategie: Bringe alles nach x und teile dann durch den Koeffizienten von x. Achtung: Division mit einer <b>negativen</b> Zahl dreht das Ungleichheitszeichen um!',
+'h.ineq2':'Nach dem Umformen: <b>{s1}</b>. Teile beide Seiten durch {a} – beachte das Vorzeichen von {a}!',
+'h.ineq3':'Schritt 1: {s1}.<br>Schritt 2: Division durch {a} ({flip}) ⟹ x &gt; {k}.<br>Ergebnis: kleinste ganzzahlige Lösung = <b>{ans}</b>.<br>Probe: {chk} ✓',
+'t.abs':'Löse die Betragsgleichung nach x auf und gib die <b>grösste Lösung</b> an:<br><b>{eq}</b>',
+'h.abs1':'Strategie: |…| = b bedeutet „Entfernung = b“. Der Ausdruck im Betrag kann <b>b</b> oder <b>−b</b> sein – das sind zwei Gleichungen!',
+'h.abs2':'Zerlege in zwei Fälle: {eq} ⟹ {v} = {rhs1} oder {v} = {rhs2}.',
+'h.abs3':'Schritt 1: {s1}.<br>Schritt 2: {s2} ⟹ die Lösungen sind x = {lo} und x = {hi}.<br>Ergebnis: grösste Lösung = <b>{ans}</b>.<br>Probe: |{eqL}| = |{chkv}| = {b} ✓',
+'t.absnone':'Wie <b>viele Lösungen</b> hat die Gleichung?<br><b>{eq}</b>',
+'h.absnone1':'Strategie: Was kann ein Betrag sein – negative Zahlen, Null, positive Zahlen?',
+'h.absnone2':'Ein Betrag ist immer ≥ 0. Die rechte Seite hier ist <b>{rhs}</b> – negativ oder nicht?',
+'h.absnone3':'Ein Betrag kann nie gleich einer negativen Zahl sein. Also gibt es <b>keine</b> Lösung – die Anzahl ist <b>{ans}</b>.',
+'t.vieta':'Die Gleichung <b>{eq}</b> hat die Lösungen x₁ und x₂ (ohne sie zu berechnen!). Mit den <b>Vieta-Formeln</b>: Wie gross ist x₁ + x₂?',
+'h.vieta1':'Strategie: Bringe die Gleichung auf die Form x² + px + q = 0 und lies p ab. Vieta: x₁ + x₂ = −p.',
+'h.vieta2':'Vergleich mit x² + px + q = 0: hier ist p = {p}. Also x₁ + x₂ = −p = ?',
+'h.vieta3':'Die Gleichung hat die Form x² + px + q = 0 mit p = {p} und q = {q}. Vieta: x₁ + x₂ = −p = <b>{ans}</b> (und x₁ · x₂ = q = {q}).',
+'weak.ineq':'Ungleichungen','weak.abs':'Betragsgleichungen','weak.absnone':'Betrag ohne Lösung','weak.vieta':'Vieta-Formeln',
+});
+Object.assign(I18N.de,{
+'quiz.title':'8. Schnellcheck: Terme, Umformungen & Gleichungssysteme','quiz.lead':'Acht kurze Fragen – jede Antwort mit Erklaerung.','quiz.reset':'↺ Schnellcheck zuruecksetzen','quiz.score':'{ok} von {n} richtig','quiz.yes':'Ja','quiz.no':'Nein','quiz.right':'Richtig','quiz.wrong':'Falsch','quiz.one':'Genau eine','quiz.none':'Keine','quiz.inf':'Unendlich viele',
 'q1':'Sind 3x und 5x gleichartige Terme?','q2':'Sind 2x und 2y gleichartige Terme?','q3':'Vereinfacht: 3x + 2y − x + 4y = 2x + 6y – richtig oder falsch?','q4':'Umformung: x + 5 = 12 ⟹ x = 12 − 5. Korrekte Aequivalenzumformung?','q5':'Umformung: 2x = 10 ⟹ x = 10 · 2. Korrekte Aequivalenzumformung?','q6':'System: y = 2x + 1 und y = 2x + 5. Wie viele Loesungen hat es?','q7':'System: x + y = 5 und 2x + 2y = 10. Wie viele Loesungen hat es?','q8':'Zwei Geraden schneiden sich genau einmal. Wie viele Loesungen hat das zugehoerige Gleichungssystem?',
 'expl1':'<b class="ok">Richtig:</b> Gleiche Variable x – nur die Koeffizienten unterscheiden sich (3 und 5).','expl2':'<b class="no">Falsch:</b> x und y sind verschiedene Variablen – 2x und 2y bleiben getrennt.','expl3':'<b class="ok">Richtig:</b> (3 − 1)x + (2 + 4)y = 2x + 6y.','expl4':'<b class="ok">Korrekt:</b> Auf beiden Seiten wird 5 subtrahiert – die Waage bleibt im Gleichgewicht.','expl5':'<b class="no">Inkorrekt:</b> Richtig waere x = 10 : 2 = 5. Hier muss man durch 2 dividieren, nicht multiplizieren.','expl6':'<b class="no">Keine Loesung:</b> Beide Geraden haben dieselbe Steigung 2, aber verschiedene y-Achsenabschnitte – sie sind parallel.','expl7':'<b class="ok">Unendlich viele:</b> Die zweite Gleichung ist das 2-fache der ersten – beide beschreiben dieselbe Gerade.','expl8':'<b class="ok">Genau eine Loesung:</b> Der Schnittpunkt zweier sich schneidender Geraden ist eindeutig.',
 'train.h2':'train --algebra --adaptiv','train.level':'Stufe','train.task':'Aufgabe','train.quit':'✖ Beenden','train.streak':'Serie','train.acc':'Trefferquote','train.hints':'Tipps','train.check':'✓ Pruefen','train.next':'Weiter →','train.uprogress':'Noch {need} Aufgaben in Folge richtig bis zum Stufenaufstieg',
@@ -354,7 +406,7 @@ Object.assign(I18N.en,{
 'lvl.2':'Level 2 – Two-step equations & brackets (a·x + b = c, variable on both sides)',
 'lvl.3':'Level 3 – Fractions, decimals & word problems (answer also enterable as fraction)',
 'lvl.4':'Level 4 – Systems of equations: substitution & elimination (x and y)',
-'lvl.5':'Level 5 – Systems: addition method & word problems (x and y)',
+'lvl.5':'Level 5 – Systems & pro topics: addition method, word problems, inequalities, absolute values & Vieta',
 'weak.term-eval':'Evaluate expressions','weak.term-coef':'Combine like terms','weak.eq-einfach':'Simple equations','weak.eq-zweischritt':'Two-step equations','weak.eq-seitig':'Variable on both sides','weak.eq-klammern':'Brackets & equations','weak.rat':'Fractions & decimals','weak.text':'Word problems','weak.lgs-eq':'Systems: substitution/equating','weak.lgs-allg':'Systems: addition method','weak.lgs-text':'System word problems',
 'basics.h2':'basics --theory','basics.lead':'Algebra quick reference: expressions, brackets, equations, systems of equations – for revision before training.',
 'acc1.title':'1. Expressions, variables, coefficients & constants','acc1.p1':'A <b>variable</b> (e.g. x or y) stands for an unknown number. A <b>coefficient</b> is the number directly in front of the variable (in 3x it is 3), a <b>constant</b> is a term without a variable (in x + 5 it is 5).','acc1.p2':'Only <b>like terms</b> – terms with the same variable combination – may be added or subtracted:','acc1.ex':'Example: 5a + 3b + 2a − b = 7a + 2b',
@@ -364,7 +416,37 @@ Object.assign(I18N.en,{
 'acc5.title':'5. Common mistakes & tips','acc5.t1':'Sign errors with minus brackets','acc5.t1x':'−(x − 4) = −x + 4, not −x − 4. The minus sign in front of the bracket applies to every term inside.','acc5.t2':'Forgetting a term when distributing','acc5.t2x':'2(x + 3) = 2x + 6, not 2x + 3. Every term inside the bracket gets multiplied.','acc5.t3':'Division by 0','acc5.t3x':'Division by 0 is undefined. Always check whether your divisor could become zero.','acc5.note':'Rule of thumb: equation = balance scale. Whatever you do to one side, do to both – and always double-check at the end.'
 });
 Object.assign(I18N.en,{
-'quiz.title':'6. Quick check: expressions, transformations & systems','quiz.lead':'Eight short questions – every answer comes with an explanation.','quiz.reset':'↺ Reset quick check','quiz.score':'{ok} of {n} correct','quiz.yes':'Yes','quiz.no':'No','quiz.right':'Correct','quiz.wrong':'Incorrect','quiz.one':'Exactly one','quiz.none':'None','quiz.inf':'Infinitely many',
+'acc6.title':'6. Inequalities & absolute values',
+'acc6.p1':'An <b>inequality</b> like 2x − 3 &lt; 7 is solved almost like an equation. But beware – the golden rule:',
+'acc6.p2':'The <b>absolute value</b> |x − a| is the distance from x to the number a – it is never negative. Therefore, for b &gt; 0:',
+'acc6.p3':'Special case: an equation like |x − 3| = −2 has <b>no solution</b> – an absolute value is never negative. Likewise |x| &lt; −5 is unsolvable, while |x| &gt; −5 is always true.',
+'acc6.ex':'Example: |2x − 4| = 6  ⟺  2x − 4 = 6 or 2x − 4 = −6  ⟺  x = 5 or x = −1.',
+'acc7.title':'7. Factoring, Vieta & a 3×3 outlook',
+'acc7.p1':'<b>Factoring</b> is expanding in reverse. Three tools: <b>factoring out</b> (6x + 9 = 3(2x + 3)), <b>binomial formulas backwards</b> (x² + 6x + 9 = (x + 3)²) and <b>splitting quadratic terms</b> (x² + 5x + 6 = (x + 2)(x + 3)).',
+'acc7.p2':'<b>Vieta\'s formulas:</b> For x² + px + q = 0 with roots x₁ and x₂, the following holds without any calculation:',
+'acc7.p3':'Example: x² − 5x + 6 = 0 → the sum of the roots is 5, the product is 6 → x₁ = 2, x₂ = 3. Check: 2 + 3 = 5 ✓ and 2 · 3 = 6 ✓. With Vieta you can verify any solution set in seconds.',
+'acc7.p4':'<b>Outlook – 3×3 systems:</b> Three equations with three variables are solved with the <b>elimination method</b> just like 2×2 systems – only one variable is eliminated after the other. Later comes the <b>determinant</b> as a compact solution formula (Cramer\'s rule) – exactly the topic of the coordinates, vectors & matrices trainer.',
+'acc7.ex':'Example: 2x + 4 = 2(x + 2) — factoring out is the reverse of 2(x + 2) = 2x + 4.',
+'t.ineq':'Solve the inequality and give the <b>smallest integer solution</b>:<br><b>{eq}</b>',
+'h.ineq1':'Strategy: Isolate x, then divide by the coefficient of x. Careful: dividing by a <b>negative</b> number flips the inequality sign!',
+'h.ineq2':'After rearranging: <b>{s1}</b>. Divide both sides by {a} – watch the sign of {a}!',
+'h.ineq3':'Step 1: {s1}.<br>Step 2: divide by {a} ({flip}) ⟹ x &gt; {k}.<br>Result: smallest integer solution = <b>{ans}</b>.<br>Check: {chk} ✓',
+'t.abs':'Solve the absolute value equation for x and give the <b>largest solution</b>:<br><b>{eq}</b>',
+'h.abs1':'Strategy: |…| = b means "distance = b". The expression inside the absolute value can be <b>b</b> or <b>−b</b> – that\'s two equations!',
+'h.abs2':'Split into two cases: {eq} ⟹ {v} = {rhs1} or {v} = {rhs2}.',
+'h.abs3':'Step 1: {s1}.<br>Step 2: {s2} ⟹ the solutions are x = {lo} and x = {hi}.<br>Result: largest solution = <b>{ans}</b>.<br>Check: |{eqL}| = |{chkv}| = {b} ✓',
+'t.absnone':'<b>How many solutions</b> does the equation have?<br><b>{eq}</b>',
+'h.absnone1':'Strategy: What can an absolute value be – negative numbers, zero, positive numbers?',
+'h.absnone2':'An absolute value is always ≥ 0. The right-hand side here is <b>{rhs}</b> – is it negative or not?',
+'h.absnone3':'An absolute value can never equal a negative number. So there is <b>no</b> solution – the count is <b>{ans}</b>.',
+'t.vieta':'The equation <b>{eq}</b> has roots x₁ and x₂ (without calculating them!). With <b>Vieta\'s formulas</b>: how big is x₁ + x₂?',
+'h.vieta1':'Strategy: Bring the equation into the form x² + px + q = 0 and read off p. Vieta: x₁ + x₂ = −p.',
+'h.vieta2':'Compare with x² + px + q = 0: here p = {p}. So x₁ + x₂ = −p = ?',
+'h.vieta3':'The equation has the form x² + px + q = 0 with p = {p} and q = {q}. Vieta: x₁ + x₂ = −p = <b>{ans}</b> (and x₁ · x₂ = q = {q}).',
+'weak.ineq':'Inequalities','weak.abs':'Absolute value equations','weak.absnone':'Absolute value, no solution','weak.vieta':'Vieta\'s formulas',
+});
+Object.assign(I18N.en,{
+'quiz.title':'8. Quick check: expressions, transformations & systems','quiz.lead':'Eight short questions – every answer comes with an explanation.','quiz.reset':'↺ Reset quick check','quiz.score':'{ok} of {n} correct','quiz.yes':'Yes','quiz.no':'No','quiz.right':'Correct','quiz.wrong':'Incorrect','quiz.one':'Exactly one','quiz.none':'None','quiz.inf':'Infinitely many',
 'q1':'Are 3x and 5x like terms?','q2':'Are 2x and 2y like terms?','q3':'Simplified: 3x + 2y − x + 4y = 2x + 6y – correct or incorrect?','q4':'Transformation: x + 5 = 12 ⟹ x = 12 − 5. Correct equivalent transformation?','q5':'Transformation: 2x = 10 ⟹ x = 10 · 2. Correct equivalent transformation?','q6':'System: y = 2x + 1 and y = 2x + 5. How many solutions does it have?','q7':'System: x + y = 5 and 2x + 2y = 10. How many solutions does it have?','q8':'Two lines intersect exactly once. How many solutions does the corresponding system have?',
 'expl1':'<b class="ok">Correct:</b> Same variable x – only the coefficients differ (3 and 5).','expl2':'<b class="no">Incorrect:</b> x and y are different variables – 2x and 2y stay separate.','expl3':'<b class="ok">Correct:</b> (3 − 1)x + (2 + 4)y = 2x + 6y.','expl4':'<b class="ok">Correct:</b> 5 is subtracted from both sides – the balance stays level.','expl5':'<b class="no">Incorrect:</b> The right step is x = 10 : 2 = 5. Here you must divide by 2, not multiply.','expl6':'<b class="no">No solution:</b> Both lines have slope 2 but different y-intercepts – they are parallel.','expl7':'<b class="ok">Infinitely many:</b> The second equation is twice the first – both describe the same line.','expl8':'<b class="ok">Exactly one solution:</b> The intersection point of two crossing lines is unique.',
 'train.h2':'train --algebra --adaptive','train.level':'Level','train.task':'Task','train.quit':'✖ Quit','train.streak':'Streak','train.acc':'Accuracy','train.hints':'Hints','train.check':'✓ Check','train.next':'Next →','train.uprogress':'{need} more correct in a row to level up',
@@ -483,7 +565,8 @@ const denom=a2+b2*m1;if(denom===0)return genL4();
 const c2=a2*x+b2*(m1*x+b1),e1=eqY(m1,b1),e2=sum([[a2,'x'],[b2,'y']])+' = '+fmt(c2);
 return mkTask({key:'lgs-eq',level:4,kind:'xy',answer:{x:x,y:y},pk:'t.lgs',pv:{e1:e1,e2:e2},h1k:'h.ins1',h1p:{},h2k:'h.ins2',h2p:{eq2:fmt(denom)+v0()+' = '+fmt(c2-b2*b1)},h3k:'h.ins3',h3p:{probe:t('probe'),x:String(x),y:String(y),chk1:fmt(y)+' = '+fmt(m1*x+b1),chk2:fmt(a2*x)+' + '+fmt(b2*y)+' = '+fmt(c2)}})}
 function genL5(){
-if(Math.random()<0.6){
+const r=Math.random();
+if(r<0.3){
 const a1=randi(1,4),b1=randi(1,4),a2=randi(1,4),b2=randi(1,4);
 const k1=b2,k2=b1,d=a1*k1-a2*k2;if(d===0)return genL5();
 const x=randi(-4,5),y=randi(-5,6),c1=a1*x+b1*y,c2=a2*x+b2*y,rhs=c1*k1-c2*k2;
@@ -492,10 +575,31 @@ const e1s=sum([[a1*k1,'x'],[b1*k1,'y']])+' = '+fmt(c1*k1),e2s=sum([[a2*k2,'x'],[
 const elim=fmt(a1*k1)+v0()+' − '+fmt(a2*k2)+v0()+' = '+fmt(rhs)+' ⟹ '+fmt(d)+v0()+' = '+fmt(rhs);
 const probeEq=fmt(a1)+'·('+fmt(x)+') + '+fmt(b1)+'·('+fmt(y)+') = '+fmt(c1);
 return mkTask({key:'lgs-allg',level:5,kind:'xy',answer:{x:x,y:y},mid:{value:rhs},pk:'t.lgs',pv:{e1:e1,e2:e2},h1k:'h.add1',h1p:{k1:String(k1),k2:String(k2),v:'y'},h2k:'h.add2',h2p:{e1s:e1s,e2s:e2s},h3k:'h.add3',h3p:{probe:t('probe'),elim:elim,x:String(x),y:String(y),chk1:probeEq,chk2:fmt(a2)+'·('+fmt(x)+') + '+fmt(b2)+'·('+fmt(y)+') = '+fmt(c2)}})}
+if(r<0.5){
 const x=randi(3,9),y=randi(2,6),c1=2*x+3*y,c2=4*x+y,rhs=3*c2-c1;
 const e1=sum([[2,'x'],[3,'y']])+' = '+fmt(c1),e2=sum([[4,'x'],[1,'y']])+' = '+fmt(c2);
 const elim=fmt(12)+v0()+' − '+fmt(2)+v0()+' = '+fmt(rhs)+' ⟹ '+fmt(10)+v0()+' = '+fmt(rhs);
 return mkTask({key:'lgs-text',level:5,kind:'xy',answer:{x:x,y:y},mid:{value:rhs},pk:'w.tick',pv:{c1:String(c1),c2:String(c2)},h1k:'w.tick.h1',h1p:{},h2k:'w.tick.h2',h2p:{e1:e1,e2:e2},h3k:'w.tick.h3',h3p:{elim:elim,x:String(x),y:String(y)}})}
+if(r<0.7){
+const neg=Math.random()<0.5,a=randi(2,5)*(neg?-1:1),k=randi(-6,6),b=randi(-9,9)||3,c=a*k+b;
+const eq=tc(a,'x')+ct(b)+(neg?' < ':' > ')+fmt(c),s1=tc(a,'x')+(neg?' < ':' > ')+fmt(c-b),ans=k+1;
+const flip=neg?'negativ – Zeichen dreht sich!':'positiv – Zeichen bleibt!';
+const chk=fmt(a)+'·('+fmt(ans)+')'+ct(b)+' = '+fmt(a*ans+b)+(ans>k?' > ':' ≤ ')+fmt(c);
+return mkTask({key:'ineq',level:5,answer:ans,pk:'t.ineq',pv:{eq:eq},h1k:'h.ineq1',h1p:{},h2k:'h.ineq2',h2p:{s1:s1,a:fmt(a)},h3k:'h.ineq3',h3p:{s1:s1,a:fmt(a),flip:flip,k:String(k),ans:String(ans),chk:chk}})}
+if(r<0.85){
+const a=randi(2,4),k=randi(-6,6),d=randi(1,3),b=a*d;
+const eq='|'+tc(a,'x')+ct(-a*k)+'| = '+fmt(b);
+const s1=tc(a,'x')+' = '+fmt(a*(k+d))+' oder '+tc(a,'x')+' = '+fmt(a*(k-d));
+const s2='x = '+fmt(k+d)+' oder x = '+fmt(k-d);
+const lo=k-d,hi=k+d;
+return mkTask({key:'abs',level:5,answer:hi,pk:'t.abs',pv:{eq:eq},h1k:'h.abs1',h1p:{},h2k:'h.abs2',h2p:{eq:eq,v:'x',rhs1:String(a*(k+d)),rhs2:String(a*(k-d))},h3k:'h.abs3',h3p:{s1:s1,s2:s2,lo:String(lo),hi:String(hi),ans:String(hi),eqL:tc(a,'x')+ct(-a*k),chkv:fmt(a*hi-a*k),b:String(b)}})}
+if(r<0.925){
+const a=randi(2,4),k=randi(-5,5),rhs=-randi(1,9);
+const eq='|'+tc(a,'x')+ct(-a*k)+'| = '+fmt(rhs);
+return mkTask({key:'absnone',level:5,answer:0,pk:'t.absnone',pv:{eq:eq},h1k:'h.absnone1',h1p:{},h2k:'h.absnone2',h2p:{rhs:String(rhs)},h3k:'h.absnone3',h3p:{ans:'0'}})}
+const p1=randi(-8,8)||3,q1=randi(-9,9)||2,p=-p1,q=q1;
+const eq=sum([[1,'x²'],[p,'x'],[q,'']])+' = 0';
+return mkTask({key:'vieta',level:5,answer:-p,pk:'t.vieta',pv:{eq:eq},h1k:'h.vieta1',h1p:{},h2k:'h.vieta2',h2p:{p:String(p)},h3k:'h.vieta3',h3p:{p:String(p),q:String(q),ans:String(-p)}})}
 /* ---------- train controller ---------- */
 const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5};
 function newTask(){const t2=GEN[DB.level]();cur=t2;unlocked=[];recorded=false;recordTried=false;fbState=null;

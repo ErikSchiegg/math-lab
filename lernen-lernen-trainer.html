@@ -34,7 +34,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 .svgcard{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.svgcard .cap{font-size:12px;color:var(--dim);margin-top:6px}.svgcard svg{max-width:100%;height:auto}
 .cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cheat .cc{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px;font-size:13px}.cheat .cc b{color:var(--gold)}
 .loci-g{cursor:pointer}.loci-g:hover .loci-hit{fill:rgba(88,166,255,.14)}.loci-g.sel .loci-hit{fill:rgba(227,179,65,.16);stroke:var(--gold)}
-@media(max-width:760px){#sidebar{position:fixed;z-index:40;height:100dvh;min-height:0;overflow-y:auto;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.optbtn{min-height:44px}.row>*{max-width:100%}}
+@media(max-width:760px){/* Mobile: alle Abschnitte untereinander scrollen (Start -> Grundlagen -> Trainer -> Zusatzmodi -> Info), #mobnav aus (mehr Scrollplatz), letzte .page ohne Trennlinie */.page{display:block!important;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border)}.page:last-of-type{border-bottom:none}.page.active{animation:none}#mobnav{display:none!important}#sidebar{position:fixed;z-index:40;height:100dvh;min-height:0;overflow-y:auto;width:272px;min-width:272px;padding:calc(58px + env(safe-area-inset-top)) 12px env(safe-area-inset-bottom);box-shadow:8px 0 24px rgba(0,0,0,.55)}#sidebar.hidden{margin-left:-272px}main{padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}.nav-btn{padding:13px 12px;font-size:15px}button.ui{min-height:44px}.qopt{min-height:44px}.optbtn{min-height:44px}.row>*{max-width:100%}}
 @media(max-width:420px){h2{font-size:17px}.card{padding:14px}.statgrid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #mobnav{display:none}
@@ -702,6 +702,7 @@ function bindNav(){
 document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.getAttribute('data-page'))));
 document.querySelectorAll('#mobnav .mobtab').forEach(b=>b.addEventListener('click',()=>showPage(b.getAttribute('data-mob'))));
 $('hamburger').addEventListener('click',()=>$('sidebar').classList.toggle('hidden'));
+if(window.innerWidth<=760)document.getElementById('sidebar').classList.add('hidden');
 }
 /* ============ Schnellcheck (10 Wahr/Falsch) ============ */
 const QZ=[true,true,true,false,true,true,false,true,true,false];

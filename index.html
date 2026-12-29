@@ -129,6 +129,12 @@ h2::before{content:"$ ";color:var(--dim)}
 /* Lernpfad-Stationen farbig wie die Modul-Karten (--ca) */
 .path-card{margin-bottom:24px}
 .path-step{display:inline-block;padding:2px 10px;margin:2px 0;border:1px solid var(--border);border-left:3px solid var(--pc,var(--blue));border-radius:8px;background:var(--bg3);color:var(--pc,var(--blue));font-weight:bold}
+/* Lernpfad-Stationen als Links: Hover-Reaktion + Fortschritts-Zustände */
+a.lp-step{--ca:var(--pc,var(--blue));text-decoration:none;cursor:pointer;transition:transform .12s ease,border-color .12s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease}
+a.lp-step:hover,a.lp-step:focus-visible{transform:translateY(-1px);border-color:var(--ca)}
+.lp-default{opacity:.62;background:transparent}
+.lp-active{opacity:1;background:color-mix(in srgb,var(--ca) 16%,transparent);border-color:var(--ca)}
+.lp-mastered{opacity:1;background:color-mix(in srgb,var(--ca) 26%,transparent);border-color:var(--ca);box-shadow:0 0 10px color-mix(in srgb,var(--ca) 35%,transparent);color:var(--fg)}
 .path-arrow{color:var(--dim);margin:0 4px}
 
 .grid{
@@ -302,18 +308,25 @@ h2::before{content:"$ ";color:var(--dim)}
         <div id="searchResults" class="search-results" style="display:none" role="listbox"></div>
       </div>
     </div>
-    <svg class="hero-dodeca" width="140" height="150" viewBox="0 0 140 150" aria-hidden="true" focusable="false">
-      <g fill="rgba(227,179,65,.14)" stroke="#e3b341" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
-        <polygon points="70,15 121.96,45 121.96,105 70,135 18.04,105 18.04,45"/>
-        <polygon points="70,51 92.83,67.58 84.11,94.42 55.89,94.42 47.17,67.58"/>
-        <path d="M70 51 L70 15 M92.83 67.58 L121.96 45 M84.11 94.42 L121.96 105 M55.89 94.42 L18.04 105 M47.17 67.58 L18.04 45"/>
-      </g>
+    <svg class="hero-dodeca" viewBox="0 0 180 160" width="136" height="121" aria-hidden="true">
+      <!-- Außenkontur (Sechseck-Silhouette) -->
+      <polygon points="62,14 118,14 166,80 118,146 62,146 14,80"
+               fill="rgba(227,179,65,0.14)" stroke="#e3b341" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Zentrales vorderes Fünfeck (leicht nach rechts verschoben, vertikale linke Kante) -->
+      <polygon points="74,48 122,36 150,80 122,124 74,112"
+               fill="rgba(227,179,65,0.22)" stroke="#e3b341" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Verbindungskanten nach außen -->
+      <line x1="62" y1="14" x2="74" y2="48" stroke="#e3b341" stroke-width="1.8"/>
+      <line x1="118" y1="14" x2="122" y2="36" stroke="#e3b341" stroke-width="1.8"/>
+      <line x1="166" y1="80" x2="150" y2="80" stroke="#e3b341" stroke-width="1.8"/>
+      <line x1="118" y1="146" x2="122" y2="124" stroke="#e3b341" stroke-width="1.8"/>
+      <line x1="62" y1="146" x2="74" y2="112" stroke="#e3b341" stroke-width="1.8"/>
     </svg>
   </div>
 
   <div class="info-card path-card">
     <h3 data-i18n="path.title">🧭 Empfohlener Lernpfad</h3>
-    <p data-i18n="path.steps"><span class="path-step" style="--pc:var(--pink)">Grundlagen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green2)">Bruchrechnen</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--teal)">Dreisatz</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--red)">Prozent</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Algebra</span><span class="path-arrow">&amp;</span><span class="path-step" style="--pc:var(--orange)">Potenzen &amp; Wurzeln</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green)">Flächen &amp; Volumen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--gold)">Dreiecke &amp; Pythagoras</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--pink)">Trigonometrie</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Trig II</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Funktionen &amp; Pre-Calculus</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Vektoren &amp; Matrizen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--orange)">Folgen &amp; ℂ</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Stochastik</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Zahlenbereiche &amp; Induktion</span></p>
+    <p id="learningPath" data-i18n="path.steps"><a class="path-step lp-step" href="./grundlagen-trainer.html?lang=de" style="--pc:var(--pink)">Grundlagen</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./bruch-trainer.html?lang=de" style="--pc:var(--green2)">Bruchrechnen</a><span class="path-arrow">/</span><a class="path-step lp-step" href="./dreisatz-trainer.html?lang=de" style="--pc:var(--teal)">Dreisatz</a><span class="path-arrow">/</span><a class="path-step lp-step" href="./prozent-trainer.html?lang=de" style="--pc:var(--red)">Prozent</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./algebra-trainer.html?lang=de" style="--pc:var(--blue)">Algebra</a><span class="path-arrow">&amp;</span><a class="path-step lp-step" href="./potenzen-wurzeln-trainer.html?lang=de" style="--pc:var(--orange)">Potenzen &amp; Wurzeln</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./flaechen-volumen-trainer.html?lang=de" style="--pc:var(--green)">Flächen &amp; Volumen</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./dreiecke-pythagoras-trainer.html?lang=de" style="--pc:var(--gold)">Dreiecke &amp; Pythagoras</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./trigonometrie-trainer.html?lang=de" style="--pc:var(--pink)">Trigonometrie</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./trigonometrie-2-trainer.html?lang=de" style="--pc:var(--teal)">Trig II</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./funktionen-trainer.html?lang=de" style="--pc:var(--purple)">Funktionen &amp; Pre-Calculus</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./koordinaten-vektoren-matrizen-trainer.html?lang=de" style="--pc:var(--teal)">Vektoren &amp; Matrizen</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./folgen-komplex-trainer.html?lang=de" style="--pc:var(--orange)">Folgen &amp; ℂ</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./stochastik-trainer.html?lang=de" style="--pc:var(--blue)">Stochastik</a><span class="path-arrow">→</span><a class="path-step lp-step" href="./zahlenbereiche-induktion-trainer.html?lang=de" style="--pc:var(--purple)">Zahlenbereiche &amp; Induktion</a></p>
   </div>
 
   <div class="dash">
@@ -796,9 +809,73 @@ const fillT=(s,v)=>String(s).replace('{n}',v);
 function readTrainers(){const out={};for(const id in TRAINER_KEYS){let d=null;try{d=JSON.parse(localStorage.getItem(TRAINER_KEYS[id])||'null')}catch(e){}if(d&&typeof d==='object'){if(id==='st'&&d.attempts!=null){d=Object.assign({},d,{total:d.attempts,ok:d.solved})}out[id]=d}}return out}
 function solvedOf(d){return d.total||0}
 function okOf(d){return d.ok!=null?d.ok:(d.correct||0)}
+/* ---------- Lernpfad: klickbare Stationen + Fortschritts-Helligkeit ---------- */
+const LP_FILES=['grundlagen-trainer.html','bruch-trainer.html','dreisatz-trainer.html','prozent-trainer.html','algebra-trainer.html','potenzen-wurzeln-trainer.html','flaechen-volumen-trainer.html','dreiecke-pythagoras-trainer.html','trigonometrie-trainer.html','trigonometrie-2-trainer.html','funktionen-trainer.html','koordinaten-vektoren-matrizen-trainer.html','folgen-komplex-trainer.html','stochastik-trainer.html','zahlenbereiche-induktion-trainer.html'];
+/* Fallback für Sprachpakete mit 11 Stationen (gröbere Gruppierung):
+   "Algebra & Potenzen" -> algebra (erstes Modul der Gruppe),
+   "Geometrie & Trigonometrie" -> flaechen-volumen (erstes Modul der Gruppe) */
+const LP_FILES11=['grundlagen-trainer.html','bruch-trainer.html','dreisatz-trainer.html','prozent-trainer.html','algebra-trainer.html','flaechen-volumen-trainer.html','funktionen-trainer.html','koordinaten-vektoren-matrizen-trainer.html','folgen-komplex-trainer.html','stochastik-trainer.html','zahlenbereiche-induktion-trainer.html'];
+const LP_COLORS=['pink','green2','teal','red','blue','orange','green','gold','pink','teal','purple','teal','orange','blue','purple'];
+const LP_COLORS11=['pink','green2','teal','red','blue','green','purple','teal','orange','blue','purple'];
+/* Trainer-IDs (wie TRAINER_KEYS) in derselben Reihenfolge wie LP_FILES / LP_FILES11 */
+const LP_IDS=['glt','bruch','dreisatz','prozent','alg','pw','fv','dp','trig','trig2','fn','kvm','fkc','st','zbi'];
+const LP_IDS11=['glt','bruch','dreisatz','prozent','alg','fv','fn','kvm','fkc','st','zbi'];
+function lpFilesFor(n){return n===15?LP_FILES:(n===11?LP_FILES11:null)}
+function lpIdsFor(n){return n===15?LP_IDS:(n===11?LP_IDS11:null)}
+function lpColorFor(n,i){return (n===15?LP_COLORS:LP_COLORS11)[i]||'blue'}
+function lpStatusOf(id,T){const d=T[id];const total=solvedOf(d||{});if(total<=0)return 'lp-default';const lv=(d&&d.level)||0,ok=okOf(d||{});return (lv>=5||ok>=20)?'lp-mastered':'lp-active'}
+function lpMakeLink(file,pc,label){const a=document.createElement('a');a.className='path-step lp-step';a.setAttribute('href','./'+file);a.setAttribute('style','--pc:var(--'+pc+')');a.textContent=label;return a}
+function decoratePath(T){
+  const box=document.getElementById('learningPath');
+  if(!box)return;
+  let steps=Array.prototype.slice.call(box.querySelectorAll('.path-step'));
+  if(steps.length){
+    const files=lpFilesFor(steps.length);
+    if(!files)return;
+    steps.forEach(function(el,i){
+      if(el.tagName!=='A'){
+        const a=document.createElement('a');
+        a.className='path-step lp-step';
+        a.setAttribute('href','./'+files[i]);
+        a.setAttribute('style',el.getAttribute('style')||'--pc:var(--'+lpColorFor(steps.length,i)+')');
+        a.innerHTML=el.innerHTML;
+        el.replaceWith(a);
+      }
+    });
+  }else{
+    /* Externe Sprachpakete liefern path.steps als reinen Text (z. B. "A → B / C → D"):
+       Pillen aus dem Text rekonstruieren, Trenner (→ / &) beibehalten */
+    const txt=box.textContent.trim();
+    if(!txt)return;
+    const toks=txt.split(/([→/]|&)/);
+    const labels=[];
+    for(let i=0;i<toks.length;i+=2){const l=(toks[i]||'').trim();if(l)labels.push(l)}
+    const files=lpFilesFor(labels.length);
+    if(!files)return;
+    box.innerHTML='';
+    let li=0;
+    for(let i=0;i<toks.length;i+=2){
+      const label=(toks[i]||'').trim();
+      if(!label)continue;
+      box.appendChild(lpMakeLink(files[li],lpColorFor(labels.length,li),label));
+      li++;
+      const sep=(toks[i+1]||'').trim();
+      if(sep){const s=document.createElement('span');s.className='path-arrow';s.textContent=sep;box.appendChild(s)}
+    }
+  }
+  /* Fortschritts-Klassen: lp-default (noch nicht gestartet) / lp-active (geübt) / lp-mastered (beherrscht) */
+  const links=box.querySelectorAll('a.lp-step');
+  const ids=lpIdsFor(links.length);
+  if(!ids)return;
+  links.forEach(function(a,i){
+    a.classList.remove('lp-default','lp-active','lp-mastered');
+    a.classList.add(lpStatusOf(ids[i],T));
+  });
+}
 const btnExportProg=$('btnExportProg');if(btnExportProg)btnExportProg.addEventListener('click',()=>{downloadJSON(readTrainers(),'math-lab-fortschritt.json')});
 function renderGamification(){
   const T=readTrainers();
+  decoratePath(T);
   let total=0,bestStreak=0,level5=false,trained=0,ffOk=0;
   for(const id in T){const d=T[id];total+=solvedOf(d);bestStreak=Math.max(bestStreak,d.best||0);if((d.level||1)>=5)level5=true;if(solvedOf(d)>0)trained++;if(id==='ff')ffOk=okOf(d)}
   for(const id in TRAINER_KEYS){const el=$('pg-'+id);if(!el)continue;const d=T[id];

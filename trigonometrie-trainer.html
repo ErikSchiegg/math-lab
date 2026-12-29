@@ -117,6 +117,7 @@ input.ui{background:#080c14;border:1px solid var(--border);border-radius:8px;col
 .ui.big{font-size:15px;padding:12px 18px}
 .ui:disabled{opacity:.45;cursor:not-allowed}
 @media (max-width:760px){
+/* Mobile: alle Abschnitte untereinander scrollen (Start -> Grundlagen -> Trainer -> Zusatzmodi -> Info), #mobnav aus (mehr Scrollplatz), letzte .page ohne Trennlinie */.page{display:block!important;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border)}.page:last-of-type{border-bottom:none}.page.active{animation:none}#mobnav{display:none!important}
 #sidebar{position:fixed;left:0;top:0;z-index:40;height:100dvh;min-height:0;overflow-y:auto;width:272px;min-width:272px;padding:56px 14px 18px;box-shadow:4px 0 24px rgba(0,0,0,.5)}
 main{margin-left:0;padding:60px 16px 40px}
 #hamburger{display:block}

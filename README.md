@@ -14,12 +14,39 @@ Free, ad-free, offline-ready math trainers built as single-file HTML apps — in
 - **Teacher Mode (printable worksheets):** Generate clean, black-on-white print/PDF worksheets with selectable topics, difficulty levels, task counts, optional name/date lines, and a separate answer sheet on page 2.
 - **Privacy first:** All progress and settings stay strictly local in your browser (`localStorage`).
 
-## Topics (19 Modules)
+## Modules (21)
 
-- **Primary & Foundations:** Basics (`+ − × ÷`, place value, modulo, `|x|`), Fractions
-- **Lower Secondary:** Rule of Three, Percents, Areas & Volumes, Error Finder, Triangles & Pythagoras, Trigonometry
-- **Advanced / High School:** Algebra, Powers & Roots, Means (`H ≤ G ≤ A ≤ Q`), Number Sets & Induction, Coordinates, Vectors & Matrices, Prime Numbers, Binomials & Quadratic Equations, Functions & Pre-Calculus, Greek Symbols, Trigonometry II
-- **Learning & Memory:** Learn to Learn & Memory Tricks – picture stories, Roman loci palace, active recall, Feynman, Pomodoro, chunking & mnemonics
+Listed in recommended learning order (as in the app sidebar):
+
+| # | Module | File | Topics |
+|---|--------|------|--------|
+| 1 | Grundlagen / Basics | `grundlagen-trainer.html` | Place value, + − × ÷, times-table sprint, number line |
+| 2 | Bruchrechnen / Fractions | `bruch-trainer.html` | Reduce, expand, add, subtract, multiply, divide fractions |
+| 3 | Dreisatz / Rule of Three | `dreisatz-trainer.html` | Direct & inverse proportion |
+| 4 | Prozent / Percents | `prozent-trainer.html` | G · W · p %, discount, VAT, compound interest, debt repayment |
+| 5 | Flächen & Volumen / Areas & Volumes | `flaechen-volumen-trainer.html` | Perimeter, area, surface, volume, unit conversion |
+| 6 | Dreiecke & Pythagoras / Triangles & Pythagoras | `dreiecke-pythagoras-trainer.html` | Angle sums, altitude & leg theorems, Pythagoras, 5 levels |
+| 7 | Trigonometrie / Trigonometry | `trigonometrie-trainer.html` | sin/cos/tan, SOH-CAH-TOA, unit circle, triangle surveying |
+| 8 | Erweiterte Trigonometrie / Trigonometry II | `trigonometrie-2-trainer.html` | Radians, exact values, law of sines & cosines, addition & double-angle theorems |
+| 9 | Algebra | `algebra-trainer.html` | Terms, equations, linear equation systems |
+| 10 | Potenzen & Wurzeln / Powers & Roots | `potenzen-wurzeln-trainer.html` | Power laws, rational exponents, root extraction |
+| 11 | Mittelwerte / Means | `mittelwerte-trainer.html` | H ≤ G ≤ A ≤ Q, median, mode, quartiles |
+| 12 | Zahlenbereiche & Induktion / Number Sets & Induction | `zahlenbereiche-induktion-trainer.html` | ℕ ℤ ℚ ℝ ℂ, proof by induction |
+| 13 | Koordinaten, Vektoren & Matrizen / Coordinates, Vectors & Matrices | `koordinaten-vektoren-matrizen-trainer.html` | 2D/3D coordinates, vectors, dot product, 2×2 matrices |
+| 14 | Primzahlen / Prime Numbers | `primzahlen-trainer.html` | Sieve of Eratosthenes, prime factorisation, GCD/LCM, mini-RSA |
+| 15 | Fehler-Finder / Error Finder | `fehler-finder-trainer.html` | Spot & fix mistakes in fractions, percents, terms, powers |
+| 16 | Binome & quadratische Gleichungen / Binomials & Quadratic Equations | `binom-quadratisch-trainer.html` | Binomial formulas, discriminant, quadratic formula |
+| 17 | Griechische Symbole / Greek Symbols | `griechisch-symbole-trainer.html` | The 24 Greek letters of mathematics |
+| 18 | Funktionen & Pre-Calculus / Functions & Pre-Calculus | `funktionen-trainer.html` | Function concept, vertical line test, linear/quadratic/exp/log functions, asymptotes |
+| 19 | Folgen, Reihen & Komplexe Zahlen / Sequences, Series & Complex Numbers | `folgen-komplex-trainer.html` | Arithmetic & geometric sequences, convergence, complex numbers, de Moivre |
+| 20 | Stochastik / Probability & Statistics | `stochastik-trainer.html` | Combinatorics, binomial theorem, Laplace probability, tree diagrams, expected value, variance |
+| 21 | Lernen lernen & Gedächtnistricks / Learn to Learn & Memory Tricks | `lernen-lernen-trainer.html` | Memory palace, active recall, Feynman, Pomodoro, chunking, mnemonics |
+
+## Mathematical Conventions (Swiss DMK/DPK)
+
+- **Natural numbers:** ℕ = {1, 2, 3, …} — following the Swiss DMK/DPK convention, ℕ starts at 1.
+- **Square root:** √x denotes the non-negative principal root.
+- **Angles & notation:** all modules follow the style of the Swiss *DMK/DPK Formeln und Tafeln* (*Formulas and Tables*) reference.
 
 ## Usage
 

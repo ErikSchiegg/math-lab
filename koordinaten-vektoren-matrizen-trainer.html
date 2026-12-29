@@ -258,8 +258,33 @@ updateSoundButton();
 <div class="rule-example" data-i18n="acc5.note">Merksatz: Koordinaten haben eine <b>Reihenfolge</b> (erst x, dann y), Verbindungsvektoren eine <b>Richtung</b> (B − A) und Matrix-Vektor-Produkte eine <b>Rechnungsart</b> (Zeile mal Spalte).</div>
 </div>
 </details>
+<details class="acc">
+<summary data-i18n="acc6.title">6. Lineare Abhängigkeit &amp; 3×3-Systeme (Ausblick)</summary>
+<div class="acc-body">
+<p data-i18n="acc6.p1">Zwei Vektoren sind <b>linear abhängig</b>, wenn einer ein Vielfaches des anderen ist – sie zeigen in dieselbe (oder entgegengesetzte) Richtung. Ein solches Dreieck ist <b>entartet</b>: seine Fläche ist 0. Genau das misst die Determinante:</p>
+<div class="formula" data-i18n="acc6.f1">a = (a₁ ; a₂), b = (b₁ ; b₂) → a ∥ b genau wenn a₁·b₂ = a₂·b₁ ⟺ det(a ; b) = 0</div>
+<p data-i18n="acc6.p2"><b>Ausblick – lineare Gleichungssysteme mit Matrizen:</b> Ein 2×2-SystemAx = b lässt sich als eine einzige Matrixgleichung schreiben. Die <b>Cramersche Regel</b> löst sie kompakt über Determinanten – und funktioniert auch für <b>3×3-Systeme</b> mit drei Unbekannten:</p>
+<div class="formula" data-i18n="acc6.f2">x₁ = det(A₁)/det(A), x₂ = det(A₂)/det(A) — A₁ bzw. A₂ ist A mit der 1. bzw. 2. Spalte durch b ersetzt</div>
+<p class="muted" data-i18n="acc6.ex">Beispiel: 2x + y = 7, x − y = 2 → det(A) = 2·(−1) − 1·1 = −3; x = (7·(−1) − 1·2)/(−3) = 3, y = 1.</p>
+<div class="rule-example" data-i18n="acc6.note">Merksatz: <b>det = 0</b> heisst – Vektoren sind abhängig, das System hat keine eindeutige Lösung. <b>det ≠ 0</b> – die Lösung ist eindeutig berechnet.</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc7.title">7. Lineare Abbildungen &amp; Determinanten-Eigenschaften (Profi)</summary>
+<div class="acc-body">
+<p data-i18n="acc7.p1">Eine Matrix ist eine <b>lineare Abbildung</b>: Sie verschiebt jeden Vektor der Ebene (oder des Raums) gemäss „Zeile mal Spalte“. Die <b>Determinante</b> verrät, wie stark dabei <b>Flächen verzerrt</b> werden:</p>
+<div class="formula" data-i18n="acc7.f1">|det(A)| = Flächenfaktor — jede Figur wird mit |det(A)| vergrössert oder verkleinert</div>
+<p data-i18n="acc7.p2"><b>Drei Grundregeln</b> – sie machen Profi-Aufgaben wie det(k·A) oder det(A²) in Sekunden lösbar:</p>
+<div class="rule-grid">
+<div class="rule-card"><h3 data-i18n="acc7.r1t">Skalar</h3><span class="formula" data-i18n="acc7.r1f">det(k·A) = k² · det(A)</span><p data-i18n="acc7.r1p">Bei einer 2×2-Matrix wird <b>jede</b> Zeile mit k multipliziert – zwei Zeilen, also k². (Im 3D: k³.)</p></div>
+<div class="rule-card"><h3 data-i18n="acc7.r2t">Produkt</h3><span class="formula" data-i18n="acc7.r2f">det(A·B) = det(A) · det(B)</span><p data-i18n="acc7.r2p">Die Determinante eines Produkts ist das Produkt der Determinanten – unabhängig von der Reihenfolge.</p></div>
+<div class="rule-card"><h3 data-i18n="acc7.r3t">Transponieren</h3><span class="formula" data-i18n="acc7.r3f">det(Aᵀ) = det(A)</span><p data-i18n="acc7.r3p">Zeilen und Spalten vertauschen ändert die Determinante nicht.</p></div>
+</div>
+<p class="muted" data-i18n="acc7.ex">Beispiel: det(A) = 3 → det(2A) = 2²·3 = 12 und det(A·A) = 3·3 = 9.</p>
+</div>
+</details>
 <div class="card">
-<h3 data-i18n="quiz.title">6. Interaktiver Schnellcheck: Koordinaten-Fallen</h3>
+<h3 data-i18n="quiz.title">8. Interaktiver Schnellcheck: Koordinaten-Fallen</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
@@ -377,7 +402,11 @@ function gL4det(){const a=randi(1,6),b=randi(1,6),c=randi(1,6),d=randi(1,6);retu
 /* Stufe 5: Matrix-Vektor-Multiplikation & Gemischt */
 function gL5av(){const a=randi(1,5),b=randi(1,5),c=randi(1,5),d=randi(1,5),x=randi(1,6),y=randi(1,6);const r=rnd([1,2]),u=r===1?a*x+b*y:c*x+d*y;return{key:'l5av',prompt:t('q.mv',{A:mS(a,b,c,d),x,y,row:r}),ans:u,tol:1e-9,h1:t('h.mv1'),h2:t('h.mv2',{A:mS(a,b,c,d),x,y,row:r}),h3:t('h.mv3',{x,y,u})}}
 function gL5mix(){const k=randi(2,4),a=randi(1,5),b=randi(1,5),c=randi(1,5),d=randi(1,5);const det=a*d-b*c,sd=k*k*det;return{key:'l5mix',prompt:t('q.mmix',{k,A:mS(a,b,c,d),sd}),ans:det,tol:1e-9,h1:t('h.mmix1'),h2:t('h.mmix2',{k}),h3:t('h.mmix3',{k,det,sd})}}
-const GENS={1:()=>rnd([gL1quad,gL1dist,gL1coord])(),2:()=>rnd([gL2ab,gL2add,gL2k,gL2len])(),3:()=>rnd([gL3coord,gL3len,gL3dot,gL3perp])(),4:()=>rnd([gL4add,gL4ks,gL4det])(),5:()=>rnd([gL5av,gL5mix])()};
+function gL5par(){const a1=randi(1,4),a2=randi(1,4);let b1,b2;if(Math.random()<.5){const k=randi(1,3);b1=a1*k;b2=a2*k}else{do{b1=sgn()*randi(1,4);b2=sgn()*randi(1,4)}while(a1*b2-a2*b1===0)}const det=a1*b2-a2*b1;const ans=det===0?1:0;const rel=det===0?'= 0 → parallel!':'≠ 0 → nicht parallel';return{key:'l5par',prompt:t('q.par',{a1,a2,b1,b2}),ans,tol:1e-9,h1:t('h.par1'),h2:t('h.par2',{a1,a2,b1,b2}),h3:t('h.par3',{a1,a2,b1,b2,det,rel,ans})}}
+function gL5cramer(){const a1=randi(1,5),a2=randi(1,5),b1=randi(1,5),b2=randi(1,5);if(a1*b2-a2*b1===0)return gL5cramer();const x=randi(1,4),y=randi(1,4);const c1=a1*x+b1*y,c2=a2*x+b2*y;const det=a1*b2-b1*a2,det1=c1*b2-c2*b1;if(det1%det!==0)return gL5cramer();const sys=a1+'x + '+b1+'y = '+c1+', '+a2+'x + '+b2+'y = '+c2;return{key:'l5cramer',prompt:t('q.cramer',{sys,A:mS(a1,b1,a2,b2),b1:c1,b2:c2}),ans:det1/det,tol:1e-9,h1:t('h.cramer1'),h2:t('h.cramer2',{A:mS(a1,b1,a2,b2),b1:c1,b2:c2}),h3:t('h.cramer3',{detA:det,detA1:det1,ans:det1/det})}}
+function gL5kdet(){let a,b,c,d,det;do{a=randi(1,5);b=randi(1,5);c=randi(1,5);d=randi(1,5);det=a*d-b*c}while(det===0);const k=randi(2,3),sd=k*k*det;return{key:'l5kdet',prompt:t('q.kdet',{k,A:mS(a,b,c,d),sd}),ans:det,tol:1e-9,h1:t('h.kdet1'),h2:t('h.kdet2',{ksq:k*k}),h3:t('h.kdet3',{sd,ksq:k*k,ans:det})}}
+function gL5area(){const a=randi(2,4),b=randi(1,4),c=randi(1,4),d=randi(2,4);const det=a*d-b*c;if(det===0)return gL5area();const s=2*randi(1,6);return{key:'l5area',prompt:t('q.area',{s,A:mS(a,b,c,d)}),ans:s*Math.abs(det),tol:1e-9,h1:t('h.area1'),h2:t('h.area2',{A:mS(a,b,c,d)}),h3:t('h.area3',{det,absdet:Math.abs(det),s,ans:s*Math.abs(det)})}}
+const GENS={1:()=>rnd([gL1quad,gL1dist,gL1coord])(),2:()=>rnd([gL2ab,gL2add,gL2k,gL2len])(),3:()=>rnd([gL3coord,gL3len,gL3dot,gL3perp])(),4:()=>rnd([gL4add,gL4ks,gL4det])(),5:()=>rnd([gL5av,gL5mix,gL5par,gL5cramer,gL5kdet,gL5area])()};
 /* ---------- quiz (Wahr/Falsch) ---------- */
 const QUIZ=[
 {q:'quiz.q1',a:true,w:'quiz.e1'},
@@ -447,7 +476,7 @@ Object.assign(I18N.de,{
 'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Koordinatensystemen, Vektoren und Matrizen (2D &amp; 3D, Quadranten, Verbindungsvektoren, Skalarprodukt, Determinanten) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit stufenweisen Tipps und adaptiver Stufung.',
 'start.progress':'Dein Fortschritt','stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
 'start.levels':'Level-Auswahl (gezieltes Training)',
-'lvl.1':'1 – 2D-Koordinaten &amp; Quadranten','lvl.2':'2 – 2D-Vektoren: Verbindungsvektor, Addition, Länge','lvl.3':'3 – 3D-Punkte &amp; Vektoren, Skalarprodukt','lvl.4':'4 – Matrizen-Grundlagen (2×2): Addition &amp; Determinante','lvl.5':'5 – Matrix-Vektor-Multiplikation &amp; Gemischt (Profi)',
+'lvl.1':'1 – 2D-Koordinaten &amp; Quadranten','lvl.2':'2 – 2D-Vektoren: Verbindungsvektor, Addition, Länge','lvl.3':'3 – 3D-Punkte &amp; Vektoren, Skalarprodukt','lvl.4':'4 – Matrizen-Grundlagen (2×2): Addition &amp; Determinante','lvl.5':'5 – Matrix-Vektor &amp; Profi-Themen: Abhängigkeit, Cramer, Det-Regeln',
 'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
 'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
 'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Das 2D- und 3D-Koordinatensystem, Vektoren als Pfeile mit Richtung &amp; Länge, Grundlagen der Matrizenrechnung und typische Stolperfallen – mit anschaulichen Skizzen und einem interaktiven Vektor-Widget zum Nachschlagen vor dem Training.'
@@ -489,7 +518,7 @@ Object.assign(I18N.de,{
 'acc5.note':'Merksatz: Koordinaten haben eine <b>Reihenfolge</b> (erst x, dann y), Verbindungsvektoren eine <b>Richtung</b> (B − A) und Matrix-Vektor-Produkte eine <b>Rechnungsart</b> (Zeile mal Spalte).'
 });
 Object.assign(I18N.de,{
-'quiz.title':'6. Interaktiver Schnellcheck: Koordinaten-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.title':'8. Interaktiver Schnellcheck: Koordinaten-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
 'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
 'quiz.q1':'In P(2 | 3) ist die Zahl 2 die x-Koordinate.','quiz.q2':'Der Verbindungsvektor von A nach B ist A − B.','quiz.q3':'Wenn a · b = 0, dann stehen a und b senkrecht aufeinander.',
 'quiz.q4':'Bei A · v multiplizierst du elementweise (a·x ; b·y).','quiz.q5':'Der Punkt P(−3 | 2) liegt im III. Quadranten.','quiz.q6':'Für A = (a b ; c d) gilt det(A) = a·d − b·c.',
@@ -525,7 +554,45 @@ Object.assign(I18N.de,{
 'task.l2ab':'Verbindungsvektor AB','task.l2add':'Vektoren addieren','task.l2k':'Vektor mal Skalar','task.l2len':'Vektorlänge (2D)',
 'task.l3coord':'3D-Koordinate ablesen','task.l3len':'Vektorlänge (3D)','task.l3dot':'Skalarprodukt','task.l3perp':'Senkrecht? Skalarprodukt',
 'task.l4add':'Matrizen addieren','task.l4ks':'Matrix mal Skalar','task.l4det':'Determinante 2×2',
-'task.l5av':'Matrix · Vektor','task.l5mix':'Det &amp; Skalar (Profi)'
+'task.l5av':'Matrix · Vektor','task.l5mix':'Det &amp; Skalar (Profi)',
+'task.l5par':'Parallele Vektoren?','task.l5cramer':'Cramersche Regel','task.l5kdet':'Det(k·A) rückwärts','task.l5area':'Flächenfaktor',
+});
+Object.assign(I18N.de,{
+'acc6.title':'6. Lineare Abhängigkeit &amp; 3×3-Systeme (Ausblick)',
+'acc6.p1':'Zwei Vektoren sind <b>linear abhängig</b>, wenn einer ein Vielfaches des anderen ist – sie zeigen in dieselbe (oder entgegengesetzte) Richtung. Ein solches Dreieck ist <b>entartet</b>: seine Fläche ist 0. Genau das misst die Determinante:',
+'acc6.f1':'a = (a₁ ; a₂), b = (b₁ ; b₂) → a ∥ b genau wenn a₁·b₂ = a₂·b₁ ⟺ det(a ; b) = 0',
+'acc6.p2':'<b>Ausblick – lineare Gleichungssysteme mit Matrizen:</b> Ein 2×2-SystemAx = b lässt sich als eine einzige Matrixgleichung schreiben. Die <b>Cramersche Regel</b> löst sie kompakt über Determinanten – und funktioniert auch für <b>3×3-Systeme</b> mit drei Unbekannten:',
+'acc6.f2':'x₁ = det(A₁)/det(A), x₂ = det(A₂)/det(A) — A₁ bzw. A₂ ist A mit der 1. bzw. 2. Spalte durch b ersetzt',
+'acc6.ex':'Beispiel: 2x + y = 7, x − y = 2 → det(A) = 2·(−1) − 1·1 = −3; x = (7·(−1) − 1·2)/(−3) = 3, y = 1.',
+'acc6.note':'Merksatz: <b>det = 0</b> heisst – Vektoren sind abhängig, das System hat keine eindeutige Lösung. <b>det ≠ 0</b> – die Lösung ist eindeutig berechnet.',
+'acc7.title':'7. Lineare Abbildungen &amp; Determinanten-Eigenschaften (Profi)',
+'acc7.p1':'Eine Matrix ist eine <b>lineare Abbildung</b>: Sie verschiebt jeden Vektor der Ebene (oder des Raums) gemäss „Zeile mal Spalte“. Die <b>Determinante</b> verrät, wie stark dabei <b>Flächen verzerrt</b> werden:',
+'acc7.f1':'|det(A)| = Flächenfaktor — jede Figur wird mit |det(A)| vergrössert oder verkleinert',
+'acc7.p2':'<b>Drei Grundregeln</b> – sie machen Profi-Aufgaben wie det(k·A) oder det(A²) in Sekunden lösbar:',
+'acc7.r1t':'Skalar','acc7.r1f':'det(k·A) = k² · det(A)','acc7.r1p':'Bei einer 2×2-Matrix wird <b>jede</b> Zeile mit k multipliziert – zwei Zeilen, also k². (Im 3D: k³.)',
+'acc7.r2t':'Produkt','acc7.r2f':'det(A·B) = det(A) · det(B)','acc7.r2p':'Die Determinante eines Produkts ist das Produkt der Determinanten – unabhängig von der Reihenfolge.',
+'acc7.r3t':'Transponieren','acc7.r3f':'det(Aᵀ) = det(A)','acc7.r3p':'Zeilen und Spalten vertauschen ändert die Determinante nicht.',
+'acc7.ex':'Beispiel: det(A) = 3 → det(2A) = 2²·3 = 12 und det(A·A) = 3·3 = 9.',
+});
+Object.assign(I18N.de,{
+'q.par':'Gegeben sind a = ({a1} ; {a2}) und b = ({b1} ; {b2}). Sind a und b <b>parallel</b> (linear abhängig)? (Gib 1 für ja, 0 für nein ein.)',
+'q.cramer':'Gegeben ist das System {sys} mit Koeffizientenmatrix A = {A} und rechter Seite b = ({b1} ; {b2}). Mit der <b>Cramerschen Regel</b>: Wie gross ist <b>x₁</b>?',
+'q.kdet':'Es gilt det(k · A) = {sd} für die 2×2-Matrix A = {A} und eine Zahl k. Wie gross ist <b>det(A)</b>?',
+'q.area':'Eine Figur hat die Fläche {s}. Die lineare Abbildung A = {A} vergrössert (oder verkleinert) jede Fläche mit |det(A)|. Wie gross ist die Fläche des Bildes?',
+});
+Object.assign(I18N.de,{
+'h.par1':'Strategie: a ∥ b genau dann, wenn eine Komponentengleichung das Vielfache der anderen ist. Prüfe über die Determinante: det(a ; b) = a₁·b₂ − a₂·b₁.',
+'h.par2':'Berechne a₁·b₂ = ({a1})·({b2}) und a₂·b₁ = ({a2})·({b1}).',
+'h.par3':'det(a ; b) = {a1}·{b2} − {a2}·{b1} = {det} {rel}. Antwort: {ans}.',
+'h.cramer1':'Strategie: Cramersche Regel: x₁ = det(A₁)/det(A), wobei A₁ entsteht, wenn du die 1. Spalte von A durch b ersetzt.',
+'h.cramer2':'Ersetze die 1. Spalte von A = {A} durch b = ({b1} ; {b2}) und berechne beide Determinanten.',
+'h.cramer3':'det(A) = {detA}, det(A₁) = {detA1} → x₁ = {detA1}/{detA} = <b>{ans}</b>.',
+'h.kdet1':'Strategie: Bei einer 2×2-Matrix wird jede Zeile mit k multipliziert, also gilt det(k·A) = k²·det(A).',
+'h.kdet2':'Teile die gegebene Determinante durch k² = {ksq}.',
+'h.kdet3':'det(A) = det(k·A)/k² = {sd}/{ksq} = <b>{ans}</b>.',
+'h.area1':'Strategie: Die Determinante ist der Flächenfaktor: neue Fläche = alte Fläche · |det(A)|.',
+'h.area2':'Berechne zuerst det(A) = a·d − b·c für A = {A}.',
+'h.area3':'det(A) = {det}, also |det| = {absdet} → Fläche = {s} · {absdet} = <b>{ans}</b>.',
 });
 Object.assign(I18N.de,{
 'q.quad':'In welchem Quadranten liegt der Punkt P({x} | {y})? (Gib 1, 2, 3 oder 4 ein.)',
@@ -610,7 +677,7 @@ Object.assign(I18N.en,{
 'start.h2':'./start --progress','start.lead':'Progressive training of coordinate systems, vectors and matrices (2D &amp; 3D, quadrants, connection vectors, dot product, determinants) following the Swiss secondary-school reference (DMK/DPK „Formulas and Tables“) – with step-by-step hints and adaptive leveling.',
 'start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
 'start.levels':'Level selection (targeted training)',
-'lvl.1':'1 – 2D coordinates &amp; quadrants','lvl.2':'2 – 2D vectors: connection vector, addition, length','lvl.3':'3 – 3D points &amp; vectors, dot product','lvl.4':'4 – Matrix basics (2×2): addition &amp; determinant','lvl.5':'5 – Matrix-vector multiplication &amp; mixed (expert)',
+'lvl.1':'1 – 2D coordinates &amp; quadrants','lvl.2':'2 – 2D vectors: connection vector, addition, length','lvl.3':'3 – 3D points &amp; vectors, dot product','lvl.4':'4 – Matrix basics (2×2): addition &amp; determinant','lvl.5':'5 – Matrix-vector &amp; pro topics: dependence, Cramer, det rules',
 'start.progmode':'Adaptive leveling: automatically up &amp; down','start.auto':'5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).',
 'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
 'basics.h2':'basics --theory','basics.lead':'Quick reference following DMK/DPK „Formulas and Tables“: the 2D and 3D coordinate system, vectors as arrows with direction &amp; length, basics of matrix arithmetic and typical pitfalls – with illustrative sketches and an interactive vector widget for lookup before training.'
@@ -652,7 +719,7 @@ Object.assign(I18N.en,{
 'acc5.note':'Remember: coordinates have an <b>order</b> (first x, then y), connection vectors a <b>direction</b> (B − A) and matrix-vector products a <b>method</b> (row times column).'
 });
 Object.assign(I18N.en,{
-'quiz.title':'6. Interactive quick check: coordinate traps','quiz.lead':'Eight short questions – each answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.title':'8. Interactive quick check: coordinate traps','quiz.lead':'Eight short questions – each answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
 'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
 'quiz.q1':'In P(2 | 3), the number 2 is the x-coordinate.','quiz.q2':'The connection vector from A to B is A − B.','quiz.q3':'If a · b = 0, then a and b are perpendicular to each other.',
 'quiz.q4':'For A · v you multiply element-wise (a·x ; b·y).','quiz.q5':'The point P(−3 | 2) lies in quadrant III.','quiz.q6':'For A = (a b ; c d), det(A) = a·d − b·c holds.',
@@ -688,7 +755,45 @@ Object.assign(I18N.en,{
 'task.l2ab':'Connection vector AB','task.l2add':'Add vectors','task.l2k':'Vector times scalar','task.l2len':'Vector length (2D)',
 'task.l3coord':'Read off 3D coordinate','task.l3len':'Vector length (3D)','task.l3dot':'Dot product','task.l3perp':'Perpendicular? Dot product',
 'task.l4add':'Add matrices','task.l4ks':'Matrix times scalar','task.l4det':'Determinant 2×2',
-'task.l5av':'Matrix · vector','task.l5mix':'Det &amp; scalar (expert)'
+'task.l5av':'Matrix · vector','task.l5mix':'Det &amp; scalar (expert)',
+'task.l5par':'Parallel vectors?','task.l5cramer':'Cramer\'s rule','task.l5kdet':'det(k·A) backwards','task.l5area':'Area factor',
+});
+Object.assign(I18N.en,{
+'acc6.title':'6. Linear dependence &amp; 3×3 systems (outlook)',
+'acc6.p1':'Two vectors are <b>linearly dependent</b> if one is a multiple of the other – they point in the same (or opposite) direction. Such a triangle is <b>degenerate</b>: its area is 0. That is exactly what the determinant measures:',
+'acc6.f1':'a = (a₁ ; a₂), b = (b₁ ; b₂) → a ∥ b exactly when a₁·b₂ = a₂·b₁ ⟺ det(a ; b) = 0',
+'acc6.p2':'<b>Outlook – linear systems with matrices:</b> A 2×2 system Ax = b can be written as a single matrix equation. <b>Cramer\'s rule</b> solves it compactly via determinants – and it works for <b>3×3 systems</b> with three unknowns too:',
+'acc6.f2':'x₁ = det(A₁)/det(A), x₂ = det(A₂)/det(A) — A₁ and A₂ are A with the 1st or 2nd column replaced by b',
+'acc6.ex':'Example: 2x + y = 7, x − y = 2 → det(A) = 2·(−1) − 1·1 = −3; x = (7·(−1) − 1·2)/(−3) = 3, y = 1.',
+'acc6.note':'Remember: <b>det = 0</b> means – the vectors are dependent, the system has no unique solution. <b>det ≠ 0</b> – the solution is uniquely determined.',
+'acc7.title':'7. Linear maps &amp; determinant properties (pro)',
+'acc7.p1':'A matrix is a <b>linear map</b>: it moves every vector of the plane (or space) according to "row times column". The <b>determinant</b> reveals how strongly <b>areas are distorted</b>:',
+'acc7.f1':'|det(A)| = area factor — every figure is scaled by |det(A)|',
+'acc7.p2':'<b>Three basic rules</b> – they make pro tasks like det(k·A) or det(A²) solvable in seconds:',
+'acc7.r1t':'Scalar','acc7.r1f':'det(k·A) = k² · det(A)','acc7.r1p':'For a 2×2 matrix <b>every</b> row is multiplied by k – two rows, so k². (In 3D: k³.)',
+'acc7.r2t':'Product','acc7.r2f':'det(A·B) = det(A) · det(B)','acc7.r2p':'The determinant of a product is the product of the determinants – independent of the order.',
+'acc7.r3t':'Transpose','acc7.r3f':'det(Aᵀ) = det(A)','acc7.r3p':'Swapping rows and columns does not change the determinant.',
+'acc7.ex':'Example: det(A) = 3 → det(2A) = 2²·3 = 12 and det(A·A) = 3·3 = 9.',
+});
+Object.assign(I18N.en,{
+'q.par':'Given a = ({a1} ; {a2}) and b = ({b1} ; {b2}). Are a and b <b>parallel</b> (linearly dependent)? (Enter 1 for yes, 0 for no.)',
+'q.cramer':'Given the system {sys} with coefficient matrix A = {A} and right-hand side b = ({b1} ; {b2}). Using <b>Cramer\'s rule</b>: what is <b>x₁</b>?',
+'q.kdet':'It holds det(k · A) = {sd} for the 2×2 matrix A = {A} and a number k. What is <b>det(A)</b>?',
+'q.area':'A figure has area {s}. The linear map A = {A} scales (or shrinks) every area by |det(A)|. What is the area of the image?',
+});
+Object.assign(I18N.en,{
+'h.par1':'Strategy: a ∥ b exactly when one component equation is a multiple of the other. Check via the determinant: det(a ; b) = a₁·b₂ − a₂·b₁.',
+'h.par2':'Calculate a₁·b₂ = ({a1})·({b2}) and a₂·b₁ = ({a2})·({b1}).',
+'h.par3':'det(a ; b) = {a1}·{b2} − {a2}·{b1} = {det} {rel}. Answer: {ans}.',
+'h.cramer1':'Strategy: Cramer\'s rule: x₁ = det(A₁)/det(A), where A₁ is formed by replacing the 1st column of A with b.',
+'h.cramer2':'Replace the 1st column of A = {A} with b = ({b1} ; {b2}) and calculate both determinants.',
+'h.cramer3':'det(A) = {detA}, det(A₁) = {detA1} → x₁ = {detA1}/{detA} = <b>{ans}</b>.',
+'h.kdet1':'Strategy: For a 2×2 matrix every row is multiplied by k, so det(k·A) = k²·det(A) holds.',
+'h.kdet2':'Divide the given determinant by k² = {ksq}.',
+'h.kdet3':'det(A) = det(k·A)/k² = {sd}/{ksq} = <b>{ans}</b>.',
+'h.area1':'Strategy: The determinant is the area factor: new area = old area · |det(A)|.',
+'h.area2':'First calculate det(A) = a·d − b·c for A = {A}.',
+'h.area3':'det(A) = {det}, so |det| = {absdet} → area = {s} · {absdet} = <b>{ans}</b>.',
 });
 Object.assign(I18N.en,{
 'q.quad':'In which quadrant does the point P({x} | {y}) lie? (Enter 1, 2, 3 or 4.)',

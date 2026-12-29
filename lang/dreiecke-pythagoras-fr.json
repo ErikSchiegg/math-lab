@@ -248,6 +248,10 @@
     "h.shortcut3": "Économie = {ab} − {c} = {diff} m.",
     "h.kath1": "Théorème du côté : a² = c · p – le carré d'un côté égale le produit de l'hypoténuse et de son segment d'hypoténuse adjacent.",
     "h.kath2": "Remplace : {a}² = {c} · p, donc {aa} = {c} · p.",
-    "h.kath3": "p = {aa} / {c} = {p} cm."
+    "h.kath3": "p = {aa} / {c} = {p} cm.",
+    "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+    "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les triangles sont les figures les plus stables de la géométrie : toits, ponts à poutres, triangulation GPS et infographie reposent sur la géométrie du triangle. Le théorème de Pythagore est le théorème le plus connu des mathématiques – et l'outil pour mesurer des distances à travers le plan.",
+    "intro.b2": "<b>Un peu d'histoire :</b> Les Babyloniens connaissaient les triplets pythagoriciens (3, 4, 5) environ 1000 ans avant Pythagore – la tablette d'argile «Plimpton 322» le prouve. Selon la légende, le théorème était un secret de l'école pythagoricienne ; quiconque reconnaissait √2 comme irrationnel était puni – la légende nomme Hipasus.",
+    "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>√2 est irrationnel</b> – la diagonale d'un carré ne s'écrit pas comme fraction ; cela a déclenché la première crise des mathématiques. <b>Tendeurs de corde</b> – les arpenteurs égyptiens marquaient des rectangles exacts avec des cordes nouées 3-4-5. <b>Chemin le plus court</b> – Héron d'Alexandrie : comment lancer une pierre pour qu'elle aille d'un point à l'autre en rebondissant sur une rivière ? La réflexion résout le problème."
   }
 }

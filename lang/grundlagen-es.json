@@ -453,6 +453,10 @@
     "h2.missdist": "{a} · {b} = {ab}. Así que {a} · {x} = {c} − {ab} = {rest}.",
     "h3.missdist": "{x} = {ans}. Comprueba: {a} · ({x} + {b}) = {c}. ✓",
     "widget.nextStep": "→ Siguiente paso",
-    "widget.reset": "↺ Reiniciar"
+    "widget.reset": "↺ Reiniciar",
+    "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+    "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las cuatro operaciones básicas y el valor de posición son el fundamento de toda la matemática: desde la caja del mercado hasta la construcción y la exploración espacial. Quien los domina con soltura calcula más rápido, estima mejor y comete menos errores por descuido.",
+    "intro.b2": "<b>Un poco de historia:</b> Los dígitos 0–9 y nuestro sistema de valor de posición llegaron a Europa desde la India de mano de comerciantes árabes; el libro de cálculo de al-Juarismi dio nombre al algoritmo. La aritmética fue durante siglos un oficio mercantil: «calcular» significaba «calcular como un comerciante».",
+    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>¿Por qué no se puede dividir entre 0?</b> – la respuesta es más profunda que «no se puede». <b>¿0,1 + 0,2 ≠ 0,3 en el ordenador?</b> – el punto flotante redondea. <b>¿Por qué «la multiplicación antes que la suma»?</b> – una convención sin la cual las cajas del supermercado acabarían en caos."
   }
 }

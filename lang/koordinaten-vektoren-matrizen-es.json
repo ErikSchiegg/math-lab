@@ -222,6 +222,10 @@
     "h.mv3": "Con x = {x} e y = {y} resulta la componente {u}.",
     "h.mmix1": "Para el producto escalar: det(k · A) = k² · det(A), porque cada una de las 2 filas se multiplica por k.",
     "h.mmix2": "Det(k·A) = k²·det(A). Por tanto det(A) = det(k·A) / k².",
-    "h.mmix3": "det(A) = {sd} / {k}² = {det}."
+    "h.mmix3": "det(A) = {sd} / {k}² = {det}.",
+    "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+    "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las coordenadas, los vectores y las matrices son la herramienta para describir posiciones y movimientos con exactitud: desde la navegación y la física de videojuegos hasta los gráficos 3D, la robótica, la IA y la criptografía. Las matrices condensan reglas de cálculo enteras en una sola línea.",
+    "intro.b2": "<b>Un poco de historia:</b> En el siglo XVII René Descartes unió el álgebra y la geometría al observar cómo una larva dejaba su rastro en el patrón de las losetas del suelo – así nació el sistema de coordenadas cartesianas. Las matrices aparecieron después en los sistemas de ecuaciones; William Rowan Hamilton las llamó en 1843 «matrices», como una familia: una matriz madre de la que se derivan hijas.",
+    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La <b>ruta más torcida</b> – en un laberinto o sobre la superficie de la Tierra, la línea recta a menudo no es el camino más corto. <b>¿Girar una vez, girar dos?</b> Los vectores giran y reflejan: ¿por qué una rotación de 360° devuelve todo sin cambios? <b>El determinante</b> – ¿por qué mide exactamente la ampliación de área de una aplicación lineal?"
   }
 }

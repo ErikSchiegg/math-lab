@@ -123,7 +123,14 @@ updateSoundButton();
 <section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">basics --gedächtnis</h2>
 <p class="lead" data-i18n="basics.lead">Acht Methoden, wie dein Gehirn wirklich merkt – erklärt mit Bildern, Alltagsbeispielen und kleinen Selftests. Klick dich durch, was du willst!</p>
-
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Lernen lernen ist die Mathematik des Gedächtnisses: Wie verwandle ich trockene Daten in einprägsame Bilder? Diese Methoden – Bilderreise, Loci-Methode, Assoziationsketten – machen aus Abstraktes Erlebbares und sind die wirksamsten Gedächtnistechniken seit der Antike.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Die Loci-Methode (Gedächtnispalast) geht auf den griechischen Rhetoriker Simonides von Keos zurück – überliefert, nachdem sein Symposion eingestürzt war: Überlebende erkannten die Opfer wieder, weil jeder Gast an einem anderen Platz gesessen hatte. Seit Antike nutzen Redner sie für Reden.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Warum vergessen wir fast alles Gelernte?</b> – die Ebbinghaus’sche Vergessenskurve. <b>Bilder vs. Logik</b> – warum ist ein absurdes Bild oft besser als eine saubere Definition? <b>Wiederholung oder Verweilen?</b> – was bringt mehr?</p>
+</div>
+</details>
 <details class="acc">
 <summary data-i18n="acc1.title">1. Wie unser Gehirn merkt (Kurzzeit vs. Langzeit)</summary>
 <div class="acc-body">
@@ -372,7 +379,7 @@ updateSoundButton();
 /* ============ I18N ============ */
 var I18N={
 de:{
-'app.title':'Lernen lernen &amp; Gedächtnistricks','app.sub':'Gehirn · Bilderreise · Loci · Recall · Offline · v1.0',
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Lernen lernen ist die Mathematik des Gedächtnisses: Wie verwandle ich trockene Daten in einprägsame Bilder? Diese Methoden – Bilderreise, Loci-Methode, Assoziationsketten – machen aus Abstraktes Erlebbares und sind die wirksamsten Gedächtnistechniken seit der Antike.','intro.b2':'<b>Kleine Geschichte:</b> Die Loci-Methode (Gedächtnispalast) geht auf den griechischen Rhetoriker Simonides von Keos zurück – überliefert, nachdem sein Symposion eingestürzt war: Überlebende erkannten die Opfer wieder, weil jeder Gast an einem anderen Platz gesessen hatte. Seit Antike nutzen Redner sie für Reden.','intro.b3':'<b>Klassische Paradeprobleme:</b> <b>Warum vergessen wir fast alles Gelernte?</b> – die Ebbinghaus’sche Vergessenskurve. <b>Bilder vs. Logik</b> – warum ist ein absurdes Bild oft besser als eine saubere Definition? <b>Wiederholung oder Verweilen?</b> – was bringt mehr?','app.title':'Lernen lernen &amp; Gedächtnistricks','app.sub':'Gehirn · Bilderreise · Loci · Recall · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Methoden &amp; Theorie','nav.train':'🎯 Gedächtnis-Trainer','nav.info':'📐 Architektur &amp; Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage','ui.guide':'📘 Guide',
 'lang.installed':'Sprachpaket erfolgreich installiert.','lang.invalid':'Das Sprachpaket ist ungültig.',
@@ -449,7 +456,7 @@ de:{
 'info.l2':'Dein Fortschritt wird nur lokal im Browser gespeichert (localStorage).','info.l3':'Das Modul unterstützt Deutsch, Englisch und eigene JSON-Sprachpakete.'
 },
 en:{
-'app.title':'Learn to Learn &amp; Memory Tricks','app.sub':'Brain · Story Method · Loci · Recall · Offline · v1.0',
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Learning to learn is the mathematics of memory: how do I turn dry data into memorable images? These methods – story method, loci method, association chains – turn the abstract into the experienced and are the most effective memory techniques since antiquity.','intro.b2':'<b>A little history:</b> The loci method (memory palace) goes back to the Greek rhetorician Simonides of Keos – it is reported that after his symposium collapsed, survivors recognised the victims because each guest had sat in a different place. Since antiquity orators have used it for speeches.','intro.b3':'<b>Classic paradox problems:</b> <b>Why do we forget almost everything we learn?</b> – the Ebbinghaus forgetting curve. <b>Images vs logic</b> – why is an absurd image often better than a clean definition? <b>Repetition or dwelling?</b> – what helps more?','app.title':'Learn to Learn &amp; Memory Tricks','app.sub':'Brain · Story Method · Loci · Recall · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Methods &amp; Theory','nav.train':'🎯 Memory Trainer','nav.info':'📐 Architecture &amp; Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template','ui.guide':'📘 Guide',
 'lang.installed':'Language package installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',

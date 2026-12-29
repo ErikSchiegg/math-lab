@@ -248,6 +248,10 @@
     "h.shortcut3": "Economia = {ab} − {c} = {diff} m.",
     "h.kath1": "Teorema do cateto: a² = c · p – o quadrado de um cateto é igual ao produto da hipotenusa pelo seu segmento de hipotenusa adjacente.",
     "h.kath2": "Substitua: {a}² = {c} · p, logo {aa} = {c} · p.",
-    "h.kath3": "p = {aa} / {c} = {p} cm."
+    "h.kath3": "p = {aa} / {c} = {p} cm.",
+    "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
+    "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Os triângulos são as figuras mais estáveis da geometria: telhados, pontes de treliças, triangulação GPS e computação gráfica baseiam-se na geometria do triângulo. O teorema de Pitágoras é o teorema mais conhecido da matemática – e a ferramenta para medir distâncias através do plano.",
+    "intro.b2": "<b>Um pouco de história:</b> Os babilónios conheciam ternos pitagóricos (3, 4, 5) cerca de 1000 anos antes de Pitágoras – a tabuleta de argila «Plimpton 322» prova-o. Segundo a lenda, o teorema era um segredo da escola pitagórica; quem reconheceu √2 como irracional foi punido – a lenda chama-lhe Hipaso.",
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>√2 é irracional</b> – a diagonal de um quadrado não se pode escrever como fração; isso despoletou a primeira crise da matemática. <b>Agrimensores de cordas</b> – os agrimensores egípcios marcavam retângulos exatos com cordas 3-4-5 com nós. <b>Caminho mais curto</b> – Herão de Alexandria: como se lança uma pedra para que vá de um ponto ao outro saltando num rio? A reflexão resolve-o."
   }
 }

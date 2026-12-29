@@ -244,6 +244,10 @@
   "h.rc3": "Étape 1 : {expr2}.<br>Étape 2 : dénominateur = {d}.<br>Coefficient k = <b>{ans}</b>",
   "h.rn1": "Loi et domaine : (aᵐ)ⁿ = aᵐ·ⁿ et (a·b)ⁿ = aⁿ·bⁿ ; les exposants négatifs inversent : a⁻ⁿ = 1/aⁿ. Simplifie d'abord la fraction dans la parenthèse avec aᵐ : aⁿ = aᵐ⁻ⁿ.",
   "h.rn2": "Base simplifiée : {s1}",
-  "h.rn3": "Étape 1 : {s1}.<br>Étape 2 : ({s1})⁻² → exposant {s2}.<br>p = <b>{ans}</b>"
+  "h.rn3": "Étape 1 : {s1}.<br>Étape 2 : ({s1})⁻² → exposant {s2}.<br>p = <b>{ans}</b>",
+  "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+  "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les puissances et les racines rendent gérables les nombres très grands et très petits : du milliard au diamètre d'un atome, des sondes spatiales aux virus. Ce sont le langage des lois de la nature – et la base des intérêts composés, des puces et de la cryptographie numérique.",
+  "intro.b2": "<b>Un peu d'histoire :</b> Déjà vers 250 av. J.-C., Archimède calcula combien de grains de sable rempliraient le monde entier – avec des puissances allant jusqu'au millionième ordre de grandeur, une sorte de précurseur de la notation scientifique. L'écriture des puissances (aⁿ) que nous utilisons aujourd'hui ne s'est répandue qu'avec René Descartes (1637).",
+  "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>0⁰ = 1 ?</b> – même les mathématiciens discutent de cette valeur. <b>(−1)^(1/2)</b> – la racine d'un nombre négatif : elle conduit directement aux nombres complexes. <b>10⁸⁰ grains de sable</b> – le calcul de sable d'Archimède : quelle est vraiment la taille d'un nombre quand on essaie de l'écrire en entier ?"
  }
 }

@@ -211,6 +211,10 @@
     "h4.ok": "Découpe en blocs de 3 chiffres, à partir de la gauche.",
     "h4.no": "Tous les blocs font 3 chiffres – sauf le reste.",
     "h5.ok": "Pense à voix haute : indice, chaîne, station, chunk – chaque méthode compte.",
-    "h5.no": "Ici, seule ce que tu as pratiqué dans les cinq niveaux aide."
+    "h5.no": "Ici, seule ce que tu as pratiqué dans les cinq niveaux aide.",
+    "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+    "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Apprendre à apprendre est la mathématique de la mémoire : comment transformer des données sèches en images mémorables ? Ces méthodes – voyage d'images, méthode des loci, chaînes d'association – transforment l'abstrait en vécu et sont les techniques de mémoire les plus efficaces depuis l'Antiquité.",
+    "intro.b2": "<b>Un peu d'histoire :</b> La méthode des loci (palais de la mémoire) remonte au rhéteur grec Simonide de Céos – on raconte qu'après l'effondrement de son symposium, les survivants reconnurent les victimes parce que chaque convive avait pris place à un endroit différent. Depuis l'Antiquité, les orateurs l'utilisent pour leurs discours.",
+    "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Pourquoi oublie-t-on presque tout ce qu'on apprend ?</b> – la courbe de l'oubli d'Ebbinghaus. <b>Images contre logique</b> – pourquoi une image absurde est souvent meilleure qu'une définition net ? <b>Répétition ou permanence ?</b> – qu'est-ce qui apporte le plus ?"
   }
 }

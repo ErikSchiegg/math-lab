@@ -225,6 +225,10 @@
   "acc5.t2y": "0,9̅ = 1: ¡No hay ningún número entre 0,999… y 1! Prueba: x = 0,9̅ → 10x = 9,9̅ → 9x = 9 → x = 1. La representación decimal no es única, pero el valor es exactamente 1. Cuidado también con: 0,1010010001… (con cada vez más ceros entre los unos) <b>no</b> es periódico, es decir irracional (∉ ℚ) – aunque solo aparezcan los dígitos 0 y 1.",
   "acc5.t3": "Trampa de raíces y cuadrados en ℝ",
   "acc5.t3x": "√4 = 2 (¡único!) · x² = 4 tiene dos soluciones",
-  "acc5.t3y": "El signo radical √ según DMK solo designa la raíz <b>no negativa</b>: √4 = 2, nunca −2. La ecuación x² = 4 tiene en cambio <b>dos</b> soluciones: x₁ = 2 y x₂ = −2. Recuerda también: ¡√(x²) = |x| y no simplemente x!"
+  "acc5.t3y": "El signo radical √ según DMK solo designa la raíz <b>no negativa</b>: √4 = 2, nunca −2. La ecuación x² = 4 tiene en cambio <b>dos</b> soluciones: x₁ = 2 y x₂ = −2. Recuerda también: ¡√(x²) = |x| y no simplemente x!",
+  "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+  "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Los conjuntos de números ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ responden a la pregunta «¿qué números existen en realidad?» – y muestran por qué cada ampliación de un conjunto fue necesaria: deudas negativas, divisores, raíces, soluciones complejas. La inducción es la herramienta de demostración para infinitos casos en un solo paso.",
+  "intro.b2": "<b>Un poco de historia:</b> Los números negativos se consideraron durante mucho tiempo números «falsos» – Cardano los llamó «tan absurdos que están más cerca de la aritmética que el cero mismo». Dedekind (1872) construyó los reales a partir de los racionales; Hamilton (1843) inventó los complejos como «pares de números reales». La inducción completa la sistematizó Peano a finales del siglo XIX.",
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>√2 es irracional</b> – el teorema de Pitágoras refutó la visión del mundo de los pitagóricos. <b>1 = 0,999…</b> – los decimales infinitos invitan a pensar sobre la completitud. <b>Trampas de la inducción</b> – «todos los caballos son del mismo color»: un paso de inducción aparentemente válido que está equivocado. ¿Dónde está exactamente el fallo?"
  }
 }

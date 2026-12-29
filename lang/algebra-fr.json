@@ -193,6 +193,10 @@
   "w.tick": "2 adultes et 3 enfants paient au total {c1} €. 4 adultes et 1 enfant paient {c2} €. Combien coûte un billet adulte (x) et un billet enfant (y) ?",
   "w.tick.h1": "Stratégie : x = prix d'un billet adulte, y = prix d'un billet enfant. Mets le système d'équations.",
   "w.tick.h2": "Le système d'équations est : <b>I : {e1}</b><br><b>II : {e2}</b>",
-  "w.tick.h3": "Étape 1 : Méthode de combinaison (II × 3 soustrait) : {elim} → x = <b>{x}</b>.<br>Étape 2 : Remplacer en arrière → y = <b>{y}</b>.<br>Réponse : Un billet adulte coûte {x} €, un billet enfant {y} €."
+  "w.tick.h3": "Étape 1 : Méthode de combinaison (II × 3 soustrait) : {elim} → x = <b>{x}</b>.<br>Étape 2 : Remplacer en arrière → y = <b>{y}</b>.<br>Réponse : Un billet adulte coûte {x} €, un billet enfant {y} €.",
+  "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+  "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> L'algèbre est le langage des dépendances : avec x, y et compagnie, nous enfermons des inconnues dans des règles de calcul et les résolvons systématiquement – la base de la physique, de l'économie, de la cryptographie et de la vie quotidienne («3 pommes pour une poire …»).",
+  "intro.b2": "<b>Un peu d'histoire :</b> Vers 820, le mathématicien perse al-Khwarizmi écrivit son traité «Hisab al-jabr wa-l-muqabala» – sur la «restauration et la mise en balance». De «al-jabr» vient notre mot <b>algèbre</b>, et de son nom, la notion d'<b>algorithme</b>.",
+  "intro.b3": "<b>Problèmes paradoxaux classiques :</b> L'<b>épitaphe de Diophante</b> – un poème funéraire raconte la vie d'un mathématicien comme une équation. L'astuce de <b>«pense à un nombre»</b> – pourquoi obtient-on toujours le même résultat ? Le <b>problème des cent oiseaux</b> – 100 oiseaux pour 100 pièces : un classique indien des nombres."
  }
 }

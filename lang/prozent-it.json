@@ -287,6 +287,10 @@
     "h.schock3": "Differenza = {K} · ({p2} − {p1})/100 = {a} CHF.",
     "h.staat1": "Interessi extra = debito × aumento del tasso in punti percentuali – diviso 100.",
     "h.staat2": "Sostituisci: {S} · {dp}/100 mld CHF.",
-    "h.staat3": "{S} · {dp}/100 = {a} mld CHF."
+    "h.staat3": "{S} · {dp}/100 = {a} mld CHF.",
+    "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
+    "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le percentuali sono la matematica delle proporzioni: sconti, interessi, IVA, statistica, meteo. Rendono possibile, in primo luogo, il confronto tra grandezze – un voto dell'84 % è confrontabile con un altro solo grazie alla percentuale.",
+    "intro.b2": "<b>Un po' di storia:</b> I Romani calcolavano con i «centesimi» – la «centesima rerum venalium» sotto Augusto era un'imposta di vendita dell'1/100. La percentuale entrò nella contabilità del Rinascimento; la scrittura attuale con «%» si impose solo tra il XVI e il XVII secolo.",
+    "intro.b3": "<b>Problemi paradossi classici:</b> <b>L'effetto dell'interesse composto</b> – l'1 % all'anno sembra innocuo, ma su 100 anni diventa un multiplo. <b>Sconto e maggiorazione</b> – prima +20 %, poi −20 %: dove si finisce? <b>«In media»</b> – un prezzo sale del 10 % e scende del 10 %: alla fine è uguale? (No!)"
   }
 }

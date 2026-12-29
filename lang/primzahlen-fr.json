@@ -192,6 +192,10 @@
     "quiz.true": "Vrai",
     "quiz.false": "Faux",
     "quiz.score": "Quiz : {done} sur {total} répondues – {n} bonnes réponses.",
-    "stats.weak": "Point faible : {types}"
+    "stats.weak": "Point faible : {types}",
+    "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+    "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les nombres premiers sont les « atomes » de l'arithmétique : chaque nombre naturel se décompose de façon unique en leur produit. Ce sont le fondement de la cryptographie – RSA repose sur le fait que multiplier est facile, mais factoriser extrêmement difficile.",
+    "intro.b2": "<b>Un peu d'histoire :</b> Déjà vers 300 av. J.-C., Euclide démontra dans les Éléments qu'il existe une infinité de nombres premiers – une démonstration qui reste un modèle d'élégance. Le crible d'Ératosthène (vers 240 av. J.-C.) les filtre ; au XVIIᵉ siècle, Mersenne trouva de grands nombres premiers, et aujourd'hui des calculateurs distribués chassent des nombres premiers de millions de chiffres.",
+    "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Pourquoi les nombres premiers sont-ils « seuls » ?</b> – entre deux nombres premiers peuvent se trouver des trous arbitrairement grands. <b>La question des écarts entre premiers</b> – quelle peut être, en général, la plus petite distance entre deux nombres premiers consécutifs ? (Inconnue !) <b>1 n'est pas premier</b> – pourquoi le nombre le plus évident a-t-il été soudainement exclu ?"
   }
 }

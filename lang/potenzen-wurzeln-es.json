@@ -244,6 +244,10 @@
   "h.rc3": "Paso 1: {expr2}.<br>Paso 2: denominador = {d}.<br>Coeficiente k = <b>{ans}</b>",
   "h.rn1": "Ley y dominio: (aᵐ)ⁿ = aᵐ·ⁿ y (a·b)ⁿ = aⁿ·bⁿ; los exponentes negativos invierten: a⁻ⁿ = 1/aⁿ. Primero simplifica la fracción dentro del paréntesis con aᵐ : aⁿ = aᵐ⁻ⁿ.",
   "h.rn2": "Base simplificada: {s1}",
-  "h.rn3": "Paso 1: {s1}.<br>Paso 2: ({s1})⁻² → exponente {s2}.<br>p = <b>{ans}</b>"
+  "h.rn3": "Paso 1: {s1}.<br>Paso 2: ({s1})⁻² → exponente {s2}.<br>p = <b>{ans}</b>",
+  "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+  "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las potencias y las raíces hacen manejables los números muy grandes y muy pequeños: desde mil millones hasta el diámetro de un átomo, desde las sondas espaciales hasta los virus. Son el lenguaje de las leyes de la naturaleza – y la base del interés compuesto, los chips y la criptografía digital.",
+  "intro.b2": "<b>Un poco de historia:</b> Ya hacia el 250 a. C. Arquímedes calculó cuántos granos de arena llenarían el mundo entero – con potencias hasta el millón de órdenes de magnitud, una especie de predecesor de la notación científica. La escritura de potencias (aⁿ) que usamos hoy solo se difundió con René Descartes (1637).",
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>0⁰ = 1?</b> – incluso los matemáticos discuten este valor. <b>(−1)^(1/2)</b> – la raíz de un número negativo: conduce directamente a los números complejos. <b>10⁸⁰ granos de arena</b> – el cálculo de la arena de Arquímedes: ¿qué tan grande es realmente un número cuando intentas escribirlo por completo?"
  }
 }

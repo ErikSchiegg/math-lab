@@ -287,6 +287,10 @@
     "h.schock3": "Diferencia = {K} · ({p2} − {p1})/100 = {a} CHF.",
     "h.staat1": "Intereses extra = deuda × subida del tipo en puntos porcentuales – dividido entre 100.",
     "h.staat2": "Sustituye: {S} · {dp}/100 mil M CHF.",
-    "h.staat3": "{S} · {dp}/100 = {a} mil M CHF."
+    "h.staat3": "{S} · {dp}/100 = {a} mil M CHF.",
+    "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+    "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Los porcentajes son la matemática de las proporciones: descuentos, intereses, IVA, estadística, meteorología. Hacen posible, en primer lugar, la comparación de magnitudes – una nota del 84 % solo es comparable con otra gracias al porcentaje.",
+    "intro.b2": "<b>Un poco de historia:</b> Los romanos calculaban con «centésimas» – la «centesima rerum venalium» bajo Augusto era un impuesto sobre las ventas del 1/100. El porcentaje caló en la contabilidad del Renacimiento; la escritura actual con «%» solo se generalizó en los siglos XVI y XVII.",
+    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>El efecto del interés compuesto</b> – un 1 % al año suena inofensivo, pero a 100 años se convierte en una cifra varias veces mayor. <b>Descuento y recargo</b> – primero +20 %, luego −20 %: ¿dónde se queda? <b>«En promedio»</b> – un precio sube un 10 % y baja un 10 %: ¿al final quedó igual? (¡No!)"
   }
 }

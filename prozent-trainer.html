@@ -118,6 +118,14 @@ updateSoundButton();
 <section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Prozent sind, die drei Grundbegriffe G, W und p %, Rabatt &amp; Aufschlag, MWST und Zins – mit kindgerechten Bildern, Ankerwerten und einem interaktiven Prozent-Balken zum Nachschlagen vor dem Training.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Prozent sind die Mathematik des Verhältnisses: Rabatte, Zinsen, MWST, Statistik, Wetter. Sie machen comparing von Größen überhaupt erst möglich – eine Note von 84 % ist erst durch den Prozentsatz mit einer anderen vergleichbar.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Die Römer rechneten mit „hundertstel“ – das „centesima rerum venalium“ unter Augustus war eine Verkaufssteuer von 1/100. Der Prozentpunkt hielt Einzug in der Buchhaltung der Renaissance; die heute übliche Schreibweise mit „%“ setzte sich erst im 16.–17. Jahrhundert durch.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Der Zinseszinseffekt</b> – 1 % pro Jahr klingt harmlos, aber auf 100 Jahre wächst daraus ein Vielfaches. <b>Rabatt und Aufschlag</b> – erst +20 %, dann −20 %: wo steht man? <b>„Im Schnitt“</b> – ein Preis steigt um 10 % und fällt um 10 %: war er am Ende gleich? (Nein!)</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Was sind Prozent? – Von „pro Hundert“ zu Bruch &amp; Dezimalzahl</summary>
 <div class="acc-body">
@@ -459,7 +467,7 @@ $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retu
 $('btnExportLang').addEventListener('click',()=>download('prozent-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
 window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});
 Object.assign(I18N.de,{
-'app.title':'Prozent-Trainer','app.sub':'Prozent · G · W · p % · Rabatt · MWST · Zins · DMK/DPK · Offline · v1.0',
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Prozent sind die Mathematik des Verhältnisses: Rabatte, Zinsen, MWST, Statistik, Wetter. Sie machen comparing von Größen überhaupt erst möglich – eine Note von 84 % ist erst durch den Prozentsatz mit einer anderen vergleichbar.','intro.b2':'<b>Kleine Geschichte:</b> Die Römer rechneten mit „hundertstel“ – das „centesima rerum venalium“ unter Augustus war eine Verkaufssteuer von 1/100. Der Prozentpunkt hielt Einzug in der Buchhaltung der Renaissance; die heute übliche Schreibweise mit „%“ setzte sich erst im 16.–17. Jahrhundert durch.','intro.b3':'<b>Klassische Paradeprobleme:</b> <b>Der Zinseszinseffekt</b> – 1 % pro Jahr klingt harmlos, aber auf 100 Jahre wächst daraus ein Vielfaches. <b>Rabatt und Aufschlag</b> – erst +20 %, dann −20 %: wo steht man? <b>„Im Schnitt“</b> – ein Preis steigt um 10 % und fällt um 10 %: war er am Ende gleich? (Nein!)','app.title':'Prozent-Trainer','app.sub':'Prozent · G · W · p % · Rabatt · MWST · Zins · DMK/DPK · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Prozent-Trainer','nav.info':'📐 Architektur &amp; Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
 'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Prozent &amp; Prozentrechnung (Grundwerte, Rabatt, Aufschlag, MWST, Zins) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit Textaufgaben, stufenweisen Tipps und adaptiver Stufung.',
@@ -638,7 +646,7 @@ Object.assign(I18N.de,{
 'h.staat3':'{S} · {dp}/100 = {a} Mrd. CHF.',
 });
 Object.assign(I18N.en,{
-'app.title':'Percent Trainer','app.sub':'Percent · G · W · p % · Discount · VAT · Interest · DMK/DPK · Offline · v1.0',
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Percents are the mathematics of ratios: discounts, interest, VAT, statistics, weather. They make comparing quantities possible at all – a grade of 84 % is only comparable to another one because of the percentage.','intro.b2':'<b>A little history:</b> The Romans calculated in „hundredths“ – the „centesima rerum venalium“ under Augustus was a sales tax of 1/100. The percent sign entered Renaissance bookkeeping; the today common notation with „%“ only became standard in the 16th–17th centuries.','intro.b3':'<b>Classic paradox problems:</b> <b>The compound interest effect</b> – 1 % per year sounds harmless, but over 100 years it grows into a multiple. <b>Discount and surcharge</b> – first +20 %, then −20 %: where do you end up? <b>„On average“</b> – a price rises by 10 % and falls by 10 %: is it the same at the end? (No!)','app.title':'Percent Trainer','app.sub':'Percent · G · W · p % · Discount · VAT · Interest · DMK/DPK · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Percent Trainer','nav.info':'📐 Architecture &amp; Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
 'start.h2':'./start --progress','start.lead':'Progressive training of percentages (base values, discount, markup, VAT, interest) following the Swiss secondary-school reference (DMK/DPK "Formulas and Tables") – with word problems, step-by-step hints and adaptive leveling.',

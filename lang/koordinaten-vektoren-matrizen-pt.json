@@ -227,6 +227,10 @@
     "quiz.e5": "Falso – x negativo, y positivo: é o quadrante II (no canto superior esquerdo).",
     "quiz.e6": "Correto – diagonal principal vezes menos diagonal secundária: a·d − b·c.",
     "quiz.e7": "Falso – o módulo é multiplicado por |k|. Com k negativo, a direção ainda se inverte.",
-    "quiz.e8": "Correto – 3² + 4² = 9 + 16 = 25, e √25 = 5 (o triângulo 3-4-5)."
+    "quiz.e8": "Correto – 3² + 4² = 9 + 16 = 25, e √25 = 5 (o triângulo 3-4-5).",
+    "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
+    "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Coordenadas, vetores e matrizes são a ferramenta para descrever posições e movimentos com exatidão: da navegação e da física de jogos à gráficos 3D, robótica, IA e criptografia. As matrizes condensam regras de cálculo inteiras numa única linha.",
+    "intro.b2": "<b>Um pouco de história:</b> No século XVII, René Descartes uniu álgebra e geometria ao observar uma lagarta deixando o rasto no padrão dos azulejos do chão – assim nasceu o sistema de coordenadas cartesianas. As matrizes surgiram mais tarde em sistemas de equações; William Rowan Hamilton chamou-lhes em 1843 «matrices», como uma família: uma matriz-mãe da qual se derivam filhas.",
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> O <b>percurso mais tortuoso</b> – num labirinto ou na superfície da Terra a linha reta muitas vezes não é o caminho mais curto. <b>Girar uma vez, girar duas vezes?</b> Vetores giram e espelham: por que uma rotação de 360° devolve tudo inalterado? <b>O determinante</b> – por que mede exatamente a ampliação de área de uma aplicação linear?"
   }
 }

@@ -144,6 +144,10 @@
   "beyond.approx.note": "Nota: una fracción puede acercarse tanto como se quiera – pero para √2, el cuadrado de una fracción simplificada siempre será distinto de 2.",
   "beyond.outlook.text": "Números irracionales como √2, π y e no pertenecen a ℚ. Los números reales ℝ completan los números racionales en un espacio numérico completo.",
   "approx.root.note": "Cada denominador mejorado acerca más la fracción a √2. Aun así, el cuadrado sigue siendo siempre distinto de 2.",
-  "approx.pi.note": "La lista muestra fracciones completamente simplificadas con denominadores cada vez mejores. π sigue siendo irracional y nunca se alcanza con exactitud."
+  "approx.pi.note": "La lista muestra fracciones completamente simplificadas con denominadores cada vez mejores. π sigue siendo irracional y nunca se alcanza con exactitud.",
+  "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+  "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las fracciones describen partes de un todo: hornear, construir, dinero, música y medicina – en todas partes donde algo se divide, se compara o se escala. Sin fracciones no habría ni porcentajes, ni intereses, ni el álgebra posterior.",
+  "intro.b2": "<b>Un poco de historia:</b> Escribas babilonios y egipcios ya calculaban con fracciones hace más de 3500 años (fracciones unitarias egipcias, papiro de Rhind). La escritura con barra de fracción, como la conocemos, se la debemos a la matemática árabe (al-Hasar, s. XI); las palabras «numerador» y «denominador» vienen del latín: contador y divisor.",
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>0,999… = 1</b> – ¿existe de verdad ningún número entre 0,999… y 1? <b>La paradoja de Zenón</b> – Aquiles y la tortuga: ¿infinitos pasos parciales y, sin embargo, lo alcanza? <b>Densidad de las fracciones</b> – entre dos fracciones siempre hay infinitas otras: «el número siguiente» no existe."
  }
 }

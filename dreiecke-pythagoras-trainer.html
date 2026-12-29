@@ -203,6 +203,14 @@ updateSoundButton();
 </section><section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Dreiecksarten &amp; Winkelsumme, Höhen im Dreieck, Satz des Pythagoras, Höhensatz &amp; Kathetensatz, Potenzen &amp; Wurzeln als Brücke, typische Fallen und ein Schnellcheck-Quiz – mit interaktivem Pythagoras-Widget vor dem Training.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Dreiecke sind die stabilsten Figuren der Geometrie: Dächer, Fachwerkbrücken, GPS-Triangulation und Computergrafik ruhen auf Dreiecksgeometrie. Der Satz des Pythagoras ist das bekannteste Theorem der Mathematik – und das Werkzeug, mit dem man Abstände quer durch die Ebene misst.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Die Babylonier kannten pythagoreische Zahlentripel (3, 4, 5) rund 1000 Jahre vor Pythagoras – die Tontafel „Plimpton 322“ beweist es. Der Sage nach war der Satz ein Geheimnis der Pythagoreer-Schule; wer √2 als irrational erkannte, wurde bestraft – die Legende nennt Hippas.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>√2 ist irrational</b> – die Diagonale eines Quadrats lässt sich nicht als Bruch schreiben; das löste die erste Krise der Mathematik aus. <b>Seilspanner</b> – ägyptische Feldmesser markierten mit geknoteten 3-4-5-Seilen exakte Rechtecke. <b>Kürzester Weg</b> – Heron von Alexandria: Wie wirft man einen Stein, damit er von einem Punkt über einen Fluss zum anderen kommt? Die Spiegelung löst es.</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Dreiecksarten &amp; Winkelsumme</summary>
 <div class="acc-body">
@@ -497,6 +505,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').clas
 'acc3.wa':'Kathete a','acc3.wb':'Kathete b','acc3.grid':'c ist die Hypotenuse – sie ist nicht ganzzahlig, aber c² ist genau a² + b².',
 'acc3.r1':'a²','acc3.r2':'b²','acc3.r3':'c² = a² + b²','acc3.r4':'Hypotenuse c = √(a²+b²)'
 });Object.assign(I18N.de,{
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte & Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Dreiecke sind die stabilsten Figuren der Geometrie: Dächer, Fachwerkbrücken, GPS-Triangulation und Computergrafik ruhen auf Dreiecksgeometrie. Der Satz des Pythagoras ist das bekannteste Theorem der Mathematik – und das Werkzeug, mit dem man Abstände quer durch die Ebene misst.','intro.b2':'<b>Kleine Geschichte:</b> Die Babylonier kannten pythagoreische Zahlentripel (3, 4, 5) rund 1000 Jahre vor Pythagoras – die Tontafel „Plimpton 322“ beweist es. Der Sage nach war der Satz ein Geheimnis der Pythagoreer-Schule; wer √2 als irrational erkannte, wurde bestraft – die Legende nennt Hippas.','intro.b3':'<b>Klassische Paradeprobleme:</b> <b>√2 ist irrational</b> – die Diagonale eines Quadrats lässt sich nicht als Bruch schreiben; das löste die erste Krise der Mathematik aus. <b>Seilspanner</b> – ägyptische Feldmesser markierten mit geknoteten 3-4-5-Seilen exakte Rechtecke. <b>Kürzester Weg</b> – Heron von Alexandria: Wie wirft man einen Stein, damit er von einem Punkt über einen Fluss zum anderen kommt? Die Spiegelung löst es.',
 'acc4.title':'4. Brücke: Potenzen &amp; Wurzeln',
 'acc4.p1':'<b>Ohne Potenzen und Wurzeln geht Pythagoras nicht:</b> Aus a² + b² = c² folgst du erst c² und dann <b>c = √(c²)</b>. Umgekehrt gilt für eine Kathete a² = c² − b² und <b>a = √(c² − b²)</b>.',
 'acc4.r1':'Quadrieren','acc4.r1x':'Eine Zahl mit sich selbst multiplizieren. Wichtig: 5² ist nicht 5 · 2 = 10!',
@@ -619,6 +628,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').clas
 'h.kath2':'Setze ein: {a}² = {c} · p, also {aa} = {c} · p.',
 'h.kath3':'p = {aa} / {c} = {p} cm.'
 });Object.assign(I18N.en,{
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Triangles are the most stable figures in geometry: roofs, truss bridges, GPS triangulation and computer graphics rest on triangle geometry. Pythagoras’ theorem is the best-known theorem in mathematics – and the tool for measuring distances across the plane.','intro.b2':'<b>A little history:</b> The Babylonians knew Pythagorean triples (3, 4, 5) about 1000 years before Pythagoras – the clay tablet „Plimpton 322“ proves it. According to legend, the theorem was a secret of the Pythagorean school; whoever recognised √2 as irrational was punished – the legend names Hippasus.','intro.b3':'<b>Classic paradox problems:</b> <b>√2 is irrational</b> – the diagonal of a square cannot be written as a fraction; this triggered the first crisis of mathematics. <b>Rope-stretchers</b> – Egyptian surveyors marked exact rectangles with knotted 3-4-5 ropes. <b>Shortest path</b> – Heron of Alexandria: how do you throw a stone so that it bounces off a river from one point to another? Reflection solves it.',
 'app.title':'Triangles &amp; Pythagoras – Trainer','app.sub':'Triangles · altitude theorem · Pythagoras · 5 levels · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Triangles &amp; Pythagoras','nav.info':'📐 Architecture &amp; Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',

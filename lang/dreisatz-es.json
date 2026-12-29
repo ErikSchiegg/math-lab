@@ -120,6 +120,10 @@
   "feedback.empty": "Por favor, introduce un número (valen tanto coma como punto).",
   "info.h2": "tree ./architecture",
   "info.lead": "Arquitectura interna – completamente sin conexión, sin dependencias externas.",
-  "info.module": "Diagrama del módulo"
+  "info.module": "Diagrama del módulo",
+  "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+  "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> La regla de tres es la matemática de la proporcionalidad: 3 kg cuestan 9 € – ¿cuánto cuestan 5 kg? Recetas, cálculos de velocidad, divisas, intereses: allí donde dos magnitudes están en una razón fija, la regla de tres es la herramienta de elección.",
+  "intro.b2": "<b>Un poco de historia:</b> La «regla de oro» (regula de tri) procede de la matemática mercantil de la Italia medieval. Leonardo Pisano – llamado Fibonacci – transmitió este saber mercantil a Europa en 1202 en su «Liber Abaci», y la regla de tres se convirtió rápidamente en la herramienta estándar de tiendas, talleres y contables.",
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>Gatos y ratones</b> – 1 gato atrapa 1 ratón en 1 minuto: ¿cuántos gatos necesitan 100 ratones en 100 minutos? (¡Solo uno!) <b>Más es menos</b> – magnitudes inversamente proporcionales: 4 albañiles pintan en 6 días, 8 en 3 – ¿por qué se calcula aquí «al revés»? <b>Regla de tres compuesta</b> – cuando varían a la vez máquinas, horas y cantidad, ¿cuándo falla la regla simple?"
  }
 }

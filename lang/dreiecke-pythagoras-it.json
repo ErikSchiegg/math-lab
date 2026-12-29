@@ -248,6 +248,10 @@
     "h.shortcut3": "Risparmio = {ab} − {c} = {diff} m.",
     "h.kath1": "Teorema del cateto: a² = c · p – il quadrato di un cateto è uguale al prodotto dell'ipotenusa e del suo segmento di ipotenusa adiacente.",
     "h.kath2": "Sostituisci: {a}² = {c} · p, quindi {aa} = {c} · p.",
-    "h.kath3": "p = {aa} / {c} = {p} cm."
+    "h.kath3": "p = {aa} / {c} = {p} cm.",
+    "intro.sum": "0 · Introduction: di che cosa si tratta? Storia e problemi paradossi",
+    "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> I triangoli sono le figure più stabili della geometria: tetti, ponti a traliccio, triangolazione GPS e computergrafica si basano sulla geometria del triangolo. Il teorema di Pitagora è il teorema più noto della matematica – e lo strumento per misurare distanze attraverso il piano.",
+    "intro.b2": "<b>Un po' di storia:</b> I Babilonesi conoscevano terne pitagoriche (3, 4, 5) circa 1000 anni prima di Pitagora – la tavoletta d'argilla «Plimpton 322» lo prova. Secondo la leggenda, il teorema era un segreto della scuola pitagorica; chi riconobbe √2 come irrazionale fu punito – la leggenda nomina Ippaso.",
+    "intro.b3": "<b>Problemi paradossi classici:</b> <b>√2 è irrazionale</b> – la diagonale di un quadrato non si può scrivere come frazione; ciò scatenò la prima crisi della matematica. <b>Tiratori di corde</b> – i geometrici egizi segnavano rettangoli esatti con corde annodate 3-4-5. <b>Percorso più breve</b> – Erone di Alessandria: come si lancia un sasso affinché vada da un punto all'altro rimbalzando su un fiume? La riflessione risolve il problema."
   }
 }

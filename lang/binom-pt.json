@@ -207,6 +207,10 @@
     "quiz.right": "Correto",
     "quiz.wrong": "Incorreto",
     "quiz.done": "Todas as 8 perguntas respondidas – muito bem! 🎉",
-    "quiz.reset": "↺ Reiniciar teste rápido"
+    "quiz.reset": "↺ Reiniciar teste rápido",
+    "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
+    "intro.b1": "<b>Do que se trata e que problemas resolve?</b> As fórmulas binômias são as vias de cálculo mais rápidas da álgebra: (a + b)², (a − b)² e (a + b)(a − b). Elas tornam eficientes multiplicar, fatorar e resolver equações quadráticas (fórmula quadrática) – e são a base da análise, da física, da engenharia e dos cálculos financeiros.",
+    "intro.b2": "<b>Um pouco de história:</b> Já as tabuletas de argila babilônicas (c. 1900 a.C.) contêm relações binômias como enigmas de áreas. Al-Khwarizmi (c. 820) resolvia equações quadráticas geometricamente por «completar o quadrado». As fórmulas gerais para os graus 2 e 3 surgiram no Renascimento italiano (del Ferro, Tartaglia, Cardano, Bombelli); François Vieta (séc. XVI) introduziu uma simbolização literal sistemática para grandezas conhecidas e incógnitas.",
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> A <b>«prova» de que 1 = 2</b> – escondida há uma divisão por (a − b) = 0. <b>(a + b)² ≠ a² + b²</b> – o «sonho do principiante»: de onde vem o 2ab que falta? Geometricamente é o canto que foi subtraído duas vezes. <b>x² + 1 = 0</b> – durante séculos considerado insolúvel; dessas raízes «impossíveis» nasceram depois os números complexos, sem os quais hoje a engenharia elétrica e a física quântica não funcionariam."
   }
 }

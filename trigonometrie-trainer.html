@@ -205,6 +205,14 @@ updateSoundButton();
 </section><section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Trigonometrie überhaupt misst, die drei Seiten Namen (Hypotenuse, Gegenkathete, Ankathete), sin/cos/tan mit SOH-CAH-TOA, besondere Winkel &amp; Einheitskreis, typische Stolperfallen und ein Schnellcheck-Quiz – mit interaktivem Live-Dreieck zum Selbst-Ausprobieren.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Trigonometrie ist die Mathematik der Dreiecke und Wellen: von der Kartografie über Navigation und Astronomie bis zu Musik, Signalen und Quantenphysik. Sie übersetzt Winkel in Seitenverhältnisse – und macht periodische Vorgänge messbar.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Babylonier und griechische Astronomen wie Hipparch (um 150 v. Chr.) und Ptolemäus (um 150 n. Chr.) entwickelten Sehnen-Tabellen für Sternkarten. Im 15. Jahrhundert regte Regiomontanus die eigenständige Entwicklung an; Euler machte Sinus und Kosinus zum Fundament der Analysis.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Warum sind Winkelperioden?</b> – 360° und 0° beschreiben dieselbe Richtung. <b>sin(x)/x gegen 0</b> – die „verschwundene“ Stelle, die paradoxerweise gerade 1 ist. <b>Der Satz des Pythagoras als Kosinus</b> – wie hängt ein Winkel mit einem Seitenverhältnis zusammen?</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Das grosse Problem: Was man nicht direkt messen kann</summary>
 <div class="acc-body">
@@ -490,7 +498,7 @@ $('btnInstallLang').addEventListener('click',()=>$('langFile').click());
 $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.code||!p.name||typeof p.messages!=='object')throw 0;EXTERNAL_LANGS[p.code]=p;try{localStorage.setItem('trigTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(err){}refreshLangOptions();renderLangButtons();langStatus(t('lang.installed'),'ok')}catch(err){langStatus(t('lang.invalid'),'err')}};r.readAsText(f);e.target.value=''});
 $('btnExportLang').addEventListener('click',()=>download('trigonometrie-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
 window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});Object.assign(I18N.de,{
-'app.title':'Trigonometrie – Trainer','app.sub':'Trigonometrie · Sinus · Kosinus · Tangens · 5 Stufen · Offline · v1.0',
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Trigonometrie ist die Mathematik der Dreiecke und Wellen: von der Kartografie über Navigation und Astronomie bis zu Musik, Signalen und Quantenphysik. Sie übersetzt Winkel in Seitenverhältnisse – und macht periodische Vorgänge messbar.','intro.b2':'<b>Kleine Geschichte:</b> Babylonier und griechische Astronomen wie Hipparch (um 150 v. Chr.) und Ptolemäus (um 150 n. Chr.) entwickelten Sehnen-Tabellen für Sternkarten. Im 15. Jahrhundert regte Regiomontanus die eigenständige Entwicklung an; Euler machte Sinus und Kosinus zum Fundament der Analysis.','intro.b3':'<b>Klassische Paradeprobleme:</b> <b>Warum sind Winkelperioden?</b> – 360° und 0° beschreiben dieselbe Richtung. <b>sin(x)/x gegen 0</b> – die „verschwundene“ Stelle, die paradoxerweise gerade 1 ist. <b>Der Satz des Pythagoras als Kosinus</b> – wie hängt ein Winkel mit einem Seitenverhältnis zusammen?','app.title':'Trigonometrie – Trainer','app.sub':'Trigonometrie · Sinus · Kosinus · Tangens · 5 Stufen · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Trigonometrie-Trainer','nav.info':'📐 Architektur &amp; Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
 'start.h2':'./start --fortschritt','start.lead':'Progressives Training der Trigonometrie im rechtwinkligen Dreieck (Gegenkathete, Ankathete, Hypotenuse, sin/cos/tan, Einheitskreis, Dreiecksvermessung) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit 3-stufigen Tipps und adaptiver Stufung.',
@@ -617,7 +625,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').clas
 'h.l5l2':'Die Umkehrfunktion liefert den Winkel: α = cos⁻¹({adj}/{L}) – Taschenrechner im DEG-Modus!',
 'h.l5l3':'α = {ans}°.'
 });Object.assign(I18N.en,{
-'app.title':'Trigonometry – Trainer','app.sub':'Trigonometry · Sine · Cosine · Tangent · 5 levels · Offline · v1.0',
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Trigonometry is the mathematics of triangles and waves: from cartography to navigation, astronomy, music, signals and quantum physics. It translates angles into side ratios – and makes periodic processes measurable.','intro.b2':'<b>A little history:</b> Babylonian and Greek astronomers like Hipparch (around 150 BC) and Ptolemy (around 150 AD) developed chord tables for star maps. In the 15th century Regiomontanus encouraged its independent development; Euler made sine and cosine the foundation of analysis.','intro.b3':'<b>Classic paradox problems:</b> <b>Why are angles periodic?</b> – 360° and 0° describe the same direction. <b>sin(x)/x as x→0</b> – the „vanishing“ point that paradoxically equals 1. <b>Pythagoras as cosine</b> – how does an angle relate to a side ratio?','app.title':'Trigonometry – Trainer','app.sub':'Trigonometry · Sine · Cosine · Tangent · 5 levels · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Trigonometry Trainer','nav.info':'📐 Architecture &amp; Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
 'start.h2':'./start --progress','start.lead':'Progressive training of trigonometry in right-angled triangles (opposite, adjacent, hypotenuse, sin/cos/tan, unit circle, triangle surveying) based on Swiss secondary-school reference (DMK/DPK "Formulas and Tables") – with 3-step hints and adaptive leveling.',

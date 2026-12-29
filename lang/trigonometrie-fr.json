@@ -213,6 +213,10 @@
         "train.task": "Exercice",
         "ui.exportLang": "⇩ Modèle",
         "ui.install": "＋ Installer une langue",
-        "ui.language": "Langue"
+        "ui.language": "Langue",
+        "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+        "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> La trigonométrie est la mathématique des triangles et des ondes : de la cartographie à la navigation, à l'astronomie, à la musique, aux signaux et à la physique quantique. Elle traduit les angles en rapports de côtés – et rend mesurables les phénomènes périodiques.",
+        "intro.b2": "<b>Un peu d'histoire :</b> Les Babyloniens et les astronomes grecs comme Hipparque (vers 150 av. J.-C.) et Ptolémée (vers 150 ap. J.-C.) développèrent des tables de cordes pour les cartes d'étoiles. Au XVᵉ siècle, Régiomontan encouragea son développement autonome ; Euler fit du sinus et du cosinus le fondement de l'analyse.",
+        "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Pourquoi les angles sont-ils périodiques ?</b> – 360° et 0° décrivent la même direction. <b>sin(x)/x quand x→0</b> – le point « disparu » qui, paradoxalement, vaut exactement 1. <b>Pythagore comme cosinus</b> – comment un angle est-il lié à un rapport de côtés ?"
     }
 }

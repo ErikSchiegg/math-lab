@@ -244,6 +244,10 @@
   "h.rc3": "Etapa 1: {expr2}.<br>Etapa 2: denominador = {d}.<br>Coeficiente k = <b>{ans}</b>",
   "h.rn1": "Lei e domínio: (aᵐ)ⁿ = aᵐ·ⁿ e (a·b)ⁿ = aⁿ·bⁿ; os expoentes negativos invertem: a⁻ⁿ = 1/aⁿ. Simplifique primeiro a fração no parêntese com aᵐ : aⁿ = aᵐ⁻ⁿ.",
   "h.rn2": "Base simplificada: {s1}",
-  "h.rn3": "Etapa 1: {s1}.<br>Etapa 2: ({s1})⁻² → expoente {s2}.<br>p = <b>{ans}</b>"
+  "h.rn3": "Etapa 1: {s1}.<br>Etapa 2: ({s1})⁻² → expoente {s2}.<br>p = <b>{ans}</b>",
+  "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
+  "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Potências e raízes tornam manuseáveis números muito grandes e muito pequenos: de mil milhões ao diâmetro de um átomo, de sondas espaciais a vírus. São a linguagem das leis da natureza – e a base dos juros compostos, dos chips e da criptografia digital.",
+  "intro.b2": "<b>Um pouco de história:</b> Já por volta de 250 a.C. Arquímedes calculou quantos grãos de areia preencheriam o mundo inteiro – com potências até à ordem de grandeza do milhão, uma espécie de precursor da notação científica. A escrita de potências (aⁿ) que usamos hoje só se difundiu com René Descartes (1637).",
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>0⁰ = 1?</b> – até os matemáticos discutem este valor. <b>(−1)^(1/2)</b> – a raiz de um número negativo: conduz diretamente aos números complexos. <b>10⁸⁰ grãos de areia</b> – o cálculo da areia de Arquímedes: quão grande é realmente um número quando se tenta escrevê-lo por inteiro?"
   }
 }

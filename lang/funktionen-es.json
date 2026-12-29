@@ -202,6 +202,10 @@
     "fn.cheat.t5": "Logaritmo",
     "fn.cheat.t6": "Función inversa",
     "fn.cheat.t7": "Función racional",
-    "fn.cheat.t8": "Transformaciones"
+    "fn.cheat.t8": "Transformaciones",
+    "fn.intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+    "fn.intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las funciones describen dependencias: cada valor de entrada x se asigna a exactamente un valor de salida f(x). Son el lenguaje en el que las matemáticas formulan las leyes de la naturaleza – movimiento, crecimiento, intereses, ondas y precios. Sin pensamiento funcional no hay análisis, ni física, ni análisis de datos, ni simulaciones.",
+    "fn.intro.b2": "<b>Un poco de historia:</b> La palabra «función» la acuñó Gottfried Wilhelm Leibniz (1673/1692). Descartes unió en 1637 el álgebra y la geometría mediante el sistema de coordenadas – de repente, las curvas eran ecuaciones. Leonhard Euler (s. XVIII) estableció la notación f(x) y el concepto moderno de dependencia; la prueba de la vertical es didáctica de ello: solo así se hace visible por qué los círculos «no son funciones».",
+    "fn.intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La circunferencia x² + y² = 100 es una curva perfectamente «buena» – pero no una función, porque una línea vertical la corta dos veces. La <b>función de Dirichlet</b> (1 para racionales, 0 para irracionales x) no es continua en ningún punto y nunca se puede dibujar: lo que se dibuja es solo una minúscula parte de todas las funciones. Y el <b>crecimiento exponencial</b> estalla toda intuición: papel de 0,1 mm de grosor doblado 42 veces – su grosor supera la distancia a la Luna."
   }
 }

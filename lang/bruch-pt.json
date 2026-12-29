@@ -144,6 +144,10 @@
   "beyond.approx.note": "Observação: uma fração pode se aproximar o quanto quiser – mas para √2, o quadrado de uma fração simplificada continua sempre diferente de 2.",
   "beyond.outlook.text": "Os números irracionais como √2, π e e não pertencem a ℚ. Os números reais ℝ completam os racionais para formar um espaço numérico completo.",
   "approx.root.note": "Cada denominador melhor aproxima mais a fração de √2. O quadrado permanece contudo sempre diferente de 2.",
-  "approx.pi.note": "A lista mostra frações completamente simplificadas com denominadores cada vez melhores. π permanece irracional e nunca é atingido exatamente."
+  "approx.pi.note": "A lista mostra frações completamente simplificadas com denominadores cada vez melhores. π permanece irracional e nunca é atingido exatamente.",
+  "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
+  "intro.b1": "<b>Do que se trata e que problemas resolve?</b> As frações descrevem partes de um todo: cozinhar, construir, dinheiro, música e medicina – em todos os lugares onde algo é dividido, comparado ou escalado. Sem frações não haveria nem percentagens, nem juros, nem a álgebra posterior.",
+  "intro.b2": "<b>Um pouco de história:</b> Escribas babilónicos e egípcios já calculavam com frações há mais de 3500 anos (frações unitárias egípcias, papiro de Rhind). A escrita com barra de fração, como a conhecemos, deve-a à matemática árabe (al-Hasar, séc. XI); as palavras «numerador» e «denominador» vêm do latim: contador e divisor.",
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>0,999… = 1</b> – não existirá realmente nenhum número entre 0,999… e 1? <b>Paradoxo de Zenão</b> – Aquiles e a tartaruga: infinitos passos parciais e, ainda assim, ele a alcança? <b>Densidade das frações</b> – entre duas frações há sempre infinitas outras: «o número seguinte» não existe."
  }
 }

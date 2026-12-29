@@ -220,6 +220,14 @@ updateSoundButton();
 </section><section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Alles, was du für Plus, Minus, Mal und Geteilt brauchst – erklärt mit Schatzkisten, Muffin-Blechen und Gummibärchen. Mit interaktiven Visualisierungen zum Anfassen und einem Schnellcheck am Ende.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Die vier Grundrechenarten und der Stellenwert sind das Fundament jeder Mathematik: Von der Marktkasse über den Bau bis zur Raumfahrt. Wer sie sicher beherrscht, rechnet schneller, schätzt besser und macht weniger Flüchtigkeitsfehler.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Die Ziffern 0–9 und unser Stellenwertsystem kamen über arabische Händler aus Indien nach Europa; al-Chwarizmis Rechenbuch gab dem Algorithmus seinen Namen. Die Rechenkunst war jahrhundertelang ein Handelsberuf – „Rechnen“ hieß „rechnen wie ein Kaufmann“.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Warum darf man nicht durch 0 teilen?</b> – die Antwort ist tiefer als „geht nicht“. <b>0,1 + 0,2 ≠ 0,3 im Computer?</b> – Gleitkomma rundet. <b>Warum addiert man „Punkt vor Strich“?</b> – eine Konvention, die sonst Kassen chaotisch macht.</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Stellenwertsystem – warum eine 3 mal 3, 30 oder 300 wert ist</summary>
 <div class="acc-body">
@@ -607,6 +615,7 @@ const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const I18N={
 de:{
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Die vier Grundrechenarten und der Stellenwert sind das Fundament jeder Mathematik: Von der Marktkasse über den Bau bis zur Raumfahrt. Wer sie sicher beherrscht, rechnet schneller, schätzt besser und macht weniger Flüchtigkeitsfehler.','intro.b2':'<b>Kleine Geschichte:</b> Die Ziffern 0–9 und unser Stellenwertsystem kamen über arabische Händler aus Indien nach Europa; al-Chwarizmis Rechenbuch gab dem Algorithmus seinen Namen. Die Rechenkunst war jahrhundertelang ein Handelsberuf – „Rechnen“ hieß „rechnen wie ein Kaufmann“.','intro.b3':'<b>Klassische Paradeprobleme:</b> <b>Warum darf man nicht durch 0 teilen?</b> – die Antwort ist tiefer als „geht nicht“. <b>0,1 + 0,2 ≠ 0,3 im Computer?</b> – Gleitkomma rundet. <b>Warum addiert man „Punkt vor Strich“?</b> – eine Konvention, die sonst Kassen chaotisch macht.',
 'app.title':'Grundlagen-Trainer',
 'app.sub':'Plus · Minus · Mal · Geteilt · Stellenwert · Offline · v1.0',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
@@ -849,6 +858,7 @@ de:{
 'mt.swapHint':'Tauschaufgabe: {a} · {b} = {b} · {a} = {p}',
 'mt.errClick':'💡 Tipp: Klicke auf eine Aufgabe – die Tabelle zeigt sie als Addition.',
 },en:{
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> The four basic operations and place value are the foundation of all mathematics: from the shop till to construction and space travel. Mastering them means calculating faster, estimating better and making fewer careless mistakes.','intro.b2':'<b>A little history:</b> The digits 0–9 and our place-value system came to Europe via Arab traders from India; al-Khwarizmi’s arithmetic tractate gave the algorithm its name. Arithmetic was for centuries a merchant’s craft – „to reckon“ meant „to reckon like a tradesman“.','intro.b3':'<b>Classic paradox problems:</b> <b>Why can’t you divide by 0?</b> – the answer runs deeper than „it’s impossible“. <b>0.1 + 0.2 ≠ 0.3 on the computer?</b> – floating point rounds. <b>Why „multiply before add“?</b> – a convention without which cash registers would turn into chaos.',
 'app.title':'Basics Trainer',
 'app.sub':'Add · Subtract · Multiply · Divide · Place Value · Offline · v1.0',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',

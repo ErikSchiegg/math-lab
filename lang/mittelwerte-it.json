@@ -230,6 +230,10 @@
   "t.cmpD": "Calcola la differenza A − G (aritmetica meno geometrica) per i numeri <b>{a}</b> e <b>{b}</b>.",
   "h.cd1": "Scelta della media: si chiede la differenza tra le due medie → prima calcola A = (a + b)/2 e G = √(a·b), poi sottrai.",
   "h.cd2": "Sostituzione: A = ({a} + {b})/2 e G = √({a} · {b})",
-  "h.cd3": "Passaggio 1: A = ({a} + {b})/2 = {av}.<br>Passaggio 2: G = √({a} · {b}) = {gv}.<br>Passaggio 3: A − G = {av} − {gv} = <b>{ans}</b>."
+  "h.cd3": "Passaggio 1: A = ({a} + {b})/2 = {av}.<br>Passaggio 2: G = √({a} · {b}) = {gv}.<br>Passaggio 3: A − G = {av} − {gv} = <b>{ans}</b>.",
+  "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
+  "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le medie condensano molte misure in un unico rappresentante: voti medi, reddito medio, medie meteorologiche. Ma la media può ingannare – chi guarda solo la media trascura la dispersione, gli estremi e la vera distribuzione.",
+  "intro.b2": "<b>Un po' di storia:</b> Già babilonesi e egizi calcolavano medie per scorte e salari. La parola «media» nacque nella contabilità; le quattro medie insegnate oggi – H, G, A e Q – furono sistematizzate dalla statistica del XIX secolo, spinta dalla matematica attuariale e dalla domanda di come separare gli estremi dal centro.",
+  "intro.b3": "<b>Problemi paradossi classici:</b> <b>Il paradosso del reddito</b> – un miliardario entra nel villaggio: la media balza in alto, eppure nessuno è diventato più ricco. <b>La rana del risparmio</b> – in media si vince, ma la maggioranza perde: perché? <b>Mediana o media?</b> – per prezzi delle case e salari raccontano storie completamente diverse: quale numero è quello onesto?"
  }
 }

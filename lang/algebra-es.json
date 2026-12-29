@@ -193,6 +193,10 @@
   "w.tick": "2 adultos y 3 niños pagan en total {c1} €. 4 adultos y 1 niño pagan {c2} €. ¿Cuánto cuesta una entrada de adulto (x) y una de niño (y)?",
   "w.tick.h1": "Estrategia: x = precio de una entrada de adulto, y = precio de una entrada de niño. Plantea el sistema de ecuaciones.",
   "w.tick.h2": "El sistema de ecuaciones es: <b>I: {e1}</b><br><b>II: {e2}</b>",
-  "w.tick.h3": "Paso 1: método de reducción (restar II × 3): {elim} → x = <b>{x}</b>.<br>Paso 2: sustitución inversa → y = <b>{y}</b>.<br>Respuesta: una entrada de adulto cuesta {x} € y una de niño {y} €."
+  "w.tick.h3": "Paso 1: método de reducción (restar II × 3): {elim} → x = <b>{x}</b>.<br>Paso 2: sustitución inversa → y = <b>{y}</b>.<br>Respuesta: una entrada de adulto cuesta {x} € y una de niño {y} €.",
+  "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
+  "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> El álgebra es el lenguaje de las dependencias: con x, y y compañía encerramos incógnitas en reglas de cálculo y las resolvemos de forma sistemática – la base de la física, la economía, la criptografía y la vida diaria («3 manzanas por pera …»).",
+  "intro.b2": "<b>Un poco de historia:</b> Hacia el año 820 el matemático persa al-Juarismi escribió su obra «Hisab al-jabr wa-l-muqabala» – sobre la «restauración y el equilibrado». De «al-jabr» procede nuestra palabra <b>álgebra</b>, y de su nombre, el concepto de <b>algoritmo</b>.",
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> El <b>epitafio de Diofanto</b> – un poema funerario cuenta la vida de un matemático como una ecuación. El truco de <b>«piensa en un número»</b> – ¿por qué sale siempre el mismo resultado? El <b>problema de los cien pájaros</b> – 100 pájaros por 100 monedas: clásica magia numérica de la India."
  }
 }

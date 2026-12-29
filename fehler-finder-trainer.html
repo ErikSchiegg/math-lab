@@ -111,6 +111,14 @@ updateSoundButton();
 </section><section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --fehler-finden</h2>
 <p class="lead" data-i18n="basics.lead">Warum das Aufspüren von Fehlern in fremden Rechnungen dich besser macht, die häufigsten Rechen-, Bruch-, Prozent- und Algebra-Fallen – und der Gegenbeispiel-Trick, der jede falsche Regel in 5 Sekunden entlarvt. Plus interaktiver Schnellcheck am Ende.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Fehler finden ist eine der wertvollsten Fertigkeiten überhaupt – in der Programmierung (Debugging), in der Medizin (Dosis-Checks), im Bauwesen (Statik) und im Alltag (Rabattrechnung). Wer Fehler findet, kann sie verhindern, bevor sie teuer werden.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> 1999 verlor die NASA den Mars Climate Orbiter, weil ein Team in Pound-Sekunden (imperial) rechnete und das andere in Newton-Sekunden (metrisch) – ein Unit-Fehler kostete 125 Millionen Dollar. Ein kleiner Rechenfehler, ein großes Debakel: Genau deshalb üben Mathematiker und Ingenieure, fremde Rechnungen kritisch zu prüfen.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> Der <b>„Beweis“, dass 1 = 2 ist</b> – versteckt ist eine Division durch Null. Das <b>fehlende Quadrat</b> – aus denselben Teilen wird „zusammengerechnet“ ein 5×13-Rechteck mit 65 statt 64 Einheiten: woher kommt das Extra-Quadrat? <b>„Jedes Dreieck ist gleichschenklig“</b> – ein „Beweis“ mit irreführender Zeichnung: was ist falsch?</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Warum Fehler finden dich besser macht (Debugging für den Kopf)</summary>
 <div class="acc-body">
@@ -291,7 +299,7 @@ if(k==='l2b'){const p=rnd([10,20,25]),v0=200,mid=v0*(1+p/100),ans=mid*(1-p/100);
 if(k==='l3b'){const x=randi(2,9),sq=x*x;return{key:'l3b',prompt:t('q.l3b',{x:x,bad:sq})+'<br><b>−'+x+'² = '+sq+' ✗</b><br>'+t('q.correct'),ans:-sq,unit:'',h1:t('h.l3b1'),h2:t('h.l3b2',{x:x,sq:sq}),h3:t('h.l3b3',{x:x,sq:sq,ans:-sq})}}
 const tri=rnd([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);const sq1=tri[0]*tri[0],sq2=tri[1]*tri[1];return{key:'l4c',prompt:t('q.l4c',{a:tri[0],b:tri[1],bad:tri[0]+tri[1]})+'<br><b>√('+tri[0]+'² + '+tri[1]+'²) = '+(tri[0]+tri[1])+' ✗</b><br>'+t('q.correct'),ans:tri[2],unit:'',h1:t('h.l4c1',{a:tri[0],b:tri[1]}),h2:t('h.l4c2',{a:tri[0],b:tri[1],sq1:sq1,sq2:sq2,sum2:sq1+sq2}),h3:t('h.l4c3',{a:tri[0],b:tri[1],sum2:sq1+sq2,ans:tri[2]})}};/* ---------- I18N: Deutsch ---------- */
 Object.assign(I18N.de,{
-'app.title':'Fehler-Finder-Trainer','app.sub':'Fehler finden · Debugging · Brüche · Prozent · Algebra · DMK/DPK · Offline · v1.0',
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte & Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Fehler finden ist eine der wertvollsten Fertigkeiten überhaupt – in der Programmierung (Debugging), in der Medizin (Dosis-Checks), im Bauwesen (Statik) und im Alltag (Rabattrechnung). Wer Fehler findet, kann sie verhindern, bevor sie teuer werden.','intro.b2':'<b>Kleine Geschichte:</b> 1999 verlor die NASA den Mars Climate Orbiter, weil ein Team in Pound-Sekunden (imperial) rechnete und das andere in Newton-Sekunden (metrisch) – ein Unit-Fehler kostete 125 Millionen Dollar. Ein kleiner Rechenfehler, ein großes Debakel: Genau deshalb üben Mathematiker und Ingenieure, fremde Rechnungen kritisch zu prüfen.','intro.b3':'<b>Klassische Paradeprobleme:</b> Der <b>„Beweis“, dass 1 = 2 ist</b> – versteckt ist eine Division durch Null. Das <b>fehlende Quadrat</b> – aus denselben Teilen wird „zusammengerechnet“ ein 5×13-Rechteck mit 65 statt 64 Einheiten: woher kommt das Extra-Quadrat? <b>„Jedes Dreieck ist gleichschenklig“</b> – ein „Beweis“ mit irreführender Zeichnung: was ist falsch?','app.title':'Fehler-Finder-Trainer','app.sub':'Fehler finden · Debugging · Brüche · Prozent · Algebra · DMK/DPK · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Fehler-Finder-Trainer','nav.info':'📐 Architektur &amp; Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
 'start.h2':'./start --fehler-finden',
@@ -449,6 +457,7 @@ Object.assign(I18N.de,{
 'h.l5d2':'Weg A: x + {k} = {R} : {c} = {rhs}, also x = {rhs} − {k}. Weg B: korrekt ausmultipliziert: {c}·x + {ck} = {R}.',
 'h.l5d3':'x + {k} = {rhs} → x = {rhs} − {k} = {ans}'
 });Object.assign(I18N.en,{
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Finding errors is one of the most valuable skills there is – in programming (debugging), in medicine (dose checks), in construction (statics) and in everyday life (discount calculations). Whoever finds errors can prevent them before they become expensive.','intro.b2':'<b>A little history:</b> In 1999 NASA lost the Mars Climate Orbiter because one team calculated in pound-seconds (imperial) and the other in newton-seconds (metric) – a unit error cost 125 million dollars. A small calculation mistake, a big disaster: that is exactly why mathematicians and engineers practise checking other people’s work critically.','intro.b3':'<b>Classic paradox problems:</b> The <b>„proof“ that 1 = 2</b> – hidden inside is a division by zero. The <b>missing square</b> – from the same pieces a 5×13 rectangle with 65 instead of 64 units is „calculated“: where does the extra square come from? <b>„Every triangle is isosceles“</b> – a „proof“ with a misleading drawing: what is wrong?',
 'app.title':'Error-Spotting Trainer','app.sub':'Spot the error · Debugging · Fractions · Percent · Algebra · Exam prep · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Error-Spotting Trainer','nav.info':'📐 Architecture &amp; Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',

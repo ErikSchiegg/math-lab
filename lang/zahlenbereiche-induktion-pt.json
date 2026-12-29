@@ -225,6 +225,10 @@
   "acc5.t2y": "0,9̅ = 1: não existe nenhum número entre 0,999… e 1! Demonstração: x = 0,9̅ → 10x = 9,9̅ → 9x = 9 → x = 1. A representação decimal não é única, mas o valor é exatamente 1. Atenção também: 0,1010010001… (sempre mais zeros entre os 1) <b>não é</b> periódico, logo irracional (∉ ℚ) – mesmo que apareçam só os dígitos 0 e 1.",
   "acc5.t3": "Armadilha das raízes e dos quadrados em ℝ",
   "acc5.t3x": "√4 = 2 (único!) · x² = 4 tem duas soluções",
-  "acc5.t3y": "Segundo o DMK, o radical √ designa só a raiz <b>não negativa</b>: √4 = 2, nunca −2. A equação x² = 4 tem em contrapartida <b>duas</b> soluções: x₁ = 2 e x₂ = −2. Lembre-se também: √(x²) = |x| e não simplesmente x!"
+  "acc5.t3y": "Segundo o DMK, o radical √ designa só a raiz <b>não negativa</b>: √4 = 2, nunca −2. A equação x² = 4 tem em contrapartida <b>duas</b> soluções: x₁ = 2 e x₂ = −2. Lembre-se também: √(x²) = |x| e não simplesmente x!",
+  "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
+  "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Os conjuntos de números ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ respondem à pergunta «que números existem mesmo?» e mostram porque cada extensão foi necessária: dívidas negativas, divisores, raízes, soluções complexas. A indução é a ferramenta demonstrativa para um número infinito de casos num só passo.",
+  "intro.b2": "<b>Um pouco de história:</b> Os números negativos foram muito tempo considerados números «falsos» – Cardano chamava-lhes «tão absurdos que estão mais próximos da aritmética do que o próprio zero». Dedekind (1872) construiu os reais a partir dos racionais; Hamilton (1843) inventou os complexos como «pares de números reais». A indução completa foi sistematizada por Peano no final do século XIX.",
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>√2 é irracional</b> – o teorema de Pitágoras refutou a visão de mundo dos pitagóricos. <b>1 = 0,999…</b> – os decimais infinitos convidam a pensar na completude. <b>Armadilhas da indução</b> – «todos os cavalos são da mesma cor»: um passo de indução aparentemente válido e no entanto falso. Onde exatamente está o problema?"
   }
 }

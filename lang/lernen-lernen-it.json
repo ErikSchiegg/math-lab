@@ -211,6 +211,10 @@
     "h4.ok": "Spezza in blocchi da 3 cifre, a partire da sinistra.",
     "h4.no": "Tutti i blocchi sono di 3 cifre – tranne il resto.",
     "h5.ok": "Pensa ad alta voce: consiglio, catena, stazione, chunk – ogni metodo conta.",
-    "h5.no": "Qui aiuta solo ciò che hai praticato nei cinque livelli."
+    "h5.no": "Qui aiuta solo ciò che hai praticato nei cinque livelli.",
+    "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
+    "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Imparare a imparare è la matematica della memoria: come trasformo dati secchi in immagini memorabili? Questi metodi – viaggio delle immagini, metodo dei loci, catene di associazione – rendono esperibile l'astratto e sono le tecniche di memoria più efficaci dall'antichità.",
+    "intro.b2": "<b>Un po' di storia:</b> Il metodo dei loci (palazzo della memoria) risale al retore greco Simonide di Ceos – si racconta che, dopo il crollo del suo simposio, i sopravvissuti riconobbero le vittime perché ogni invitato era seduto in un posto diverso. Fin dall'antichità gli oratori lo usano per i discorsi.",
+    "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché dimentichiamo quasi tutto ciò che impariamo?</b> – la curva dell'oblio di Ebbinghaus. <b>Immagini contro logica</b> – perché un'immagine assurda è spesso migliore di una definizione pulita? <b>Ripetizione o permanenza?</b> – cosa porta più risultati?"
   }
 }

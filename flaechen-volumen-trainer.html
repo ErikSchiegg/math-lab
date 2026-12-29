@@ -122,6 +122,14 @@ updateSoundButton();
 <section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Umfang &amp; Flächeninhalt ebener Figuren, Oberfläche &amp; Volumen von Körpern, zerlegte Figuren, Einheiten umrechnen und typische Stolperfallen – mit interaktivem Rechteck-Widget zum Nachschlagen vor dem Training.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Flächen und Volumen sind die Mathematik der Form und des Raums: Wie viel Farbe für die Wand, wie viel Wasser für das Becken, wie viel Material für die Dose? Das Quadrat-Kubus-Gesetz lehrt: verdoppelt man eine Länge, vervierfacht sich die Fläche – aber das Volumen achtfacht sich.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Nach den Nil-Flutkatastrophen musste Ägypten Feldgrenzen neu vermessen – daher stammt das Wort Geometrie („Erdmessung“) angeblich aus genau dieser Praxis. Archimedes berechnete das Kugelvolumen zu 4/3·π·r³ und verlangte sich eine Kugel mit Zylinder als Grabmal – eine Inschrift, die man noch heute wiederfindet.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> Die <b>Krone des Hiero</b> – wie erkannte Archimedes im Bad, ob die Goldkrone echt war? (Prinzip des verdrängten Wassers.) <b>Quadrat-Kubus-Gesetz</b> – warum brauchen Tiere mit großer Körpergröße im Maßstab viel kräftigere Beine? (Galilei.) <b>1 Liter = 1 dm³</b> – die verblüffende Brücke zwischen Volumen- und Flächenmaßen, die genau so konstruiert ist.</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Umfang &amp; Flächeninhalt ebener Figuren</summary>
 <div class="acc-body">
@@ -522,7 +530,7 @@ $('langFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retu
 $('btnExportLang').addEventListener('click',()=>download('flaechen-volumen-lang-vorlage.json',JSON.stringify({code:'xx',name:'Meine Sprache',messages:I18N.de},null,2)));
 window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});
 Object.assign(I18N.de,{
-'app.title':'Flächen- &amp; Volumen-Trainer','app.sub':'Fläche · Volumen · Einheiten · Kreis · Körper · Offline · v1.0',
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte & Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Flächen und Volumen sind die Mathematik der Form und des Raums: Wie viel Farbe für die Wand, wie viel Wasser für das Becken, wie viel Material für die Dose? Das Quadrat-Kubus-Gesetz lehrt: verdoppelt man eine Länge, vervierfacht sich die Fläche – aber das Volumen achtfacht sich.','intro.b2':'<b>Kleine Geschichte:</b> Nach den Nil-Flutkatastrophen musste Ägypten Feldgrenzen neu vermessen – daher stammt das Wort Geometrie („Erdmessung“) angeblich aus genau dieser Praxis. Archimedes berechnete das Kugelvolumen zu 4/3·π·r³ und verlangte sich eine Kugel mit Zylinder als Grabmal – eine Inschrift, die man noch heute wiederfindet.','intro.b3':'<b>Klassische Paradeprobleme:</b> Die <b>Krone des Hiero</b> – wie erkannte Archimedes im Bad, ob die Goldkrone echt war? (Prinzip des verdrängten Wassers.) <b>Quadrat-Kubus-Gesetz</b> – warum brauchen Tiere mit großer Körpergröße im Maßstab viel kräftigere Beine? (Galilei.) <b>1 Liter = 1 dm³</b> – die verblüffende Brücke zwischen Volumen- und Flächenmaßen, die genau so konstruiert ist.','app.title':'Flächen- &amp; Volumen-Trainer','app.sub':'Fläche · Volumen · Einheiten · Kreis · Körper · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Flächen- &amp; Volumen-Trainer','nav.info':'📐 Architektur &amp; Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
 'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Flächen, Volumen und Einheiten (Umfang, Flächeninhalt, Oberfläche, Volumen, Umrechnen) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit Textaufgaben, stufenweisen Tipps und adaptiver Stufung.',
@@ -682,7 +690,7 @@ Object.assign(I18N.de,{
 'h.revCube3':'a³ = {V}, also a = {a} cm.'
 });
 Object.assign(I18N.en,{
-'app.title':'Areas &amp; Volumes Trainer','app.sub':'Area · Volume · Units · Circle · Solids · Offline · v1.0',
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Areas and volumes are the mathematics of shape and space: how much paint for the wall, how much water for the pool, how much material for the can? The square-cube law teaches: double a length, the area quadruples – but the volume octuples.','intro.b2':'<b>A little history:</b> After the Nile floods, Egypt had to re-measure field boundaries – the word geometry („earth measurement“) is said to come from exactly this practice. Archimedes calculated the volume of a sphere as 4/3·π·r³ and demanded a sphere with a cylinder as his tomb decoration – an inscription we still find today.','intro.b3':'<b>Classic paradox problems:</b> King Hiero’s crown – how did Archimedes discover in the bath whether the gold crown was genuine? (The principle of displaced water.) <b>Square-cube law</b> – why do very large animals need much thicker legs? (Galileo.) <b>1 litre = 1 dm³</b> – the astonishing bridge between volume and area units that is constructed exactly this way.','app.title':'Areas &amp; Volumes Trainer','app.sub':'Area · Volume · Units · Circle · Solids · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Areas &amp; Volumes Trainer','nav.info':'📐 Architecture &amp; Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
 'start.h2':'./start --progress','start.lead':'Progressive training of areas, volumes and units (perimeter, area, surface, volume, conversion) based on the Swiss secondary-school reference (DMK/DPK „Formulas and Tables“) – with word problems, step-by-step hints and adaptive levels.',

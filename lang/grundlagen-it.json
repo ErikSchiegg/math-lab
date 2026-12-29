@@ -453,6 +453,10 @@
     "h2.missdist": "{a} · {b} = {ab}. Quindi {a} · {x} = {c} − {ab} = {rest}.",
     "h3.missdist": "{x} = {ans}. Controlla: {a} · ({x} + {b}) = {c}. ✓",
     "widget.nextStep": "→ Passo successivo",
-    "widget.reset": "↺ Reimposta"
+    "widget.reset": "↺ Reimposta",
+    "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
+    "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le quattro operazioni base e il valore di posizione sono il fondamento di tutta la matematica: dalla cassa del mercato alle costruzioni e allo spazio. Chi li padroneggia con sicurezza calcola più in fretta, stima meglio e commette meno errori di distrazione.",
+    "intro.b2": "<b>Un po' di storia:</b> Le cifre 0–9 e il nostro sistema posizionale arrivarono in Europa dall'India tramite mercanti arabi; il trattato di calcolo di al-Khwarizmi diede il nome all'algoritmo. L'aritmetica fu per secoli un mestiere mercantile – «calcolare» significava «calcolare come un mercante».",
+    "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché non si può dividere per 0?</b> – la risposta è più profonda che «non si può». <b>0,1 + 0,2 ≠ 0,3 sul computer?</b> – i floating point arrotondano. <b>Perché «moltiplicare prima di addizionare»?</b> – una convenzione senza la quale le casse del supermercato sprofonderebbero nel caos."
   }
 }

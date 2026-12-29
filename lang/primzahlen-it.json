@@ -192,6 +192,10 @@
     "quiz.true": "Vero",
     "quiz.false": "Falso",
     "quiz.score": "Quiz: {done} di {total} risposte – {n} corrette.",
-    "stats.weak": "Punto debole: {types}"
+    "stats.weak": "Punto debole: {types}",
+    "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
+    "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> I numeri primi sono gli «atomi» dell'aritmetica: ogni numero naturale si scompone in modo unico nel loro prodotto. Sono il fondamento della crittografia – RSA si basa sul fatto che moltiplicare è facile, ma fattorizzare è estremamente difficile.",
+    "intro.b2": "<b>Un po' di storia:</b> Già verso il 300 a.C. Euclide dimostrò negli Elementi che i numeri primi sono infiniti – una dimostrazione che ancora oggi è un modello di eleganza. Il crivello di Eratostene (verso il 240 a.C.) li filtra; nel XVII secolo Mersenne trovò grandi numeri primi, e oggi computer distribuiti cacciano primi da milioni di cifre.",
+    "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché i numeri primi sono «solitari»?</b> – tra due numeri primi possono esserci intervalli arbitrariamente grandi. <b>La domanda sugli intervalli tra primi</b> – quanto può essere piccolo, in generale, lo spazio tra numeri primi consecutivi? (Sconosciuto!) <b>1 non è primo</b> – perché il numero più ovvio fu improvvisamente escluso?"
   }
 }

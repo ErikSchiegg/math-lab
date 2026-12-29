@@ -109,6 +109,14 @@ updateSoundButton();
 <section class="page" id="page-basics">
 <h2 data-i18n="t2.basics.h2">grundlagen --trigonometrie-ii</h2>
 <p class="lead" data-i18n="t2.basics.lead">Sechs interaktive Abschnitte: Einheitskreis &amp; Bogenmaß, exakte Werte besonderer Winkel, Sinussatz &amp; Kosinussatz im Dreieck-Explorer, Additionstheoreme &amp; Gleichungen – plus ein 10-teiliger Schnellcheck.</p>
+<details class="acc">
+<summary data-i18n="t2.intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="t2.intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Trigonometrie II vertieft die Grundlagen: Bogenmaß statt Gradmaß, Sinus- und Kosinussatz für beliebige Dreiecke, Additionstheoreme für verschobene Wellen. Damit lassen sich Dinge berechnen, die man nicht direkt messen kann – von Berg Höhen bis zu Satellitenbahnen.</p>
+<p data-i18n="t2.intro.b2"><b>Kleine Geschichte:</b> Ptolemäus (um 150 n. Chr.) gab die Sehnenfunktion als Wiege der Trigonometrie heraus; arabischen Mathematikern (al-Battani, Abu al-Wafa) verdanken wir die heutigen Sinus-/Tangens-Funktionen. Simon Stevin führte 1579 die Bogenmaß-Idee ein – erst Euler machte Radiant und Analysis untrennbar.</p>
+<p data-i18n="t2.intro.b3"><b>Klassische Paradeprobleme:</b> <b>Grad oder Bogenmaß?</b> – warum ist π der natürlichste Winkel? <b>SSW-Fall</b> – zwei Seiten und ein Winkel bestimmen das Dreieck nicht eindeutig: die „Ambiguität“. <b>Additionstheoreme</b> – wie rechnet man sin(75°), ohne den Taschenrechner?</p>
+</div>
+</details>
 <details class="acc" open><summary data-i18n="t2.g1.title">1 · Einheitskreis &amp; Bogenmaß</summary><div class="acc-body">
 <p data-i18n="t2.g1.p">Der <b>Einheitskreis</b> (Radius 1) verallgemeinert sin/cos/tan auf <b>jeden</b> Winkel. Der zugehörige Winkel wird als <b>Bogenmaß</b> t gemessen: <b>t = Bogenlänge / Radius</b>. Eine volle Umrundung entspricht 2π ≈ 6,283 (Bogenmaß) = 360°. Umrechnung: <b>180° = π</b>.</p>
 <div class="explorer">
@@ -428,6 +436,7 @@ function renderStats(){$('stTotal').textContent=DB.total;$('stAcc').textContent=
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function langStatus(msg,cls){let el=$('langStatus');if(!el){el=document.createElement('div');el.id='langStatus';document.querySelector('.lang-panel').appendChild(el)}el.className='muted '+(cls||'');el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}
 Object.assign(I18N.de,{
+'t2.intro.sum':'0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme','t2.intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Trigonometrie II vertieft die Grundlagen: Bogenmaß statt Gradmaß, Sinus- und Kosinussatz für beliebige Dreiecke, Additionstheoreme für verschobene Wellen. Damit lassen sich Dinge berechnen, die man nicht direkt messen kann – von Berg Höhen bis zu Satellitenbahnen.','t2.intro.b2':'<b>Kleine Geschichte:</b> Ptolemäus (um 150 n. Chr.) gab die Sehnenfunktion als Wiege der Trigonometrie heraus; arabischen Mathematikern (al-Battani, Abu al-Wafa) verdanken wir die heutigen Sinus-/Tangens-Funktionen. Simon Stevin führte 1579 die Bogenmaß-Idee ein – erst Euler machte Radiant und Analysis untrennbar.','t2.intro.b3':'<b>Klassische Paradeprobleme:</b> <b>Grad oder Bogenmaß?</b> – warum ist π der natürlichste Winkel? <b>SSW-Fall</b> – zwei Seiten und ein Winkel bestimmen das Dreieck nicht eindeutig: die „Ambiguität“. <b>Additionstheoreme</b> – wie rechnet man sin(75°), ohne den Taschenrechner?',
 't2.app.sub':'Trigonometrie II · Bogenmaß · Sinussatz & Kosinussatz · Additionstheoreme · Offline · v1.0',
 't2.nav.home':'← Zur Übersicht','t2.nav.start':'🏠 Start &amp; Fortschritt','t2.nav.basics':'📚 Grundlagen &amp; Explorer','t2.nav.train':'🎯 Trainer','t2.nav.info':'📐 Architektur &amp; Info',
 't2.ui.language':'Sprache','t2.ui.install':'＋ Sprache installieren','t2.ui.exportLang':'⇩ Vorlage','t2.ui.guide':'📘 Guide',
@@ -555,6 +564,7 @@ Object.assign(I18N.de,{
 't2.h.l5c3':'Lösungen in [0°, 360°): x₁ = {s1}° und x₂ = {s2}°. Die kleinste positive Lösung ist {s1}°.',
 });
 Object.assign(I18N.en,{
+'t2.intro.sum':'0 · Introduction: What is it about? History & paradox problems','t2.intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Trigonometry II deepens the basics: radians instead of degrees, the law of sines and cosines for arbitrary triangles, addition theorems for shifted waves. It lets you compute things you cannot measure directly – from mountain heights to satellite orbits.','t2.intro.b2':'<b>A little history:</b> Ptolemy (around 150 AD) published the chord function as the cradle of trigonometry; Arabic mathematicians (al-Battani, Abu al-Wafa) gave us today’s sine/tangent functions. Simon Stevin introduced the idea of radian measure in 1579 – only Euler made radians and analysis inseparable.','t2.intro.b3':'<b>Classic paradox problems:</b> <b>Degrees or radians?</b> – why is π the most natural angle? <b>The SSA case</b> – two sides and an angle do not determine the triangle uniquely: the „ambiguity“. <b>Addition theorems</b> – how do you compute sin(75°) without a calculator?',
 't2.app.sub':'Trigonometry II · Radians · Law of Sines & Cosines · Addition Theorems · Offline · v1.0',
 't2.nav.home':'← Back to overview','t2.nav.start':'🏠 Start &amp; Progress','t2.nav.basics':'📚 Basics &amp; Explorers','t2.nav.train':'🎯 Trainer','t2.nav.info':'📐 Architecture &amp; Info',
 't2.ui.language':'Language','t2.ui.install':'＋ Install language','t2.ui.exportLang':'⇩ Template','t2.ui.guide':'📘 Guide',

@@ -114,7 +114,14 @@ updateSoundButton();
 <section id="page-basics" class="page">
 <h2 data-i18n="fkc.h2.basics">Grundlagen &amp; Explorer</h2>
 <p class="lead" data-i18n="fkc.lead.basics">Klicke auf ein Thema, um es zu öffnen. Die Explorer-Widgets lassen sich mit den Reglern live testen – alles offline.</p>
-
+<details class="acc">
+<summary data-i18n="fkc.intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="fkc.intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Folgen, Reihen und komplexe Zahlen sind die Mathematik des systematischen Wandels: Zinseszins, Kredittilgung, Populationsmodelle und Signalverarbeitung beruhen darauf. Komplexe Zahlen machen jede Gleichung lösbar – und sind in Elektrotechnik und Quantenphysik unverzichtbar.</p>
+<p data-i18n="fkc.intro.b2"><b>Kleine Geschichte:</b> „Wurzeln aus negativen Zahlen“ tauchten zuerst als Rätsel bei Cardano (1545) auf; Rafael Bombelli (1572) behandelte sie ernsthaft. Euler führte später das Symbol i ein, Gauss gab den komplexen Zahlen ihre geometrische Deutung als Punkte der Ebene – die komplexe Zahlenebene.</p>
+<p data-i18n="fkc.intro.b3"><b>Klassische Paradeprobleme:</b> <b>Zenos Paradoxon</b> – kann ein Pfeil je sein Ziel erreichen, wenn er erst die halbe Strecke durchqueren muss? (Die geometrische Reihe löst es.) <b>1 + 2 + 4 + 8 + …</b> – hat eine wachsende Reihe einen endlichen Wert? (Auf der reellen Zahlengeraden nein – im 2-adischen Sinn doch.) <b>i · i = −1</b> – wie kann eine Zahl mit sich selbst negativ werden? (Drehung um 90° in der Ebene.)</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="fkc.acc1.title">1 · Arithmetische Folge – aₙ = a₁ + (n−1)·d</summary>
 <div class="acc-body">
@@ -403,6 +410,7 @@ if(j&&j.code&&j.messages){installLangPack(j);setLang(j.code)}else{toast(t('fkc.l
 }
 /* ============================ DEUTSCHES WOERTERBUCH ============================ */
 Object.assign(I18N.de,{
+"fkc.intro.sum":"0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme","fkc.intro.b1":"<b>Worum geht es &amp; welche Probleme löst man damit?</b> Folgen, Reihen und komplexe Zahlen sind die Mathematik des systematischen Wandels: Zinseszins, Kredittilgung, Populationsmodelle und Signalverarbeitung beruhen darauf. Komplexe Zahlen machen jede Gleichung lösbar – und sind in Elektrotechnik und Quantenphysik unverzichtbar.","fkc.intro.b2":"<b>Kleine Geschichte:</b> „Wurzeln aus negativen Zahlen“ tauchten zuerst als Rätsel bei Cardano (1545) auf; Rafael Bombelli (1572) behandelte sie ernsthaft. Euler führte später das Symbol i ein, Gauss gab den komplexen Zahlen ihre geometrische Deutung als Punkte der Ebene – die komplexe Zahlenebene.","fkc.intro.b3":"<b>Klassische Paradeprobleme:</b> <b>Zenos Paradoxon</b> – kann ein Pfeil je sein Ziel erreichen, wenn er erst die halbe Strecke durchqueren muss? (Die geometrische Reihe löst es.) <b>1 + 2 + 4 + 8 + …</b> – hat eine wachsende Reihe einen endlichen Wert? (Auf der reellen Zahlengeraden nein – im 2-adischen Sinn doch.) <b>i · i = −1</b> – wie kann eine Zahl mit sich selbst negativ werden? (Drehung um 90° in der Ebene.)",
 "fkc.app.sub":"Folgen, Reihen & Komplexe Zahlen · DE/EN · Offline",
 "fkc.nav.home":"🏠 Startseite",
 "fkc.nav.start":"🏠 Start & Fortschritt",
@@ -593,7 +601,7 @@ Object.assign(I18N.de,{
 });
 /* ============================ ENGLISH DICTIONARY ============================ */
 Object.assign(I18N.en,{
-"fkc.app.sub":"Sequences, Series & Complex Numbers · DE/EN · Offline",
+"fkc.intro.sum":"0 · Introduction: What is it about? History & paradox problems","fkc.intro.b1":"<b>What is it about &amp; what problems does it solve?</b> Sequences, series and complex numbers are the mathematics of systematic change: compound interest, loan repayment, population models and signal processing all rest on them. Complex numbers make every equation solvable – and are indispensable in electrical engineering and quantum physics.","fkc.intro.b2":"<b>A little history:</b> „Square roots of negative numbers“ were first written down by Cardano (1545) as a puzzle, and Rafael Bombelli (1572) handled them seriously. Euler later introduced the symbol i; Gauss gave complex numbers their geometric picture as points of the plane – the complex plane.","fkc.intro.b3":"<b>Classic paradox problems:</b> <b>Zeno’s paradox</b> – can an arrow ever reach its target if it must first cover half the distance? (The geometric series resolves it.) <b>1 + 2 + 4 + 8 + …</b> – does an ever-growing series have a finite sum? (Not on the real number line – but in the 2-adic sense, yes.) <b>i · i = −1</b> – how can a number multiplied by itself be negative? (Rotation by 90° in the plane.)","fkc.app.sub":"Sequences, Series & Complex Numbers · DE/EN · Offline",
 "fkc.nav.home":"🏠 Home",
 "fkc.nav.start":"🏠 Start & Progress",
 "fkc.nav.basics":"📚 Basics & Explorer",

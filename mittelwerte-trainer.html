@@ -113,6 +113,14 @@ updateSoundButton();
 <section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Die vier Mittelwerte H, G, A, Q – mit exakten Definitionsbereichen, der Mittelwert-Ungleichung und kindgerechten Bildern zum Nachschlagen vor dem Training.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Mittelwerte verdichten viele Messwerte auf einen einzigen Repräsentanten: Durchschnittsnoten, Durchschnittseinkommen, Wettermittel. Aber der Mittelwert kann täuschen – wer nur den Durchschnitt sieht, übersieht Streuung, Extreme und die eigentliche Verteilung.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Schon Babylonier und Ägypter berechneten Durchschnittswerte für Vorräte und Löhne. Das Wort „Durchschnitt“ tauchte in der Buchhalter-Rechnung auf; die vier heute gelehrteten Mittelwerte H, G, A und Q systematisierte die Statistik des 19. Jahrhunderts – angetrieben von Versicherungsmathematik und der Frage, wie man Extreme von der Mitte trennt.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Das Einkommens-Paradox</b> – ein Milliardär betritt das Dorf: der Durchschnitt steigt sprunghaft, trotzdem ist niemand reicher geworden. <b>Der Sparfrosch</b> – im Schnitt gewinnt man, aber die Mehrheit verliert: warum? <b>Median oder Mittel?</b> – bei Hauspreisen und Löhnen liefern beide völlig verschiedene Geschichten: welche Zahl ist die ehrliche?</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Was sind Mittelwerte &amp; warum gibt es vier verschiedene?</summary>
 <div class="acc-body">
@@ -275,7 +283,7 @@ function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks
 function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
 function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
 Object.assign(I18N.de,{
-'app.title':'Mittelwerte-Trainer','app.sub':'Mittelwerte · H · G · A · Q · DMK/DPK · Offline · v1.0',
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte & Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Mittelwerte verdichten viele Messwerte auf einen einzigen Repräsentanten: Durchschnittsnoten, Durchschnittseinkommen, Wettermittel. Aber der Mittelwert kann täuschen – wer nur den Durchschnitt sieht, übersieht Streuung, Extreme und die eigentliche Verteilung.','intro.b2':'<b>Kleine Geschichte:</b> Schon Babylonier und Ägypter berechneten Durchschnittswerte für Vorräte und Löhne. Das Wort „Durchschnitt“ tauchte in der Buchhalter-Rechnung auf; die vier heute gelehrteten Mittelwerte H, G, A und Q systematisierte die Statistik des 19. Jahrhunderts – angetrieben von Versicherungsmathematik und der Frage, wie man Extreme von der Mitte trennt.','intro.b3':'<b>Klassische Paradeprobleme:</b> <b>Das Einkommens-Paradox</b> – ein Milliardär betritt das Dorf: der Durchschnitt steigt sprunghaft, trotzdem ist niemand reicher geworden. <b>Der Sparfrosch</b> – im Schnitt gewinnt man, aber die Mehrheit verliert: warum? <b>Median oder Mittel?</b> – bei Hauspreisen und Löhnen liefern beide völlig verschiedene Geschichten: welche Zahl ist die ehrliche?','app.title':'Mittelwerte-Trainer','app.sub':'Mittelwerte · H · G · A · Q · DMK/DPK · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start & Fortschritt','nav.basics':'📚 Grundlagen & Definitionen','nav.train':'🎯 Mittelwerte-Trainer','nav.info':'📐 Architektur & Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
 'lang.installed':'Sprache installiert und aktiviert.','lang.invalid':'Ungültige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.',
@@ -385,7 +393,7 @@ Object.assign(I18N.de,{
 'h.cd3':'Schritt 1: A = ({a} + {b})/2 = {av}.<br>Schritt 2: G = √({a} · {b}) = {gv}.<br>Schritt 3: A − G = {av} − {gv} = <b>{ans}</b>.'
 });
 Object.assign(I18N.en,{
-'app.title':'Means Trainer','app.sub':'Means · H · G · A · Q · DMK/DPK · Offline · v1.0',
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Means condense many measurements into a single representative: average grades, average income, weather averages. But the mean can deceive – whoever only looks at the average overlooks spread, extremes and the true distribution.','intro.b2':'<b>A little history:</b> Babylonians and Egyptians already calculated averages for stores and wages. The word „average“ came from bookkeeping; the four means taught today – H, G, A and Q – were systematised by 19th-century statistics, driven by actuarial mathematics and the question of how to separate extremes from the middle.','intro.b3':'<b>Classic paradox problems:</b> <b>The income paradox</b> – a billionaire enters the village: the average jumps up, yet nobody has become richer. <b>The saving frog</b> – on average you win, but the majority loses: why? <b>Median or mean?</b> – for house prices and wages they tell completely different stories: which number is the honest one?','app.title':'Means Trainer','app.sub':'Means · H · G · A · Q · DMK/DPK · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start & Progress','nav.basics':'📚 Basics & Definitions','nav.train':'🎯 Means Trainer','nav.info':'📐 Architecture & Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
 'lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',

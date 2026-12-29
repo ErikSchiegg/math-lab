@@ -113,6 +113,14 @@ updateSoundButton();
 <section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Algebra-Kurzreferenz: Terme, Klammern, Gleichungen, Gleichungssysteme – zum Nachschlagen vor dem Training.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Algebra ist die Sprache der Abhängigkeiten: Mit x, y &amp; Co. stecken wir Unbekannte in Rechenvorschriften und lösen sie systematisch – die Grundlage für Physik, Wirtschaft, Kryptografie und den Alltag („3 Äpfel pro Birne …“).</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Um 820 schrieb der persische Mathematiker al-Chwarizmi sein Werk „Hisab al-jabr wa-l-muqabala“ – über das „Stoßen und Gegeneinandersetzen“. Aus „al-jabr“ wurde unser Wort <b>Algebra</b>, aus seinem Namen der Begriff <b>Algorithmus</b>.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> Das <b>Diophant-Epitaph</b> – ein Grabgedicht erzählt das Leben eines Mathematikers als Gleichung. Das <b>„Denke-an-eine-Zahl“-Trick-verfahren</b> – warum kommt bei jedem Trick dasselbe heraus? Das <b>Hundredvögel-Problem</b> – 100 Vögel für 100 Münzen: klassisch indische Zahlenzauberei.</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Terme, Variablen, Koeffizienten &amp; Konstanten</summary>
 <div class="acc-body">
@@ -176,7 +184,7 @@ updateSoundButton();
 <p data-i18n="acc6.p1">Eine <b>Ungleichung</b> wie 2x − 3 &lt; 7 wird fast wie eine Gleichung gelöst. Aber Achtung – die goldene Regel:</p>
 <span class="formula">Multipliziert oder dividiert man beide Seiten mit einer <b>negativen</b> Zahl, dreht sich das Ungleichheitszeichen um:  −2x &lt; 6  ⟺  x &gt; −3</span>
 <p data-i18n="acc6.p2">Der <b>Betrag</b> |x − a| ist die Entfernung von x zur Zahl a – er ist nie negativ. Daher gilt für b &gt; 0:</p>
-<span class="formula">|x − a| = b  ⟺  x = a + b  oder  x = a − b      |x − a| &lt; b  ⟺  a − b &lt; x &lt; a + b      |x − a| &gt; b  ⟺  x &lt; a − b  oder  x &gt; a + b</span>
+<span class="formula" style="white-space:normal;overflow-x:visible">|x − a| = b  ⟺  x = a + b  oder  x = a − b<br>|x − a| &lt; b  ⟺  a − b &lt; x &lt; a + b<br>|x − a| &gt; b  ⟺  x &lt; a − b  oder  x &gt; a + b</span>
 <p data-i18n="acc6.p3">Spezialfall: Eine Gleichung wie |x − 3| = −2 hat <b>keine Lösung</b> – ein Betrag ist nie negativ. Auch |x| &lt; −5 ist unlösbar, |x| &gt; −5 dagegen immer wahr.</p>
 <div class="rule-example" data-i18n="acc6.ex">Beispiel: |2x − 4| = 6  ⟺  2x − 4 = 6 oder 2x − 4 = −6  ⟺  x = 5 oder x = −1.</div>
 </div>
@@ -282,6 +290,7 @@ function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks
 function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++;DB.lose=0}else{s.w++;DB.streak=0;DB.win=0;DB.lose++}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevel();renderMinibar();renderStats()}
 function checkLevel(){if(!DB.prog)return;let msg=null,down=false;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;msg=t('level.up',{level:DB.level});$('levelSelect').value=DB.level}else if(DB.lose>=3&&DB.level>1){DB.level--;DB.lose=0;down=true;msg=t('level.down',{level:DB.level});$('levelSelect').value=DB.level}if(msg){const b=$(down?'bannerDown':'bannerUp');b.innerHTML=msg;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),6000)}}
 Object.assign(I18N.de,{
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte & Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Algebra ist die Sprache der Abhängigkeiten: Mit x, y &amp; Co. stecken wir Unbekannte in Rechenvorschriften und lösen sie systematisch – die Grundlage für Physik, Wirtschaft, Kryptografie und den Alltag („3 Äpfel pro Birne …“).','intro.b2':'<b>Kleine Geschichte:</b> Um 820 schrieb der persische Mathematiker al-Chwarizmi sein Werk „Hisab al-jabr wa-l-muqabala“ – über das „Stoßen und Gegeneinandersetzen“. Aus „al-jabr“ wurde unser Wort <b>Algebra</b>, aus seinem Namen der Begriff <b>Algorithmus</b>.','intro.b3':'<b>Klassische Paradeprobleme:</b> Das <b>Diophant-Epitaph</b> – ein Grabgedicht erzählt das Leben eines Mathematikers als Gleichung. Das <b>„Denke-an-eine-Zahl“-Trick-verfahren</b> – warum kommt bei jedem Trick dasselbe heraus? Das <b>Hundredvögel-Problem</b> – 100 Vögel für 100 Münzen: klassisch indische Zahlenzauberei.',
 'app.sub':'Terme · Gleichungen · LGS · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start & Fortschritt','nav.basics':'📚 Grundlagen & Definitionen','nav.train':'🎯 Algebra-Trainer','nav.info':'📐 Architektur & Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
@@ -293,7 +302,7 @@ Object.assign(I18N.de,{
 'level.up':'⬆ Stufe aufgestiegen! Neue Stufe: {level}','level.down':'⬇ Stufe zurueckgesetzt. Neue Stufe: {level}',
 'lvl.1':'Stufe 1 – Terme vereinfachen & einfache Gleichungen (x + a = b, a·x = b)',
 'lvl.2':'Stufe 2 – Zweischritt-Gleichungen & Klammern (a·x + b = c, Variable auf beiden Seiten)',
-'lvl.3':'Stufe 3 – Brüche, Dezimalzahlen & Textaufgaben (Ergebnis auch als Bruch eingbar)',
+'lvl.3':'Stufe 3 – Brüche, Dezimalzahlen & Textaufgaben (Ergebnis auch als Bruch eingebbar)',
 'lvl.4':'Stufe 4 – Lineare Gleichungssysteme: Gleich- & Einsetzungsverfahren (x und y)',
 'lvl.5':'Stufe 5 – LGS & Profi-Themen: Additionsverfahren, Textaufgaben, Ungleichungen, Beträge & Vieta',
 'weak.term-eval':'Term auswerten','weak.term-coef':'Terme zusammenfassen','weak.eq-einfach':'Einfache Gleichungen','weak.eq-zweischritt':'Zweischritt-Gleichungen','weak.eq-seitig':'Variable auf beiden Seiten','weak.eq-klammern':'Klammern & Gleichungen','weak.rat':'Brüche & Dezimalzahlen','weak.text':'Textaufgaben','weak.lgs-eq':'LGS: Gleich-/Einsetzen','weak.lgs-allg':'LGS: Additionsverfahren','weak.lgs-text':'LGS-Textaufgaben',
@@ -301,7 +310,7 @@ Object.assign(I18N.de,{
 'acc1.title':'1. Terme, Variablen, Koeffizienten & Konstanten','acc1.p1':'Eine <b>Variable</b> (z. B. x oder y) steht fuer eine unbekannte Zahl. Ein <b>Koeffizient</b> ist die Zahl direkt vor der Variablen (bei 3x ist es 3), eine <b>Konstante</b> ein Term ohne Variable (bei x + 5 ist es 5).','acc1.p2':'Nur <b>gleichartige Terme</b> – also Terme mit derselben Variablenkombination – duerfen addiert oder subtrahiert werden:','acc1.ex':'Beispiel: 5a + 3b + 2a − b = 7a + 2b',
 'acc2.title':'2. Klammern aufloesen & Ausmultiplizieren','acc2.p1':'Jedes Glied in der Klammer wird mit dem Faktor davor multipliziert (<b>Distributivgesetz</b>):','acc2.p2':'Eine <b>Minusklammer</b> dreht alle Vorzeichen in der Klammer um:','acc2.p3':'Das <b>Ausklammern</b> ist der umgekehrte Weg:','acc2.ex':'Beispiel: 2(x − 3) + 4x = 2x − 6 + 4x = 6x − 6',
 'acc3.title':'3. Lineare Gleichungen & Aequivalenzumformungen','acc3.p1':'Stell dir eine <b>Waage</b> vor: Eine Gleichung bleibt nur dann gleichwertig, wenn du auf <b>beiden Seiten dasselbe</b> tust:','acc3.p2':'<b>Probe durch Einsetzen:</b> Setze das Ergebnis in die urspruengliche Gleichung ein – beide Seiten muessen denselben Wert ergeben:',
-'acc4.title':'4. Lineare Gleichungssysteme (LGS) mit x und y','acc4.p1':'Jede lineare Gleichung mit zwei Variablen ist eine <b>Gerade</b> im Koordinatensystem. Die Loesung des Systems ist der <b>Schnittpunkt</b> der beiden Geraden:','acc4.c1':'Genau eine Loesung','acc4.c1t':'Die Geraden schneiden sich in genau einem Punkt (unterschiedliche Steigungen).','acc4.c2':'Keine Loesung','acc4.c2t':'Die Geraden sind parallel – gleiche Steigung, verschiedener y-Achsenabschnitt.','acc4.c3':'Unendlich viele Loesungen','acc4.c3t':'Beide Gleichungen beschreiben dieselbe Gerade.','acc4.m1':'<b>Gleichsetzungsverfahren:</b> Sind beide Gleichungen nach derselben Variable auf geloest (y = … und y = …), so setzt man die rechten Seiten gleich.','acc4.m2':'<b>Einsetzungsverfahren:</b> Eine Gleichung nach einer Variable aufloesen und diesen Ausdruck in die andere Gleichung einsetzen.','acc4.m3':'<b>Additionsverfahren:</b> Gleichungen so multiplizieren, dass beim Addieren eine Variable wegfällt; dann rueckwaertig einsetzen.',
+'acc4.title':'4. Lineare Gleichungssysteme (LGS) mit x und y','acc4.p1':'Jede lineare Gleichung mit zwei Variablen ist eine <b>Gerade</b> im Koordinatensystem. Die Loesung des Systems ist der <b>Schnittpunkt</b> der beiden Geraden:','acc4.c1':'Genau eine Loesung','acc4.c1t':'Die Geraden schneiden sich in genau einem Punkt (unterschiedliche Steigungen).','acc4.c2':'Keine Loesung','acc4.c2t':'Die Geraden sind parallel – gleiche Steigung, verschiedener y-Achsenabschnitt.','acc4.c3':'Unendlich viele Loesungen','acc4.c3t':'Beide Gleichungen beschreiben dieselbe Gerade.','acc4.m1':'<b>Gleichsetzungsverfahren:</b> Sind beide Gleichungen nach derselben Variable aufgelöst (y = … und y = …), so setzt man die rechten Seiten gleich.','acc4.m2':'<b>Einsetzungsverfahren:</b> Eine Gleichung nach einer Variable aufloesen und diesen Ausdruck in die andere Gleichung einsetzen.','acc4.m3':'<b>Additionsverfahren:</b> Gleichungen so multiplizieren, dass beim Addieren eine Variable wegfällt; dann rueckwaertig einsetzen.',
 'acc5.title':'5. Typische Fehler & Tipps','acc5.t1':'Vorzeichenfehler bei Minusklammern','acc5.t1x':'−(x − 4) = −x + 4, nicht −x − 4. Das Minus vor der Klammer gilt fuer jedes Glied darin.','acc5.t2':'Term vergessen beim Ausmultiplizieren','acc5.t2x':'2(x + 3) = 2x + 6, nicht 2x + 3. Jeder Term in der Klammer wird multipliziert.','acc5.t3':'Division durch 0','acc5.t3x':'Division durch 0 ist nicht definiert. Pruefe immer, ob dein Divisor null werden kann.','acc5.note':'Merksatz: Gleichung = Waage. Was du auf einer Seite tust, musst du auf beiden tun – und am Ende lohnt sich immer die Probe.'
 });
 Object.assign(I18N.de,{
@@ -349,7 +358,7 @@ Object.assign(I18N.de,{
 't.eval':'Berechne den Wert von <b>{expr}</b> fuer {v} = {x}.',
 't.coef':'Fasse zusammen und gib den Koeffizienten von <b>{v}</b> an:<br><b>{expr}</b>',
 't.eq':'Loese die Gleichung nach {v}:<br><b>{eq}</b>',
-'h.eval1':'Strategie: Setze {v} = {x} ein und rechne Schritt fuer Schritt (Punkt- vor Punkt- vor Strichrechnung).',
+'h.eval1':'Strategie: Setze {v} = {x} ein und rechne Schritt fuer Schritt (Punkt- vor Strichrechnung).',
 'h.eval2':'Nach dem Einsetzen: <b>{expr2}</b>',
 'h.eval3':'Schritt 1: {s1}.<br>Schritt 2: {s2}.<br>Ergebnis: <b>{ans}</b>',
 'h.coef1':'Strategie: Nur gleichartige Terme duerfen addiert werden. Addiere/subtrahiere die Koeffizienten von {v} getrennt von den anderen.',
@@ -393,6 +402,7 @@ Object.assign(I18N.de,{
 'w.tick.h3':'Schritt 1: Additionsverfahren (II × 3 subtrahiert): {elim} → x = <b>{x}</b>.<br>Schritt 2: Rueckeinsetzen → y = <b>{y}</b>.<br>Antwort: Ein Erwachsenenticket kostet {x} €, ein Kinderticket {y} €.'
 });
 Object.assign(I18N.en,{
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Algebra is the language of dependencies: with x, y &amp; co. we enclose unknowns in arithmetic rules and solve them systematically – the foundation of physics, economics, cryptography and everyday life („3 apples per pear …“).','intro.b2':'<b>A little history:</b> Around 820 AD the Persian mathematician al-Khwarizmi wrote his treatise „Hisab al-jabr wa-l-muqabala“ – about „setting in opposition and balancing“. From „al-jabr“ came our word <b>algebra</b>, from his name the term <b>algorithm</b>.','intro.b3':'<b>Classic paradox problems:</b> The <b>epitaph of Diophantus</b> – a tomb poem tells the life of a mathematician as an equation. The <b>„think of a number“ trick</b> – why does the same result always come out? The <b>hundred-fowls problem</b> – 100 birds for 100 coins: a classic Indian number puzzle.',
 'app.sub':'Expressions · Equations · Systems · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start & Progress','nav.basics':'📚 Basics & Definitions','nav.train':'🎯 Algebra Trainer','nav.info':'📐 Architecture & Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',

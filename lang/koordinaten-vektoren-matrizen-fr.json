@@ -222,6 +222,10 @@
     "h.mv3": "Avec x = {x} et y = {y}, on obtient la composante {u}.",
     "h.mmix1": "Pour le produit scalaire : det(k · A) = k² · det(A), car chacune des 2 lignes est multipliée par k.",
     "h.mmix2": "Det(k·A) = k²·det(A). Donc det(A) = det(k·A) / k².",
-    "h.mmix3": "det(A) = {sd} / {k}² = {det}."
+    "h.mmix3": "det(A) = {sd} / {k}² = {det}.",
+    "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+    "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les coordonnées, les vecteurs et les matrices sont l'outil pour décrire précisément les positions et les mouvements : de la navigation et de la physique de jeux vidéo aux graphismes 3D, à la robotique, à l'IA et à la cryptographie. Les matrices condensent des règles de calcul entières en une seule ligne.",
+    "intro.b2": "<b>Un peu d'histoire :</b> Au XVIIᵉ siècle, René Descartes unit l'algèbre et la géométrie en observant une larve tracer son sillon dans le motif des carrelages – c'est ainsi qu'est né le système de coordonnées cartésiennes. Les matrices apparurent plus tard dans les systèmes d'équations ; William Rowan Hamilton les nomma en 1843 « matrices », comme une famille : une matrice mère dont dérivent des filles.",
+    "intro.b3": "<b>Problèmes paradoxaux classiques :</b> L'<b>itinéraire le plus tordu</b> – dans un labyrinthe ou à la surface de la Terre, la ligne droite n'est souvent pas le chemin le plus court. <b>Tourner une fois, tourner deux fois ?</b> Les vecteurs tournent et se réfléchissent : pourquoi une rotation de 360° remet-elle tout inchangé ? <b>Le déterminant</b> – pourquoi mesure-t-il exactement l'agrandissement de surface d'une application linéaire ?"
   }
 }

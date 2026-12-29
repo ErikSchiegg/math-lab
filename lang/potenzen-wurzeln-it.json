@@ -244,6 +244,10 @@
   "h.rc3": "Passaggio 1: {expr2}.<br>Passaggio 2: denominatore = {d}.<br>Coefficiente k = <b>{ans}</b>",
   "h.rn1": "Proprietà e campo: (aᵐ)ⁿ = aᵐ·ⁿ e (a·b)ⁿ = aⁿ·bⁿ; gli esponenti negativi si invertono: a⁻ⁿ = 1/aⁿ. Prima semplifica la frazione dentro la parentesi con aᵐ : aⁿ = aᵐ⁻ⁿ.",
   "h.rn2": "Base semplificata: {s1}",
-  "h.rn3": "Passaggio 1: {s1}.<br>Passaggio 2: ({s1})⁻² → esponente {s2}.<br>p = <b>{ans}</b>"
+  "h.rn3": "Passaggio 1: {s1}.<br>Passaggio 2: ({s1})⁻² → esponente {s2}.<br>p = <b>{ans}</b>",
+  "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
+  "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le potenze e le radici rendono gestibili i numeri molto grandi e molto piccoli: da un miliardo al diametro di un atomo, dalle sonde spaziali ai virus. Sono il linguaggio delle leggi della natura – e la base degli interessi composti, dei chip e della crittografia digitale.",
+  "intro.b2": "<b>Un po' di storia:</b> Già verso il 250 a.C. Archimede calcolò quanti grani di sabbia riempirebbero il mondo intero – con potenze fino al milionesimo ordine di grandezza, una specie di precursore della notazione scientifica. La scrittura delle potenze (aⁿ) che usiamo oggi si diffuse solo con René Descartes (1637).",
+  "intro.b3": "<b>Problemi paradossi classici:</b> <b>0⁰ = 1?</b> – anche i matematici discutono di questo valore. <b>(−1)^(1/2)</b> – la radice di un numero negativo: conduce direttamente ai numeri complessi. <b>10⁸⁰ grani di sabbia</b> – il calcolo della sabbia di Archimede: quanto è grande davvero un numero quando si cerca di scriverlo per intero?"
  }
 }

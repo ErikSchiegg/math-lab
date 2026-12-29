@@ -225,6 +225,10 @@
   "acc5.t2y": "0,9̅ = 1: non esiste un numero tra 0,999… e 1! Dimostrazione: x = 0,9̅ → 10x = 9,9̅ → 9x = 9 → x = 1. La rappresentazione decimale non è univoca, ma il valore è esattamente 1. Attenzione anche a: 0,1010010001… (con sempre più zeri in mezzo) <b>non</b> è periodico, quindi è irrazionale (∉ ℚ) – anche se compaiono solo le cifre 0 e 1.",
   "acc5.t3": "Trappola con radici e quadrati in ℝ",
   "acc5.t3x": "√4 = 2 (univoco!) · x² = 4 ha due soluzioni",
-  "acc5.t3y": "Il segno di radice √ secondo DMK indica solo la radice <b>non negativa</b>: √4 = 2, mai −2. L'equazione x² = 4 ha invece <b>due</b> soluzioni: x₁ = 2 e x₂ = −2. Ricorda anche: √(x²) = |x| e non semplicemente x!"
+  "acc5.t3y": "Il segno di radice √ secondo DMK indica solo la radice <b>non negativa</b>: √4 = 2, mai −2. L'equazione x² = 4 ha invece <b>due</b> soluzioni: x₁ = 2 e x₂ = −2. Ricorda anche: √(x²) = |x| e non semplicemente x!",
+  "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
+  "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Gli insiemi di numeri ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ rispondono alla domanda « quali numeri esistono davvero? » – e mostrano perché ogni estensione di un insieme è stata necessaria: debiti negativi, divisori, radici, soluzioni complesse. L'induzione è lo strumento dimostrativo per un numero infinito di casi in un solo passo.",
+  "intro.b2": "<b>Un po' di storia:</b> I numeri negativi furono a lungo considerati numeri « falsi » – Cardano li chiamava « tanto assurdi da essere più vicini all'aritmetica dello zero stesso ». Dedekind (1872) costruì i reali a partire dai razionali; Hamilton (1843) inventò i complessi come « coppie di numeri reali ». L'induzione completa fu sistematizzata da Peano alla fine del XIX secolo.",
+  "intro.b3": "<b>Problemi paradossi classici:</b> <b>√2 è irrazionale</b> – il teorema di Pitagora confutò la visione del mondo dei pitagorici. <b>1 = 0,999…</b> – le decimali infinite spingono a riflettere sulla completezza. <b>Trappole dell'induzione</b> – « tutti i cavalli sono dello stesso colore »: un passo d'induzione apparentemente valido che è sbagliato. Dove si incastra esattamente il problema?"
  }
 }

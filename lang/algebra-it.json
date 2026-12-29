@@ -193,6 +193,10 @@
   "w.tick": "2 adulti e 3 bambini pagano in totale {c1} €. 4 adulti e 1 bambino pagano {c2} €. Quanto costa un biglietto per adulto (x) e quanto uno per bambino (y)?",
   "w.tick.h1": "Strategia: x = prezzo di un biglietto per adulto, y = prezzo di un biglietto per bambino. Scrivi il sistema di equazioni.",
   "w.tick.h2": "Il sistema di equazioni è: <b>I: {e1}</b><br><b>II: {e2}</b>",
-  "w.tick.h3": "Passaggio 1: metodo di addizione (II × 3 sottratto): {elim} → x = <b>{x}</b>.<br>Passaggio 2: sostituisci a rovescio → y = <b>{y}</b>.<br>Risposta: un biglietto per adulto costa {x} €, uno per bambino {y} €."
+  "w.tick.h3": "Passaggio 1: metodo di addizione (II × 3 sottratto): {elim} → x = <b>{x}</b>.<br>Passaggio 2: sostituisci a rovescio → y = <b>{y}</b>.<br>Risposta: un biglietto per adulto costa {x} €, uno per bambino {y} €.",
+  "intro.sum": "0 · Introduction: di che cosa si tratta? Storia e problemi paradossi",
+  "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> L'algebra è il linguaggio delle dipendenze: con x, y e compagnia inglobiamo incognite in regole di calcolo e le risolviamo in modo sistematico – la base della fisica, dell'economia, della crittografia e della vita quotidiana («3 mele per pera …»).",
+  "intro.b2": "<b>Un po' di storia:</b> Verso l'anno 820 il matematico persiano al-Khwarizmi scrisse la sua opera «Hisab al-jabr wa-l-muqabala» – sulla «restauratione e il bilanciamento». Da «al-jabr» deriva la nostra parola <b>algebra</b>, e dal suo nome il concetto di <b>algoritmo</b>.",
+  "intro.b3": "<b>Problemi paradossi classici:</b> L'<b>epitafio di Diofanto</b> – una poesia funeraria racconta la vita di un matematico come un'equazione. Il trucco di <b>«pensa a un numero»</b> – perché esce sempre lo stesso risultato? Il <b>problema dei cento uccelli</b> – 100 uccelli per 100 monete: classica magia numerica indiana."
  }
 }

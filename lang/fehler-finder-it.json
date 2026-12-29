@@ -235,6 +235,10 @@
     "h.l5c3": "{a} − {b} · {c}² = {a} − {prod} = {ans}",
     "h.l5d1": "Moltiplicando in modo distributivo, {c} deve colpire <b>ogni</b> termine nella parentesi. Oppure: dividi prima entrambi i lati per {c}.",
     "h.l5d2": "Via A: x + {k} = {R} : {c} = {rhs}, quindi x = {rhs} − {k}. Via B: distributo correttamente: {c}·x + {ck} = {R}.",
-    "h.l5d3": "x + {k} = {rhs} → x = {rhs} − {k} = {ans}"
+    "h.l5d3": "x + {k} = {rhs} → x = {rhs} − {k} = {ans}",
+    "intro.sum": "0 · Introduction: di che cosa si tratta? Storia e problemi paradossi",
+    "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Trovare errori è una delle competenze più preziose che esistano – in programmazione (debugging), in medicina (controllo delle dosi), in edilizia (statica) e nella vita quotidiana (calcolo degli sconti). Chi trova gli errori può impedirli prima che diventino costosi.",
+    "intro.b2": "<b>Un po' di storia:</b> Nel 1999 la NASA perse il Mars Climate Orbiter perché un team calcolava in pound-secondo (sistema imperiale) e l'altro in newton-secondo (sistema metrico) – un errore di unità costò 125 milioni di dollari. Un piccolo errore di calcolo, un grande disastro: è esattamente per questo che matematici e ingegneri si esercitano a controllare in modo critico i calcoli altrui.",
+    "intro.b3": "<b>Problemi paradossi classici:</b> La <b>«prova» che 1 = 2</b> – nascosta c'è una divisione per zero. Il <b>quadrato mancante</b> – dagli stessi pezzi si «calcola» un rettangolo 5×13 con 65 invece di 64 unità: da dove viene il quadrato in più? <b>«Ogni triangolo è isoscele»</b> – una «prova» con un disegno ingannevole: cosa c'è di sbagliato?"
   }
 }

@@ -115,6 +115,14 @@ updateSoundButton();
 <section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
 <p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Das 2D- und 3D-Koordinatensystem, Vektoren als Pfeile mit Richtung &amp; Länge, Grundlagen der Matrizenrechnung und typische Stolperfallen – mit anschaulichen Skizzen und einem interaktiven Vektor-Widget zum Nachschlagen vor dem Training.</p>
+<details class="acc">
+<summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
+<div class="acc-body">
+<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Koordinaten, Vektoren und Matrizen sind das Werkzeug, um Positionen und Bewegungen exakt zu beschreiben: von Navigation über Spiel-Physik und 3D-Grafik bis zu Robotik, KI und Kryptografie. Matrizen verdichten ganze Rechenvorschriften in einer einzigen Zeile.</p>
+<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> René Descartes verband im 17. Jahrhundert Algebra und Geometrie, als er beobachtete, wie eine Made ihre Spur im Muster der Fliesenkacheln hinterlässt – so geboren das kartesische Koordinatensystem. Matrizen tauchten später in Gleichungssystemen auf; William Rowan Hamilton nannte sie 1843 „matrices“, wie Familien: eine Mutter-Matrix, aus der Töchter abgeleitet werden.</p>
+<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> Die <b>krummste Route</b> – in einem Labyrinth oder auf der Erdoberfläche ist die gerade Linie oft gar nicht der kürzeste Weg. <b>Einmal gedreht, zweimal gedreht?</b> Vektoren drehen und spiegeln: warum kehrt eine Drehung um 360° alles unverändert zurück? <b>Die Determinante</b> – warum misst sie genau die Flächen-Vergrößerung einer linearen Abbildung?</p>
+</div>
+</details>
 <details class="acc" open>
 <summary data-i18n="acc1.title">1. Das 2D-Koordinatensystem (xy-Ebene)</summary>
 <div class="acc-body">
@@ -263,7 +271,7 @@ updateSoundButton();
 <div class="acc-body">
 <p data-i18n="acc6.p1">Zwei Vektoren sind <b>linear abhängig</b>, wenn einer ein Vielfaches des anderen ist – sie zeigen in dieselbe (oder entgegengesetzte) Richtung. Ein solches Dreieck ist <b>entartet</b>: seine Fläche ist 0. Genau das misst die Determinante:</p>
 <div class="formula" data-i18n="acc6.f1">a = (a₁ ; a₂), b = (b₁ ; b₂) → a ∥ b genau wenn a₁·b₂ = a₂·b₁ ⟺ det(a ; b) = 0</div>
-<p data-i18n="acc6.p2"><b>Ausblick – lineare Gleichungssysteme mit Matrizen:</b> Ein 2×2-SystemAx = b lässt sich als eine einzige Matrixgleichung schreiben. Die <b>Cramersche Regel</b> löst sie kompakt über Determinanten – und funktioniert auch für <b>3×3-Systeme</b> mit drei Unbekannten:</p>
+<p data-i18n="acc6.p2"><b>Ausblick – lineare Gleichungssysteme mit Matrizen:</b> Ein 2×2-System Ax = b lässt sich als eine einzige Matrixgleichung schreiben. Die <b>Cramersche Regel</b> löst sie kompakt über Determinanten – und funktioniert auch für <b>3×3-Systeme</b> mit drei Unbekannten:</p>
 <div class="formula" data-i18n="acc6.f2">x₁ = det(A₁)/det(A), x₂ = det(A₂)/det(A) — A₁ bzw. A₂ ist A mit der 1. bzw. 2. Spalte durch b ersetzt</div>
 <p class="muted" data-i18n="acc6.ex">Beispiel: 2x + y = 7, x − y = 2 → det(A) = 2·(−1) − 1·1 = −3; x = (7·(−1) − 1·2)/(−3) = 3, y = 1.</p>
 <div class="rule-example" data-i18n="acc6.note">Merksatz: <b>det = 0</b> heisst – Vektoren sind abhängig, das System hat keine eindeutige Lösung. <b>det ≠ 0</b> – die Lösung ist eindeutig berechnet.</div>
@@ -401,7 +409,7 @@ function gL4ks(){const k=randi(2,5)*sgn(),a=randi(1,6),b=randi(1,6),c=randi(1,6)
 function gL4det(){const a=randi(1,6),b=randi(1,6),c=randi(1,6),d=randi(1,6);return{key:'l4det',prompt:t('q.mdet',{A:mS(a,b,c,d)}),ans:a*d-b*c,tol:1e-9,h1:t('h.mdet1'),h2:t('h.mdet2',{a,b,c,d}),h3:t('h.mdet3',{a,b,c,d,ans:a*d-b*c})}}
 /* Stufe 5: Matrix-Vektor-Multiplikation & Gemischt */
 function gL5av(){const a=randi(1,5),b=randi(1,5),c=randi(1,5),d=randi(1,5),x=randi(1,6),y=randi(1,6);const r=rnd([1,2]),u=r===1?a*x+b*y:c*x+d*y;return{key:'l5av',prompt:t('q.mv',{A:mS(a,b,c,d),x,y,row:r}),ans:u,tol:1e-9,h1:t('h.mv1'),h2:t('h.mv2',{A:mS(a,b,c,d),x,y,row:r}),h3:t('h.mv3',{x,y,u})}}
-function gL5mix(){const k=randi(2,4),a=randi(1,5),b=randi(1,5),c=randi(1,5),d=randi(1,5);const det=a*d-b*c,sd=k*k*det;return{key:'l5mix',prompt:t('q.mmix',{k,A:mS(a,b,c,d),sd}),ans:det,tol:1e-9,h1:t('h.mmix1'),h2:t('h.mmix2',{k}),h3:t('h.mmix3',{k,det,sd})}}
+function gL5mix(){const k=randi(2,4);let a,b,c,d,det;do{a=randi(1,5);b=randi(1,5);c=randi(1,5);d=randi(1,5);det=a*d-b*c}while(det===0);const sd=k*k*det;return{key:'l5mix',prompt:t('q.mmix',{k,A:mS(a,b,c,d),sd}),ans:det,tol:1e-9,h1:t('h.mmix1'),h2:t('h.mmix2',{k}),h3:t('h.mmix3',{k,det,sd})}}
 function gL5par(){const a1=randi(1,4),a2=randi(1,4);let b1,b2;if(Math.random()<.5){const k=randi(1,3);b1=a1*k;b2=a2*k}else{do{b1=sgn()*randi(1,4);b2=sgn()*randi(1,4)}while(a1*b2-a2*b1===0)}const det=a1*b2-a2*b1;const ans=det===0?1:0;const rel=det===0?'= 0 → parallel!':'≠ 0 → nicht parallel';return{key:'l5par',prompt:t('q.par',{a1,a2,b1,b2}),ans,tol:1e-9,h1:t('h.par1'),h2:t('h.par2',{a1,a2,b1,b2}),h3:t('h.par3',{a1,a2,b1,b2,det,rel,ans})}}
 function gL5cramer(){const a1=randi(1,5),a2=randi(1,5),b1=randi(1,5),b2=randi(1,5);if(a1*b2-a2*b1===0)return gL5cramer();const x=randi(1,4),y=randi(1,4);const c1=a1*x+b1*y,c2=a2*x+b2*y;const det=a1*b2-b1*a2,det1=c1*b2-c2*b1;if(det1%det!==0)return gL5cramer();const sys=a1+'x + '+b1+'y = '+c1+', '+a2+'x + '+b2+'y = '+c2;return{key:'l5cramer',prompt:t('q.cramer',{sys,A:mS(a1,b1,a2,b2),b1:c1,b2:c2}),ans:det1/det,tol:1e-9,h1:t('h.cramer1'),h2:t('h.cramer2',{A:mS(a1,b1,a2,b2),b1:c1,b2:c2}),h3:t('h.cramer3',{detA:det,detA1:det1,ans:det1/det})}}
 function gL5kdet(){let a,b,c,d,det;do{a=randi(1,5);b=randi(1,5);c=randi(1,5);d=randi(1,5);det=a*d-b*c}while(det===0);const k=randi(2,3),sd=k*k*det;return{key:'l5kdet',prompt:t('q.kdet',{k,A:mS(a,b,c,d),sd}),ans:det,tol:1e-9,h1:t('h.kdet1'),h2:t('h.kdet2',{ksq:k*k}),h3:t('h.kdet3',{sd,ksq:k*k,ans:det})}}
@@ -470,7 +478,7 @@ $('btnExportLang').addEventListener('click',()=>download('koordinaten-vektoren-m
 window.addEventListener('resize',()=>{if(window.innerWidth>760)$('sidebar').classList.remove('hidden')});
 /* ---------- i18n: Deutsch ---------- */
 Object.assign(I18N.de,{
-'app.title':'Koordinaten, Vektoren &amp; Matrizen','app.sub':'Koordinaten · Vektoren · Matrizen · Offline · v1.0',
+'intro.sum':'0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Koordinaten, Vektoren und Matrizen sind das Werkzeug, um Positionen und Bewegungen exakt zu beschreiben: von Navigation über Spiel-Physik und 3D-Grafik bis zu Robotik, KI und Kryptografie. Matrizen verdichten ganze Rechenvorschriften in einer einzigen Zeile.','intro.b2':'<b>Kleine Geschichte:</b> René Descartes verband im 17. Jahrhundert Algebra und Geometrie, als er beobachtete, wie eine Made ihre Spur im Muster der Fliesenkacheln hinterlässt – so geboren das kartesische Koordinatensystem. Matrizen tauchten später in Gleichungssystemen auf; William Rowan Hamilton nannte sie 1843 „matrices“, wie Familien: eine Mutter-Matrix, aus der Töchter abgeleitet werden.','intro.b3':'<b>Klassische Paradeprobleme:</b> Die <b>krummste Route</b> – in einem Labyrinth oder auf der Erdoberfläche ist die gerade Linie oft gar nicht der kürzeste Weg. <b>Einmal gedreht, zweimal gedreht?</b> Vektoren drehen und spiegeln: warum kehrt eine Drehung um 360° alles unverändert zurück? <b>Die Determinante</b> – warum misst sie genau die Flächen-Vergrößerung einer linearen Abbildung?','app.title':'Koordinaten, Vektoren &amp; Matrizen','app.sub':'Koordinaten · Vektoren · Matrizen · Offline · v1.0',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start &amp; Fortschritt','nav.basics':'📚 Grundlagen &amp; Definitionen','nav.train':'🎯 Koordinaten-Trainer','nav.info':'📐 Architektur &amp; Info',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage',
 'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Koordinatensystemen, Vektoren und Matrizen (2D &amp; 3D, Quadranten, Verbindungsvektoren, Skalarprodukt, Determinanten) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit stufenweisen Tipps und adaptiver Stufung.',
@@ -561,7 +569,7 @@ Object.assign(I18N.de,{
 'acc6.title':'6. Lineare Abhängigkeit &amp; 3×3-Systeme (Ausblick)',
 'acc6.p1':'Zwei Vektoren sind <b>linear abhängig</b>, wenn einer ein Vielfaches des anderen ist – sie zeigen in dieselbe (oder entgegengesetzte) Richtung. Ein solches Dreieck ist <b>entartet</b>: seine Fläche ist 0. Genau das misst die Determinante:',
 'acc6.f1':'a = (a₁ ; a₂), b = (b₁ ; b₂) → a ∥ b genau wenn a₁·b₂ = a₂·b₁ ⟺ det(a ; b) = 0',
-'acc6.p2':'<b>Ausblick – lineare Gleichungssysteme mit Matrizen:</b> Ein 2×2-SystemAx = b lässt sich als eine einzige Matrixgleichung schreiben. Die <b>Cramersche Regel</b> löst sie kompakt über Determinanten – und funktioniert auch für <b>3×3-Systeme</b> mit drei Unbekannten:',
+'acc6.p2':'<b>Ausblick – lineare Gleichungssysteme mit Matrizen:</b> Ein 2×2-System Ax = b lässt sich als eine einzige Matrixgleichung schreiben. Die <b>Cramersche Regel</b> löst sie kompakt über Determinanten – und funktioniert auch für <b>3×3-Systeme</b> mit drei Unbekannten:',
 'acc6.f2':'x₁ = det(A₁)/det(A), x₂ = det(A₂)/det(A) — A₁ bzw. A₂ ist A mit der 1. bzw. 2. Spalte durch b ersetzt',
 'acc6.ex':'Beispiel: 2x + y = 7, x − y = 2 → det(A) = 2·(−1) − 1·1 = −3; x = (7·(−1) − 1·2)/(−3) = 3, y = 1.',
 'acc6.note':'Merksatz: <b>det = 0</b> heisst – Vektoren sind abhängig, das System hat keine eindeutige Lösung. <b>det ≠ 0</b> – die Lösung ist eindeutig berechnet.',
@@ -671,7 +679,7 @@ Object.assign(I18N.de,{
 });
 /* ---------- i18n: English ---------- */
 Object.assign(I18N.en,{
-'app.title':'Coordinates, Vectors &amp; Matrices','app.sub':'Coordinates · Vectors · Matrices · Offline · v1.0',
+'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Coordinates, vectors and matrices are the tools for describing positions and movements exactly: from navigation and game physics to 3D graphics, robotics, AI and cryptography. Matrices condense whole calculation rules into a single line.','intro.b2':'<b>A little history:</b> In the 17th century René Descartes united algebra and geometry when he watched a maggot leave its trail in the pattern of floor tiles – thus the Cartesian coordinate system was born. Matrices appeared later in systems of equations; William Rowan Hamilton coined the term „matrix“ in 1843, like a family: one mother-matrix from which daughters are derived.','intro.b3':'<b>Classic paradox problems:</b> The <b>crooked route</b> – in a maze or on the Earth’s surface the straight line is often not the shortest way. <b>Rotate once, rotate twice?</b> Vectors rotate and mirror: why does a 360° rotation bring everything back unchanged? <b>The determinant</b> – why does it measure exactly the area-scaling of a linear map?','app.title':'Coordinates, Vectors &amp; Matrices','app.sub':'Coordinates · Vectors · Matrices · Offline · v1.0',
 'nav.home':'← Back to overview','nav.start':'🏠 Start &amp; Progress','nav.basics':'📚 Basics &amp; Definitions','nav.train':'🎯 Coordinates Trainer','nav.info':'📐 Architecture &amp; Info',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template',
 'start.h2':'./start --progress','start.lead':'Progressive training of coordinate systems, vectors and matrices (2D &amp; 3D, quadrants, connection vectors, dot product, determinants) following the Swiss secondary-school reference (DMK/DPK „Formulas and Tables“) – with step-by-step hints and adaptive leveling.',

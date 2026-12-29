@@ -193,6 +193,10 @@
   "w.tick": "2 adultos e 3 crianças pagam no total {c1} €. 4 adultos e 1 criança pagam {c2} €. Quanto custa um ingresso adulto (x) e um ingresso infantil (y)?",
   "w.tick.h1": "Estratégia: x = preço de um ingresso adulto, y = preço de um ingresso infantil. Monte o sistema de equações.",
   "w.tick.h2": "O sistema de equações é: <b>I: {e1}</b><br><b>II: {e2}</b>",
-  "w.tick.h3": "Etapa 1: Método de combinação (II × 3 subtraído): {elim} → x = <b>{x}</b>.<br>Etapa 2: Substituir de volta → y = <b>{y}</b>.<br>Resposta: Um ingresso adulto custa {x} €, um ingresso infantil {y} €."
+  "w.tick.h3": "Etapa 1: Método de combinação (II × 3 subtraído): {elim} → x = <b>{x}</b>.<br>Etapa 2: Substituir de volta → y = <b>{y}</b>.<br>Resposta: Um ingresso adulto custa {x} €, um ingresso infantil {y} €.",
+  "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
+  "intro.b1": "<b>Do que se trata e que problemas resolve?</b> A álgebra é a linguagem das dependências: com x, y e cia. fechamos incógnitas em regras de cálculo e as resolvemos de forma sistemática – a base da física, da economia, da criptografia e do dia a dia («3 maçãs por pera …»).",
+  "intro.b2": "<b>Um pouco de história:</b> Por volta de 820, o matemático persa al-Khwarizmi escreveu sua obra «Hisab al-jabr wa-l-muqabala» – sobre a «restauração e o equilibrado». De «al-jabr» veio nossa palavra <b>álgebra</b>, e de seu nome, o conceito de <b>algoritmo</b>.",
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> O <b>epitáfio de Diofanto</b> – um poema funerário conta a vida de um matemático como uma equação. O truque de <b>«pense em um número»</b> – por que sai sempre o mesmo resultado? O <b>problema dos cem pássaros</b> – 100 pássaros por 100 moedas: clássica magia numérica indiana."
  }
 }

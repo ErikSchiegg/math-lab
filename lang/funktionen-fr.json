@@ -202,6 +202,10 @@
     "fn.cheat.t5": "Logarithme",
     "fn.cheat.t6": "Fonction réciproque",
     "fn.cheat.t7": "Fonction rationnelle",
-    "fn.cheat.t8": "Transformations"
+    "fn.cheat.t8": "Transformations",
+    "fn.intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+    "fn.intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les fonctions décrivent des dépendances : chaque valeur d'entrée x est appliquée à exactement une valeur de sortie f(x). Ce sont le langage dans lequel les mathématiques formulent les lois de la nature – mouvement, croissance, intérêts, ondes et cours. Sans pensée fonctionnelle, il n'y a pas d'analyse, pas de physique, pas d'analyse de données et pas de simulations.",
+    "fn.intro.b2": "<b>Un peu d'histoire :</b> Le mot «fonction» a été forgé par Gottfried Wilhelm Leibniz (1673/1692). En 1637, Descartes a relié l'algèbre et la géométrie par le système de coordonnées – soudain, les courbes étaient des équations. Leonhard Euler (XVIIIe s.) a établi la notation f(x) et le concept moderne de dépendance ; le test de la verticale est la conséquence didactique : c'est ainsi seulement qu'apparaît pourquoi les cercles «ne sont pas des fonctions».",
+    "fn.intro.b3": "<b>Problèmes paradoxaux classiques :</b> Le cercle x² + y² = 100 est une courbe parfaitement «bonne» – mais pas une fonction, car une ligne verticale le coupe deux fois. La <b>fonction de Dirichlet</b> (1 pour les rationnels, 0 pour les irrationnels x) n'est continue nulle part et ne peut jamais être dessinée : ce qui est dessiné n'est qu'une infime fraction de toutes les fonctions. Et la <b>croissance exponentielle</b> fait sauter toute intuition : un papier de 0,1 mm d'épaisseur plié 42 fois – son épaisseur dépasse la distance jusqu'à la Lune."
   }
 }

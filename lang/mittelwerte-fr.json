@@ -230,6 +230,10 @@
   "t.cmpD": "Calcule la différence A − G (arithmétique moins géométrique) pour les nombres <b>{a}</b> et <b>{b}</b>.",
   "h.cd1": "Choix de la moyenne : la différence des deux moyennes est demandée → d'abord calculer A = (a + b)/2 et G = √(a·b), puis soustraire.",
   "h.cd2": "Substitution : A = ({a} + {b})/2 et G = √({a} · {b})",
-  "h.cd3": "Étape 1 : A = ({a} + {b})/2 = {av}.<br>Étape 2 : G = √({a} · {b}) = {gv}.<br>Étape 3 : A − G = {av} − {gv} = <b>{ans}</b>."
+  "h.cd3": "Étape 1 : A = ({a} + {b})/2 = {av}.<br>Étape 2 : G = √({a} · {b}) = {gv}.<br>Étape 3 : A − G = {av} − {gv} = <b>{ans}</b>.",
+  "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
+  "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les moyennes condensent de nombreuses mesures en un seul représentant : notes moyennes, revenu moyen, moyennes météo. Mais la moyenne peut tromper – qui ne regarde que la moyenne néglige la dispersion, les extrêmes et la véritable distribution.",
+  "intro.b2": "<b>Un peu d'histoire :</b> Déjà les Babyloniens et les Égyptiens calculaient des moyennes pour les provisions et les salaires. Le mot « moyenne » est apparu dans la comptabilité ; les quatre moyennes enseignées aujourd'hui – H, G, A et Q – ont été systématisées par la statistique du XIXᵉ siècle, poussée par les mathématiques actuarielles et la question de savoir comment séparer les extrêmes du centre.",
+  "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Le paradoxe du revenu</b> – un milliardaire entre dans le village : la moyenne bondit, et pourtant personne n'est devenu plus riche. <b>La grenouille de l'épargne</b> – en moyenne on gagne, mais la majorité perd : pourquoi ? <b>Médiane ou moyenne ?</b> – pour les prix de l'immobilier et les salaires, elles racontent deux histoires complètement différentes : quel nombre est le plus honnête ?"
  }
 }

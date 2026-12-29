@@ -118,6 +118,18 @@ h2::before{content:"$ ";color:var(--dim)}
 .search-item .si-desc{font-size:11px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .search-item .si-open{font-size:11px;color:var(--teal);white-space:nowrap}
 .search-none{padding:10px 14px;font-size:12px;color:var(--dim)}
+/* hero: Titel/Intro/Suche links, Dodekaeder rechts (nur Desktop) */
+.hero{display:block}
+.hero-dodeca{display:none}
+@media(min-width:761px){
+  .hero{display:flex;align-items:center;gap:32px}
+  .hero-text{flex:1;min-width:0}
+  .hero-dodeca{display:block;flex:0 0 auto}
+}
+/* Lernpfad-Stationen farbig wie die Modul-Karten (--ca) */
+.path-card{margin-bottom:24px}
+.path-step{display:inline-block;padding:2px 10px;margin:2px 0;border:1px solid var(--border);border-left:3px solid var(--pc,var(--blue));border-radius:8px;background:var(--bg3);color:var(--pc,var(--blue));font-weight:bold}
+.path-arrow{color:var(--dim);margin:0 4px}
 
 .grid{
   display:grid;
@@ -276,21 +288,32 @@ h2::before{content:"$ ";color:var(--dim)}
 </nav>
 
 <main>
-  <h2 data-i18n="main.h2">./math-lab --overview</h2>
-  <p class="lead" data-i18n="main.lead">
-    Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.
-  </p>
+  <div class="hero">
+    <div class="hero-text">
+      <h2 data-i18n="main.h2">./math-lab --overview</h2>
+      <p class="lead" data-i18n="main.lead">
+        Interaktive, kostenlose Offline-Mathe-Trainer im Stil der Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit verständlichen Grundlagen, Schnellcheck-Quiz, 3-stufigem Tippsystem und adaptiven Stufen.
+      </p>
 
-  <div class="search-wrap">
-    <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Suche nach Thema oder Begriff (z. B. Betrag, Modulo, n!, Pythagoras …)"
-           data-i18n-ph="search.ph" aria-label="Suche">
-    <div id="searchResults" class="search-results" style="display:none" role="listbox"></div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Suche nach Thema oder Begriff (z. B. Betrag, Modulo, n!, Pythagoras …)"
+               data-i18n-ph="search.ph" aria-label="Suche">
+        <div id="searchResults" class="search-results" style="display:none" role="listbox"></div>
+      </div>
+    </div>
+    <svg class="hero-dodeca" width="140" height="150" viewBox="0 0 140 150" aria-hidden="true" focusable="false">
+      <g fill="rgba(227,179,65,.14)" stroke="#e3b341" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <polygon points="70,15 121.96,45 121.96,105 70,135 18.04,105 18.04,45"/>
+        <polygon points="70,51 92.83,67.58 84.11,94.42 55.89,94.42 47.17,67.58"/>
+        <path d="M70 51 L70 15 M92.83 67.58 L121.96 45 M84.11 94.42 L121.96 105 M55.89 94.42 L18.04 105 M47.17 67.58 L18.04 45"/>
+      </g>
+    </svg>
   </div>
 
   <div class="info-card path-card">
     <h3 data-i18n="path.title">🧭 Empfohlener Lernpfad</h3>
-    <p data-i18n="path.steps">Grundlagen → Bruchrechnen / Dreisatz / Prozent → Algebra &amp; Potenzen → Geometrie &amp; Trigonometrie → Funktionen &amp; Pre-Calculus → Vektoren &amp; Matrizen → Folgen &amp; ℂ → Stochastik → Zahlenbereiche &amp; Induktion</p>
+    <p data-i18n="path.steps"><span class="path-step" style="--pc:var(--pink)">Grundlagen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green2)">Bruchrechnen</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--teal)">Dreisatz</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--red)">Prozent</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Algebra</span><span class="path-arrow">&amp;</span><span class="path-step" style="--pc:var(--orange)">Potenzen &amp; Wurzeln</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green)">Flächen &amp; Volumen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--gold)">Dreiecke &amp; Pythagoras</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--pink)">Trigonometrie</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Trig II</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Funktionen &amp; Pre-Calculus</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Vektoren &amp; Matrizen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--orange)">Folgen &amp; ℂ</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Stochastik</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Zahlenbereiche &amp; Induktion</span></p>
   </div>
 
   <div class="dash">
@@ -597,7 +620,7 @@ const I18N={
     'c19.title':'Lernen lernen & Gedächtnistricks','c19.desc':'Acht Gedächtnismethoden – Bildergeschichten, Römischer Loci-Palast, Active Recall, Feynman, Pomodoro, Chunking & Eselsbrücken – mit interaktiven Widgets, Wahr/Falsch-Schnellcheck und 5 adaptiven Stufen.',
     'c21.title':'Folgen, Reihen & Komplexe Zahlen','c21.desc':'Arithmetische & geometrische Folgen, Reihen & Summenformeln, Konvergenz, komplexe Zahlen in kartesischer & polarer Form, Grundrechenarten, Betrag & Argument sowie de Moivre – mit SVG-Explore-Widgets, Schnellcheck-Quiz und 5 adaptiven Stufen.',
     'c20.title':'Stochastik','c20.desc':'Permutation, Variation & Kombination, Binomialkoeffizient & binomischer Lehrsatz, Laplace-Wahrscheinlichkeit, Baumdiagramme, Erwartungswert, Varianz & Standardabweichung – mit Explore-Widgets, Schnellcheck-Quiz und 5 adaptiven Stufen.',
-    'path.title':'🧭 Empfohlener Lernpfad','path.steps':'Grundlagen → Bruchrechnen / Dreisatz / Prozent → Algebra & Potenzen → Geometrie & Trigonometrie → Funktionen & Pre-Calculus → Vektoren & Matrizen → Folgen & ℂ → Stochastik → Zahlenbereiche & Induktion',
+    'path.title':'🧭 Empfohlener Lernpfad','path.steps':'<span class="path-step" style="--pc:var(--pink)">Grundlagen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green2)">Bruchrechnen</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--teal)">Dreisatz</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--red)">Prozent</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Algebra</span><span class="path-arrow">&amp;</span><span class="path-step" style="--pc:var(--orange)">Potenzen &amp; Wurzeln</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green)">Flächen &amp; Volumen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--gold)">Dreiecke &amp; Pythagoras</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--pink)">Trigonometrie</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Trig II</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Funktionen &amp; Pre-Calculus</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Vektoren &amp; Matrizen</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--orange)">Folgen &amp; ℂ</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Stochastik</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Zahlenbereiche &amp; Induktion</span>',
     'tag.offline':'Offline','tag.hints':'3-Stufen-Tipps','tag.levels5':'5 adaptive Stufen',
     'sec1.title':'Grundschule & Einstieg','sec2.title':'Sekundarstufe I','sec3.title':'Vertiefung / Mittelschule & Gymnasium',
     'daily.title':'🎯 Tages-Challenge','daily.unit':'Aufgaben heute','daily.done':'✓ Tages-Challenge geschafft!',
@@ -676,7 +699,7 @@ const I18N={
     'c19.title':'Learn to Learn & Memory Tricks','c19.desc':'Eight memory methods – picture stories, Roman loci palace, active recall, Feynman, Pomodoro, chunking & mnemonics – with interactive widgets, true/false quick check and 5 adaptive levels.',
     'c21.title':'Sequences, Series & Complex Numbers','c21.desc':'Arithmetic & geometric sequences, series & sum formulas, convergence, complex numbers in cartesian & polar form, four operations, modulus & argument and de Moivre – with SVG explorer widgets, quick-check quiz and 5 adaptive levels.',
     'c20.title':'Probability & Statistics','c20.desc':'Permutations, variations & combinations, binomial coefficients & binomial theorem, Laplace probability, tree diagrams, expected value, variance & standard deviation – with explorer widgets, quick-check quiz and 5 adaptive levels.',
-    'path.title':'🧭 Recommended Learning Path','path.steps':'Basics → Fractions / Rule of Three / Percents → Algebra & Powers → Geometry & Trigonometry → Functions & Pre-Calculus → Vectors & Matrices → Sequences & ℂ → Probability & Statistics → Number Sets & Induction',
+    'path.title':'🧭 Recommended Learning Path','path.steps':'<span class="path-step" style="--pc:var(--pink)">Basics</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green2)">Fractions</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--teal)">Rule of Three</span><span class="path-arrow">/</span><span class="path-step" style="--pc:var(--red)">Percents</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Algebra</span><span class="path-arrow">&amp;</span><span class="path-step" style="--pc:var(--orange)">Powers &amp; Roots</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--green)">Areas &amp; Volumes</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--gold)">Triangles &amp; Pythagoras</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--pink)">Trigonometry</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Trig II</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Functions &amp; Pre-Calculus</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--teal)">Vectors &amp; Matrices</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--orange)">Sequences &amp; ℂ</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--blue)">Probability &amp; Statistics</span><span class="path-arrow">→</span><span class="path-step" style="--pc:var(--purple)">Number Sets &amp; Induction</span>',
     'tag.offline':'Offline','tag.hints':'3-stage hints','tag.levels5':'5 adaptive levels',
     'sec1.title':'Primary School & Getting Started','sec2.title':'Secondary Level I','sec3.title':'Advanced / Middle & High School',
     'daily.title':'🎯 Daily Challenge','daily.unit':'tasks today','daily.done':'✓ Daily challenge completed!',

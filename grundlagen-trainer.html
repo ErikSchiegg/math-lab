@@ -1218,7 +1218,7 @@ h+='<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" stroke="var(--border)" s
 for(let n=-10;n<=10;n++){const x=x0(n),zero=n===0;
 h+='<line x1="'+x+'" y1="'+(y-(zero?10:6))+'" x2="'+x+'" y2="'+(y+(zero?10:6))+'" stroke="'+(zero?'var(--gold)':'var(--dim)')+'" stroke-width="'+(zero?3:1.5)+'"/>';
 h+='<text x="'+x+'" y="'+(y+26)+'" text-anchor="middle" font-size="12" fill="'+(zero?'var(--gold)':(n<0?'var(--pink)':'var(--dim)'))+'" font-family="inherit">'+(zero?'0':(n<0?'−'+Math.abs(n):'+'+n))+'</text>';}
-if(s!==0){const x1=x0(a),x2=x0(tgt),up=s>0,mx=(x1+x2)/2,my=up?42:132;
+if(s!==0){const x1=x0(a),x2=x0(tgt),up=s>0,mx=(x1+x2)/2,my=up?42:124;
 h+='<path d="M '+x1+' '+(y-14)+' Q '+mx+' '+my+' '+x2+' '+(y-14)+'" fill="none" stroke="'+(up?'var(--teal)':'var(--orange)')+'" stroke-width="2.5" marker-end="url(#nlArr)"/>';}
 h+='<circle cx="'+x0(a)+'" cy="'+(y-14)+'" r="7" fill="var(--blue)"/>';
 h+='<circle cx="'+x0(tgt)+'" cy="'+(y-14)+'" r="7" fill="var(--green2)"/>';

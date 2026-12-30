@@ -78,7 +78,7 @@ updateSoundButton();
 <main>
 <section class="page active" id="page-start">
 <h2 data-i18n="start.h2">./start --fortschritt</h2>
-<p class="lead" data-i18n="start.lead">Progressives Dreisatz-Training mit stufenweisen Tipps, fünf Leveln und verständlichen Lösungen.</p>
+<p class="lead" data-i18n="start.lead">Progressives Dreisatz-Training mit stufenweisen Tipps, sechs Leveln und verständlichen Lösungen.</p>
 <div class="banner" id="levelBanner"></div>
 <div class="card"><h3 data-i18n="start.progress">Dein Fortschritt</h3><div class="statgrid">
 <div class="stat"><div class="v" id="stTotal">0</div><div class="l" data-i18n="stat.solved">Gelöste Aufgaben</div></div>
@@ -95,9 +95,10 @@ updateSoundButton();
 <option value="3" data-i18n="lvl.3">Level 3 – Gemischt: Dezimalzahlen, Geld &amp; Maße</option>
 <option value="4" data-i18n="lvl.4">Level 4 – Zwischenschritte: ggT &amp; Brüche</option>
 <option value="5" data-i18n="lvl.5">Level 5 – Zusammengesetzt &amp; Störgrößen</option>
+<option value="6" data-i18n="lvl.6">Level 6 – Alltag: Aquarium, Schatten &amp; Trucks</option>
 </select><button class="ui primary big" id="btnStartTrain" data-i18n="btn.start">▶ Trainer starten</button></div>
 <div class="row" style="margin-top:12px"><label class="ck"><input type="checkbox" id="chkProg" checked><span data-i18n="start.progmode">Progressiver Modus: Aufstieg bei Erfolg</span></label></div>
-<p class="muted" style="margin-top:10px" data-i18n="start.auto">Progressiver Modus: 5 Aufgaben in Folge ohne Fehler → ein Levelaufstieg (maximal Level 5).</p></div>
+<p class="muted" style="margin-top:10px" data-i18n="start.auto">Progressiver Modus: 5 Aufgaben in Folge ohne Fehler → ein Levelaufstieg (maximal Level 6).</p></div>
 <div class="card"><h3 data-i18n="start.manage">Fortschritt verwalten</h3><div class="row"><button class="ui" id="btnExport" data-i18n="btn.export">⇩ Als JSON exportieren</button><button class="ui" id="btnReset" data-i18n="btn.reset">🗑 Fortschritt zurücksetzen</button></div></div>
 </section>
 <section class="page" id="page-basics">
@@ -198,7 +199,7 @@ Object.assign(I18N.de,{
 'app.sub':'Proportional · Antiproportional · Offline · v1.0',
 'ui.language':'Sprache','ui.install':'＋ Sprache installieren','ui.exportLang':'⇩ Vorlage','lang.installed':'Sprache installiert und aktiviert.','lang.invalid':'Ungueltige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.',
 'nav.home':'← Zur Übersicht','nav.start':'🏠 Start & Fortschritt','nav.basics':'📚 Grundlagen & Definitionen','nav.train':'🎯 Dreisatz-Trainer','nav.info':'📐 Architektur & Info',
-'start.h2':'./start --fortschritt','start.lead':'Progressives Dreisatz-Training mit stufenweisen Tipps, fünf Leveln und verständlichen Lösungen.','start.progress':'Dein Fortschritt','start.levels':'Level-Auswahl (gezieltes Training)','start.progmode':'Progressiver Modus: Aufstieg bei Erfolg','start.auto':'Progressiver Modus: 5 Aufgaben in Folge ohne Fehler → ein Levelaufstieg (maximal Level 5).','start.manage':'Fortschritt verwalten','start.weakTypes':'Häufig verpasste Typen:',
+'start.h2':'./start --fortschritt','start.lead':'Progressives Dreisatz-Training mit stufenweisen Tipps, sechs Leveln und verständlichen Lösungen.','start.progress':'Dein Fortschritt','start.levels':'Level-Auswahl (gezieltes Training)','start.progmode':'Progressiver Modus: Aufstieg bei Erfolg','start.auto':'Progressiver Modus: 5 Aufgaben in Folge ohne Fehler → ein Levelaufstieg (maximal Level 6).','start.manage':'Fortschritt verwalten','start.weakTypes':'Häufig verpasste Typen:',
 'stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Freigeschaltete Tipps',
 'btn.start':'▶ Trainer starten','btn.hint':'💡 Tipp anzeigen','btn.export':'⇩ Als JSON exportieren','btn.reset':'🗑 Fortschritt zurücksetzen','confirm.reset':'Wirklich den gesamten Fortschritt zurücksetzen?','level.up':'🎉 <b>Level {level} freigeschaltet!</b> (5 Aufgaben in Folge ohne Fehler)',
 'lvl.1':'Level 1 – Einstieg: glatte proportionale Zahlen','lvl.2':'Level 2 – Antiproportionaler Einstieg','lvl.3':'Level 3 – Gemischt: Dezimalzahlen, Geld & Maße','lvl.4':'Level 4 – Zwischenschritte: ggT & Brüche','lvl.5':'Level 5 – Zusammengesetzt & Störgrößen',
@@ -280,7 +281,24 @@ Object.assign(I18N.de,{
 'g5.maurer.h1':'Beziehungs-Check: Mehr Maurer → weniger Stunden (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt.',
 'g5.maurer.h3':'Schritt 1: {p1} × {h1} = {P} Maurer-Stunden (Gesamtarbeit – bleibt konstant).<br>Schritt 2: {P} ÷ {p2} = <b>?</b>',
 'g5.maurer.sol':'Schritt 1: {p1} Maurer × {h1} h = {P} Maurer-Stunden (Gesamtarbeit).<br>Schritt 2: {P} ÷ {p2} = <b>{ans} h</b>.<br><b>Antwort: {p2} Maurer brauchen {ans} Stunden.</b>',
-'g5.maurer.mason':'Maurer','g5.maurer.mason1':'Maurer','g5.maurer.masonh':'Maurer-h'
+'g5.maurer.mason':'Maurer','g5.maurer.mason1':'Maurer','g5.maurer.masonh':'Maurer-h',
+'lvl.6':'Level 6 – Alltag: Aquarium, Schatten &amp; Trucks','weak.applikiert':'Alltags-Dreisatz',
+'g6.aqua.prompt':'Ein Aquarium wird mit {flow} l/min gefüllt. Es enthält {V1} Liter. Wie viele Minuten dauert es, bis {V2} Liter im Aquarium sind?',
+'g6.aqua.h1':'Beziehungs-Check: Mehr Liter → mehr Zeit (↑↑) → <b>proportional</b>. Zurück auf 1 Liter, dann auf {V2} Liter.',
+'g6.aqua.h3':'Schritt 1: {t1} min ÷ {V1} l = {per} min pro Liter.<br>Schritt 2: {per} × {V2} = <b>?</b>',
+'g6.aqua.sol':'Schritt 1: {t1} min ÷ {V1} l = {per} min pro Liter.<br>Schritt 2: {per} × {V2} = <b>{ans} min</b>.<br><b>Antwort: Bis {V2} Liter gefüllt sind, vergehen {ans} Minuten.</b>',
+'g6.shadow.prompt':'Ein {h1} m hoher Baum wirft einen {s1} m langen Schatten. Welchen Schatten wirft ein {h2} m hoher Baum (gleicher Sonnenstand)?',
+'g6.shadow.h1':'Beziehungs-Check: Mehr Höhe → längerer Schatten (↑↑) → <b>proportional</b> (gleicher Sonnenstand).',
+'g6.shadow.h3':'Schritt 1: {s1} m ÷ {h1} m = {k} (Schattenlänge je Höhe).<br>Schritt 2: {k} × {h2} = <b>?</b>',
+'g6.shadow.sol':'Schritt 1: {s1} m ÷ {h1} m = {k} Schatten je Höhe.<br>Schritt 2: {k} × {h2} = <b>{ans} m</b>.<br><b>Antwort: Der {h2}-m-Baum wirft einen {ans} m langen Schatten.</b>',
+'g6.step.prompt':'Ein Kind mit {l1} cm Schrittlänge braucht {n1} Schritte von hier dorthin. Wie viele Schritte braucht ein Erwachsener mit {l2} cm Schrittlänge?',
+'g6.step.h1':'Beziehungs-Check: Längere Schritte → weniger Schritte (↑↓) → <b>antiproportional</b>. Bilde zuerst das Produkt Schrittweite × Anzahl.',
+'g6.step.h3':'Schritt 1: {l1} cm × {n1} = {P} cm (Wegstrecke).<br>Schritt 2: {P} ÷ {l2} = <b>?</b>',
+'g6.step.sol':'Schritt 1: {l1} cm × {n1} = {P} cm (Wegstrecke).<br>Schritt 2: {P} cm ÷ {l2} cm = <b>{ans} Schritte</b>.<br><b>Antwort: Der Erwachsene braucht {ans} Schritte.</b>',
+'g6.trucks.prompt':'{n1} Trucks mit je {t1} Fahrten transportieren {P} Tonnen Schotter. Wie viele Fahrten braucht 1 Truck für {P2} Tonnen?',
+'g6.trucks.h1':'Beziehungs-Check: Zwei Änderungen – erst die Trucks (↓ für 1 Truck: Division), dann die Tonnen (↑↑: Malnehmen).',
+'g6.trucks.h3':'Schritt 1: {n1} Trucks × {t1} Fahrten = {N} Truck-Fahrten → 1 Truck-Fahrt: {P} t ÷ {N} = {r} t.<br>Schritt 2: 1 Truck für {P2} t: {P2} t ÷ {r} t = <b>?</b> Fahrten.',
+'g6.trucks.sol':'Schritt 1: {n1} Trucks × {t1} Fahrten = {N} Truck-Fahrten → 1 Truck-Fahrt: {P} t ÷ {N} = {r} t.<br>Schritt 2: 1 Truck für {P2} t: {P2} t ÷ {r} t = <b>{ans} Fahrten</b>.<br><b>Antwort: 1 Truck braucht {ans} Fahrten für {P2} t.</b>'
 });
 
 Object.assign(I18N.en,{
@@ -288,7 +306,7 @@ Object.assign(I18N.en,{
 'app.sub':'Direct · Inverse · Offline · v1.0',
 'ui.language':'Language','ui.install':'＋ Install language','ui.exportLang':'⇩ Template','lang.installed':'Language installed and activated.','lang.invalid':'Invalid language file: JSON with the fields code, name and messages is expected.',
 'nav.home':'← Back to overview','nav.start':'🏠 Start & Progress','nav.basics':'📚 Basics & Definitions','nav.train':'🎯 Rule-of-Three Trainer','nav.info':'📐 Architecture & Info',
-'start.h2':'./start --progress','start.lead':'Progressive rule-of-three training with staged hints, five levels and clear solutions.','start.progress':'Your progress','start.levels':'Level selection (targeted training)','start.progmode':'Progressive mode: level up on success','start.auto':'Progressive mode: 5 tasks in a row without a mistake → one level up (max level 5).','start.manage':'Manage progress','start.weakTypes':'Most missed types:',
+'start.h2':'./start --progress','start.lead':'Progressive rule-of-three training with staged hints, six levels and clear solutions.','start.progress':'Your progress','start.levels':'Level selection (targeted training)','start.progmode':'Progressive mode: level up on success','start.auto':'Progressive mode: 5 tasks in a row without a mistake → one level up (max level 6).','start.manage':'Manage progress','start.weakTypes':'Most missed types:',
 'stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints unlocked',
 'btn.start':'▶ Start trainer','btn.hint':'💡 Show hint','btn.export':'⇩ Export as JSON','btn.reset':'🗑 Reset progress','confirm.reset':'Really reset all progress?','level.up':'🎉 <b>Level {level} unlocked!</b> (5 tasks in a row without a mistake)',
 'lvl.1':'Level 1 – Intro: clean direct-proportion numbers','lvl.2':'Level 2 – Intro to inverse proportion','lvl.3':'Level 3 – Mixed: decimals, money & measures','lvl.4':'Level 4 – Intermediate steps: GCD & fractions','lvl.5':'Level 5 – Compound & distractors',
@@ -370,7 +388,24 @@ Object.assign(I18N.en,{
 'g5.maurer.h1':'Relation check: More masons → fewer hours (↑↓) → <b>inverse</b> proportion. First form the product.',
 'g5.maurer.h3':'Step 1: {p1} × {h1} = {P} mason-hours (total work – stays constant).<br>Step 2: {P} ÷ {p2} = <b>?</b>',
 'g5.maurer.sol':'Step 1: {p1} masons × {h1} h = {P} mason-hours (total work).<br>Step 2: {P} ÷ {p2} = <b>{ans} h</b>.<br><b>Answer: {p2} masons need {ans} hours.</b>',
-'g5.maurer.mason':'masons','g5.maurer.mason1':'mason','g5.maurer.masonh':'mason-h'
+'g5.maurer.mason':'masons','g5.maurer.mason1':'mason','g5.maurer.masonh':'mason-h',
+'lvl.6':'Level 6 – Everyday: aquarium, shadow &amp; trucks','weak.applikiert':'Everyday rule of three',
+'g6.aqua.prompt':'An aquarium is filled at {flow} litres per minute. It currently holds {V1} litres. How many minutes until it holds {V2} litres?',
+'g6.aqua.h1':'Relation check: More litres → more time (↑↑) → <b>direct</b> proportion. Reduce to 1 litre, then scale to {V2} litres.',
+'g6.aqua.h3':'Step 1: {t1} min ÷ {V1} l = {per} min per litre.<br>Step 2: {per} × {V2} = <b>?</b>',
+'g6.aqua.sol':'Step 1: {t1} min ÷ {V1} l = {per} min per litre.<br>Step 2: {per} × {V2} = <b>{ans} min</b>.<br><b>Answer: It takes {ans} minutes to fill {V2} litres.</b>',
+'g6.shadow.prompt':'A tree {h1} m tall casts a shadow {s1} m long. How long is the shadow of a tree {h2} m tall (same sun angle)?',
+'g6.shadow.h1':'Relation check: More height → longer shadow (↑↑) → <b>direct</b> proportion (same sun angle).',
+'g6.shadow.h3':'Step 1: {s1} m ÷ {h1} m = {k} (shadow length per height).<br>Step 2: {k} × {h2} = <b>?</b>',
+'g6.shadow.sol':'Step 1: {s1} m ÷ {h1} m = {k} shadow per height.<br>Step 2: {k} × {h2} = <b>{ans} m</b>.<br><b>Answer: The {h2} m tree casts a shadow {ans} m long.</b>',
+'g6.step.prompt':'A child with a {l1} cm stride needs {n1} steps to walk from here to there. How many steps does an adult with a {l2} cm stride need?',
+'g6.step.h1':'Relation check: Longer stride → fewer steps (↑↓) → <b>inverse</b> proportion. First form the product stride × number of steps.',
+'g6.step.h3':'Step 1: {l1} cm × {n1} = {P} cm (distance).<br>Step 2: {P} ÷ {l2} = <b>?</b>',
+'g6.step.sol':'Step 1: {l1} cm × {n1} = {P} cm (distance).<br>Step 2: {P} cm ÷ {l2} cm = <b>{ans} steps</b>.<br><b>Answer: The adult needs {ans} steps.</b>',
+'g6.trucks.prompt':'{n1} trucks with {t1} trips each transport {P} tonnes of gravel. How many trips does 1 truck need for {P2} tonnes?',
+'g6.trucks.h1':'Relation check: Two changes – first the trucks (↓ for 1 truck: divide), then the tonnes (↑↑: multiply).',
+'g6.trucks.h3':'Step 1: {n1} trucks × {t1} trips = {N} truck-trips → 1 truck-trip: {P} t ÷ {N} = {r} t.<br>Step 2: 1 truck for {P2} t: {P2} t ÷ {r} t = <b>?</b> trips.',
+'g6.trucks.sol':'Step 1: {n1} trucks × {t1} trips = {N} truck-trips → 1 truck-trip: {P} t ÷ {N} = {r} t.<br>Step 2: 1 truck for {P2} t: {P2} t ÷ {r} t = <b>{ans} trips</b>.<br><b>Answer: 1 truck needs {ans} trips for {P2} t.</b>'
 });
 
 /* ============ Helpers ============ */
@@ -392,7 +427,7 @@ try{const saved=JSON.parse(localStorage.getItem(LS));if(saved&&typeof saved==='o
 function saveDB(){localStorage.setItem(LS,JSON.stringify(DB))}
 function taskStat(key){if(!DB.tasks[key])DB.tasks[key]={c:0,w:0};return DB.tasks[key]}
 function record(key,ok){const s=taskStat(key);DB.total++;if(ok){DB.ok++;s.c++;DB.streak++;DB.best=Math.max(DB.best,DB.streak);DB.win++}else{s.w++;DB.streak=0;DB.win=0}DB.recent.push(ok?1:0);if(DB.recent.length>20)DB.recent.shift();saveDB();checkLevelUp()}
-function checkLevelUp(){if(!DB.prog)return;if(DB.win>=5&&DB.level<5){DB.level++;DB.win=0;saveDB();const b=document.getElementById('levelBanner');b.innerHTML=t('level.up',{level:DB.level});b.classList.add('show');setTimeout(()=>b.classList.remove('show'),12000);document.getElementById('levelSelect').value=DB.level}renderMinibar()}
+function checkLevelUp(){if(!DB.prog)return;if(DB.win>=5&&DB.level<6){DB.level++;DB.win=0;saveDB();const b=document.getElementById('levelBanner');b.innerHTML=t('level.up',{level:DB.level});b.classList.add('show');setTimeout(()=>b.classList.remove('show'),12000);document.getElementById('levelSelect').value=DB.level}renderMinibar()}
 /* ============ Quiz (proportional vs antiproportional) ============ */
 const QUIZ=[
 {k:'quiz.q1',a:'dir'},
@@ -519,8 +554,39 @@ prompt:()=>t('g5.maurer.prompt',{p1:p1,h1:h1,p2:p2}),
 h1:()=>t('g5.maurer.h1'),
 h3:()=>t('g5.maurer.h3',{p1:p1,h1:h1,P:p1*h1,p2:p2}),
 sol:()=>t('g5.maurer.sol',{p1:p1,h1:h1,P:p1*h1,p2:p2,ans:ans})})}
+/* ============ Level 6: Everyday applied rule of three (EIT 8.1 & 10.6–10.8) ============ */
+function gAqua(){const flow=pick([1.5,2,2.5,3,4,5]),V1=pick([12,18,24,30,36]),V2=pick([48,60,72,90,120]),t1=V1/flow,ans=V2/flow;
+return taskDir({key:'applikiert',level:6,a1:V1,a2:V2,unitVal:1/flow,answer:+ans.toFixed(4),tol:0,
+sg:()=>'l',r1a:()=>V1+' l',r1b:()=>fmtSmart(t1)+' min',r3a:()=>V2+' l',uStr:()=>fmtSmart(1/flow)+' min',
+prompt:()=>t('g6.aqua.prompt',{flow:fmtSmart(flow),V1:V1,V2:V2}),
+h1:()=>t('g6.aqua.h1',{V2:V2}),
+h3:()=>t('g6.aqua.h3',{t1:fmtSmart(t1),V1:V1,per:fmtSmart(1/flow),V2:V2}),
+sol:()=>t('g6.aqua.sol',{t1:fmtSmart(t1),V1:V1,per:fmtSmart(1/flow),V2:V2,ans:fmtSmart(ans)})})}
+function gShadow(){const h1=pick([2,3,4]),k=pick([1.5,2,2.5]),s1=+(h1*k).toFixed(2),h2=pick([5,6,8,10]),ans=+(k*h2).toFixed(2);
+return taskDir({key:'applikiert',level:6,a1:h1,a2:h2,unitVal:k,answer:ans,tol:0,
+sg:()=>'m',r1a:()=>h1+' m',r1b:()=>fmtSmart(s1)+' m',r3a:()=>h2+' m',uStr:()=>fmtSmart(k)+' m',
+prompt:()=>t('g6.shadow.prompt',{h1:h1,s1:fmtSmart(s1),h2:h2}),
+h1:()=>t('g6.shadow.h1'),
+h3:()=>t('g6.shadow.h3',{s1:fmtSmart(s1),h1:h1,k:fmtSmart(k),h2:h2}),
+sol:()=>t('g6.shadow.sol',{s1:fmtSmart(s1),h1:h1,k:fmtSmart(k),h2:h2,ans:fmtSmart(ans)})})}
+function gStep(){const l1=pick([30,35,40]),n1=pick([10,12,14,16]),P=l1*n1;const l2opts=[];for(let x=l1+10;x<=l1+40;x+=5)if(P%x===0)l2opts.push(x);const l2=pick(l2opts),ans=P/l2;
+return taskInv({key:'applikiert',level:6,a1:l1,a2:l2,unitVal:P,answer:ans,tol:0,
+sg:()=>'cm',r1a:()=>l1+' cm',r1b:()=>n1+' ×',r3a:()=>l2+' cm',uStr:()=>fmtN(P)+' cm',
+prompt:()=>t('g6.step.prompt',{l1:l1,n1:n1,l2:l2}),
+h1:()=>t('g6.step.h1'),
+h3:()=>t('g6.step.h3',{l1:l1,n1:n1,P:P,l2:l2}),
+sol:()=>t('g6.step.sol',{l1:l1,n1:n1,P:P,l2:l2,ans:ans})})}
+function gTrucks(){const r=pick([2,3,4,5]),n1=pick([2,3,4,5]),f1=pick([4,6,8]),N=n1*f1,P=N*r,f2=pick([2,3,4,5]),P2=r*f2,ans=f2;
+return taskDir({key:'applikiert',level:6,a1:N,a2:1,unitVal:r,answer:ans,tol:0,
+sg:()=>'t',r1a:()=>N+' ×',r1b:()=>P+' t',r3a:()=>'1 ×',uStr:()=>r+' t',
+h2:()=>tableHTML([[n1+' Trucks · '+f1+' Fahrten',N+' ×',P+' t'],['1 Truck-Fahrt','÷ '+N,r+' t'],['1 Truck · '+f2+' Fahrten','× '+f2,P2+' t']]),
+prompt:()=>t('g6.trucks.prompt',{n1:n1,t1:f1,P:P,P2:P2}),
+h1:()=>t('g6.trucks.h1'),
+h3:()=>t('g6.trucks.h3',{n1:n1,t1:f1,N:N,P:P,r:r,P2:P2,f2:f2}),
+sol:()=>t('g6.trucks.sol',{n1:n1,t1:f1,N:N,P:P,r:r,P2:P2,f2:f2,ans:ans})})}
+function genL6(){return pick([gAqua,gShadow,gStep,gTrucks])()}
 /* ============ Training controller ============ */
-const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5};
+const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5,6:genL6};
 const $=id=>document.getElementById(id);
 let cur=null,taskIdx=0,unlocked=[],recorded=false,fbState=null;
 function accText(){return DB.total?Math.round(DB.ok/DB.total*100)+'%':'–'}

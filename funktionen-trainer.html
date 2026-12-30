@@ -23,6 +23,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 .formula{display:block;background:#080c14;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto;white-space:nowrap}.formula.trap{border-left-color:var(--red)}.formula.gold{border-left-color:var(--gold)}
 .svgrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}.svgcard{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}.svgcard .cap{font-size:12px;color:var(--dim);margin-top:6px}.svgcard svg{max-width:100%;height:auto}
 .cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cheat .cc{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;padding:12px;font-size:13px}.cheat .cc b{color:var(--gold)}
+table.vt{border-collapse:collapse;margin:8px 0}table.vt th,table.vt td{border:1px solid var(--border);padding:4px 12px;text-align:center}table.vt th{background:var(--bg3);font-size:12px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}.frac .top{border-bottom:1.5px solid currentColor;padding:0 6px 2px}.frac .bot{padding:2px 6px 0}
 .diagram{display:flex;flex-direction:column;align-items:center}.dnode{background:var(--bg3);border:1px solid var(--blue);color:var(--fg);border-radius:8px;padding:10px 18px;text-align:center;min-width:260px;font-size:13px}.dnode b{color:var(--blue)}.darrow{color:var(--teal);font-size:18px;padding:2px}.drow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.dnode.small{min-width:170px;border-color:var(--green)}.mc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 14px;cursor:pointer;transition:all .15s;text-align:left}.mc:hover{border-color:var(--blue);transform:translateY(-1px)}.mc.sel{border-color:var(--blue);background:#16283f;color:var(--blue)}
 /* Funktionen-Modul: Interaktiv-Explorer (Slider, Info-Zeilen, Basis-Chips, Laws-Grid) */
@@ -306,13 +307,13 @@ var I18N={'de':{
 'fn.cmd.l2':"Bestimme die Steigung der Geraden durch die Punkte",'fn.cmd.l2b':"Bestimme die Nullstelle der linearen Funktion",'fn.cmd.l2c':"Welche Funktionsgleichung passt zum beschriebenen Graphen?",
 'fn.cmd.l3':"Bestimme den Scheitelpunkt der Parabel",'fn.cmd.l3b':"Bestimme die Nullstellen der quadratischen Funktion",'fn.cmd.l3c':"Wie viele Nullstellen hat die Funktion",
 'fn.cmd.l4':"Berechne den Potenzwert:",'fn.cmd.l4b':"Berechne den Logarithmus:",'fn.cmd.l4c':"Löse die Gleichung:",
-'fn.cmd.l5':"Verschiebe f(x) = x²: Was ist g(x)?",'fn.cmd.l5b':"Bestimme die Asymptoten der gebrochen-rationalen Funktion",'fn.cmd.l5c':"Bestimme f⁻¹(y₀) für die gegebene lineare Funktion:",
-'fn.h1.s1':"Setze den x-Wert in den Term ein und rechne Schritt für Schritt: erst das Quadrat/Mal, dann Plus/Minus.",'fn.h2.s1':"Erinnere dich: Steigung m = Δy/Δx (Änderung in y geteilt durch Änderung in x); Nullstelle: f(x) = 0 lösen nach x.",'fn.h3.s1':"Bringe die Parabel in die Scheitelform f(x) = a·(x−d)² + e – dann liest du den Scheitelpunkt (d|e) direkt ab. Nullstellen: f(x) = 0 lösen.",'fn.h4.s1':"Potenzen: aⁿ = a·a·… (n-mal); negative Exponenten: a⁻ⁿ = 1/aⁿ. Logarithmus: log_b(x) ist der Exponent, mit dem b zu x wird.",'fn.h5.s1':"Verschiebungen: x − c schiebt nach rechts, + d nach oben; Multiplikation davor streckt/staucht. Asymptoten: Nenner = 0 → vertikale Asymptote; Grenzwert → horizontale.",
+'fn.cmd.l5':"Verschiebe f(x) = x²: Was ist g(x)?",'fn.cmd.l5b':"Bestimme die Asymptoten der gebrochen-rationalen Funktion",'fn.cmd.l5c':"Bestimme f⁻¹(y₀) für die gegebene lineare Funktion:",'fn.cmd.l2d':"Bestimme das Gefälle (Steigung in Prozent oder Promille):",'fn.cmd.l3d':"Welche Funktion passt zu dieser Wertetabelle?",'fn.cmd.l4d':"Bakterien verdoppeln sich täglich. Wie viele Bakterien sind nach {0} Tagen da?",'fn.cmd.l4e':"Jede Glasscheibe lässt nur 75 % des Lichts durch. Wie viele Scheiben muss man vorschalten, damit weniger als 10 % durchkommen?",
+'fn.h1.s1':"Setze den x-Wert in den Term ein und rechne Schritt für Schritt: erst das Quadrat/Mal, dann Plus/Minus.",'fn.h2.s1':"Erinnere dich: Steigung m = Δy/Δx (Änderung in y geteilt durch Änderung in x); Nullstelle: f(x) = 0 lösen nach x.",'fn.h3.s1':"Bringe die Parabel in die Scheitelform f(x) = a·(x−d)² + e – dann liest du den Scheitelpunkt (d|e) direkt ab. Nullstellen: f(x) = 0 lösen.",'fn.h4.s1':"Potenzen: aⁿ = a·a·… (n-mal); negative Exponenten: a⁻ⁿ = 1/aⁿ. Logarithmus: log_b(x) ist der Exponent, mit dem b zu x wird.",'fn.h5.s1':"Verschiebungen: x − c schiebt nach rechts, + d nach oben; Multiplikation davor streckt/staucht. Asymptoten: Nenner = 0 → vertikale Asymptote; Grenzwert → horizontale.",'fn.h2.s2':"Gefälle: zuerst horizontale Länge dx und Höhenunterschied dy bestimmen (falls nur die Steigungslänge s gegeben ist: Pythagoras dx = √(s² − dy²)). Dann Gefälle = (dy/dx)·100 % bzw. (dy/dx)·1000 ‰.",'fn.h3.s2':"Wertetabelle prüfen: gleichen die 1. Differenzen gleich → linear? Gleichen die 2. Differenzen gleich → quadratisch? Bleibt der Faktor zwischen aufeinanderfolgenden Werten gleich → exponentiell?",'fn.h4.s2':"Verdopplung: N(t) = N₀·2ᵗ – t Tage lang halbieren bzw. verdoppeln. Licht: nach n Scheiben sind 0,75ⁿ der ursprünglichen Lichtmenge übrig – solange, bis unter 10 %.",
 'fn.weak.types':"Schwerpunkte (mehr Falsch als Richtig): {0}",'fn.weak.none':"Noch keine Schwächen erkennbar – weiter so! 💪",
 'fn.lang.installed':"Sprache installiert und aktiviert.",'fn.lang.invalid':"Ungültige Sprachdatei: Erwartet wird JSON mit den Feldern code, name und messages.",
 'fn.confirm.reset':"Wirklich allen Fortschritt löschen?",
 'fn.mob.start':"Start",'fn.mob.grundlagen':"Explorer",'fn.mob.trainer':"Trainer",'fn.mob.info':"Info",'fn.lm.title':"🖨️ Lehrer-Modus / Übungszettel",'fn.lm.lead':"Übungszettel als schlichten Druckbogen erzeugen – schwarz auf weiß, mit optionaler Namenszeile und Lösungsblatt.",'fn.lm.open':"🖨️ Übungszettel öffnen ▸",'fn.lm.close':"🖨️ Übungszettel schließen ▾",'fn.lm.level':"Stufe",'fn.lm.count':"Anzahl Aufgaben",'fn.lm.shuffle':"↻ Neu mischen",'fn.lm.withName':"Mit Name, Klasse &amp; Datum",'fn.lm.withSolutions':"Lösungsblatt auf Seite 2 drucken",'fn.lm.print':"🖨️ Drucken / als PDF speichern",'fn.lm.topic':"Thema",'fn.lm.name':"Name",'fn.lm.date':"Datum",'fn.lm.klasse':"Klasse",'fn.lm.solutions':"Lösungsblatt",'fn.lm.solution':"Lösung",'fn.lm.titleField':"Eigener Titel / Thema",'fn.lm.titlePh':"z. B. Kapitel 7b – Funktionen (leer = Standard)",'fn.lm.defaultTitle':"Funktionen &amp; Pre-Calculus",'fn.lm.mix':"Gemischt aus gewählten Stufen",'fn.lm.countCustom':"Eigene Anzahl (4–30)",'fn.lm.layout':"Layout",'fn.lm.loCompact':"Kompakt (2-spaltig)",'fn.lm.loNormal':"Normal (Schreiblinie)",'fn.lm.loRoomy':"Großzügig (Rechenplatz)",'fn.lm.withCheat':"Formelsammlung / Spickzettel unten auf Seite 1 mitdrucken",'fn.lm.preview':"👁 Vorschau",'fn.lm.closePreview':"✖ Vorschau schließen",'fn.lm.cheatHead':"Formelsammlung",
-'fn.cheat.t1':"Lineare Funktion",'fn.cheat.t2':"Quadratische Funktion",'fn.cheat.t3':"p-q-Formel",'fn.cheat.t4':"Exponentialfunktion",'fn.cheat.t5':"Logarithmus",'fn.cheat.t6':"Umkehrfunktion",'fn.cheat.t7':"Gebrochen-rational",'fn.cheat.t8':"Transformationen"
+'fn.cheat.t1':"Lineare Funktion",'fn.cheat.t2':"Quadratische Funktion",'fn.cheat.t3':"p-q-Formel",'fn.cheat.t4':"Exponentialfunktion",'fn.cheat.t5':"Logarithmus",'fn.cheat.t6':"Umkehrfunktion",'fn.cheat.t7':"Gebrochen-rational",'fn.cheat.t8':"Transformationen",'fn.cheat.t9':"Steigung &amp; Gefälle",'fn.cheat.t10':"Wachstumsarten",'fn.cheat.d9':"Horizontale Länge dx vs. Steigungslänge s: s = √(dx² + dy²) · Gefälle in % = (dy/dx)·100 · in ‰ = (dy/dx)·1000",'fn.cheat.d10':"Lineare Funktion: gleiche Differenz · Quadratische Funktion: gleiche 2. Differenz · Exponentialfunktion: gleicher Faktor · Verdopplung: N(t) = N₀·2ᵗ",
 },'en':{
 'fn.app.sub':"Functions &amp; pre-calculus · analysis bridge · Offline · v1.0",
 'fn.intro.sum':"0 · Introduction: What is it about? History &amp; paradox problems",'fn.intro.b1':"<b>What is it about &amp; what problems does it solve?</b> Functions describe dependencies: every input value x is mapped to exactly one output value f(x). They are the language in which mathematics formulates natural laws – motion, growth, interest, waves and prices. Without the concept of a function there is no calculus, no physics, no data analysis and no simulations.",'fn.intro.b2':"<b>A little history:</b> The word „function“ was coined by Gottfried Wilhelm Leibniz (1673/1692). In 1637 Descartes joined algebra and geometry through the coordinate system – suddenly curves were equations. Leonhard Euler (18th c.) established the notation f(x) and the modern concept of dependency; the vertical line test is teaching from this: only this way becomes visible why circles are „not functions“.",'fn.intro.b3':"<b>Classic paradox problems:</b> The circle x² + y² = 100 is a perfectly „good“ curve – but not a function, because a vertical line cuts it twice. The <b>Dirichlet function</b> (1 for rational, 0 for irrational x) is nowhere continuous and can never be drawn: what can be drawn is only a tiny fraction of all functions. And <b>exponential growth</b> bursts every intuition: fold a 0.1 mm thick paper 42 times – its thickness exceeds the distance to the Moon.",
@@ -340,14 +341,14 @@ var I18N={'de':{
 'fn.cmd.l2':"Find the slope of the line through the points",'fn.cmd.l2b':"Find the root (zero) of the linear function",'fn.cmd.l2c':"Which equation matches the described graph?",
 'fn.cmd.l3':"Find the vertex of the parabola",'fn.cmd.l3b':"Find the roots of the quadratic function",'fn.cmd.l3c':"How many roots does the function have?",
 'fn.cmd.l4':"Calculate the power:",'fn.cmd.l4b':"Calculate the logarithm:",'fn.cmd.l4c':"Solve the equation:",
-'fn.cmd.l5':"Shift f(x) = x²: what is g(x)?",'fn.cmd.l5b':"Find the asymptotes of the rational function",'fn.cmd.l5c':"Find f⁻¹(y₀) for the given linear function:",
-'fn.h1.s1':"Substitute the x-value into the expression and calculate step by step: power/multiplication first, then plus/minus.",'fn.h2.s1':"Remember: slope m = Δy/Δx (change in y divided by change in x); root: solve f(x) = 0 for x.",'fn.h3.s1':"Convert the parabola to vertex form f(x) = a·(x−d)² + e – then you can read the vertex (d|e) directly. Roots: solve f(x) = 0.",'fn.h4.s1':"Powers: aⁿ = a·a·… (n times); negative exponents: a⁻ⁿ = 1/aⁿ. Logarithm: log_b(x) is the exponent that b must be raised to in order to get x.",'fn.h5.s1':"Shifts: x − c moves right, + d moves up; a factor in front stretches/compresses. Asymptotes: denominator = 0 → vertical asymptote; limit → horizontal asymptote.",
+'fn.cmd.l5':"Shift f(x) = x²: what is g(x)?",'fn.cmd.l5b':"Find the asymptotes of the rational function",'fn.cmd.l5c':"Find f⁻¹(y₀) for the given linear function:",'fn.cmd.l2d':"Find the grade (slope in percent or per mille):",'fn.cmd.l3d':"Which function matches this table of values?",'fn.cmd.l4d':"Bacteria double every day. How many bacteria are there after {0} days?",'fn.cmd.l4e':"Each glass pane lets only 75% of the light through. How many panes must be stacked so that less than 10% gets through?",
+'fn.h1.s1':"Substitute the x-value into the expression and calculate step by step: power/multiplication first, then plus/minus.",'fn.h2.s1':"Remember: slope m = Δy/Δx (change in y divided by change in x); root: solve f(x) = 0 for x.",'fn.h3.s1':"Convert the parabola to vertex form f(x) = a·(x−d)² + e – then you can read the vertex (d|e) directly. Roots: solve f(x) = 0.",'fn.h4.s1':"Powers: aⁿ = a·a·… (n times); negative exponents: a⁻ⁿ = 1/aⁿ. Logarithm: log_b(x) is the exponent that b must be raised to in order to get x.",'fn.h5.s1':"Shifts: x − c moves right, + d moves up; a factor in front stretches/compresses. Asymptotes: denominator = 0 → vertical asymptote; limit → horizontal asymptote.",'fn.h2.s2':"Grade: first determine the horizontal length dx and the height difference dy (if only the slope length s is given: Pythagoras dx = √(s² − dy²)). Then grade = (dy/dx)·100 % or (dy/dx)·1000 ‰.",'fn.h3.s2':"Check the table: are the 1st differences constant → linear? Are the 2nd differences constant → quadratic? Is the factor between consecutive values constant → exponential?",'fn.h4.s2':"Doubling: N(t) = N₀·2ᵗ – double t times in a row. Light: after n panes only 0.75ⁿ of the original light is left – keep going until it drops below 10%.",
 'fn.weak.types':"Focus areas (more wrong than right): {0}",'fn.weak.none':"No weaknesses visible yet – keep it up! 💪",
 'fn.lang.installed':"Language installed and activated.",'fn.lang.invalid':"Invalid language file: expects JSON with the fields code, name and messages.",
 'fn.confirm.reset':"Really delete all progress?",
 'fn.mob.start':"Start",'fn.mob.grundlagen':"Explorers",'fn.mob.trainer':"Trainer",'fn.mob.info':"Info",
 'fn.lm.title':"🖨️ Teacher mode / worksheet",'fn.lm.lead':"Generate a worksheet as a plain print sheet – black on white, with optional name line and solution sheet.",'fn.lm.open':"🖨️ Open worksheet ▸",'fn.lm.close':"🖨️ Close worksheet ▾",'fn.lm.level':"Level",'fn.lm.count':"Number of tasks",'fn.lm.shuffle':"↻ Re-shuffle",'fn.lm.withName':"With name, class &amp; date",'fn.lm.withSolutions':"Print solution sheet on page 2",'fn.lm.print':"🖨️ Print / save as PDF",'fn.lm.topic':"Topic",'fn.lm.name':"Name",'fn.lm.date':"Date",'fn.lm.klasse':"Class",'fn.lm.solutions':"Solution sheet",'fn.lm.solution':"Solution",'fn.lm.titleField':"Custom title / topic",'fn.lm.titlePh':"e.g. Chapter 7b – functions (empty = default)",'fn.lm.defaultTitle':"Functions &amp; pre-calculus",'fn.lm.mix':"Mixed from selected levels",'fn.lm.countCustom':"Custom count (4–30)",'fn.lm.layout':"Layout",'fn.lm.loCompact':"Compact (2-column)",'fn.lm.loNormal':"Normal (write-in line)",'fn.lm.loRoomy':"Roomy (work space)",'fn.lm.withCheat':"Print formula collection / cheat sheet at the bottom of page 1",'fn.lm.preview':"👁 Preview",'fn.lm.closePreview':"✖ Close preview",'fn.lm.cheatHead':"Formula collection",
-'fn.cheat.t1':"Linear function",'fn.cheat.t2':"Quadratic function",'fn.cheat.t3':"Quadratic formula (p-q)",'fn.cheat.t4':"Exponential function",'fn.cheat.t5':"Logarithm",'fn.cheat.t6':"Inverse function",'fn.cheat.t7':"Rational function",'fn.cheat.t8':"Transformations"
+'fn.cheat.t1':"Linear function",'fn.cheat.t2':"Quadratic function",'fn.cheat.t3':"Quadratic formula (p-q)",'fn.cheat.t4':"Exponential function",'fn.cheat.t5':"Logarithm",'fn.cheat.t6':"Inverse function",'fn.cheat.t7':"Rational function",'fn.cheat.t8':"Transformations",'fn.cheat.t9':"Slope & grade",'fn.cheat.t10':"Growth types",'fn.cheat.d9':"Horizontal length dx vs. slope length s: s = √(dx² + dy²) · grade in % = (dy/dx)·100 · in ‰ = (dy/dx)·1000",'fn.cheat.d10':"Linear: constant difference · quadratic: constant 2nd difference · exponential: constant factor · doubling: N(t) = N₀·2ᵗ",
 }
 };/* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
@@ -499,11 +500,13 @@ const CHEAT=[
 {tk:'fn.cheat.t5',f:'log_b(x) = y ⇔ bʸ = x',d:'log(xy) = log x + log y · log(xⁿ) = n·log x · lg = log₁₀ · ln = log_e'},
 {tk:'fn.cheat.t6',f:'f⁻¹(f(x)) = x = f(f⁻¹(x))',d:'Graph von f⁻¹ = Spiegelung von f an y = x · Umkehrfunktion nur bei bijektiven f'},
 {tk:'fn.cheat.t7',f:'f(x) = a/(x−c) + d',d:'VA: x = c · HA: y = d · Definitionsbereich: ℝ \\ {c} · Hyperbel'},
-{tk:'fn.cheat.t8',f:'g(x) = a·f(b(x−c)) + d',d:'c: seitlich · d: hoch · a: Streckung/Stauchung in y (a<0: Spiegelung) · b: in x'}
+{tk:'fn.cheat.t8',f:'g(x) = a·f(b(x−c)) + d',d:'c: seitlich · d: hoch · a: Streckung/Stauchung in y (a<0: Spiegelung) · b: in x'},
+{tk:'fn.cheat.t9',f:'Gefälle % = (dy/dx)·100 · ‰ = (dy/dx)·1000',dk:'fn.cheat.d9'},
+{tk:'fn.cheat.t10',f:'N(t) = N₀·2ᵗ · linear/quad/exp',dk:'fn.cheat.d10'}
 ];
 function renderCheat(){
 const box=$('cheatGrid');if(!box)return;
-box.innerHTML=CHEAT.map(function(c){return '<div class="cc"><b>'+t(c.tk)+'</b><div style="margin-top:6px;font-family:var(--mono);color:var(--fg)">'+c.f+'</div><div style="margin-top:6px">'+c.d+'</div></div>'}).join('');
+box.innerHTML=CHEAT.map(function(c){return '<div class="cc"><b>'+t(c.tk)+'</b><div style="margin-top:6px;font-family:var(--mono);color:var(--fg)">'+c.f+'</div><div style="margin-top:6px">'+(c.dk?t(c.dk):c.d)+'</div></div>'}).join('');
 }/* ---------- Generatoren: Stufe 1 (Funktionswerte & Grundlagen) ---------- */
 function genL1(){
 const weak='l1';const v=Math.random();
@@ -534,7 +537,7 @@ const opts=shuffle([correct].concat(nf));
 return{weak:weak,prompt:t('fn.cmd.l1b'),options:opts,ans:correct,
 hints:[t('fn.h1.s1'),'x = 4 → y² = 4 → y = ±2 ✗','y = 2x + 1 → y(4) = 9 (nur ein y) ✓'],ansStr:correct};
 }
-const c=randi(-5,5);if(c===0)c=3;
+let c=randi(-5,5);if(c===0)c=3;
 const correct='ℝ \\ {'+fmt(c)+'}';
 const opts=shuffle([correct,'ℝ','{'+fmt(c)+'}','ℝ \\ {−'+fmt(c)+'}']);
 return{weak:weak,prompt:t('fn.cmd.l1c')+' <b>f(x) = 1/(x − '+fmt(c)+')</b> — <b>D = ?</b>',options:opts,ans:correct,
@@ -565,7 +568,10 @@ hints:[t('fn.h2.s1'),'f(x) = 0 → '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+f
 const m=rnd([-3,-2,-1,1,2,3]);const n=randi(-5,5);
 const sN=n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'';
 const correct='g(x) = '+fmt(m)+'x'+sN;
-const opts=shuffle([correct,'g(x) = '+fmt(n)+'x'+(m<0?' − '+fmt(-m):m>0?' + '+fmt(m):''),'g(x) = '+fmt(m)+'x'+(n<0?' + '+fmt(-n):n>0?' − '+fmt(n):''),'g(x) = '+fmt(-m)+'x'+sN]);
+const _d=['g(x) = '+fmt(n)+'x'+(m<0?' − '+fmt(-m):m>0?' + '+fmt(m):''),'g(x) = '+fmt(m)+'x'+(n<0?' + '+fmt(-n):n>0?' − '+fmt(n):''),'g(x) = '+fmt(-m)+'x'+sN].filter(function(s){return s!==correct});
+const seen={};seen[correct]=1;const _dd=[];_d.forEach(function(s){if(!seen[s]){seen[s]=1;_dd.push(s)}});
+const opts=[correct].concat(_dd).slice(0,4);
+shuffle(opts);
 return{weak:weak,prompt:t('fn.cmd.l2c')+' <b>m = '+fmt(m)+' · n = '+fmt(n)+'</b> → g(x) = ?',options:opts,ans:correct,
 hints:[t('fn.h2.s1'),'g(x) = m·x + n','g(x) = '+fmt(m)+'x'+sN],ansStr:correct};
 }
@@ -609,9 +615,9 @@ else{val=1/Math.pow(b,-k);sol=fmt(b)+'^(−'+fmt(-k)+') = 1/'+fmt(b)+'^'+fmt(-k)
 const opts=[fmt(val)];
 const pool=[val+b,val-b,val*b,Math.pow(b,Math.abs(k)+1),-val,fmt(val)*2];
 pool.forEach(function(d){const s=fmt(d);if(opts.indexOf(s)<0&&s!==opts[0])opts.push(s);});
-shuffle(opts);
+const pool4=opts.slice(1);shuffle(pool4);const opts2=[opts[0]].concat(pool4).slice(0,4);
 const prompt=t('fn.cmd.l4')+' <b>'+fmt(b)+'^('+fmt(k)+') = ?</b>';
-return{weak:weak,prompt:prompt,options:opts.slice(0,4),ans:fmt(val),
+return{weak:weak,prompt:prompt,options:opts2,ans:fmt(val),
 hints:[t('fn.h4.s1'),k>0?k+' × '+fmt(b)+' = … → '+fmt(Math.pow(b,k)):fmt(b)+'^(−'+fmt(-k)+') = 1/'+fmt(Math.pow(b,-k)),sol],ansStr:sol};
 }
 if(v<0.75){
@@ -619,16 +625,16 @@ const b=rnd([2,3,10]);const k=rnd([1,2,3,4]);const val=Math.pow(b,k);
 const correct=String(k);
 const opts=[correct];
 [k+1,k-1,val/b,b*k].forEach(function(d){const s=fmt(d);if(opts.indexOf(s)<0)opts.push(s);});
-shuffle(opts);
-return{weak:weak,prompt:t('fn.cmd.l4b')+' <b>log_'+b+'('+fmt(val)+') = ?</b>',options:opts.slice(0,4),ans:correct,
+const pool4=opts.slice(1);shuffle(pool4);const opts2=[opts[0]].concat(pool4).slice(0,4);
+return{weak:weak,prompt:t('fn.cmd.l4b')+' <b>log_'+b+'('+fmt(val)+') = ?</b>',options:opts2,ans:correct,
 hints:[t('fn.h4.s1'),'log_'+b+'('+fmt(val)+') = y ⇔ '+b+'ʸ = '+fmt(val),b+'^'+k+' = '+fmt(val)+' → y = '+k],ansStr:'log_'+b+'('+fmt(val)+') = '+k};
 }
 const b=rnd([2,3,5]);const k=rnd([1,2,3]);const val=Math.pow(b,k);
 const correct=String(k);
 const opts=[correct];
 [val/b,val-b,k+1].forEach(function(d){const s=fmt(d);if(opts.indexOf(s)<0)opts.push(s);});
-shuffle(opts);
-return{weak:weak,prompt:t('fn.cmd.l4c')+' <b>'+b+'ˣ = '+fmt(val)+'</b> — <b>x = ?</b>',options:opts.slice(0,4),ans:correct,
+const pool4=opts.slice(1);shuffle(pool4);const opts2=[opts[0]].concat(pool4).slice(0,4);
+return{weak:weak,prompt:t('fn.cmd.l4c')+' <b>'+b+'ˣ = '+fmt(val)+'</b> — <b>x = ?</b>',options:opts2,ans:correct,
 hints:[t('fn.h4.s1'),b+'ˣ = '+fmt(val)+' ⇔ x = log_'+b+'('+fmt(val)+')',b+'^'+k+' = '+fmt(val)+' → x = '+k],ansStr:'x = '+k};
 }
 /* ---------- Generatoren: Stufe 5 (Profi-Mix: Transformation · Asymptoten · Umkehrwert) ---------- */
@@ -653,11 +659,64 @@ const m=rnd([2,3,4]);const n=randi(-5,5);const x0=randi(-3,3);const y0=m*x0+n;
 const correct=String(x0);
 const opts=[correct];
 [-x0,y0-n,x0+1,y0-m].forEach(function(dv){const s=fmt(dv);if(opts.indexOf(s)<0)opts.push(s);});
-shuffle(opts);
-return{weak:weak,prompt:t('fn.cmd.l5c')+' <b>f(x) = '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'')+'</b> — <b>f⁻¹('+fmt(y0)+') = ?</b>',options:opts.slice(0,4),ans:correct,
+const pool4=opts.slice(1);shuffle(pool4);const opts2=[opts[0]].concat(pool4).slice(0,4);
+return{weak:weak,prompt:t('fn.cmd.l5c')+' <b>f(x) = '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'')+'</b> — <b>f⁻¹('+fmt(y0)+') = ?</b>',options:opts2,ans:correct,
 hints:[t('fn.h5.s1'),'f⁻¹(y₀): Löse '+fmt(m)+'x'+(n<0?' − '+fmt(-n):n>0?' + '+fmt(n):'')+' = '+fmt(y0)+' nach x','x = ('+fmt(y0)+(n<0?' + '+fmt(-n):n>0?' − '+fmt(n):'')+')/'+fmt(m)+' = '+fmt(x0)],ansStr:'f⁻¹('+fmt(y0)+') = '+fmt(x0)};
 }
-const GEN=[null,genL1,genL2,genL3,genL4,genL5];/* ---------- Navigation & Trainer-UI ---------- */
+/* ---------- Applied tasks (EIT chapters 8.2–8.5): Gefälle · Wertetabelle · Exp-Wachstum ---------- */
+function gGrade(){
+const weak='l2';const tri=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[12,16,20]];const tr=rnd(tri);
+const swap=Math.random()<0.5;const dy0=swap?tr[1]:tr[0],dx0=swap?tr[0]:tr[1],s=tr[2];
+const perM=Math.random()<0.5;const val=perM?dy0/dx0*1000:dy0/dx0*100;
+const ansS=(Number.isInteger(val)?String(val):fmt(val))+(perM?' ‰':' %');
+const cand=[dy0/dx0*100,dy0/dx0*1000,dx0/dy0*100,dx0/dy0*1000,dy0*10,dy0*100];
+const seen={};seen[ansS]=1;const pool=[];
+cand.forEach(function(v){const s2=(Number.isInteger(v)?String(v):fmt(v))+(perM?' ‰':' %');if(!seen[s2]){seen[s2]=1;pool.push(s2)}});
+shuffle(pool);
+const opts=[ansS].concat(pool).slice(0,4);
+const prompt=t('fn.cmd.l2d')+' <b>dy = '+fmt(dy0)+' m · '+(swap?'dx':'s')+' = '+fmt(swap?dx0:s)+' m</b> — <b>Gefälle = ?</b>';
+const h2step=swap?'Pythagoras: dx = √('+fmt(s)+'² − '+fmt(dy0)+'²) = '+fmt(dx0)+' m':'Gegeben: dy = '+fmt(dy0)+' m · dx = '+fmt(dx0)+' m';
+return{weak:weak,prompt:prompt,options:opts.slice(0,4),ans:ansS,
+hints:[t('fn.h2.s2'),h2step,'Gefälle = ('+fmt(dy0)+'/'+fmt(dx0)+')·'+(perM?'1000':'100')+' = '+ansS],ansStr:ansS};
+}
+function gClassify(){
+const weak='l3';const kind=rnd(['lin','quad','exp']);const x0=randi(0,2),dxs=randi(1,3);
+const xs=[0,1,2,3].map(function(i){return x0+i*dxs});
+let ys,fnS;
+if(kind==='lin'){const f=randi(1,4),b=randi(-3,6);ys=xs.map(function(x){return f*x+b});fnS='f(x) = '+fmt(f)+'x'+(b<0?' − '+fmt(-b):b>0?' + '+fmt(b):'')}
+else if(kind==='quad'){const a=rnd([1,2]),b=randi(-3,3),c=randi(-2,4);ys=xs.map(function(x){return a*x*x+b*x+c});fnS='f(x) = '+fmt(a)+'x²'+(b<0?' − '+fmt(-b):b>0?' + '+fmt(b):'')+(c<0?' − '+fmt(-c):c>0?' + '+fmt(c):'')}
+else{const f=rnd([2,3]),N=randi(1,3);ys=xs.map(function(x){return N*Math.pow(f,x)});fnS='f(x) = '+fmt(N)+'·'+fmt(f)+'ˣ'}
+const tbl='<table class="vt"><tr>'+xs.map(function(x){return '<th>x = '+fmt(x)+'</th>'}).join('')+'</tr><tr>'+ys.map(function(y){return '<td><b>'+fmt(y)+'</b></td>'}).join('')+'</tr></table>';
+const others=['lin','quad','exp'].filter(function(k){return k!==kind}).map(function(k){
+if(k==='lin')return 'f(x) = '+fmt(randi(1,4))+'x + '+fmt(randi(1,5));
+if(k==='quad')return 'f(x) = '+fmt(rnd([1,2]))+'x² + '+fmt(randi(1,4));
+return 'f(x) = '+fmt(randi(2,4))+'·2ˣ'});
+const opts=shuffle([fnS].concat(others));
+const d1=[],d2=[];
+for(let i=1;i<4;i++){d1.push(ys[i]-ys[i-1]);if(i>1)d2.push(d1[i-1]-d1[i-2])}
+const kindTxt=kind==='lin'?'1. Differenzen gleich ('+d1.join(', ')+') → linear':kind==='quad'?'2. Differenzen konstant ('+d2.join(', ')+') → quadratisch':'Faktor konstant ('+(ys[1]/ys[0])+' · '+(ys[2]/ys[1])+' · '+(ys[3]/ys[2])+') → exponentiell';
+return{weak:weak,prompt:t('fn.cmd.l3d')+' '+tbl,options:opts,ans:fnS,
+hints:[t('fn.h3.s2'),'1. Differenzen: '+d1.join(', ')+(d2.length?' · 2. Differenzen: '+d2.join(', '):''),kindTxt+' · gesuchte Funktion: '+fnS],ansStr:fnS};
+}
+function gBacteria(){
+const weak='l4';const N0=rnd([2,3,5]),td=randi(3,6),val=N0*Math.pow(2,td);
+const opts=[String(val)];
+[N0*td,N0*Math.pow(2,td-1),N0*Math.pow(2,td+1),val+N0].forEach(function(d){const s=String(d);if(opts.indexOf(s)<0)opts.push(s)});
+const pool4=opts.slice(1);shuffle(pool4);const opts2=[opts[0]].concat(pool4).slice(0,4);
+return{weak:weak,prompt:t('fn.cmd.l4d',{0:td})+' <b>N₀ = '+N0+'</b> — <b>N('+td+') = ?</b>',options:opts2,ans:String(val),
+hints:[t('fn.h4.s2'),'N('+td+') = '+N0+'·2^'+td+' = '+N0+'·'+Math.pow(2,td),'N('+td+') = '+val],ansStr:'N('+td+') = '+val};
+}
+function gGlasses(){
+const weak='l4';let n=0,p=100;while(p>10){n++;p*=0.75}
+const correct=String(n);
+const opts=[correct];
+[n-1,n+1,n+2].forEach(function(d){if(d>0){const s=String(d);if(opts.indexOf(s)<0)opts.push(s)}});
+shuffle(opts);
+let trace=[];let q=100;for(let i=1;i<=n;i++){q*=0.75;trace.push(fmt(q))}
+return{weak:weak,prompt:t('fn.cmd.l4e'),options:opts,ans:correct,
+hints:[t('fn.h4.s2'),'1. Scheibe: 75 % · 2. Scheibe: 56,25 % · 3. Scheibe: …','Nach '+n+' Scheiben: '+trace[n-1]+' % → unter 10 % → Antwort: '+n+' Scheiben'],ansStr:correct+' Scheiben'};
+}
+const GEN=[null,genL1,function(){return Math.random()<0.3?gGrade():genL2()},function(){return Math.random()<0.3?gClassify():genL3()},function(){return Math.random()<0.5?rnd([gBacteria,gGlasses])():genL4()},genL5];/* ---------- Navigation & Trainer-UI ---------- */
 function showPage(id){
 document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+id)});
 document.querySelectorAll('.nav-btn[data-page]').forEach(function(b){b.classList.toggle('active',b.dataset.page===id)});
@@ -758,7 +817,10 @@ const arr=[];
 for(let i=0;i<lmState.count;i++){
 const L=mix?rnd(pool):pool[i%pool.length];
 const g=GEN[L]();
-arr.push({level:L,prompt:g.prompt,options:g.options,ans:g.ans,ansStr:g.ansStr||g.ans,hints:g.hints,weak:g.weak});
+const _seen={};const _opts=[];
+(g.options||[]).forEach(function(o){const s=String(o);if(!_seen[s]){_seen[s]=1;_opts.push(s)}});
+if(!_seen[String(g.ans)])_opts.unshift(String(g.ans));
+arr.push({level:L,prompt:g.prompt,options:_opts.slice(0,4),ans:g.ans,ansStr:g.ansStr||g.ans,hints:g.hints,weak:g.weak});
 }
 return arr;
 }
@@ -784,7 +846,7 @@ h+='<li>'+tk.prompt+'<div style="margin-top:3px;font-size:11pt">'+tk.options.map
 h+='</ol>';
 if($('lmCheat').checked){
 h+='<div class="ps-cheat"><div class="ps-cheat-t">'+t('fn.lm.cheatHead')+'</div><ul>';
-CHEAT.forEach(function(c){h+='<li><b>'+c.f+'</b> — '+c.d+'</li>'});
+CHEAT.forEach(function(c){h+='<li><b>'+c.f+'</b> — '+(c.dk?t(c.dk):c.d)+'</li>'});
 h+='</ul></div>';
 }
 if(withSol){

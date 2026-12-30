@@ -259,8 +259,17 @@ updateSoundButton();
 </div>
 </div>
 </details>
+<details class="acc">
+<summary data-i18n="acc8.title">8. Promille (‰) – Tausendstel für Versicherung &amp; Technik</summary>
+<div class="acc-body">
+<p data-i18n="acc8.p1"><b>„Promille“ heisst wörtlich „pro Tausend“.</b> Ein Promille ist ein Tausendstel – ganz analog zum Hundertstel bei den Prozent: <b>1 ‰ = 1/1000 = 0,001</b>. Damit ist 1 ‰ zehnmal kleiner als 1 %, also gilt <b>1 % = 10 ‰</b>. Promille wird verwendet, wenn Prozent zu grob sind: Versicherungssätze, Blutalkohol (z. B. 0,5 ‰), Meeresspiegel oder technische Toleranzen.</p>
+<span class="formula">Promille-Wert: W = G · p / 1000&nbsp;&nbsp;(G = Grundwert, p = Promille-Satz in ‰)</span>
+<p data-i18n="acc8.ex"><b>Klassiker – die Gebäudeversicherung:</b> Der Prämiensatz liegt bei <b>3,4 ‰</b> vom Versicherungs Wert. Bei einem Haus im Wert von 800'000 CHF kostet die Police pro Jahr W = 800'000 · 3,4 / 1000 = <b>2'720 CHF</b>. Gerechnet wird genau wie bei Prozent – nur geteilt durch 1000 statt durch 100.</p>
+<div class="rule-example" data-i18n="acc8.note"><b>Merke:</b> ‰ ist zu % wie mm zu cm – eine Feinheit. 1 ‰ = 0,1 %; 5 ‰ = 0,5 %; 10 ‰ = 1 %. Umgekehrt: 3,4 ‰ = 0,34 %.</div>
+</div>
+</details>
 <div class="card">
-<h3 data-i18n="quiz.title">8. Schnellcheck: Prozent-Fallen</h3>
+<h3 data-i18n="quiz.title">9. Schnellcheck: Prozent-Fallen</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit klarer Begründung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
@@ -366,8 +375,13 @@ function gL5d(){const p=rnd([2,3,4,5,6]),Z=randi(2,20)*10,K=Z*100/p;return{key:'
 function gL5e(){const K=randi(4,40)*500,p=rnd([3,4,5,6]),R=K*p/100,z=rnd([2,4,5])*1000,a=K+R-z;return{key:'l5e',prompt:t('q.tilgung',{K,p,R:z}),ans:a,tol:0.51,unit:'',h1:t('h.tilg1'),h2:t('h.tilg2',{K,p,R:z}),h3:t('h.tilg3',{K,p,R:z,a})}}
 function gL5f(){const K=randi(2,10)*100000,p1=rnd([1,1.5,2]),dp=rnd([1,1.5,2,2.5,3]),p2=p1+dp,a=K*dp/100;return{key:'l5f',prompt:t('q.zinsschock',{K,p1,p2}),ans:a,tol:0.51,unit:'',h1:t('h.schock1'),h2:t('h.schock2',{K,p1,p2}),h3:t('h.schock3',{K,p1,p2,a})}}
 function gL5g(){const S=randi(1,8)*50,dp=rnd([0.5,1,1.5,2]),a=S*dp;return{key:'l5g',prompt:t('q.staatsverschuldung',{S,dp}),ans:a,tol:0.011,unit:'',h1:t('h.staat1'),h2:t('h.staat2',{S,dp}),h3:t('h.staat3',{S,dp,a})}}
-const GENS={1:()=>rnd([gL1a,gL1b,gOf])(),2:()=>rnd([gL2a,gL2b,gL2c])(),3:()=>rnd([gL3a,gL3b,gL3c])(),4:()=>rnd([gL4a,gL4b,gL4c,gL4d,gL4e,gL4f])(),5:()=>rnd([gL5a,gL5b,gL5c,gL5d,gL5e,gL5f,gL5g])()};
-function newQuestion(){CUR=GENS[DB.level]();CUR.ansUnit=CUR.unit==='%'?' %':(CUR.key==='l1b'?'':(CUR.key==='l4e'?t('unit.years'):(CUR.key==='l5g'?t('unit.mrd'):' CHF')));HINTS=0;$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnNext').style.display='none';renderPrompt()}
+function gPromille(){const G=rnd([600000,750000,800000,900000,1200000]),p=rnd([1.5,2,2.5,3,3.4,4]),a=Math.round(G*p/1000);return{key:'promille',prompt:t('q.promille',{G,p}),ans:a,tol:0.51,unit:'',h1:t('h.promille1'),h2:t('h.promille2',{G,p}),h3:t('h.promille3',{G,p,a})}}
+function gVerschnitt(){const L=rnd([5,7,9,11])*100,n=rnd([3,4,5,6]),p=rnd([5,10,20]),a=L*(1-p/100)/n;return{key:'verschnitt',prompt:t('q.verschnitt',{L,n,p}),ans:a,tol:0.51,unit:'m',h1:t('h.verschnitt1'),h2:t('h.verschnitt2',{L,n,p,rest:100-p}),h3:t('h.verschnitt3',{L,n,p,a:fmt(a)})}}
+function gSteigerung(){const A=rnd([800,1200,3100,4200,5400]),B=A+randi(2,9)*100,a=(B-A)/A*100;return{key:'steigerung',prompt:t('q.steigerung',{A,B}),ans:a,tol:0.51,unit:'%',h1:t('h.steigerung1'),h2:t('h.steigerung2',{A,B,d:B-A}),h3:t('h.steigerung3',{A,B,d:B-A,a:fmt(a)})}}
+function gRabattP(){if(Math.random()<0.5){const G=rnd([200,400,600,800,1200]),p=rnd([10,20,25,30,40]),W=G*(1-p/100);return{key:'rabattP',prompt:t('q.rabattP',{G,W}),ans:p,tol:0.51,unit:'%',h1:t('h.rabattP1'),h2:t('h.rabattP2',{G,W}),h3:t('h.rabattP3',{G,W,p})}}const p=rnd([2,3,4,5,6]),Z=randi(2,20)*10,K=Z*100/p;return{key:'rabattK',prompt:t('q.rabattK',{Z,p}),ans:K,tol:0.51,unit:'',h1:t('h.rabattK1'),h2:t('h.rabattK2',{Z,p}),h3:t('h.rabattK3',{Z,p,K})}}
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const GENS={1:()=>rnd([gL1a,gL1b,gOf])(),2:()=>rnd([gL2a,gL2b,gL2c])(),3:()=>ri(0,3)===0?gPromille():rnd([gL3a,gL3b,gL3c])(),4:()=>ri(0,3)===0?rnd([gPromille,gVerschnitt])():rnd([gL4a,gL4b,gL4c,gL4d,gL4e,gL4f])(),5:()=>ri(0,3)===0?rnd([gPromille,gVerschnitt,gSteigerung,gRabattP])():rnd([gL5a,gL5b,gL5c,gL5d,gL5e,gL5f,gL5g])()};
+function newQuestion(){CUR=GENS[DB.level]();CUR.ansUnit=CUR.unit==='%'?' %':(CUR.unit==='m'?' m':(CUR.key==='l1b'?'':(CUR.key==='l4e'?t('unit.years'):(CUR.key==='l5g'?t('unit.mrd'):' CHF'))));HINTS=0;$('hintArea').innerHTML='';$('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';$('ansMain').value='';$('ansMain').disabled=false;$('btnCheck').style.display='';$('btnNext').style.display='none';renderPrompt()}
 function renderPrompt(){$('trainPrompt').innerHTML=CUR.prompt;$('trainLevel').textContent=DB.level;$('trainCount').textContent=DB.total;$('mbLevel').textContent=DB.level}
 function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=DB.total?Math.round(DB.ok/DB.total*100)+' %':'–';$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainProgress').style.width=Math.min(100,DB.streak*10)+'%'}
 function showHint(){if(HINTS>=3)return;const h=HINTS===0?CUR.h1:HINTS===1?CUR.h2:CUR.h3;const d=document.createElement('div');d.className='hint';d.innerHTML=(HINTS===0?'💡 '+t('hint.label1')+' · ':HINTS===1?'💡 '+t('hint.label2')+' · ':'🧭 '+t('hint.label3')+' · ')+h;$('hintArea').appendChild(d);HINTS++;DB.hints++;saveDB();renderMinibar();if(HINTS>=3){const b=document.createElement('button');b.className='ui';b.style.marginTop='8px';b.textContent=t('train.reveal');b.addEventListener('click',()=>{check(true)});$('hintArea').appendChild(b)}}
@@ -515,7 +529,7 @@ Object.assign(I18N.de,{
 'acc5.t3':'Grundwert-Verwechslung bei Rabatt','acc5.t3x':'80 CHF nach −20 % ≠ 20 % von 80 CHF',
 'acc5.t3y':'Wenn ein reduzierter Preis 80 CHF beträgt (−20 %), sind die 20 % <b>nicht</b> von 80 zu berechnen. Richtig: 80 CHF = 80 % → 1 % = 1 CHF → 100 % = 100 CHF. Der Rabatt belief sich auf 20 CHF, nicht auf 16 CHF.',
 'acc5.note':'Merksatz: Immer zuerst fragen – <b>von was</b> sind die Prozent gemeint? Der Grundwert (100 %) ist oft nicht der angegebene Wert, sondern der davor oder dahinter.',
-'quiz.title':'8. Schnellcheck: Prozent-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
+'quiz.title':'9. Schnellcheck: Prozent-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit klarer Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen',
 'quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'{n} von {done} beantworteten Fragen richtig ({done}/{total} beantwortet)',
 'quiz.q1':'25 % sind dasselbe wie 1/4.','quiz.q2':'15 % eines Wertes erhält man durch Multiplikation mit 0,15.',
 'quiz.q3':'Ein Preis von 100 CHF mit 20 % Rabatt kostet 80 CHF – und nach +20 % wieder 100 CHF.','quiz.q4':'MWST ist auf dem Schweizer Normalsatz 19,6 %.',
@@ -644,6 +658,32 @@ Object.assign(I18N.de,{
 'h.staat1':'Mehrzinsen = Schuldenberg × Zinsanstieg in Prozentpunkten – geteilt durch 100.',
 'h.staat2':'Setze ein: {S} · {dp}/100 Mrd. CHF.',
 'h.staat3':'{S} · {dp}/100 = {a} Mrd. CHF.',
+'acc8.title':'8. Promille (‰) – Tausendstel für Versicherung &amp; Technik',
+'acc8.p1':'<b>„Promille“ heisst wörtlich „pro Tausend“.</b> Ein Promille ist ein Tausendstel – ganz analog zum Hundertstel bei den Prozent: <b>1 ‰ = 1/1000 = 0,001</b>. Damit ist 1 ‰ zehnmal kleiner als 1 %, also gilt <b>1 % = 10 ‰</b>. Promille wird verwendet, wenn Prozent zu grob sind: Versicherungssätze, Blutalkohol (z. B. 0,5 ‰), Meeresspiegel oder technische Toleranzen.',
+'acc8.ex':'<b>Klassiker – die Gebäudeversicherung:</b> Der Prämiensatz liegt bei <b>3,4 ‰</b> vom Versicherungswert. Bei einem Haus im Wert von 800000 CHF kostet die Police pro Jahr W = 800000 · 3,4 / 1000 = <b>2720 CHF</b>. Gerechnet wird genau wie bei Prozent – nur geteilt durch 1000 statt durch 100.',
+'acc8.note':'<b>Merke:</b> ‰ ist zu % wie mm zu cm – eine Feinheit. 1 ‰ = 0,1 %; 5 ‰ = 0,5 %; 10 ‰ = 1 %. Umgekehrt: 3,4 ‰ = 0,34 %.',
+'task.promille':'Promille: Versicherungsprämie','task.verschnitt':'Verschnitt: Rohrlänge pro Stück','task.steigerung':'Prozentuale Steigerung','task.rabattP':'Rabattsatz rückwärts','task.rabattK':'Kapital aus Jahreszins',
+'unit.m':' m',
+'q.promille':'Ein Haus ist {G} CHF wert. Die Gebäudeversicherung verlangt {p} ‰. Wie hoch ist die jährliche Prämie in CHF?',
+'q.verschnitt':'Eine {L} m lange Röhre wird in {n} gleiche Stücke geschnitten. Bei {p} % Verschnitt ist jedes Stück wie lang?',
+'q.steigerung':'Der Stromverbrauch steigt von {A} kWh auf {B} kWh. Um wie viel Prozent steigt er?',
+'q.rabattP':'Ein Artikel kostet statt {G} CHF nur noch {W} CHF. Um wie viel Prozent war der Rabatt?',
+'q.rabattK':'Ein Konto bringt bei {p} % Zins pro Jahr {Z} CHF Jahreszins. Wie viel Kapital liegt an?',
+'h.promille1':'Promille = Tausendstel: 1 ‰ = 1/1000 = 0,001. Formel: Prämie W = Grundwert G · p / 1000.',
+'h.promille2':'Setze ein: W = {G} · {p} / 1000. Erst multiplizieren, dann durch 1000 teilen (Komma drei Stellen nach links).',
+'h.promille3':'W = {G} · {p} / 1000 = {a} CHF.',
+'h.verschnitt1':'Erst den Verschnitt abziehen: nutzbare Länge = Gesamtlänge · (1 − p/100). Dann durch die Stückzahl n teilen.',
+'h.verschnitt2':'Nutzbare Länge = {L} · (1 − {p}/100) = {L} · {rest}/100. Dann : {n}.',
+'h.verschnitt3':'Jedes Stück = {L} · (1 − {p}/100) / {n} = {a} m.',
+'h.steigerung1':'Prozentuale Steigerung = (neuer Wert − alter Wert) / alter Wert · 100.',
+'h.steigerung2':'Differenz: {B} − {A} = {d}. Dann {d} : {A} · 100.',
+'h.steigerung3':'({B} − {A}) / {A} · 100 = {d} / {A} · 100 = {a} %.',
+'h.rabattP1':'Der Rabatt in % = (Listenpreis − Verkaufspreis) / Listenpreis · 100.',
+'h.rabattP2':'Differenz: {G} − {W}. Dann durch {G} teilen und · 100.',
+'h.rabattP3':'({G} − {W}) / {G} · 100 = {p} %.',
+'h.rabattK1':'Umgestellt nach K: aus Z = K · p/100 folgt K = Z · 100/p.',
+'h.rabattK2':'Setze ein: K = {Z} · 100 / {p}.',
+'h.rabattK3':'K = {Z} · 100 / {p} = {K} CHF.',
 });
 Object.assign(I18N.en,{
 'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Percents are the mathematics of ratios: discounts, interest, VAT, statistics, weather. They make comparing quantities possible at all – a grade of 84 % is only comparable to another one because of the percentage.','intro.b2':'<b>A little history:</b> The Romans calculated in „hundredths“ – the „centesima rerum venalium“ under Augustus was a sales tax of 1/100. The percent sign entered Renaissance bookkeeping; the today common notation with „%“ only became standard in the 16th–17th centuries.','intro.b3':'<b>Classic paradox problems:</b> <b>The compound interest effect</b> – 1 % per year sounds harmless, but over 100 years it grows into a multiple. <b>Discount and surcharge</b> – first +20 %, then −20 %: where do you end up? <b>„On average“</b> – a price rises by 10 % and falls by 10 %: is it the same at the end? (No!)','app.title':'Percent Trainer','app.sub':'Percent · G · W · p % · Discount · VAT · Interest · DMK/DPK · Offline · v1.0',
@@ -694,7 +734,7 @@ Object.assign(I18N.en,{
 'acc5.t3':'Base-value mix-up with discounts','acc5.t3x':'80 CHF after −20 % ≠ 20 % of 80 CHF',
 'acc5.t3y':'If a reduced price is 80 CHF (−20 %), the 20 % are <b>not</b> calculated from 80. Correct: 80 CHF = 80 % → 1 % = 1 CHF → 100 % = 100 CHF. The discount was 20 CHF, not 16 CHF.',
 'acc5.note':'Rule of thumb: always ask first – <b>of what</b> are the percents meant? The base value (100 %) is often not the given value, but the one before or behind it.',
-'quiz.title':'8. Quick check: percent traps','quiz.lead':'Eight short questions – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
+'quiz.title':'9. Quick check: percent traps','quiz.lead':'Eight short questions – every answer with a clear explanation.','quiz.reset':'↺ Reset quick check',
 'quiz.true':'True','quiz.false':'False','quiz.score':'{n} of {done} answered questions correct ({done}/{total} answered)',
 'quiz.q1':'25 % are the same as 1/4.','quiz.q2':'15 % of a value is obtained by multiplying by 0.15.',
 'quiz.q3':'A price of 100 CHF with 20 % discount costs 80 CHF – and after +20 % it is 100 CHF again.','quiz.q4':'VAT in Switzerland has a standard rate of 19.6 %.',
@@ -823,6 +863,32 @@ Object.assign(I18N.en,{
 'h.staat1':'Extra interest = debt × rate increase in percentage points – divided by 100.',
 'h.staat2':'Plug in: {S} · {dp}/100 billion CHF.',
 'h.staat3':'{S} · {dp}/100 = {a} billion CHF.',
+'acc8.title':'8. Per mille (‰) – thousandths for insurance &amp; technology',
+'acc8.p1':'<b>"Per mille" literally means "per thousand".</b> A per mille is a thousandth – directly analogous to the hundredth in percent: <b>1 ‰ = 1/1000 = 0.001</b>. So 1 ‰ is ten times smaller than 1 %, which means <b>1 % = 10 ‰</b>. Per mille is used where percent is too coarse: insurance rates, blood alcohol (e.g. 0.5 ‰), sea level or technical tolerances.',
+'acc8.ex':'<b>Classic – building insurance:</b> The premium rate is <b>3.4 ‰</b> of the insured value. For a house worth 800000 CHF the annual premium is W = 800000 · 3.4 / 1000 = <b>2720 CHF</b>. The calculation works exactly like percent – only divided by 1000 instead of 100.',
+'acc8.note':'<b>Note:</b> ‰ relates to % as mm to cm – a finer unit. 1 ‰ = 0.1 %; 5 ‰ = 0.5 %; 10 ‰ = 1 %. Conversely: 3.4 ‰ = 0.34 %.',
+'task.promille':'Per mille: insurance premium','task.verschnitt':'Waste: pipe length per piece','task.steigerung':'Percentage increase','task.rabattP':'Discount rate (reverse)','task.rabattK':'Capital from annual interest',
+'unit.m':' m',
+'q.promille':'A house is worth {G} CHF. The building insurance charges {p} ‰. How high is the annual premium in CHF?',
+'q.verschnitt':'A pipe of length {L} m is cut into {n} equal pieces. With {p} % waste, how long is each piece?',
+'q.steigerung':'Electricity consumption rises from {A} kWh to {B} kWh. By what percentage does it increase?',
+'q.rabattP':'An item now costs only {W} CHF instead of {G} CHF. By what percentage was the discount?',
+'q.rabattK':'An account yields {Z} CHF annual interest at {p} % per year. How much capital is deposited?',
+'h.promille1':'Per mille = thousandth: 1 ‰ = 1/1000 = 0.001. Formula: premium W = base value G · p / 1000.',
+'h.promille2':'Plug in: W = {G} · {p} / 1000. Multiply first, then divide by 1000 (move the decimal point three places left).',
+'h.promille3':'W = {G} · {p} / 1000 = {a} CHF.',
+'h.verschnitt1':'First subtract the waste: usable length = total length · (1 − p/100). Then divide by the number of pieces n.',
+'h.verschnitt2':'Usable length = {L} · (1 − {p}/100) = {L} · {rest}/100. Then : {n}.',
+'h.verschnitt3':'Each piece = {L} · (1 − {p}/100) / {n} = {a} m.',
+'h.steigerung1':'Percentage increase = (new value − old value) / old value · 100.',
+'h.steigerung2':'Difference: {B} − {A} = {d}. Then {d} : {A} · 100.',
+'h.steigerung3':'({B} − {A}) / {A} · 100 = {d} / {A} · 100 = {a} %.',
+'h.rabattP1':'Discount in % = (list price − sale price) / list price · 100.',
+'h.rabattP2':'Difference: {G} − {W}. Then divide by {G} and · 100.',
+'h.rabattP3':'({G} − {W}) / {G} · 100 = {p} %.',
+'h.rabattK1':'Rearranged for K: from Z = K · p/100 it follows K = Z · 100/p.',
+'h.rabattK2':'Plug in: K = {Z} · 100 / {p}.',
+'h.rabattK3':'K = {Z} · 100 / {p} = {K} CHF.',
 });
 refreshLangOptions();applyI18n();renderStats();renderMinibar();renderQuiz();updatePctWidget();
 </script>

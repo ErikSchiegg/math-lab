@@ -207,8 +207,35 @@ updateSoundButton();
 <div class="rule-example" data-i18n="acc5.note">Merksatz: Vor dem Anwenden jedes Gesetzes zuerst den Definitionsbereich prüfen – das ist in DMK/DPK explizit Teil der Referenz.</div>
 </div>
 </details>
+<details class="acc">
+<summary data-i18n="acc6.title">6. Gleichartige Terme: Potenzen &amp; Wurzeln addieren</summary>
+<div class="acc-body">
+<p data-i18n="acc6.p1"><b>Nur gleichartige Terme darf man addieren</b> – wie bei ähnlichen Grössen: 4 Äpfel + 5 Äpfel = 9 Äpfel. Bei Potenzen gilt das nur, wenn <b>Basis UND Exponent</b> übereinstimmen:</p>
+<span class="formula">4a² + 5a² = 9a²&nbsp;&nbsp;(gleiche Basis a, gleicher Exponent 2)&nbsp;&nbsp;·&nbsp;&nbsp;3x³ + 2x³ = 5x³</span>
+<span class="formula trap">4a² + 5b³ ≠ 9ab⁵&nbsp;&nbsp;·&nbsp;&nbsp;2³ + 2⁴ ≠ 2⁷&nbsp;&nbsp;(verschiedene Exponenten → nicht addierbar)</span>
+<p data-i18n="acc6.p2"><b>Wurzeln verhalten sich wie Variablen:</b> Nur Wurzeln mit <b>gleichem Wurzelexponenten UND gleichem Radikanden</b> sind gleichartig. Zuerst jede Wurzel in die Form k·√r bringen (teilweises Wurzelziehen), dann die Koeffizienten addieren:</p>
+<span class="formula">√x + 2√x = 3√x&nbsp;&nbsp;·&nbsp;&nbsp;2√3 + 5√3 = 7√3&nbsp;&nbsp;·&nbsp;&nbsp;√12 + √27 = 2√3 + 3√3 = 5√3</span>
+<span class="formula trap">√a + ∛a ≠ √(2a)&nbsp;&nbsp;·&nbsp;&nbsp;√a + √b ≠ √(a+b)&nbsp;&nbsp;(verschiedene Wurzelexponenten bzw. Radikande bleiben getrennt)</span>
+<p data-i18n="acc6.p3"><b>Warum?</b> Addition ist das Zusammenzählen <b>gleicher</b> Einheiten. a² ist eine «andere Einheit» als a³ oder √a – man kann sie nicht zu einem Term verschmelzen. Nur der <b>Koeffizient</b> (die Anzahl gleicher Einheiten) wird addiert, der Rest (Basis, Exponent, Wurzel) bleibt unverändert.</p>
+<div class="rule-example" data-i18n="acc6.ex">Merke: Vor dem Addieren immer prüfen – Basis gleich? Exponent gleich? Wurzelexponent und Radikand gleich? Nur dann sind die Terme «gleichartig».</div>
+</div>
+</details>
+<details class="acc">
+<summary data-i18n="acc7.title">7. Zehnerpotenzen mit negativen Exponenten (Ingenieur- &amp; Elektronik-Alltag)</summary>
+<div class="acc-body">
+<p data-i18n="acc7.p1"><b>Warum das wichtig ist:</b> In Technik und Naturwissenschaft treten sehr kleine UND sehr grosse Grössen simultan auf – z. B. Kapazitäten im Nanofarad (10⁻⁹), Widerstände in Megaohm (10⁶), oder Frequenzen im Gigahertz (10⁹). Negative Exponenten machen solche Zahlen kompakt und erlauben simples Rechnen mit dem Lineal der Zehnerpotenzen.</p>
+<span class="formula">10⁻ⁿ = 1/10ⁿ&nbsp;&nbsp;(n &gt; 0)&nbsp;&nbsp;·&nbsp;&nbsp;10⁻³ = 1/1000 = 0,001&nbsp;&nbsp;·&nbsp;&nbsp;10⁻⁹ = 1/1 000 000 000 = 0,000 000 001</span>
+<p data-i18n="acc7.p2"><b>Rechnen mit Zehnerpotenzen</b> – die Potenzgesetze aus Abschnitt 2 gelten unverändert, auch bei negativen Exponenten. Beim Dividieren werden die Exponenten subtrahiert, beim Multiplizieren addiert:</p>
+<span class="formula">10⁴ / (10⁻⁹ · 10⁻²) = 10⁴ / 10⁻¹¹ = 10^(4 − (−11)) = 10¹⁵&nbsp;&nbsp;(= 1 Billion)</span>
+<span class="formula trap">10⁻³ + 10⁻³ ≠ 10⁻⁶&nbsp;&nbsp;·&nbsp;&nbsp;10⁻³ + 10⁻³ = 2 · 10⁻³&nbsp;&nbsp;(addieren nur bei gleicher Basis! – hier: Koeffizienten 1+1=2)</span>
+<p data-i18n="acc7.p3"><b>SI-Präfixe als Eselsbrücken</b> für negative Exponenten – wichtig für Elektronik &amp; Physik:</p>
+<span class="formula">m (milli) = 10⁻³&nbsp;&nbsp;·&nbsp;&nbsp;µ (mikro) = 10⁻⁶&nbsp;&nbsp;·&nbsp;&nbsp;n (nano) = 10⁻⁹&nbsp;&nbsp;·&nbsp;&nbsp;p (piko) = 10⁻¹²</span>
+<p data-i18n="acc7.p4"><b>Beispiel RC-Glied</b> (Widerstand R = 10 kΩ = 10⁴ Ω, Kondensator C = 100 nF = 100 · 10⁻⁹ F = 10⁻⁷ F): Die Zeitkonstante τ = R · C = 10⁴ · 10⁻⁷ = 10⁻³ s = 1 ms. Die Exponentenrechnung macht solche Grössenvergleiche trivial.</p>
+<div class="rule-example" data-i18n="acc7.ex">Merke: 10⁻ⁿ ist eine <b>sehr kleine Zahl</b> (Komma hinter lauter Nullen). Aber: 10⁻ⁿ wird mit kleinerem n <b>grösser</b> (näher an 1), nicht kleiner – 10⁻¹ = 0,1 ist grösser als 10⁻⁹ = 0,000 000 001.</div>
+</div>
+</details>
 <div class="card">
-<h3 data-i18n="quiz.title">6. Schnellcheck: Potenz- &amp; Wurzel-Fallen</h3>
+<h3 data-i18n="quiz.title">8. Schnellcheck: Potenz- &amp; Wurzel-Fallen</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Acht kurze Fragen – jede Antwort mit DMK-Begründung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
@@ -306,7 +333,7 @@ Object.assign(I18N.de,{
 'stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
 'btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen','confirm.reset':'Wirklich gesamten Fortschritt löschen?',
 'level.up':'⬆ Stufe aufgestiegen! Neue Stufe: {level}','level.down':'⬇ Stufe zurückgesetzt. Neue Stufe: {level}',
-'lvl.1':'Stufe 1 – Potenzbegriff, Vorzeichen & Zehnerpotenzen','lvl.2':'Stufe 2 – Potenzgesetze anwenden & Terme vereinfachen','lvl.3':'Stufe 3 – Wurzeln, Betrag & teilweises Wurzelziehen','lvl.4':'Stufe 4 – Rationale Exponenten & Wurzel-Potenz-Umwandlung','lvl.5':'Stufe 5 – Nenner rational machen & gemischte Terme',
+'lvl.1':'Stufe 1 – Potenzbegriff, Vorzeichen & Zehnerpotenzen','lvl.2':'Stufe 2 – Potenzgesetze anwenden & Terme vereinfachen','lvl.3':'Stufe 3 – Wurzeln, Betrag, teilweises Wurzelziehen & Wurzelprodukte','lvl.4':'Stufe 4 – Rationale Exponenten, Wurzel-Potenz-Umwandlung & gebrochene Exponenten','lvl.5':'Stufe 5 – Nenner rational machen, gemischte Terme & negative Exponenten',
 'weak.pw-basis':'Potenzen mit Basis','weak.pw-minus':'Vorzeichen-Fallen','weak.pw-negexp':'Negative Exponenten','weak.sci-eval':'Wissenschaftliche Notation (Auswerten)','weak.sci-exp':'Wissenschaftliche Notation (Exponent)',
 'weak.law-exp':'Potenzgesetze: Exponent k','weak.law-eval':'Potenzgesetze: Auswerten','weak.root-eval':'Wurzeln berechnen','weak.root-abs':'Wurzeln & Betrag','weak.root-partial':'Teilweises Wurzelziehen','weak.root-add':'Gleichartige Wurzelterme',
 'weak.rat-eval':'Rationale Exponenten','weak.rat-exp':'Wurzel→Potenz (Exponent q)','weak.rat-mixed':'Gemischte Wurzel-Potenz-Terme',
@@ -318,7 +345,7 @@ Object.assign(I18N.de,{
 'acc4.title':'4. Rationale Exponenten & Wurzelgesetze','acc4.mnemo':'<b>Merksatz „Zähler = Exponent, Nenner = Wurzelexponent":</b> Bei a^(m/n) ist der Zähler m der neue Exponent und der Nenner n der Wurzelexponent. Beispiel: 8^(2/3) – Zähler 2 wird Exponent, Nenner 3 wird Wurzelexponent: erst ³√8 = 2 bilden, dann quadrieren → 2² = 4.','acc4.step':'<b>Teilweises Wurzelziehen Schritt für Schritt – am Beispiel √72:</b> Schritt 1: Einen größten Quadratzahl-Faktor im Radikanden suchen. Die Quadrate 1, 4, 9, 16, 25, 36, 49 … durchprobieren: 72 = 36 · 2, und 36 = 6². Schritt 2: Aufspalten: √72 = √(36 · 2). Schritt 3: Wurzelgesetz anwenden: √(36 · 2) = √36 · √2 = 6√2. Schritt 4: Prüfen: 6√2 ≈ 6 · 1,414 = 8,48 und 8,48² ≈ 72. ✓','acc4.whyrat':'<b>Warum funktioniert das Erweitern?</b> Weil man mit 1 multipliziert: √a/√a = 1 (solange a &gt; 0, also √a ≠ 0). Der Bruch 12/√3 wird mit √3/√3 = 1 erweitert: 12/√3 · √3/√3 = 12√3/3 – der Wert bleibt identisch, nur die Schreibung ändert sich. Bei √5 − √2 im Nenner hilft das konjugierte Paar (√5 + √2), weil (√5 − √2)(√5 + √2) = 5 − 2 = 3 – die Wurzeln verschwinden dank der 3. binomischen Formel.','acc4.p1':'<b>Die Brücke</b> zwischen Potenz- und Wurzelrechnung (a &gt; 0, m ∈ ℤ, n ∈ ℕ \\ {0, 1}):','acc4.p2':'<b>Wurzelgesetze</b> sind Spezialfälle der Potenzgesetze (a, b ≥ 0 bzw. &gt; 0):','acc4.p3':'<b>Kürzen &amp; Erweitern von Wurzelexponenten</b> (k ∈ ℕ*):','acc4.p4':'<b>Nenner rational machen</b> – mit der 3. binomischen Formel im Fall einer Summe:','acc4.ex':'Merksatz: Rationale Exponenten sind Potenzgesetze mit Bruch-Exponenten – alle Gesetze aus Abschnitt 2 gelten unverändert.',
 'acc5.title':'5. Typische DMK/DPK-Stolperfallen','acc5.t1':'Summen-Falle','acc5.t1x':'√(a² + b²) ≠ a + b · (a + b)ⁿ ≠ aⁿ + bⁿ','acc5.t1y':'Gegenbeispiel: √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Im Radikanden bzw. in der Klammer darf nicht getrennt Wurzel gezogen bzw. potenziert werden.','acc5.t1z':'<b>Falsch vs. richtig:</b> √(9 + 16) = √25 = 5 ✓ aber √9 + √16 = 3 + 4 = 7 ✗ – die Ergebnisse stimmen nicht überein. Bei Potenzen: (2 + 3)² = 5² = 25 ✓ aber 2² + 3² = 4 + 9 = 13 ✗.','acc5.t2':'Vorzeichen-Falle','acc5.t2x':'−3² = −9 ≠ (−3)² = 9 · √((-5)²) = |-5| = 5 ≠ −5','acc5.t2y':'Das Minus vor einer Potenz gehört nicht zur Basis; gerade Wurzeln liefern immer das nichtnegative Ergebnis (Betrag!).','acc5.t2z':'<b>Falsch vs. richtig:</b> −3² = −(3 · 3) = −9 ✓ (das Minus ist nicht Teil der Basis) aber (−3)² = (−3) · (−3) = 9 ✓ – zwei verschiedene Aufgaben! Und: √16 = 4 ✓, nie −4 ✗ – gerade Wurzeln liefern nur das Nichtnegative.','acc5.t3':'Definitionslücken','acc5.t3x':'0⁰ ist nicht definiert · a ≠ 0 bei a⁻ⁿ · ²√a existiert nur für a ≥ 0 (in ℝ)','acc5.t3y':'Division durch 0 ist nicht definiert; negative Radikanden sind nur bei ungeraden Wurzelexponenten erlaubt. Verstecke nie a = 0 in eine Bedingung.','acc5.t3z':'<b>Falsch vs. richtig:</b> 5⁻² = 1/5² = 1/25 ✓ (Voraussetzung a ≠ 0!) aber 0⁻² = 1/0 ✗ – nicht definiert. Und: √(−9) ✗ existiert in ℝ nicht, während ³√(−8) = −2 ✓ (ungerader Wurzelexponent) funktioniert.','acc5.note':'Merksatz: Vor dem Anwenden jedes Gesetzes zuerst den Definitionsbereich prüfen – das ist in DMK/DPK explizit Teil der Referenz.',
 'acc5.infplus':'📌 <b>Zwei Symbole in Kürze: ∞ (Unendlich) &amp; ± (Plus/Minus)</b> – <b>∞</b> ist keine Zahl, sondern ein Zeichen für „ohne Ende“: 1/2, 1/3, 1/4, … wird immer kleiner, aber nie 0 – die Grenze ist ∞. <b>±</b> steht für „plus oder minus“ – beide Lösungen zusammen: <b>x² = 9 ⇒ x = ±3</b> (also x = 3 oder x = −3). Aber Vorsicht: <b>√9 = 3</b>, denn das Wurzelzeichen steht per Definition nur für die nichtnegative Lösung (genau das ist ja Stolperfalle 2 oben!).',
-'quiz.title':'6. Schnellcheck: Potenz- & Wurzel-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit DMK-Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.score':'{ok} von {n} richtig','quiz.yes':'Wahr','quiz.no':'Falsch','quiz.right':'Richtig','quiz.wrong':'Falsch',
+'quiz.title':'8. Schnellcheck: Potenz- & Wurzel-Fallen','quiz.lead':'Acht kurze Fragen – jede Antwort mit DMK-Begründung.','quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.score':'{ok} von {n} richtig','quiz.yes':'Wahr','quiz.no':'Falsch','quiz.right':'Richtig','quiz.wrong':'Falsch',
 'q1':'Gilt √(x²) = x für alle x ∈ ℝ?','q2':'Sind −2⁴ und (−2)⁴ gleich gross?','q3':'Gilt √(9 + 16) = √9 + √16 = 3 + 4 = 7?','q4':'Gilt a⁻² = −a² (für a ≠ 0)?','q5':'Gilt 2³ · 5³ = 10³?','q6':'Ist (2³)² = 2⁵?','q7':'Gilt √(a·b) = √a · √b für alle a, b ∈ ℝ?','q8':'Gilt ³√(−8) = −2?',
 'expl1':'<b class="no">Falsch:</b> √(x²) = |x| (Betrag!). Für x = −3 ist √9 = 3, aber x = −3. Gerade Wurzelexponenten liefern nur nichtnegative Ergebnisse.','expl2':'<b class="no">Falsch:</b> −2⁴ = −(2⁴) = −16, aber (−2)⁴ = 16. Ohne Klammer gilt das Minus nicht für die Basis.','expl3':'<b class="no">Falsch:</b> √(9 + 16) = √25 = 5. Im Radikanden darf nicht getrennt Wurzel gezogen werden – Wurzeln zerfallen nicht über Plus.','expl4':'<b class="no">Falsch:</b> a⁻² = 1/a². Der negative Exponent bedeutet Kehrwert-Potenz, nicht Vorzeichenwechsel.','expl5':'<b class="ok">Wahr:</b> Gleiches Exponent: aⁿ·bⁿ = (a·b)ⁿ → 2³·5³ = 10³ = 1000.','expl6':'<b class="no">Falsch:</b> (aᵐ)ⁿ = aᵐ·ⁿ → (2³)² = 2⁶ = 64, nicht 2⁵.','expl7':'<b class="no">Falsch:</b> Nur für a ≥ 0 und b ≥ 0 gilt √(a·b) = √a·√b. Gegenbeispiel: √((−2)·(−3)) = √6, aber √(−2)·√(−3) existiert in ℝ nicht.','expl8':'<b class="ok">Wahr:</b> Ungerader Wurzelexponent: (−2)³ = −8, also ³√(−8) = −2. Ungerade Wurzeln existieren auch für negative Radikanden.'
 });
@@ -407,6 +434,16 @@ Object.assign(I18N.de,{
 'h.rn2':'Gekürzte Basis: {s1}',
 'h.rn3':'Schritt 1: {s1}.<br>Schritt 2: ({s1})⁻² → Exponent {s2}.<br>p = <b>{ans}</b>'
 });
+Object.assign(I18N.de,{
+ 'acc6.title':'6. Gleichartige Terme: Potenzen & Wurzeln addieren','acc6.p1':'<b>Nur gleichartige Terme darf man addieren</b> – wie bei ähnlichen Grössen: 4 Äpfel + 5 Äpfel = 9 Äpfel. Bei Potenzen gilt das nur, wenn <b>Basis UND Exponent</b> übereinstimmen:','acc6.p2':'<b>Wurzeln verhalten sich wie Variablen:</b> Nur Wurzeln mit <b>gleichem Wurzelexponenten UND gleichem Radikanden</b> sind gleichartig. Zuerst jede Wurzel in die Form k·√r bringen (teilweises Wurzelziehen), dann die Koeffizienten addieren:','acc6.p3':'<b>Warum?</b> Addition ist das Zusammenzählen <b>gleicher</b> Einheiten. a² ist eine «andere Einheit» als a³ oder √a – man kann sie nicht zu einem Term verschmelzen. Nur der <b>Koeffizient</b> (die Anzahl gleicher Einheiten) wird addiert, der Rest (Basis, Exponent, Wurzel) bleibt unverändert.','acc6.ex':'Merke: Vor dem Addieren immer prüfen – Basis gleich? Exponent gleich? Wurzelexponent und Radikand gleich? Nur dann sind die Terme «gleichartig».',
+ 'acc7.title':'7. Zehnerpotenzen mit negativen Exponenten (Ingenieur- & Elektronik-Alltag)','acc7.p1':'<b>Warum das wichtig ist:</b> In Technik und Naturwissenschaft treten sehr kleine UND sehr grosse Grössen simultan auf – z. B. Kapazitäten im Nanofarad (10⁻⁹), Widerstände in Megaohm (10⁶) oder Frequenzen im Gigahertz (10⁹). Negative Exponenten machen solche Zahlen kompakt und erlauben simples Rechnen mit dem Lineal der Zehnerpotenzen.','acc7.p2':'<b>Rechnen mit Zehnerpotenzen</b> – die Potenzgesetze aus Abschnitt 2 gelten unverändert, auch bei negativen Exponenten. Beim Dividieren werden die Exponenten subtrahiert, beim Multiplizieren addiert:','acc7.p3':'<b>SI-Präfixe als Eselsbrücken</b> für negative Exponenten – wichtig für Elektronik & Physik:','acc7.p4':'<b>Beispiel RC-Glied</b> (Widerstand R = 10 kΩ = 10⁴ Ω, Kondensator C = 100 nF = 100 · 10⁻⁹ F = 10⁻⁷ F): Die Zeitkonstante τ = R · C = 10⁴ · 10⁻⁷ = 10⁻³ s = 1 ms. Die Exponentenrechnung macht solche Grössenvergleiche trivial.','acc7.ex':'Merke: 10⁻ⁿ ist eine <b>sehr kleine Zahl</b> (Komma hinter lauter Nullen). Aber: 10⁻ⁿ wird mit kleinerem n <b>grösser</b> (näher an 1), nicht kleiner – 10⁻¹ = 0,1 ist grösser als 10⁻⁹ = 0,000 000 001.',
+ 't.negexpn':'Berechne <b>{expr}</b> und gib das Ergebnis als Bruch oder Dezimalzahl an.','t.pow10':'Vereinfache den Bruch und gib den Exponenten <b>e</b> an: <b>{expr} = 10ᵉ</b>','t.fracexp':'Berechne den Wert von <b>{expr}</b> (gebrochene Exponenten = Wurzeln).',
+ 'h.negexpn1':'Gesetz & Bereich: a⁻ⁿ = 1/aⁿ für a ≠ 0. Der negative Exponent bedeutet Kehrwert-Potenz, nicht Vorzeichenwechsel!','h.negexpn2':'Kehrwert bilden: {expr2}','h.negexpn3':'Schritt 1: {expr2}.<br>Schritt 2: {expr2} = <b>{ans}</b>',
+ 'h.pow101':'Gesetz & Bereich: aᵐ · aⁿ = aᵐ⁺ⁿ und aᵐ : aⁿ = aᵐ⁻ⁿ – auch für negative Exponenten. Im Zähler addieren, im Nenner addieren, dann subtrahieren.','h.pow102':'Zähler & Nenner: {top} / {bot}','h.pow103':'Schritt 1: {top}.<br>Schritt 2: {bot}.<br>Schritt 3: {top} : {bot} = 10^({e}) → e = <b>{ans}</b>',
+ 'h.fracexp1':'Gesetz & Bereich: a^(1/2) = √a und a^(m/n) = (ⁿ√a)ᵐ. Gebrochene Exponenten sind Wurzeln!','h.fracexp2':'Wurzeln ziehen: {s1}','h.fracexp3':'Schritt 1: {s1}.<br>Schritt 2: {s2}.<br>Ergebnis: <b>{ans}</b>',
+ 'h.rootprod1':'Gesetz & Bereich: √a · √b = √(a·b) und √a : √b = √(a/b) für a, b ≥ 0 (b ≠ 0 bei der Division).','h.rootprod2':'Zusammenfassen: {expr2}','h.rootprod3':'Schritt 1: {expr2}.<br>Schritt 2: {expr2} = <b>{ans}</b>',
+ 'weak.negexp-num':'Negative Exponenten (Zahl)','weak.negexp-ten':'Negative Zehnerpotenzen','weak.negexp-frac':'Negative Bruchbasen','weak.pow10-exp':'Zehnerpotenz-Bruch (Exponent e)','weak.fracexp-eval':'Gebrochene Exponenten','weak.root-prod':'Wurzeln von Produkten','weak.root-quot':'Wurzeln von Quotienten'
+});
 Object.assign(I18N.en,{
 'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Powers and roots make very large and very small numbers manageable: from a billion to the diameter of an atom, from space probes to viruses. They are the language of the laws of nature – and the basis of compound interest, chips and digital cryptography.','intro.b2':'<b>A little history:</b> Already around 250 BC Archimedes computed in „The Sand Reckoner“ how many grains of sand would fill the entire world – with powers up to the millionth order of magnitude, a kind of precursor to scientific notation. The exponent notation (aⁿ) we use today only spread with René Descartes (1637).','intro.b3':'<b>Classic paradox problems:</b> <b>0⁰ = 1?</b> – even mathematicians dispute this value. <b>(−1)^(1/2)</b> – the root of a negative number: it leads directly into the complex numbers. <b>10⁸⁰ grains of sand</b> – Archimedes’ Sand Reckoner: how big is a number really, when you try to write it out?',
 'app.sub':'Powers · Roots · DMK/DPK · Offline · v1.0',
@@ -418,7 +455,7 @@ Object.assign(I18N.en,{
 'stat.solved':'Tasks solved','stat.acc':'Accuracy','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
 'btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset','confirm.reset':'Really delete all progress?',
 'level.up':'⬆ Level up! New level: {level}','level.down':'⬇ Level reduced. New level: {level}',
-'lvl.1':'Level 1 – Powers, signs & powers of ten','lvl.2':'Level 2 – Applying power laws & simplifying terms','lvl.3':'Level 3 – Roots, absolute value & partial root extraction','lvl.4':'Level 4 – Rational exponents & root–power conversion','lvl.5':'Level 5 – Rationalizing denominators & mixed terms',
+'lvl.1':'Level 1 – Powers, signs & powers of ten','lvl.2':'Level 2 – Applying power laws & simplifying terms','lvl.3':'Level 3 – Roots, absolute value, partial root extraction & root products','lvl.4':'Level 4 – Rational exponents, root–power conversion & fractional exponents','lvl.5':'Level 5 – Rationalizing denominators, mixed terms & negative exponents',
 'weak.pw-basis':'Powers with base','weak.pw-minus':'Sign traps','weak.pw-negexp':'Negative exponents','weak.sci-eval':'Scientific notation (evaluate)','weak.sci-exp':'Scientific notation (exponent)',
 'weak.law-exp':'Power laws: exponent k','weak.law-eval':'Power laws: evaluate','weak.root-eval':'Computing roots','weak.root-abs':'Roots & absolute value','weak.root-partial':'Partial root extraction','weak.root-add':'Like radical terms',
 'weak.rat-eval':'Rational exponents','weak.rat-exp':'Root→power (exponent q)','weak.rat-mixed':'Mixed root-power terms',
@@ -430,7 +467,7 @@ Object.assign(I18N.en,{
 'acc4.title':'4. Rational exponents & root laws','acc4.mnemo':'<b>Mnemonic "numerator = exponent, denominator = root index":</b> In a^(m/n) the numerator m is the new exponent and the denominator n is the root index. Example: 8^(2/3) – numerator 2 becomes the exponent, denominator 3 becomes the root index: first ³√8 = 2, then square → 2² = 4.','acc4.step':'<b>Partial root extraction step by step – example √72:</b> Step 1: look for the largest square-factor inside the radicand. Try the squares 1, 4, 9, 16, 25, 36, 49 …: 72 = 36 · 2, and 36 = 6². Step 2: split: √72 = √(36 · 2). Step 3: apply the root law: √(36 · 2) = √36 · √2 = 6√2. Step 4: check: 6√2 ≈ 6 · 1.414 = 8.48 and 8.48² ≈ 72. ✓','acc4.whyrat':'<b>Why does expanding work?</b> Because you are multiplying by 1: √a/√a = 1 (as long as a &gt; 0, so √a ≠ 0). The fraction 12/√3 is expanded by √3/√3 = 1: 12/√3 · √3/√3 = 12√3/3 – the value stays identical, only the notation changes. With √5 − √2 in the denominator the conjugate pair (√5 + √2) helps, because (√5 − √2)(√5 + √2) = 5 − 2 = 3 – the roots vanish thanks to the 3rd binomial formula.','acc4.p1':'<b>The bridge</b> between power and root calculus (a &gt; 0, m ∈ ℤ, n ∈ ℕ \\ {0, 1}):','acc4.p2':'<b>Root laws</b> are special cases of the power laws (a, b ≥ 0 or &gt; 0):','acc4.p3':'<b>Cancelling & expanding root indices</b> (k ∈ ℕ*):','acc4.p4':'<b>Rationalizing denominators</b> – using the 3rd binomial formula in the case of a sum:','acc4.ex':'Rule of thumb: rational exponents are power laws with fractional exponents – all laws from section 2 apply unchanged.',
 'acc5.title':'5. Typical DMK/DPK traps','acc5.t1':'Sum trap','acc5.t1x':'√(a² + b²) ≠ a + b · (a + b)ⁿ ≠ aⁿ + bⁿ','acc5.t1y':'Counterexample: √(9 + 16) = √25 = 5, but 3 + 4 = 7. You may not take roots or powers term by term inside a radicand or bracket.','acc5.t1z':'<b>Wrong vs. right:</b> √(9 + 16) = √25 = 5 ✓ but √9 + √16 = 3 + 4 = 7 ✗ – the results do not agree. With powers: (2 + 3)² = 5² = 25 ✓ but 2² + 3² = 4 + 9 = 13 ✗.','acc5.t2':'Sign trap','acc5.t2x':'−3² = −9 ≠ (−3)² = 9 · √((-5)²) = |-5| = 5 ≠ −5','acc5.t2y':'The minus in front of a power does not belong to the base; even roots always yield the non-negative result (absolute value!).','acc5.t2z':'<b>Wrong vs. right:</b> −3² = −(3 · 3) = −9 ✓ (the minus is not part of the base) but (−3)² = (−3) · (−3) = 9 ✓ – two different tasks! And: √16 = 4 ✓, never −4 ✗ – even roots only yield the non-negative result.','acc5.t3':'Domain gaps','acc5.t3x':'0⁰ is undefined · a ≠ 0 for a⁻ⁿ · ²√a exists only for a ≥ 0 (in ℝ)','acc5.t3y':'Division by 0 is undefined; negative radicands are only allowed with odd root indices. Never hide a = 0 inside a condition.','acc5.t3z':'<b>Wrong vs. right:</b> 5⁻² = 1/5² = 1/25 ✓ (requires a ≠ 0!) but 0⁻² = 1/0 ✗ – undefined. And: √(−9) ✗ does not exist in ℝ, while ³√(−8) = −2 ✓ (odd root index) works fine.','acc5.infplus':'📌 <b>Two symbols in a nutshell: ∞ (infinity) &amp; ± (plus/minus)</b> – <b>∞</b> is not a number, but a sign for “without end”: 1/2, 1/3, 1/4, … keeps getting smaller, but never 0 – the limit is ∞. <b>±</b> stands for “plus or minus” – both solutions together: <b>x² = 9 ⇒ x = ±3</b> (i.e. x = 3 or x = −3). But beware: <b>√9 = 3</b>, because the root sign by definition stands only for the non-negative solution (exactly trap #2 above!).',
 'acc5.note':'Rule of thumb: before applying any law, check the domain first – in DMK/DPK this is explicitly part of the reference.',
-'quiz.title':'6. Quick check: power & root traps','quiz.lead':'Eight short questions – every answer comes with a DMK-based explanation.','quiz.reset':'↺ Reset quick check','quiz.score':'{ok} of {n} correct','quiz.yes':'True','quiz.no':'False','quiz.right':'Correct','quiz.wrong':'Incorrect',
+'quiz.title':'8. Quick check: power & root traps','quiz.lead':'Eight short questions – every answer comes with a DMK-based explanation.','quiz.reset':'↺ Reset quick check','quiz.score':'{ok} of {n} correct','quiz.yes':'True','quiz.no':'False','quiz.right':'Correct','quiz.wrong':'Incorrect',
 'q1':'Does √(x²) = x hold for all x ∈ ℝ?','q2':'Are −2⁴ and (−2)⁴ equal?','q3':'Does √(9 + 16) = √9 + √16 = 3 + 4 = 7 hold?','q4':'Does a⁻² = −a² hold (for a ≠ 0)?','q5':'Does 2³ · 5³ = 10³ hold?','q6':'Is (2³)² = 2⁵?','q7':'Does √(a·b) = √a · √b hold for all a, b ∈ ℝ?','q8':'Does ³√(−8) = −2 hold?',
 'expl1':'<b class="no">False:</b> √(x²) = |x| (absolute value!). For x = −3: √9 = 3, but x = −3. Even root indices only yield non-negative results.','expl2':'<b class="no">False:</b> −2⁴ = −(2⁴) = −16, but (−2)⁴ = 16. Without brackets the minus does not apply to the base.','expl3':'<b class="no">False:</b> √(9 + 16) = √25 = 5. Roots do not split over addition inside the radicand.','expl4':'<b class="no">False:</b> a⁻² = 1/a². A negative exponent means reciprocal power, not a sign change.','expl5':'<b class="ok">True:</b> Same exponent: aⁿ·bⁿ = (a·b)ⁿ → 2³·5³ = 10³ = 1000.','expl6':'<b class="no">False:</b> (aᵐ)ⁿ = aᵐ·ⁿ → (2³)² = 2⁶ = 64, not 2⁵.','expl7':'<b class="no">False:</b> √(a·b) = √a·√b only holds for a ≥ 0 and b ≥ 0. Counterexample: √((−2)·(−3)) = √6, but √(−2)·√(−3) does not exist in ℝ.','expl8':'<b class="ok">True:</b> Odd root index: (−2)³ = −8, so ³√(−8) = −2. Odd roots also exist for negative radicands.'
 });
@@ -516,6 +553,16 @@ Object.assign(I18N.en,{
 'h.rn1':'Law & domain: (aᵐ)ⁿ = aᵐ·ⁿ and (a·b)ⁿ = aⁿ·bⁿ; negative exponents invert: a⁻ⁿ = 1/aⁿ. First cancel the fraction inside the bracket with aᵐ : aⁿ = aᵐ⁻ⁿ.',
 'h.rn2':'Cancelled base: {s1}',
 'h.rn3':'Step 1: {s1}.<br>Step 2: ({s1})⁻² → exponent {s2}.<br>p = <b>{ans}</b>'
+});
+Object.assign(I18N.en,{
+ 'acc6.title':'6. Like terms: adding powers & roots','acc6.p1':'<b>Only like terms may be added</b> – just as with similar quantities: 4 apples + 5 apples = 9 apples. With powers this only works when <b>base AND exponent</b> match:','acc6.p2':'<b>Roots behave like variables:</b> only roots with the <b>same root index AND the same radicand</b> are like terms. First rewrite each root in the form k·√r (partial root extraction), then add the coefficients:','acc6.p3':'<b>Why?</b> Addition means counting <b>same</b> units. a² is a "different unit" from a³ or √a – you cannot merge them into one term. Only the <b>coefficient</b> (the number of identical units) is added; the rest (base, exponent, root) stays unchanged.','acc6.ex':'Remember: before adding, always check – same base? same exponent? same root index and radicand? Only then are the terms "like terms".',
+ 'acc7.title':'7. Powers of ten with negative exponents (engineering & electronics)','acc7.p1':'<b>Why this matters:</b> in engineering and science, very small AND very large quantities occur simultaneously – e.g. capacitances in nanofarad (10⁻⁹), resistances in megaohm (10⁶), or frequencies in gigahertz (10⁹). Negative exponents keep such numbers compact and allow simple calculation with the ruler of powers of ten.','acc7.p2':'<b>Calculating with powers of ten</b> – the power laws from section 2 apply unchanged, including for negative exponents. When dividing, subtract the exponents; when multiplying, add them:','acc7.p3':'<b>SI prefixes as mnemonics</b> for negative exponents – important for electronics & physics:','acc7.p4':'<b>RC circuit example</b> (resistance R = 10 kΩ = 10⁴ Ω, capacitor C = 100 nF = 100 · 10⁻⁹ F = 10⁻⁷ F): the time constant τ = R · C = 10⁴ · 10⁻⁷ = 10⁻³ s = 1 ms. Exponent arithmetic makes such magnitude comparisons trivial.','acc7.ex':'Remember: 10⁻ⁿ is a <b>very small number</b> (a comma followed by zeros). But: 10⁻ⁿ gets <b>larger</b> (closer to 1) as n gets smaller, not smaller – 10⁻¹ = 0.1 is larger than 10⁻⁹ = 0.000 000 001.',
+ 't.negexpn':'Compute <b>{expr}</b> and give the result as a fraction or decimal.','t.pow10':'Simplify the fraction and give the exponent <b>e</b>: <b>{expr} = 10ᵉ</b>','t.fracexp':'Compute the value of <b>{expr}</b> (fractional exponents = roots).',
+ 'h.negexpn1':'Law & domain: a⁻ⁿ = 1/aⁿ for a ≠ 0. A negative exponent means reciprocal power, not a sign change!','h.negexpn2':'Form the reciprocal: {expr2}','h.negexpn3':'Step 1: {expr2}.<br>Step 2: {expr2} = <b>{ans}</b>',
+ 'h.pow101':'Law & domain: aᵐ · aⁿ = aᵐ⁺ⁿ and aᵐ : aⁿ = aᵐ⁻ⁿ – also for negative exponents. Add in the numerator, add in the denominator, then subtract.','h.pow102':'Numerator & denominator: {top} / {bot}','h.pow103':'Step 1: {top}.<br>Step 2: {bot}.<br>Step 3: {top} : {bot} = 10^({e}) → e = <b>{ans}</b>',
+ 'h.fracexp1':'Law & domain: a^(1/2) = √a and a^(m/n) = (ⁿ√a)ᵐ. Fractional exponents are roots!','h.fracexp2':'Take the roots: {s1}','h.fracexp3':'Step 1: {s1}.<br>Step 2: {s2}.<br>Result: <b>{ans}</b>',
+ 'h.rootprod1':'Law & domain: √a · √b = √(a·b) and √a : √b = √(a/b) for a, b ≥ 0 (b ≠ 0 for division).','h.rootprod2':'Combine: {expr2}','h.rootprod3':'Step 1: {expr2}.<br>Step 2: {expr2} = <b>{ans}</b>',
+ 'weak.negexp-num':'Negative exponents (number)','weak.negexp-ten':'Negative powers of ten','weak.negexp-frac':'Negative fractional bases','weak.pow10-exp':'Power-of-ten fraction (exponent e)','weak.fracexp-eval':'Fractional exponents','weak.root-prod':'Roots of products','weak.root-quot':'Roots of quotients'
 });
 /* ---------- quiz data ---------- */
 const QUIZ=[
@@ -689,6 +736,71 @@ function genL5(){
  const ans=2*(n-m);
  return mkTask('rat-negexp','t.negexp2',{expr,base:a},{h1:["h.rn1"],h2:["h.rn2",{s1}],h3:["h.rn3",{s1,s2,ans}]},ans);
 }
+function gRootProd(){
+ const sq=[4,9,16,25,36,49,64,81,100,121,144];
+ const rootOf=x=>Math.round(Math.sqrt(x));
+ if(rnd([0,1])===0){
+  const a=rnd(sq),b=rnd(sq);
+  const expr='√'+a+' · √'+b;
+  const expr2='√'+(a*b);
+  const ans=rootOf(a)*rootOf(b);
+  return mkTask('root-prod','t.root',{expr},{h1:["h.rootprod1"],h2:["h.rootprod2",{expr2}],h3:["h.rootprod3",{expr2,ans:fmt(ans)}]},ans);
+ }
+ const pairs=[[4,9],[9,16],[16,25],[4,25],[9,4],[16,9],[25,16],[36,9],[100,144],[144,25],[49,9],[64,16],[81,16],[121,4]];
+ const pr=rnd(pairs),a=pr[0],b=pr[1];
+ const expr='√'+a+' / √'+b;
+ const expr2='√('+a+' : '+b+')';
+ const ans=rootOf(a)/rootOf(b);
+ return mkTask('root-quot','t.root',{expr},{h1:["h.rootprod1"],h2:["h.rootprod2",{expr2}],h3:["h.rootprod3",{expr2,ans:fracStr(ans)}]},ans,{note:!isTermin(ans)?'note.frac':null});
+}
+function gFracExp(){
+ if(rnd([0,1])===0){
+  const c=randi(1,9);
+  const expr='49^(0.5) + '+c;
+  const s1='49^(0.5) = √49 = 7';
+  const s2='7 + '+c+' = '+(7+c);
+  return mkTask('fracexp-eval','t.fracexp',{expr},{h1:["h.fracexp1"],h2:["h.fracexp2",{s1}],h3:["h.fracexp3",{s1,s2,ans:7+c}]},7+c);
+ }
+ const a=randi(2,4),b=rnd([4,9,16,25,36,49,64,81,100,121,144]);
+ const rb=Math.round(Math.sqrt(b));
+ const expr=a+sup(3)+' − '+b+'^(1/2)';
+ const s1=a+sup(3)+' = '+Math.pow(a,3)+'   ·   '+b+'^(1/2) = √'+b+' = '+rb;
+ const s2=Math.pow(a,3)+' − '+rb+' = '+(Math.pow(a,3)-rb);
+ const ans=Math.pow(a,3)-rb;
+ return mkTask('fracexp-eval','t.fracexp',{expr},{h1:["h.fracexp1"],h2:["h.fracexp2",{s1}],h3:["h.fracexp3",{s1,s2,ans}]},ans);
+}
+function gNegExp(){
+ const ty=rnd(['negexp-num','negexp-ten','negexp-frac']);
+ if(ty==='negexp-num'){
+  const aAbs=rnd([2,3,4,5]),negBase=rnd([0,1])===0;
+  const a=negBase?-aAbs:aAbs;
+  const n=negBase?2:randi(2,4);
+  const ans=1/Math.pow(a,n);
+  const expr=pw(negBase?'('+a+')':String(a),-n);
+  const expr2='1/'+(negBase?'('+a+')'+sup(n):a+sup(n));
+  return mkTask('negexp-num','t.negexpn',{expr},{h1:["h.negexpn1"],h2:["h.negexpn2",{expr2}],h3:["h.negexpn3",{expr2,ans:fmt(ans)}]},ans,{note:!isTermin(ans)?'note.frac':null});
+ }
+ if(ty==='negexp-ten'){
+  const n=randi(2,4);
+  const ans=Math.pow(10,-n);
+  const expr=pw(10,-n);
+  const expr2='1/'+pw(10,n);
+  return mkTask('negexp-ten','t.negexpn',{expr},{h1:["h.negexpn1"],h2:["h.negexpn2",{expr2}],h3:["h.negexpn3",{expr2,ans:fmt(ans)}]},ans,{note:!isTermin(ans)?'note.frac':null});
+ }
+ const b=rnd([2,3,4]),n=randi(2,3);
+ const base='('+b+'/10)';
+ const ans=Math.pow(10,n)/Math.pow(b,n);
+ const expr=pw(base,-n);
+ const expr2='(10/'+b+')'+sup(n);
+ return mkTask('negexp-frac','t.negexpn',{expr},{h1:["h.negexpn1"],h2:["h.negexpn2",{expr2}],h3:["h.negexpn3",{expr2,ans:fracStr(ans)}]},ans,{note:!isTermin(ans)?'note.frac':null});
+}
+function gPow10(){
+ const a=randi(1,5),b=randi(1,5),c=randi(1,5),d=randi(1,5);
+ const top=a+b,bot=c+d,e=top-bot;
+ const expr='('+pw(10,a)+' · '+pw(10,b)+') / ('+pw(10,c)+' · '+pw(10,d)+')';
+ const topS=pw(10,top),botS=pw(10,bot);
+ return mkTask('pow10-exp','t.pow10',{expr},{h1:["h.pow101"],h2:["h.pow102",{top:topS,bot:botS}],h3:["h.pow103",{top:topS,bot:botS,e,ans:e}]},e);
+}
 /* ---------- quiz rendering ---------- */
 const QS=JSON.parse(localStorage.getItem('pwTrainerQuiz')||'{}');
 function saveQuiz(){try{localStorage.setItem('pwTrainerQuiz',JSON.stringify(QS))}catch(e){}}
@@ -752,7 +864,7 @@ function renderHints(){
 }
 function genTask(){
  const lv=+$('levelSelect').value;DB.level=lv;saveDB();
- TASK=lv===1?genL1():lv===2?genL2():lv===3?genL3():lv===4?genL4():genL5();
+ TASK=lv===1?genL1():lv===2?genL2():lv===3?rnd([genL3,gRootProd])():lv===4?rnd([genL4,gFracExp])():rnd([genL5,gNegExp,gPow10])();
  unlocked=[1];solved=false;
  $('trainPrompt').innerHTML=TASK.prompt;
  $('ansMain').value='';$('ansMain').disabled=false;

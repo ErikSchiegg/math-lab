@@ -93,10 +93,10 @@ updateSoundButton();
 <h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
 <select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
 <option value="1" data-i18n="lvl.1">1 – Terme vereinfachen &amp; einfache Gleichungen</option>
-<option value="2" data-i18n="lvl.2">2 – Zweischritt-Gleichungen &amp; Klammern</option>
-<option value="3" data-i18n="lvl.3">3 – Brüche, Dezimalzahlen &amp; Textaufgaben</option>
+<option value="2" data-i18n="lvl.2">2 – Klammern, verschachtelte Terme &amp; Zweischritt-Gleichungen</option>
+<option value="3" data-i18n="lvl.3">3 – Brüche, Bruch-Gleichungen &amp; Textaufgaben</option>
 <option value="4" data-i18n="lvl.4">4 – Lineare Gleichungssysteme (Ein- &amp; Gleichsetzen)</option>
-<option value="5" data-i18n="lvl.5">5 – LGS: Additionsverfahren &amp; Textaufgaben</option>
+<option value="5" data-i18n="lvl.5">5 – LGS: Additionsverfahren, Textaufgaben &amp; Anwendungen</option>
 </select>
 <label class="ck"><input type="checkbox" id="chkProg" checked><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
 <p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
@@ -301,11 +301,11 @@ Object.assign(I18N.de,{
 'btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zuruecksetzen','confirm.reset':'Wirklich gesamten Fortschritt loeschen?',
 'level.up':'⬆ Stufe aufgestiegen! Neue Stufe: {level}','level.down':'⬇ Stufe zurueckgesetzt. Neue Stufe: {level}',
 'lvl.1':'Stufe 1 – Terme vereinfachen & einfache Gleichungen (x + a = b, a·x = b)',
-'lvl.2':'Stufe 2 – Zweischritt-Gleichungen & Klammern (a·x + b = c, Variable auf beiden Seiten)',
-'lvl.3':'Stufe 3 – Brüche, Dezimalzahlen & Textaufgaben (Ergebnis auch als Bruch eingebbar)',
+'lvl.2':'Stufe 2 – Klammern, verschachtelte Terme & Zweischritt-Gleichungen (a·x + b = c, Variable auf beiden Seiten)',
+'lvl.3':'Stufe 3 – Brüche, Dezimalzahlen & Textaufgaben (auch Bruch-Gleichungen; Ergebnis auch als Bruch eingebbar)',
 'lvl.4':'Stufe 4 – Lineare Gleichungssysteme: Gleich- & Einsetzungsverfahren (x und y)',
-'lvl.5':'Stufe 5 – LGS & Profi-Themen: Additionsverfahren, Textaufgaben, Ungleichungen, Beträge & Vieta',
-'weak.term-eval':'Term auswerten','weak.term-coef':'Terme zusammenfassen','weak.eq-einfach':'Einfache Gleichungen','weak.eq-zweischritt':'Zweischritt-Gleichungen','weak.eq-seitig':'Variable auf beiden Seiten','weak.eq-klammern':'Klammern & Gleichungen','weak.rat':'Brüche & Dezimalzahlen','weak.text':'Textaufgaben','weak.lgs-eq':'LGS: Gleich-/Einsetzen','weak.lgs-allg':'LGS: Additionsverfahren','weak.lgs-text':'LGS-Textaufgaben',
+'lvl.5':'Stufe 5 – LGS & Profi-Themen: Additionsverfahren, Textaufgaben, Ungleichungen, Beträge, Vieta & Anwendungen (Hähne, Tiere)',
+'weak.term-eval':'Term auswerten','weak.term-coef':'Terme zusammenfassen','weak.eq-einfach':'Einfache Gleichungen','weak.eq-zweischritt':'Zweischritt-Gleichungen','weak.eq-seitig':'Variable auf beiden Seiten','weak.eq-klammern':'Klammern & Gleichungen','weak.rat':'Brüche & Dezimalzahlen','weak.text':'Textaufgaben','weak.lgs-eq':'LGS: Gleich-/Einsetzen','weak.lgs-allg':'LGS: Additionsverfahren','weak.lgs-text':'LGS-Textaufgaben','weak.nest-coef':'Verschachtelte Klammern','weak.nest-eval':'Verschachtelt & auswerten','weak.nest-fact':'Ausklammern (ggT)','weak.fraceq-a':'Bruch-Gleichungen','weak.fraceq-b':'Brüche & Klammern','weak.w-screws':'Textaufgabe: Schrauben','weak.w-panels':'Textaufgabe: Paneelen','weak.w-candles':'Textaufgabe: Kerzen','weak.w-taps':'Textaufgabe: Wasserhähne','weak.w-animals':'LGS-Textaufgabe: Tiere',
 'basics.h2':'grundlagen --theorie','basics.lead':'Algebra-Kurzreferenz: Terme, Klammern, Gleichungen, Gleichungssysteme – zum Nachschlagen vor dem Training.',
 'acc1.title':'1. Terme, Variablen, Koeffizienten & Konstanten','acc1.p1':'Eine <b>Variable</b> (z. B. x oder y) steht fuer eine unbekannte Zahl. Ein <b>Koeffizient</b> ist die Zahl direkt vor der Variablen (bei 3x ist es 3), eine <b>Konstante</b> ein Term ohne Variable (bei x + 5 ist es 5).','acc1.p2':'Nur <b>gleichartige Terme</b> – also Terme mit derselben Variablenkombination – duerfen addiert oder subtrahiert werden:','acc1.ex':'Beispiel: 5a + 3b + 2a − b = 7a + 2b',
 'acc2.title':'2. Klammern aufloesen & Ausmultiplizieren','acc2.p1':'Jedes Glied in der Klammer wird mit dem Faktor davor multipliziert (<b>Distributivgesetz</b>):','acc2.p2':'Eine <b>Minusklammer</b> dreht alle Vorzeichen in der Klammer um:','acc2.p3':'Das <b>Ausklammern</b> ist der umgekehrte Weg:','acc2.ex':'Beispiel: 2(x − 3) + 4x = 2x − 6 + 4x = 6x − 6',
@@ -399,7 +399,49 @@ Object.assign(I18N.de,{
 'w.tick':'2 Erwachsene und 3 Kinder zahlen zusammen {c1} €. 4 Erwachsene und 1 Kind zahlen {c2} €. Was kostet ein Erwachsenenticket (x) und was ein Kinderticket (y)?',
 'w.tick.h1':'Strategie: x = Preis eines Erwachsenentickets, y = Preis eines Kindertickets. Stelle das Gleichungssystem auf.',
 'w.tick.h2':'Das Gleichungssystem lautet: <b>I: {e1}</b><br><b>II: {e2}</b>',
-'w.tick.h3':'Schritt 1: Additionsverfahren (II × 3 subtrahiert): {elim} → x = <b>{x}</b>.<br>Schritt 2: Rueckeinsetzen → y = <b>{y}</b>.<br>Antwort: Ein Erwachsenenticket kostet {x} €, ein Kinderticket {y} €.'
+'w.tick.h3':'Schritt 1: Additionsverfahren (II × 3 subtrahiert): {elim} → x = <b>{x}</b>.<br>Schritt 2: Rueckeinsetzen → y = <b>{y}</b>.<br>Antwort: Ein Erwachsenenticket kostet {x} €, ein Kinderticket {y} €.',
+});
+Object.assign(I18N.de,{
+'t.nestcoef':'Vereinfache den Term so weit wie möglich und gib dann den Koeffizienten von <b>{v}</b> an:<br><b>{expr}</b>',
+'h.nest1':'Strategie: Arbeite von aussen nach innen. Eine Klammer mit Minuszeichen davor dreht <b>alle</b> Vorzeichen darin um – bei geschweiften Klammern {…} genauso wie bei runden ( ).',
+'h.nest2':'Nach dem Auflösen der inneren Klammer: <b>{exp2}</b>',
+'h.nest3':'Schritt 1: {exp2}.<br>Schritt 2: geschweifte Klammer auflösen (Minus davor): {exp3}.<br>Ergebnis: {simp} ⟹ Koeffizient von {v} = <b>{ans}</b>',
+'t.nesteval':'Vereinfache den Term zuerst und werte dann für a = {av} und b = {bv} aus:<br><b>{expr}</b>',
+'h.nev1':'Strategie: Zuerst vereinfachen (Klammern auflösen, gleichartige Terme zusammenfassen) – dann einsetzen. Das spart Rechenaufwand.',
+'h.nev2':'Vereinfachter Term: <b>{simp}</b>',
+'h.nev3':'Schritt 1: {simp}.<br>Schritt 2: einsetzen: {sub} = {val}.<br>Ergebnis: <b>{ans}</b>',
+'t.nestfact':'Klammere den grössten gemeinsamen Faktor aus: <b>{expr} = ▫ · ({inner})</b><br>Welche Zahl steht an der Stelle des ▫?',
+'h.nf1':'Strategie: Suche den ggT (grössten gemeinsamen Teiler) der Koeffizienten {c1} und {c2}.',
+'h.nf2':'Der ggT von {c1} und {c2} ist {g}: {c1} = {g} · {i1} und {c2} = {g} · {i2}.',
+'h.nf3':'Also gilt: {expr} = {g} · ({inner}). Die gesuchte Zahl ist <b>{ans}</b>. Probe: Ausmultiplizieren ergibt wieder {expr} ✓',
+'t.fraca':'Löse die Gleichung nach x:<br><b>({p}·{v})/{q} − {r}·{v} = {c}</b>',
+'h.fa1':'Strategie: Bring beide Terme mit x zusammen. Rechne zuerst die Koeffizienten: {p}/{q} − {r} = ({p} − {rq})/{q}.',
+'h.fa2':'Zusammengefasst: <b>({k})·{v} / {q} = {c}</b>',
+'h.fa3':'Schritt 1: {k}·{v} = {qc}.<br>Schritt 2: x = <b>{ans}</b>.<br>{probe}: ({p}·{ans})/{q} − {r}·{ans} = {c} ✓',
+'t.fracb':'Löse die Gleichung nach x:<br><b>({v}/{a} − 1/{b}) · {c}/{d} = {e}</b>',
+'h.fb1':'Strategie: Multipliziere zuerst beide Seiten mit {d}/{c} (die Kehrtzahl der äusseren Klammer), dann mit {a}.',
+'h.fb2':'Nach dem ersten Schritt: <b>{v}/{a} − 1/{b} = {rhs}</b>',
+'h.fb3':'Schritt 1: {v}/{a} = {rhs1}.<br>Schritt 2: x = <b>{ans}</b>.<br>{probe}: ({ans}/{a} − 1/{b}) · {c}/{d} = {e} ✓',
+'w.screws':'Ein Alu-Profil ist {L} cm lang. Es wird mit {n} gleichmässig verteilten Schrauben verschraubt, wobei der Randabstand {r} cm beträgt. Wie gross ist der Abstand {d} zwischen zwei benachbarten Schrauben? (Angabe in cm)',
+'w.screws.h1':'Strategie: Von der Profilänge {L} werden links und rechts je {r} cm Randabstand abgezogen. Der übrige Balken wird von den {n} Schrauben in {n1} gleiche Abschnitte geteilt.',
+'w.screws.h2':'Die Gleichung lautet: <b>({L} − 2·{r}) = ({n1})·{d}</b>',
+'w.screws.h3':'Schritt 1: {L} − 2·{r} = {rem} cm.<br>Schritt 2: {rem} : {n1} = <b>{ans}</b> cm.<br>{probe}: {n1} · {ans} + 2 · {r} = {L} ✓',
+'w.panels':'Eine Wand ist {W} cm breit. Es werden {n} gleiche Paneelen montiert, dazwischen und an den Rändern {s}-cm-Leisten. Wie breit ist ein Paneel?',
+'w.panels.h1':'Strategie: addiere alle Breiten: {n} gleiche Paneelen der Breite p und {n1} Leisten à {s} cm ergeben zusammen {W} cm.',
+'w.panels.h2':'Die Gleichung lautet: <b>({n})·p + ({n1})·{s} = {W}</b>',
+'w.panels.h3':'Schritt 1: {n1}·{s} = {strip} cm.<br>Schritt 2: {W} − {strip} = {left} cm ⟹ p = {left} : {n} = <b>{ans}</b> cm.<br>{probe}: {n} · {ans} + {n1} · {s} = {W} ✓',
+'w.candles':'Kerze A ist {h1} cm lang und brennt {r1} cm pro Stunde. Kerze B ist {h2} cm lang und brennt {r2} cm pro Stunde. Nach wie vielen Stunden sind beide Kerzen gleich lang?',
+'w.candles.h1':'Strategie: Sei t die Anzahl Stunden. Länge von A nach t Stunden: {h1} − {r1}·t. Länge von B: {h2} − {r2}·t. Setze gleich.',
+'w.candles.h2':'Die Gleichung lautet: <b>{eq}</b>',
+'w.candles.h3':'Schritt 1: {eq} ⟺ {s1}.<br>Schritt 2: t = <b>{ans}</b> Stunden.<br>{probe}: {h1} − {r1}·{ans} = {h2} − {r2}·{ans} = {len} cm ✓',
+'w.taps':'Hahn F1 füllt ein Becken in {t1} Stunden, Hahn F2 in {t2} Stunden. Beide Hähne sind gleichzeitig offen. Wie viele Stunden {t} dauert das Füllen des leeren Beckens?',
+'w.taps.h1':'Strategie: F1 füllt pro Stunde {f1} des Beckens, F2 pro Stunde {f2}. Zusammen pro Stunde: {f1} + {f2}. Die Gesamtzeit ist der Kehrwert.',
+'w.taps.h2':'Gemeinsame Füllrate: <b>1/{t1} + 1/{t2} = {sum} pro Stunde</b>',
+'w.taps.h3':'Schritt 1: {sum} = {sumf} des Beckens pro Stunde.<br>Schritt 2: t = 1 : {sumf} = <b>{ans}</b> Stunden.<br>{probe}: {ans} · ({f1} + {f2}) = 1 Becken ✓',
+'w.animals':'Auf dem Bauernhof stehen {H} Tiere, zusammen haben sie {L} Beine. Es sind nur Enten (2 Beine) und Katzen (4 Beine). Wie viele Enten (x) und wie viele Katzen (y) stehen dort?',
+'w.animals.h1':'Strategie: x = Anzahl Enten, y = Anzahl Katzen. Kopfzählung: x + y = {H}. Beinzählung: 2x + 4y = {L}.',
+'w.animals.h2':'Das Gleichungssystem lautet: <b>I: {e1}</b><br><b>II: {e2}</b>',
+'w.animals.h3':'Schritt 1: I mit 2 multiplizieren und von II subtrahieren: {elim} ⟹ y = <b>{y}</b>.<br>Schritt 2: Rückeinsetzen in I ⟹ x = <b>{x}</b>.<br>Antwort: {x} Enten und {y} Katzen. Probe: 2·{x} + 4·{y} = {L} ✓'
 });
 Object.assign(I18N.en,{
 'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Algebra is the language of dependencies: with x, y &amp; co. we enclose unknowns in arithmetic rules and solve them systematically – the foundation of physics, economics, cryptography and everyday life („3 apples per pear …“).','intro.b2':'<b>A little history:</b> Around 820 AD the Persian mathematician al-Khwarizmi wrote his treatise „Hisab al-jabr wa-l-muqabala“ – about „setting in opposition and balancing“. From „al-jabr“ came our word <b>algebra</b>, from his name the term <b>algorithm</b>.','intro.b3':'<b>Classic paradox problems:</b> The <b>epitaph of Diophantus</b> – a tomb poem tells the life of a mathematician as an equation. The <b>„think of a number“ trick</b> – why does the same result always come out? The <b>hundred-fowls problem</b> – 100 birds for 100 coins: a classic Indian number puzzle.',
@@ -413,11 +455,11 @@ Object.assign(I18N.en,{
 'btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset','confirm.reset':'Really delete all progress?',
 'level.up':'⬆ Level up! New level: {level}','level.down':'⬇ Level reduced. New level: {level}',
 'lvl.1':'Level 1 – Simplify expressions & simple equations (x + a = b, a·x = b)',
-'lvl.2':'Level 2 – Two-step equations & brackets (a·x + b = c, variable on both sides)',
-'lvl.3':'Level 3 – Fractions, decimals & word problems (answer also enterable as fraction)',
+'lvl.2':'Level 2 – Brackets, nested terms & two-step equations (a·x + b = c, variable on both sides)',
+'lvl.3':'Level 3 – Fractions, decimals & word problems (incl. fractional equations; answer also enterable as fraction)',
 'lvl.4':'Level 4 – Systems of equations: substitution & elimination (x and y)',
-'lvl.5':'Level 5 – Systems & pro topics: addition method, word problems, inequalities, absolute values & Vieta',
-'weak.term-eval':'Evaluate expressions','weak.term-coef':'Combine like terms','weak.eq-einfach':'Simple equations','weak.eq-zweischritt':'Two-step equations','weak.eq-seitig':'Variable on both sides','weak.eq-klammern':'Brackets & equations','weak.rat':'Fractions & decimals','weak.text':'Word problems','weak.lgs-eq':'Systems: substitution/equating','weak.lgs-allg':'Systems: addition method','weak.lgs-text':'System word problems',
+'lvl.5':'Level 5 – Systems & pro topics: addition method, word problems, inequalities, absolute values, Vieta & applications (taps, animals)',
+'weak.term-eval':'Evaluate expressions','weak.term-coef':'Combine like terms','weak.eq-einfach':'Simple equations','weak.eq-zweischritt':'Two-step equations','weak.eq-seitig':'Variable on both sides','weak.eq-klammern':'Brackets & equations','weak.rat':'Fractions & decimals','weak.text':'Word problems','weak.lgs-eq':'Systems: substitution/equating','weak.lgs-allg':'Systems: addition method','weak.lgs-text':'System word problems','weak.nest-coef':'Nested brackets','weak.nest-eval':'Nested & evaluate','weak.nest-fact':'Factoring out (GCF)','weak.fraceq-a':'Fractional equations','weak.fraceq-b':'Fractions & brackets','weak.w-screws':'Word problem: screws','weak.w-panels':'Word problem: panels','weak.w-candles':'Word problem: candles','weak.w-taps':'Word problem: water taps','weak.w-animals':'System word problem: animals',
 'basics.h2':'basics --theory','basics.lead':'Algebra quick reference: expressions, brackets, equations, systems of equations – for revision before training.',
 'acc1.title':'1. Expressions, variables, coefficients & constants','acc1.p1':'A <b>variable</b> (e.g. x or y) stands for an unknown number. A <b>coefficient</b> is the number directly in front of the variable (in 3x it is 3), a <b>constant</b> is a term without a variable (in x + 5 it is 5).','acc1.p2':'Only <b>like terms</b> – terms with the same variable combination – may be added or subtracted:','acc1.ex':'Example: 5a + 3b + 2a − b = 7a + 2b',
 'acc2.title':'2. Expanding brackets & distributing','acc2.p1':'Every term inside the bracket is multiplied by the factor in front of it (<b>distributive law</b>):','acc2.p2':'A <b>minus bracket</b> flips all signs inside the bracket:','acc2.p3':'<b>Factoring out</b> is the reverse process:','acc2.ex':'Example: 2(x − 3) + 4x = 2x − 6 + 4x = 6x − 6',
@@ -511,7 +553,49 @@ Object.assign(I18N.en,{
 'w.tick':'2 adults and 3 children pay {c1} € in total. 4 adults and 1 child pay {c2} €. What does an adult ticket (x) and a child ticket (y) cost?',
 'w.tick.h1':'Strategy: x = price of an adult ticket, y = price of a child ticket. Set up the system of equations.',
 'w.tick.h2':'The system of equations is: <b>I: {e1}</b><br><b>II: {e2}</b>',
-'w.tick.h3':'Step 1: Addition method (II × 3 subtracted): {elim} → x = <b>{x}</b>.<br>Step 2: Substitute back → y = <b>{y}</b>.<br>Answer: An adult ticket costs {x} €, a child ticket {y} €.'
+'w.tick.h3':'Step 1: Addition method (II × 3 subtracted): {elim} → x = <b>{x}</b>.<br>Step 2: Substitute back → y = <b>{y}</b>.<br>Answer: An adult ticket costs {x} €, a child ticket {y} €.',
+});
+Object.assign(I18N.en,{
+'t.nestcoef':'Simplify the expression as far as possible and then give the coefficient of <b>{v}</b>:<br><b>{expr}</b>',
+'h.nest1':'Strategy: Work from the outside in. A bracket with a minus sign in front flips <b>all</b> signs inside – curly braces {…} behave exactly like round brackets ( ).',
+'h.nest2':'After removing the inner bracket: <b>{exp2}</b>',
+'h.nest3':'Step 1: {exp2}.<br>Step 2: remove the curly bracket (minus in front): {exp3}.<br>Result: {simp} ⟹ coefficient of {v} = <b>{ans}</b>',
+'t.nesteval':'First simplify the expression, then evaluate it for a = {av} and b = {bv}:<br><b>{expr}</b>',
+'h.nev1':'Strategy: Simplify first (remove brackets, combine like terms) – then substitute. This saves a lot of work.',
+'h.nev2':'Simplified expression: <b>{simp}</b>',
+'h.nev3':'Step 1: {simp}.<br>Step 2: substitute: {sub} = {val}.<br>Result: <b>{ans}</b>',
+'t.nestfact':'Factor out the greatest common factor: <b>{expr} = ▫ · ({inner})</b><br>Which number belongs in the ▫?',
+'h.nf1':'Strategy: Find the GCF (greatest common factor) of the coefficients {c1} and {c2}.',
+'h.nf2':'The GCF of {c1} and {c2} is {g}: {c1} = {g} · {i1} and {c2} = {g} · {i2}.',
+'h.nf3':'So: {expr} = {g} · ({inner}). The number you are looking for is <b>{ans}</b>. Check: expanding gives back {expr} ✓',
+'t.fraca':'Solve the equation for x:<br><b>({p}·{v})/{q} − {r}·{v} = {c}</b>',
+'h.fa1':'Strategy: Combine both terms with x. First compute the coefficients: {p}/{q} − {r} = ({p} − {rq})/{q}.',
+'h.fa2':'Combined: <b>({k})·{v} / {q} = {c}</b>',
+'h.fa3':'Step 1: {k}·{v} = {qc}.<br>Step 2: x = <b>{ans}</b>.<br>{probe}: ({p}·{ans})/{q} − {r}·{ans} = {c} ✓',
+'t.fracb':'Solve the equation for x:<br><b>({v}/{a} − 1/{b}) · {c}/{d} = {e}</b>',
+'h.fb1':'Strategy: Multiply both sides first by {d}/{c} (the reciprocal of the outer factor), then by {a}.',
+'h.fb2':'After the first step: <b>{v}/{a} − 1/{b} = {rhs}</b>',
+'h.fb3':'Step 1: {v}/{a} = {rhs1}.<br>Step 2: x = <b>{ans}</b>.<br>{probe}: ({ans}/{a} − 1/{b}) · {c}/{d} = {e} ✓',
+'w.screws':'An aluminium profile is {L} cm long. It is fastened with {n} equally spaced screws, with an edge margin of {r} cm. How big is the distance {d} between two neighbouring screws? (answer in cm)',
+'w.screws.h1':'Strategy: From the profile length {L}, subtract the edge margin {r} cm on each side. The remaining bar is divided by the {n} screws into {n1} equal sections.',
+'w.screws.h2':'The equation is: <b>({L} − 2·{r}) = ({n1})·{d}</b>',
+'w.screws.h3':'Step 1: {L} − 2·{r} = {rem} cm.<br>Step 2: {rem} : {n1} = <b>{ans}</b> cm.<br>{probe}: {n1} · {ans} + 2 · {r} = {L} ✓',
+'w.panels':'A wall is {W} cm wide. {n} identical panels are mounted, with {s}-cm strips between them and at the edges. How wide is one panel?',
+'w.panels.h1':'Strategy: Add up all widths: {n} identical panels of width p and {n1} strips of {s} cm give {W} cm in total.',
+'w.panels.h2':'The equation is: <b>({n})·p + ({n1})·{s} = {W}</b>',
+'w.panels.h3':'Step 1: {n1}·{s} = {strip} cm.<br>Step 2: {W} − {strip} = {left} cm ⟹ p = {left} : {n} = <b>{ans}</b> cm.<br>{probe}: {n} · {ans} + {n1} · {s} = {W} ✓',
+'w.candles':'Candle A is {h1} cm long and burns {r1} cm per hour. Candle B is {h2} cm long and burns {r2} cm per hour. After how many hours are both candles the same length?',
+'w.candles.h1':'Strategy: Let t be the number of hours. Length of A after t hours: {h1} − {r1}·t. Length of B: {h2} − {r2}·t. Set them equal.',
+'w.candles.h2':'The equation is: <b>{eq}</b>',
+'w.candles.h3':'Step 1: {eq} ⟺ {s1}.<br>Step 2: t = <b>{ans}</b> hours.<br>{probe}: {h1} − {r1}·{ans} = {h2} − {r2}·{ans} = {len} cm ✓',
+'w.taps':'Tap F1 fills a tank in {t1} hours, tap F2 in {t2} hours. Both taps are open at the same time. How many hours {t} does it take to fill the empty tank?',
+'w.taps.h1':'Strategy: F1 fills {f1} of the tank per hour, F2 fills {f2} per hour. Together per hour: {f1} + {f2}. The total time is the reciprocal.',
+'w.taps.h2':'Combined filling rate: <b>1/{t1} + 1/{t2} = {sum} per hour</b>',
+'w.taps.h3':'Step 1: {sum} = {sumf} of the tank per hour.<br>Step 2: t = 1 : {sumf} = <b>{ans}</b> hours.<br>{probe}: {ans} · ({f1} + {f2}) = 1 tank ✓',
+'w.animals':'On a farm there are {H} animals with {L} legs in total. There are only ducks (2 legs) and cats (4 legs). How many ducks (x) and how many cats (y) are there?',
+'w.animals.h1':'Strategy: x = number of ducks, y = number of cats. Head count: x + y = {H}. Leg count: 2x + 4y = {L}.',
+'w.animals.h2':'The system of equations is: <b>I: {e1}</b><br><b>II: {e2}</b>',
+'w.animals.h3':'Step 1: Multiply I by 2 and subtract it from II: {elim} ⟹ y = <b>{y}</b>.<br>Step 2: Substitute back into I ⟹ x = <b>{x}</b>.<br>Answer: {x} ducks and {y} cats. Check: 2·{x} + 4·{y} = {L} ✓'
 });
 /* ---------- quick check quiz ---------- */
 const QUIZ=[
@@ -610,8 +694,80 @@ return mkTask({key:'absnone',level:5,answer:0,pk:'t.absnone',pv:{eq:eq},h1k:'h.a
 const p1=randi(-8,8)||3,q1=randi(-9,9)||2,p=-p1,q=q1;
 const eq=sum([[1,'x²'],[p,'x'],[q,'']])+' = 0';
 return mkTask({key:'vieta',level:5,answer:-p,pk:'t.vieta',pv:{eq:eq},h1k:'h.vieta1',h1p:{},h2k:'h.vieta2',h2p:{p:String(p)},h3k:'h.vieta3',h3p:{p:String(p),q:String(q),ans:String(-p)}})}
+/* ---------- applied generators (EIT.thurgau-style: chapters 2.2, 5.1–5.3, 6) ---------- */
+function gNested(){
+const r=Math.random();
+if(r<0.45){
+const P=randi(15,35),R=randi(3,12),Q=randi(3,15),S=randi(1,14);
+if(S===Q)return gNested();
+const askA=Math.random()<0.5,v=askA?'a':'b';
+const expr=P+'a − {'+Q+'b − ('+R+'a + '+S+'b)}';
+const exp2=P+'a − {'+Q+'b − '+R+'a − '+S+'b}';
+const simp=(P+R)+'a '+ct(S-Q)+'b';
+const ans=askA?P+R:S-Q;
+return mkTask({key:'nest-coef',level:2,answer:ans,pk:'t.nestcoef',pv:{v:v,expr:expr},h1k:'h.nest1',h1p:{},h2k:'h.nest2',h2p:{exp2:exp2},h3k:'h.nest3',h3p:{exp2:exp2,exp3:simp,simp:simp,v:v,ans:String(ans)}})}
+if(r<0.75){
+const P=randi(15,35),R=randi(3,12),Q=randi(3,15),S=randi(1,14);
+if(S===Q)return gNested();
+const av=randi(-4,6)||3,bv=randi(-5,5)||2;
+const expr=P+'a − {'+Q+'b − ('+R+'a + '+S+'b)}';
+const simp=(P+R)+'a '+ct(S-Q)+'b';
+const sub=(P+R)+'·('+fmt(av)+') '+ct(S-Q)+'·('+fmt(bv)+')';
+const val=(P+R)*av+(S-Q)*bv;
+return mkTask({key:'nest-eval',level:2,answer:val,pk:'t.nesteval',pv:{av:String(av),bv:String(bv),expr:expr},h1k:'h.nev1',h1p:{},h2k:'h.nev2',h2p:{simp:simp},h3k:'h.nev3',h3p:{simp:simp,sub:sub,val:String(val),ans:String(val)}})}
+const k1=randi(2,6),k2=randi(2,6),g=gcd(k1,k2);
+if(g===1)return gNested();
+const m=k1/g,n=k2/g;
+const expr=(g*m)+'a '+ct(g*n)+'b',inner=m+'a '+ct(n)+'b';
+return mkTask({key:'nest-fact',level:2,answer:g,pk:'t.nestfact',pv:{expr:expr,inner:inner},h1k:'h.nf1',h1p:{c1:String(g*k1),c2:String(g*k2)},h2k:'h.nf2',h2p:{c1:String(g*k1),c2:String(g*k2),g:String(g),i1:String(m),i2:String(n)},h3k:'h.nf3',h3p:{expr:expr,g:String(g),inner:inner,ans:String(g)}})}
+function gFracEq(){
+const v='x';
+if(Math.random()<0.5){
+const q=rnd([2,3,4,5]),r=randi(1,3),j=rnd([1,2,3,4,5,6]);
+const p=r*q+j;
+const x=randi(1,8);
+if(j*x%q!==0)return gFracEq();
+const c=j*x/q;
+return mkTask({key:'fraceq-a',level:3,answer:x,pk:'t.fraca',pv:{v:v,p:String(p),q:String(q),r:String(r),c:String(c)},h1k:'h.fa1',h1p:{p:String(p),q:String(q),r:String(r),rq:String(r*q)},h2k:'h.fa2',h2p:{k:String(j),q:String(q),v:v,c:String(c)},h3k:'h.fa3',h3p:{v:v,k:String(j),q:String(q),c:String(c),qc:String(j*x),ans:String(x),p:String(p),r:String(r),probe:t('probe')}})}
+const a=rnd([2,3,4]),b=rnd([2,3,4]);
+if(a===b)return gFracEq();
+const c=rnd([2,3,4]),d=rnd([2,3]);
+if(c===d)return gFracEq();
+let x=0,e=0,rhs='',rhs1='',guard=0;
+do{x=randi(2,30);const num=c*(b*x-a);if(num%(a*b*d)!==0)continue;e=num/(a*b*d);if(e<1||e>20)continue;rhs=fmt(e*d/c);rhs1=fmt(e*d/c+1/b);break}while(guard++<80);
+if(guard>=80)return gFracEq();
+const eq='('+v+'/'+a+' − 1/'+b+') · '+c+'/'+d+' = '+fmt(e);
+return mkTask({key:'fraceq-b',level:3,answer:x,pk:'t.fracb',pv:{v:v,a:String(a),b:String(b),c:String(c),d:String(d),e:String(e)},h1k:'h.fb1',h1p:{d:String(d),c:String(c),a:String(a)},h2k:'h.fb2',h2p:{v:v,a:String(a),b:String(b),rhs:rhs},h3k:'h.fb3',h3p:{v:v,a:String(a),rhs1:fmt(rhs1),ans:String(x),b:String(b),c:String(c),d:String(d),e:String(e),probe:t('probe')}})}
+function gTechWord(){
+const r=Math.random();
+if(r<0.4){
+const n=randi(3,6),d=randi(4,9),r0=randi(2,6),L=(n-1)*d+2*r0;
+return mkTask({key:'w-screws',level:3,answer:d,pk:'w.screws',pv:{L:String(L),n:String(n),r:String(r0),d:'d',n1:String(n-1)},h1k:'w.screws.h1',h1p:{L:String(L),r:String(r0),n:String(n),n1:String(n-1)},h2k:'w.screws.h2',h2p:{L:String(L),r:String(r0),d:'d',n1:String(n-1)},h3k:'w.screws.h3',h3p:{L:String(L),r:String(r0),n1:String(n-1),rem:String(L-2*r0),ans:String(d),probe:t('probe')}})}
+if(r<0.7){
+const n=randi(2,5),p=randi(8,20),s=randi(2,6);
+const W=n*p+(n+1)*s;
+return mkTask({key:'w-panels',level:3,answer:p,pk:'w.panels',pv:{W:String(W),n:String(n),p:String(p),s:String(s),n1:String(n+1)},h1k:'w.panels.h1',h1p:{n:String(n),p:String(p),n1:String(n+1),s:String(s),W:String(W)},h2k:'w.panels.h2',h2p:{n:String(n),p:String(p),n1:String(n+1),s:String(s),W:String(W)},h3k:'w.panels.h3',h3p:{n:String(n),p:String(p),s:String(s),n1:String(n+1),strip:String((n+1)*s),left:String(W-(n+1)*s),W:String(W),ans:String(p),probe:t('probe')}})}
+const h1=randi(16,30),r1=randi(5,8),h2=randi(8,14),r2=randi(2,4);
+if(h1<=h2||r2>=r1)return gTechWord();
+const t0=(h1-h2)/(r1-r2);
+if(!Number.isInteger(t0)||t0<1)return gTechWord();
+const len=h1-r1*t0,eq=fmt(h1)+' − '+fmt(r1)+'t = '+fmt(h2)+' − '+fmt(r2)+'t';
+const s1=fmt(r1-r2)+'t = '+fmt(h1-h2);
+return mkTask({key:'w-candles',level:3,answer:t0,pk:'w.candles',pv:{h1:String(h1),r1:String(r1),h2:String(h2),r2:String(r2)},h1k:'w.candles.h1',h1p:{h1:String(h1),r1:String(r1),h2:String(h2),r2:String(r2)},h2k:'w.candles.h2',h2p:{eq:eq},h3k:'w.candles.h3',h3p:{eq:eq,s1:s1,ans:String(t0),h1:String(h1),r1:String(r1),h2:String(h2),r2:String(r2),len:String(len),probe:t('probe')}})}
+function gTapsAnimals(){
+if(Math.random()<0.5){
+const t1=rnd([2,3,4,6]),t2=rnd([3,4,6,8,12]);
+if(t1===t2)return gTapsAnimals();
+const prod=t1*t2,sum=prod/(t1+t2);
+if(!Number.isInteger(sum)||sum<1)return gTapsAnimals();
+const sumf=fmt(1/t1)+' + '+fmt(1/t2);
+return mkTask({key:'w-taps',level:5,kind:'xy',answer:{x:sum,y:1},pk:'w.taps',pv:{t1:String(t1),t2:String(t2),t:'t',f1:'1/'+t1,f2:'1/'+t2,sum:sumf,sumf:fmt(sum)},h1k:'w.taps.h1',h1p:{t1:String(t1),t2:String(t2),f1:'1/'+t1,f2:'1/'+t2},h2k:'w.taps.h2',h2p:{t1:String(t1),t2:String(t2),sum:sumf},h3k:'w.taps.h3',h3p:{sum:sumf,sumf:fmt(1/sum),ans:String(sum),f1:'1/'+t1,f2:'1/'+t2,probe:t('probe')}})}
+const y=randi(2,8),x=randi(3,12),H=x+y,L=2*x+4*y;
+const e1='x + y = '+fmt(H),e2='2x + 4y = '+fmt(L);
+const elim='2x + 4y − (2x + 2y) = '+fmt(L)+' − '+fmt(2*H)+' ⟹ 2y = '+fmt(L-2*H);
+return mkTask({key:'w-animals',level:5,kind:'xy',answer:{x:x,y:y},pk:'w.animals',pv:{H:String(H),L:String(L)},h1k:'w.animals.h1',h1p:{H:String(H),L:String(L)},h2k:'w.animals.h2',h2p:{e1:e1,e2:e2},h3k:'w.animals.h3',h3p:{elim:elim,x:String(x),y:String(y),L:String(L)}})}
 /* ---------- train controller ---------- */
-const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5};
+const GEN={1:genL1,2:()=>rnd([genL2,gNested])(),3:()=>rnd([genL3,gFracEq,gTechWord])(),4:genL4,5:()=>rnd([genL5,gTapsAnimals])()};
 function newTask(){const t2=GEN[DB.level]();cur=t2;unlocked=[];recorded=false;recordTried=false;fbState=null;
 $('trainPrompt').innerHTML=cur.prompt();renderHints();
 $('ansSingle').style.display=cur.kind==='xy'?'none':'flex';$('ansXY').style.display=cur.kind==='xy'?'flex':'none';

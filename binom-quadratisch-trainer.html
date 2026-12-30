@@ -138,10 +138,10 @@ updateSoundButton();
 <h3 data-i18n="start.levels">Level-Auswahl (gezieltes Training)</h3>
 <select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
 <option value="1" data-i18n="lvl.1">1 – Binomische Formeln erkennen &amp; ausmultiplizieren</option>
-<option value="2" data-i18n="lvl.2">2 – Faktorisieren: ausklammern &amp; rückwärts anwenden</option>
+<option value="2" data-i18n="lvl.2">2 – Faktorisieren: ausklammern, rückwärts anwenden &amp; Brüche kürzen</option>
 <option value="3" data-i18n="lvl.3">3 – Einfache quadratische Gleichungen (ohne b / per Ausklammern)</option>
 <option value="4" data-i18n="lvl.4">4 – Vieta &amp; Diskriminante</option>
-<option value="5" data-i18n="lvl.5">5 – Allgemeine quadratische Gleichungen (Mitternachtsformel)</option>
+<option value="5" data-i18n="lvl.5">5 – Allgemeine quadratische Gleichungen (Mitternachtsformel) &amp; Flächen-Anwendungen</option>
 </select>
 <label class="ck"><input type="checkbox" id="chkProg" checked><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
 <p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
@@ -397,7 +397,7 @@ var I18N={
 'nav.home':"← Zur Übersicht",'nav.start':"🏠 Start &amp; Fortschritt",'nav.grundlagen':"📚 Grundlagen &amp; Beweise",'nav.trainer':"🎯 Trainer",'nav.info':"📐 Architektur &amp; Info",
 'start.h2':"./start --fortschritt",'start.lead':"Von den binomischen Formeln über die Faktorzerlegung bis zur quadratischen Formel (Mitternachtsformel) – mit geometrischen Beweisen, 3-stufigen Tipps und adaptiven Stufen.",'start.progress':"Dein Fortschritt",'start.levels':"Level-Auswahl (gezieltes Training)",'start.progmode':"Adaptive Stufung: automatisch hoch &amp; runter",'start.auto':"5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).",'start.manage':"Fortschritt verwalten",
 'stat.solved':"Gelöste Aufgaben",'stat.acc':"Trefferquote",'stat.streak':"Aktuelle Serie",'stat.best':"Beste Serie",'stat.level':"Aktuelles Level",'stat.hints':"Genutzte Tipps",
-'lvl.1':"1 – Binomische Formeln erkennen &amp; ausmultiplizieren",'lvl.2':"2 – Faktorisieren: ausklammern &amp; rückwärts anwenden",'lvl.3':"3 – Einfache quadratische Gleichungen (ohne b / per Ausklammern)",'lvl.4':"4 – Vieta &amp; Diskriminante",'lvl.5':"5 – Allgemeine quadratische Gleichungen (Mitternachtsformel)",
+'lvl.1':"1 – Binomische Formeln erkennen &amp; ausmultiplizieren",'lvl.2':"2 – Faktorisieren: ausklammern, rückwärts anwenden &amp; Brüche kürzen",'lvl.3':"3 – Einfache quadratische Gleichungen (ohne b / per Ausklammern)",'lvl.4':"4 – Vieta &amp; Diskriminante",'lvl.5':"5 – Allgemeine quadratische Gleichungen (Mitternachtsformel) &amp; Flächen-Anwendungen",
 'btn.start':"Training starten",'btn.export':"⇩ Fortschritt exportieren",'btn.reset':"↺ Zurücksetzen",
 'grundlagen.h2':"grundlagen --beweise",'grundlagen.lead':"Die binomischen Formeln als Flächenbilder, die Faktorzerlegung Schritt für Schritt und die visuelle Herleitung der quadratischen Formel – zum Nachschlagen vor dem Training.",
 'acc1.title':"1. Die drei binomischen Formeln – geometrisch erklärt",
@@ -438,7 +438,7 @@ var I18N={
 'nav.home':"← Back to overview",'nav.start':"🏠 Start &amp; progress",'nav.grundlagen':"📚 Basics &amp; proofs",'nav.trainer':"🎯 Trainer",'nav.info':"📐 Architecture &amp; info",
 'start.h2':"./start --progress",'start.lead':"From binomial formulas via factorization to the quadratic formula – with geometric proofs, 3-step hints and adaptive levels.",'start.progress':"Your progress",'start.levels':"Level selection (targeted training)",'start.progmode':"Adaptive leveling: automatically up &amp; down",'start.auto':"5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).",'start.manage':"Manage progress",
 'stat.solved':"Tasks solved",'stat.acc':"Hit rate",'stat.streak':"Current streak",'stat.best':"Best streak",'stat.level':"Current level",'stat.hints':"Hints used",
-'lvl.1':"1 – Recognize &amp; expand binomial formulas",'lvl.2':"2 – Factorize: common factors &amp; reverse use",'lvl.3':"3 – Simple quadratic equations (no b / by factoring)",'lvl.4':"4 – Vieta &amp; discriminant",'lvl.5':"5 – General quadratic equations (quadratic formula)",
+'lvl.1':"1 – Recognize &amp; expand binomial formulas",'lvl.2':"2 – Factorize: common factors, reverse use &amp; simplifying fractions",'lvl.3':"3 – Simple quadratic equations (no b / by factoring)",'lvl.4':"4 – Vieta &amp; discriminant",'lvl.5':"5 – General quadratic equations (quadratic formula) &amp; area applications",
 'btn.start':"Start training",'btn.export':"⇩ Export progress",'btn.reset':"↺ Reset",
 'grundlagen.h2':"basics --proofs",'grundlagen.lead':"The binomial formulas as area diagrams, factorization step by step, and the visual derivation of the quadratic formula – for reference before training.",
 'acc1.title':"1. The three binomial formulas – explained geometrically",
@@ -519,7 +519,7 @@ function accStr(){return DB.total?Math.round(100*DB.ok/DB.total)+'%':'–'}
 function renderStats(){
 $('stTotal').textContent=DB.total;$('stAcc').textContent=accStr();$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;
 $('levelSelect').value=DB.level;$('chkProg').checked=!!DB.prog;
-const weak=[];for(let l=1;l<=5;l++){const s=DB.tasks['l'+l];if(s&&s.w>s.c&&s.w>=2)weak.push(t('weak.l'+l))}
+const weak=[];for(const k of['l1','l2','l3','l4','l5','l2f','l5a']){const s=DB.tasks[k];if(s&&s.w>s.c&&s.w>=2)weak.push(t('weak.'+k))}
 $('weakTypes').innerHTML=weak.length?t('weak.types',{0:weak.join(', ')}):t('weak.none');
 }
 function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=accStr();$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level}
@@ -560,7 +560,22 @@ Object.assign(I18N.de,{
 'feedback.empty':'Bitte gib gueltige Zahl(en) ein – z. B. 12 oder 2; -3.',
 'h9.s1':'Klammere den groessten gemeinsamen Faktor (ggT) aller Terme aus.',
 'h9.s2':'Beide Terme sind durch {0} teilbar.',
-'h9.s3':'{0} = {1}({2})'
+'h9.s3':'{0} = {1}({2})',
+'weak.l2f':'Brüche kürzen','weak.l5a':'Flächen-Anwendungen',
+'cmd.area':'Wie groß ist s? (in cm)','cmd.ffrac':'Kürze so weit wie möglich:',
+'t.side':'Ein Quadrat hat die Seitenlänge s cm. Verlängert man jede Seite um {k} cm, so wächst der Flächeninhalt um {dA} cm².',
+'t.rect':'Ein Rechteck hat die Seiten (s + {a}) cm und (s − {b}) cm. Seine Fläche ist genau so groß wie die eines Quadrats mit der Seitenlänge s cm.',
+'h10.s1':'Verlängere das Quadrat auf jeder Seite um k cm: Der neue Flächeninhalt ist (s + k)².',
+'h10.s2':'1. Binomische Formel: (s + k)² − s² = 2·s·k + k². Hier: 2·s·{k} + {kk} = {dA}.',
+'h10.s3':'Also 2·{k}·s = {dA} − {kk} = {rem} ⟹ s = {s} cm.',
+'h11.s1':'Fläche des Rechtecks: (s + {a})·(s − {b}). Setze sie gleich der Quadratfläche s².',
+'h11.s2':'Ausmultipliziert: s² + {d}·s − {ab} = s² ⟹ {d}·s = {ab}.',
+'h11.s3':'s = {ab} : {d} = {s} cm.',
+'h12.s1a':'3. Binomische Formel rückwärts: x² − c² = (x + c)(x − c).',
+'h12.s1b':'1. Binomische Formel rückwärts: x² + 2·c·x + c² = (x + c)².',
+'h12.s2':'Schreibe den Zähler als Produkt und kürze den gemeinsamen Faktor.',
+'h12.s3a':'(x + {c})·(x − {c}) : (x + {c}) = x − {c}',
+'h12.s3b':'(x + {c})² : (x + {c}) = x + {c}'
 });
 Object.assign(I18N.en,{
 'weak.l1':'Recognizing binomial formulas','weak.l2':'Factorizing','weak.l3':'Simple quadratic equations','weak.l4':'Vieta & discriminant','weak.l5':'Quadratic formula',
@@ -568,7 +583,22 @@ Object.assign(I18N.en,{
 'feedback.empty':'Please enter valid number(s) – e.g. 12 or 2; -3.',
 'h9.s1':'Factor out the greatest common factor (GCF) of all terms.',
 'h9.s2':'Both terms are divisible by {0}.',
-'h9.s3':'{0} = {1}({2})'
+'h9.s3':'{0} = {1}({2})',
+'weak.l2f':'Simplifying fractions','weak.l5a':'Area applications',
+'cmd.area':'What is s? (in cm)','cmd.ffrac':'Simplify as far as possible:',
+'t.side':'A square has side length s cm. If every side is extended by {k} cm, the area grows by {dA} cm².',
+'t.rect':'A rectangle has sides (s + {a}) cm and (s − {b}) cm. Its area is exactly the same as a square with side length s cm.',
+'h10.s1':'Extend the square on every side by k cm: the new area is (s + k)².',
+'h10.s2':'1st binomial formula: (s + k)² − s² = 2·s·k + k². Here: 2·s·{k} + {kk} = {dA}.',
+'h10.s3':'So 2·{k}·s = {dA} − {kk} = {rem} ⟹ s = {s} cm.',
+'h11.s1':'Rectangle area: (s + {a})·(s − {b}). Set it equal to the square area s².',
+'h11.s2':'Expanded: s² + {d}·s − {ab} = s² ⟹ {d}·s = {ab}.',
+'h11.s3':'s = {ab} / {d} = {s} cm.',
+'h12.s1a':'3rd binomial formula in reverse: x² − c² = (x + c)(x − c).',
+'h12.s1b':'1st binomial formula in reverse: x² + 2·c·x + c² = (x + c)².',
+'h12.s2':'Write the numerator as a product and cancel the common factor.',
+'h12.s3a':'(x + {c})·(x − {c}) : (x + {c}) = x − {c}',
+'h12.s3b':'(x + {c})² : (x + {c}) = x + {c}'
 });
 /* ---------- Aufgabengeneratoren (5 Stufen) ---------- */
 function genL1(){
@@ -703,7 +733,46 @@ function genL5(){
   get hints(){return[t('h8.s1'),t('h8.s2',{0:fmt(b),1:b*b,2:a,3:c,4:4*a*c,5:D}),t('h8.s3',{0:fmt(-b),5:D,6:2*a,7:sols.join(' / ')})]},
   ansStr:setStr(ansVals)};
 }
-const GEN=[null,genL1,genL2,genL3,genL4,genL5];/* ---------- Trainer-UI ---------- */
+/* ---------- applied generators (EIT.thurgau-style: 2.2 Brüche kürzen, 5.1–5.3 Flächenanwendungen) ---------- */
+function gFracF(){
+ if(Math.random()<0.5){
+  const c=randi(2,9);
+  const corr='x − '+c,w1='x + '+c,w2='(x − '+c+')²';
+  const opts=[corr,w1,w2];
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp}
+  return{kind:'mc',key:'b5-ffrac',weak:'l2f',opts:opts,correct:opts.indexOf(corr),
+   get prompt(){return t('cmd.ffrac')+'<br><b>(x² − '+(c*c)+') / (x + '+c+')</b>'},
+   get hints(){return[t('h12.s1a'),t('h12.s2'),t('h12.s3a',{c:c})]},
+   get ansStr(){return corr}};
+ }
+ const c=randi(2,9);
+ const corr='x + '+c,w1='x − '+c,w2='(x + '+c+')²';
+ const opts=[corr,w1,w2];
+ for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp}
+ return{kind:'mc',key:'b5-ffrac',weak:'l2f',opts:opts,correct:opts.indexOf(corr),
+  get prompt(){return t('cmd.ffrac')+'<br><b>(x² + '+(2*c)+'x + '+(c*c)+') / (x + '+c+')</b>'},
+  get hints(){return[t('h12.s1b'),t('h12.s2'),t('h12.s3b',{c:c})]},
+  get ansStr(){return corr}};
+}
+function gArea(){
+ if(Math.random()<0.5){
+  const k=randi(1,5),s=randi(2,9);
+  const dA=(s+k)*(s+k)-s*s,rem=dA-k*k;
+  return{kind:'num',key:'b5-side',weak:'l5a',ans:s,
+   get prompt(){return t('t.side',{k:k,dA:dA})+'<br>'+t('cmd.area')},
+   get hints(){return[t('h10.s1'),t('h10.s2',{k:k,kk:k*k,dA:dA}),t('h10.s3',{k:k,dA:dA,kk:k*k,rem:rem,s:s})]},
+   get ansStr(){return s+' cm'}};
+ }
+ let a=randi(2,6),b=randi(1,a-1),guard=0;
+ while((a*b)%(a-b)!==0&&guard++<30){a=randi(2,6);b=randi(1,a-1)}
+ if((a*b)%(a-b)!==0){a=2;b=1}
+ const d=a-b,s=(a*b)/d;
+ return{kind:'num',key:'b5-rect',weak:'l5a',ans:s,
+  get prompt(){return t('t.rect',{a:a,b:b})+'<br>'+t('cmd.area')},
+  get hints(){return[t('h11.s1',{a:a,b:b}),t('h11.s2',{d:d,ab:a*b}),t('h11.s3',{ab:a*b,d:d,s:s})]},
+  get ansStr(){return s+' cm'}};
+}
+const GEN=[null,genL1,function(){return Math.random()<0.3?gFracF():genL2()},genL3,genL4,function(){return Math.random()<0.4?gArea():genL5()}];/* ---------- Trainer-UI ---------- */
 var curTask=null,hintStep=0;
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));

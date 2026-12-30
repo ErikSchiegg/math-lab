@@ -204,7 +204,7 @@ updateSoundButton();
 </div>
 <div class="card">
 <h3 data-i18n="stoch.page.train.quiz">Schnellcheck: Wahr oder Falsch?</h3>
-<p class="muted" data-i18n="stoch.page.train.quizlead">10 Aussagen – entscheide schnell.</p>
+<p class="muted" data-i18n="stoch.page.train.quizlead">13 Aussagen – entscheide schnell.</p>
 <div id="quizList"></div>
 </div>
 </section>
@@ -284,6 +284,12 @@ de:{
 'gen.exp':'Ein Zufallsversuch nimmt die Werte {vals} mit den Wahrscheinlichkeiten {probs} an. Berechne E(X). (Dezimal, ±0,02)',
 'gen.var':'Ein Zufallsversuch nimmt die Werte {vals} mit den Wahrscheinlichkeiten {probs} an. Berechne Var(X). (Dezimal, ±0,02)',
 'gen.std':'Ein Zufallsversuch nimmt die Werte {vals} mit den Wahrscheinlichkeiten {probs} an. Berechne die Standardabweichung σ(X). (Dezimal, ±0,02)',
+'gen.permrep':'Wie viele verschiedene Anordnungen (Permutationen) kann das Wort {word} bilden? (Ganzzahl)',
+'gen.urnat':'Eine Urne enthält {b} schwarze und {w} weiße Kugeln. Es werden 2 Kugeln ohne Zurücklegen gezogen. Wie groß ist P(mindestens eine weiße Kugel)? (Dezimal, ±0,02)',
+'gen.podium':'Bei einem Lauf mit {n} Läufern werden Gold, Silber und Bronze vergeben (Reihenfolge zählt). Wie viele verschiedene Podiumsergebnisse sind möglich? (Ganzzahl)',
+'gen.chairs':'In einer Reihe stehen {n} Stühle, {k} Gäste sollen sitzen (Reihenfolge zählt). Wie viele Möglichkeiten gibt es? (Ganzzahl)',
+'gen.committeeG':'Aus {g} Mädchen und {b} Jungen soll eine 4er-Gruppe nur aus Mädchen gebildet werden. Wie viele Möglichkeiten gibt es? (Ganzzahl)',
+'gen.committeeA':'Aus {g} Mädchen und {b} Jungen soll eine beliebige 4er-Gruppe gebildet werden. Wie viele Möglichkeiten gibt es? (Ganzzahl)',
 'tree.with':'mit Zurücklegen','tree.without':'ohne Zurücklegen',
 'urn.ev.rr':'zwei Rote','urn.ev.rw':'erst Rot, dann Weiß','urn.ev.wr':'erst Weiß, dann Rot','urn.ev.ww':'zwei Weiße','urn.ev.r':'Rot','urn.ev.w':'Weiß','urn.ev.exact1':'genau {k} Rote',
 'lang.loaded':'Sprache "{code}" geladen.','lang.failed':'Sprache konnte nicht geladen werden (offline?).','lang.installed':'Installiert','lang.none':'Keine Zusatzsprache installiert.',
@@ -307,7 +313,7 @@ en:{
 'stoch.basics.a3.sum':'3 · Laplace probability &amp; tree diagram','stoch.basics.a3.p1':'Equally likely outcomes: <span class="formula">P(E) = <span class="frac"><span class="top">favourable cases</span><span class="bot">all cases</span></span>, &nbsp; 0 ≤ P(E) ≤ 1</span> For multi-step experiments: <b>multiplication rule</b> (paths) and <b>addition rule</b> (targets). With replacement =&gt; same probabilities; without replacement =&gt; they change.','stoch.basics.a3.exp':'Explorer: 2-step tree diagram (urn)','stoch.basics.a3.with':'with replacement','stoch.basics.a3.without':'without replacement','stoch.basics.a3.tree':'P(RR), P(RW), P(WR), P(WW) – paths multiply.',
 'stoch.basics.a4.sum':'4 · Binomial distribution &amp; Pascal\'s triangle','stoch.basics.a4.p1':'n independent trials with success probability p: <span class="formula">P(X=k) = C(n,k)·p<sup>k</sup>·(1−p)<sup>n−k</sup></span> The binomial coefficient sits in row n of Pascal\'s triangle; each number is the sum of the two above it.','stoch.basics.a4.exp':'Explorer: binomial distribution','stoch.basics.a4.barcap':'Bar chart: P(X=k) for k = 0…n.','stoch.basics.a4.pascal':'Pascal\'s triangle (n = 0…8)','stoch.basics.a4.pascalcap':'Row n contains C(n,0)…C(n,n).',
 'stoch.page.train.title':'Trainer','stoch.page.train.lead':'Answer tasks matching your level. Use the hints if you get stuck.',
-'stoch.page.train.level':'Level:','stoch.page.train.streak':'Streak:','stoch.page.train.solved':'Solved:','stoch.page.train.check':'✓ Check','stoch.page.train.new':'↻ New task','stoch.page.train.hint1':'💡 Hint 1','stoch.page.train.hint2':'💡 Hint 2','stoch.page.train.hint3':'💡 Solution','stoch.page.train.quiz':'Quick check: True or False?','stoch.page.train.quizlead':'10 statements – decide fast.',
+'stoch.page.train.level':'Level:','stoch.page.train.streak':'Streak:','stoch.page.train.solved':'Solved:','stoch.page.train.check':'✓ Check','stoch.page.train.new':'↻ New task','stoch.page.train.hint1':'💡 Hint 1','stoch.page.train.hint2':'💡 Hint 2','stoch.page.train.hint3':'💡 Solution','stoch.page.train.quiz':'Quick check: True or False?','stoch.page.train.quizlead':'13 statements – decide fast.',
 'stoch.page.info.title':'Architecture &amp; Info','stoch.page.info.lead':'This tool is a single HTML file with no dependencies and runs completely offline.',
 'stoch.page.info.tech':'Technology','stoch.page.info.th.area':'Area','stoch.page.info.th.detail':'Detail','stoch.page.info.r1':'Storage','stoch.page.info.r2':'Languages','stoch.page.info.r3':'Sound','stoch.page.info.r4':'Level logic',
 'stoch.page.info.formulas':'Formula overview','stoch.page.info.f1':'Arrangements of all n objects.','stoch.page.info.f2':'k from n, order counts.','stoch.page.info.f3':'k from n, no order.','stoch.page.info.f4':'favourable / all cases.','stoch.page.info.f5':'Binomial distribution C(n,k)p^k(1−p)^(n−k).','stoch.page.info.f6':'Expected value; for binomial n·p.','stoch.page.info.f7':'Variance; for binomial n·p·(1−p).','stoch.page.info.f8':'Standard deviation = √variance.','stoch.page.info.about':'About','stoch.page.info.aboutp':'Module 20 of the math-lab series: combinatorics, probability &amp; statistics. Part of <a href="./index.html">math-lab</a>.',
@@ -325,6 +331,12 @@ en:{
 'gen.exp':'A random variable takes the values {vals} with probabilities {probs}. Compute E(X). (decimal, ±0.02)',
 'gen.var':'A random variable takes the values {vals} with probabilities {probs}. Compute Var(X). (decimal, ±0.02)',
 'gen.std':'A random variable takes the values {vals} with probabilities {probs}. Compute the standard deviation σ(X). (decimal, ±0.02)',
+'gen.permrep':'How many different arrangements (permutations) can the word {word} have? (integer)',
+'gen.urnat':'An urn contains {b} black and {w} white balls. Two balls are drawn without replacement. What is P(at least one white ball)? (decimal, ±0.02)',
+'gen.podium':'In a race with {n} runners, gold, silver and bronze are awarded (order matters). How many different podium results are possible? (integer)',
+'gen.chairs':'There are {n} chairs in a row and {k} guests should sit (order matters). How many possibilities are there? (integer)',
+'gen.committeeG':'A group of 4 should be formed from {g} girls and {b} boys, consisting only of girls. How many possibilities are there? (integer)',
+'gen.committeeA':'An arbitrary group of 4 should be formed from {g} girls and {b} boys. How many possibilities are there? (integer)',
 'tree.with':'with replacement','tree.without':'without replacement',
 'urn.ev.rr':'two red','urn.ev.rw':'first red, then white','urn.ev.wr':'first white, then red','urn.ev.ww':'two white','urn.ev.r':'red','urn.ev.w':'white','urn.ev.exact1':'exactly {k} red',
 'lang.loaded':'Language "{code}" loaded.','lang.failed':'Language could not be loaded (offline?).','lang.installed':'Installed','lang.none':'No extra language installed.',
@@ -343,7 +355,10 @@ const QUIZ=[
 {de:'C(n,k) = C(n, n−k) für alle n, k.',en:'C(n,k) = C(n, n−k) for all n, k.',ok:true,ede:'Symmetrie: k wählen oder die restlichen n−k weglassen.',een:'Symmetry: choose k or leave out the other n−k.'},
 {de:'Bei Binomialverteilung mit n=10 und p=0,5 ist E(X) = 2,5.',en:'For a binomial distribution with n=10 and p=0.5, E(X) = 2.5.',ok:false,ede:'E(X) = n·p = 10·0,5 = 5.',een:'E(X) = n·p = 10·0.5 = 5.'},
 {de:'Die Standardabweichung ist die Wurzel aus der Varianz.',en:'The standard deviation is the square root of the variance.',ok:true,ede:'σ = √Var(X).',een:'σ = √Var(X).'},
-{de:'Ohne Zurücklegen bleiben die Zugwahrscheinlichkeiten im zweiten Schritt gleich.',en:'Without replacement, the draw probabilities stay the same in the second step.',ok:false,ede:'Sie ändern sich: die Urne ist kleiner und die Zusammensetzung anders.',een:'They change: the urn is smaller and its composition differs.'}
+{de:'Ohne Zurücklegen bleiben die Zugwahrscheinlichkeiten im zweiten Schritt gleich.',en:'Without replacement, the draw probabilities stay the same in the second step.',ok:false,ede:'Sie ändern sich: die Urne ist kleiner und die Zusammensetzung anders.',een:'They change: the urn is smaller and its composition differs.'},
+{de:'Das Wort ANANAS hat 6! = 720 verschiedene Schreibweisen.',en:'The word ANANAS has 6! = 720 different spellings.',ok:false,ede:'Bei wiederholten Buchstaben teilt man durch die Fakultäten der Wiederholungen: 6!/(3!·2!·1!) = 60.',een:'With repeated letters you divide by the factorials of the repeats: 6!/(3!·2!·1!) = 60.'},
+{de:'P(mindestens ein Erfolg) rechnet man oft als 1 − P(gar kein Erfolg).',en:'P(at least one success) is often computed as 1 − P(no success).',ok:true,ede:'Gegenereignis-Regel: „mindestens eine“ ist das Komplement von „keine“.',een:'Complement rule: “at least one” is the complement of “none”.'},
+{de:'Bei der Auswahl einer 4er-Gruppe aus 20 Personen ist die Reihenfolge egal → C(20,4) = 4845.',en:'When choosing a group of 4 from 20 people, order does not matter → C(20,4) = 4845.',ok:true,ede:'Ohne Reihenfolge zählt man Kombinationen: C(20,4) = 20·19·18·17/(4·3·2·1) = 4845.',een:'Without order we count combinations: C(20,4) = 20·19·18·17/(4·3·2·1) = 4845.'}
 ];
 let DB=(function(){try{const r=JSON.parse(localStorage.getItem(DBKEY));if(r&&typeof r==='object'){const d=Object.assign({level:1,solved:0,attempts:0,streak:0,best:0,wins:0,losses:0,badges:{},quiz:{}},r);d.badges=d.badges||{};d.quiz=d.quiz||{};return d}}catch(e){}return{level:1,solved:0,attempts:0,streak:0,best:0,wins:0,losses:0,badges:{},quiz:{}}})();
 function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
@@ -394,7 +409,15 @@ bi('P = '+(Math.round(a*10000)/10000),'P = '+(Math.round(a*10000)/10000))]);
 }
 },
 3:function(){
-const kind=pick(['n!','V','C']);
+const kind=pick(['n!','V','C','permrep']);
+if(kind==='permrep'){
+const w=pick([['ANANAS',[3,2,1]],['BANANE',[2,2,1,1]],['MAMA',[2,2]],['OTTO',[2,2]],['BALLON',[2,2,1,1]],['ANANA',[3,2]]]),word=w[0],cnts=w[1];
+let den=1;for(const c of cnts)den*=fact(c);const a=fact(word.length)/den;
+return P(tplLang('de','gen.permrep',{word}),tplLang('en','gen.permrep',{word}),a,0,[
+bi('Bei wiederholten Buchstaben: n! geteilt durch die Fakultäten der Wiederholungen.','With repeated letters: n! divided by the factorials of the repeats.'),
+bi(word.length+'! / ('+cnts.map(c=>c+'!').join('·')+') = '+fmtInt(fact(word.length),'de')+' / '+fmtInt(den,'de'),word.length+'! / ('+cnts.map(c=>c+'!').join('·')+') = '+fmtInt(fact(word.length),'en')+' / '+fmtInt(den,'en')),
+bi(word.length+'! / ('+cnts.map(c=>c+'!').join('·')+') = '+a,word.length+'! / ('+cnts.map(c=>c+'!').join('·')+') = '+a)]);
+}
 if(kind==='n!'){const n=rnd(4,7),a=fact(n);
 return P(tplLang('de','gen.pvk',{formula:'n!',n,k:'–'}),tplLang('en','gen.pvk',{formula:'n!',n,k:'–'}),a,0,[
 bi('n! = n·(n−1)·…·2·1','n! = n·(n−1)·…·2·1'),
@@ -413,7 +436,15 @@ bi('Zähler: '+Array.from({length:k},(_,i)=>n-i).join('·')+'; Nenner: '+k+'! = 
 bi('C('+n+','+k+') = '+a,'C('+n+','+k+') = '+a)]);
 },
 4:function(){
-if(Math.random()<0.5){
+const r0=Math.random();
+if(r0<0.35){
+const b=rnd(2,5),w=rnd(4,7),N=b+w;
+const a=1-(b/N)*((b-1)/(N-1));
+return P(tplLang('de','gen.urnat',{b,w}),tplLang('en','gen.urnat',{b,w}),a,0.02,[
+bi('Gegenereignis: P(mindestens eine Weiße) = 1 − P(beide schwarz).','Complement: P(at least one white) = 1 − P(both black).'),
+bi('P(beide schwarz) = '+b+'/'+N+' · '+(b-1)+'/'+(N-1)+' = '+(Math.round((b/N)*((b-1)/(N-1))*10000)/10000),'P(both black) = '+b+'/'+N+' · '+(b-1)+'/'+(N-1)+' = '+(Math.round((b/N)*((b-1)/(N-1))*10000)/10000)),
+bi('P = 1 − '+(Math.round((b/N)*((b-1)/(N-1))*10000)/10000)+' = '+(Math.round(a*10000)/10000),'P = 1 − '+(Math.round((b/N)*((b-1)/(N-1))*10000)/10000)+' = '+(Math.round(a*10000)/10000))]);
+}else if(r0<0.7){
 const r=rnd(2,4),w=rnd(1,4),rep=Math.random()<0.5,N=r+w;
 const ev=pick([['urn.ev.rr',null],['urn.ev.exact1',1]]);
 let a,evDE,evEN;
@@ -437,6 +468,30 @@ bi('P(X='+k+') ≈ '+(Math.round(a*10000)/10000),'P(X='+k+') ≈ '+(Math.round(a
 }
 },
 5:function(){
+const kind=pick(['E','Var','std','podium','chairs','committee']);
+if(kind==='podium'){
+const n=rnd(6,10),a=n*(n-1)*(n-2);
+return P(tplLang('de','gen.podium',{n}),tplLang('en','gen.podium',{n}),a,0,[
+bi('Reihenfolge zählt → Variation: V(n,3) = n·(n−1)·(n−2).','Order matters → variation: V(n,3) = n·(n−1)·(n−2).'),
+bi('V('+n+',3) = '+n+'·'+(n-1)+'·'+(n-2),'V('+n+',3) = '+n+'·'+(n-1)+'·'+(n-2)),
+bi('V('+n+',3) = '+a,'V('+n+',3) = '+a)]);
+}
+if(kind==='chairs'){
+const n=rnd(6,9),k=rnd(2,4);let a=1;for(let i=0;i<k;i++)a*=n-i;
+return P(tplLang('de','gen.chairs',{n,k}),tplLang('en','gen.chairs',{n,k}),a,0,[
+bi('Reihenfolge zählt → Variation: V(n,k) = n·(n−1)·…·(n−k+1).','Order matters → variation: V(n,k) = n·(n−1)·…·(n−k+1).'),
+bi('V('+n+','+k+') = '+Array.from({length:k},(_,i)=>n-i).join('·'),'V('+n+','+k+') = '+Array.from({length:k},(_,i)=>n-i).join('·')),
+bi('V('+n+','+k+') = '+a,'V('+n+','+k+') = '+a)]);
+}
+if(kind==='committee'){
+const g=rnd(5,8),b=rnd(3,6),allGirls=Math.random()<0.5;
+const a=allGirls?binom(g,4):binom(g+b,4);
+const key=allGirls?'gen.committeeG':'gen.committeeA';
+return P(tplLang('de',key,{g,b}),tplLang('en',key,{g,b}),a,0,[
+bi(allGirls?'Ohne Reihenfolge → Kombination: C(g,4) nur aus den Mädchen wählen.':'Ohne Reihenfolge → Kombination: C(g+b,4) aus allen Personen wählen.','No order → combination: choose C(g,4) from the girls only.'),
+bi('Zähler: '+(allGirls?Array.from({length:4},(_,i)=>g-i).join('·'):Array.from({length:4},(_,i)=>g+b-i).join('·'))+'; Nenner: 4! = 24','Numerator: '+(allGirls?Array.from({length:4},(_,i)=>g-i).join('·'):Array.from({length:4},(_,i)=>g+b-i).join('·'))+'; denominator: 4! = 24'),
+bi('C('+(allGirls?g:g+b)+',4) = '+a,'C('+(allGirls?g:g+b)+',4) = '+a)]);
+}
 const dist=pick([
 {vals:[1,2,3],probs:[0.2,0.5,0.3]},
 {vals:[0,1,2],probs:[0.25,0.5,0.25]},
@@ -445,7 +500,6 @@ const dist=pick([
 {vals:[-1,0,1],probs:[0.2,0.6,0.2]}]);
 const E=dist.vals.reduce((s,x,i)=>s+x*dist.probs[i],0);
 const V=dist.vals.reduce((s,x,i)=>s+(x-E)*(x-E)*dist.probs[i],0);
-const kind=pick(['E','Var','std']);
 const a=kind==='E'?E:(kind==='Var'?V:Math.sqrt(V));
 const valsDE=dist.vals.join('; '),probsDE=dist.probs.map(p=>String(p).replace('.',',')).join('; ');
 const probsEN=dist.probs.map(p=>String(p)).join('; ');

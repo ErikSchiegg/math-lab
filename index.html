@@ -124,7 +124,7 @@ h2::before{content:"$ ";color:var(--dim)}
 @media(min-width:761px){
   .hero{display:flex;align-items:center;gap:32px}
   .hero-text{flex:1;min-width:0}
-  .hero-dodeca{display:block;flex:0 0 auto}
+  .hero-dodeca{display:block;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(88,166,255,.18))}
 }
 /* Lernpfad-Stationen farbig wie die Modul-Karten (--ca) */
 .path-card{margin-bottom:24px}
@@ -308,20 +308,7 @@ a.lp-step:hover,a.lp-step:focus-visible{transform:translateY(-1px);border-color:
         <div id="searchResults" class="search-results" style="display:none" role="listbox"></div>
       </div>
     </div>
-    <svg class="hero-dodeca" viewBox="0 0 180 160" width="136" height="121" aria-hidden="true">
-      <!-- Außenkontur (Sechseck-Silhouette) -->
-      <polygon points="62,14 118,14 166,80 118,146 62,146 14,80"
-               fill="rgba(227,179,65,0.14)" stroke="#e3b341" stroke-width="2" stroke-linejoin="round"/>
-      <!-- Zentrales vorderes Fünfeck (leicht nach rechts verschoben, vertikale linke Kante) -->
-      <polygon points="74,48 122,36 150,80 122,124 74,112"
-               fill="rgba(227,179,65,0.22)" stroke="#e3b341" stroke-width="2" stroke-linejoin="round"/>
-      <!-- Verbindungskanten nach außen -->
-      <line x1="62" y1="14" x2="74" y2="48" stroke="#e3b341" stroke-width="1.8"/>
-      <line x1="118" y1="14" x2="122" y2="36" stroke="#e3b341" stroke-width="1.8"/>
-      <line x1="166" y1="80" x2="150" y2="80" stroke="#e3b341" stroke-width="1.8"/>
-      <line x1="118" y1="146" x2="122" y2="124" stroke="#e3b341" stroke-width="1.8"/>
-      <line x1="62" y1="146" x2="74" y2="112" stroke="#e3b341" stroke-width="1.8"/>
-    </svg>
+    <img class="hero-dodeca" src="./Dodecahedron.svg" alt="" aria-hidden="true" width="136" height="136">
   </div>
 
   <div class="info-card path-card">

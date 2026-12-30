@@ -34,6 +34,7 @@ details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:1
 .sidebar-logo{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center;background:transparent}.sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}.sidebar-logo img:hover{opacity:1}
 #mobnav{display:none}
 @media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+.intro-limit{border-left:3px solid var(--purple);background:#080c14;border-radius:8px;padding:12px 14px;margin-top:12px}.intro-limit h4{font-size:14px;color:var(--purple);margin-bottom:6px}.intro-limit p{font-size:14px;line-height:1.6}
 </style>
 </head><body>
 <button id="hamburger" title="Menü umschalten">☰</button>
@@ -115,6 +116,7 @@ updateSoundButton();
 <p data-i18n="t2.intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Trigonometrie II vertieft die Grundlagen: Bogenmaß statt Gradmaß, Sinus- und Kosinussatz für beliebige Dreiecke, Additionstheoreme für verschobene Wellen. Damit lassen sich Dinge berechnen, die man nicht direkt messen kann – von Berg Höhen bis zu Satellitenbahnen.</p>
 <p data-i18n="t2.intro.b2"><b>Kleine Geschichte:</b> Ptolemäus (um 150 n. Chr.) gab die Sehnenfunktion als Wiege der Trigonometrie heraus; arabischen Mathematikern (al-Battani, Abu al-Wafa) verdanken wir die heutigen Sinus-/Tangens-Funktionen. Simon Stevin führte 1579 die Bogenmaß-Idee ein – erst Euler machte Radiant und Analysis untrennbar.</p>
 <p data-i18n="t2.intro.b3"><b>Klassische Paradeprobleme:</b> <b>Grad oder Bogenmaß?</b> – warum ist π der natürlichste Winkel? <b>SSW-Fall</b> – zwei Seiten und ein Winkel bestimmen das Dreieck nicht eindeutig: die „Ambiguität“. <b>Additionstheoreme</b> – wie rechnet man sin(75°), ohne den Taschenrechner?</p>
+<div class="intro-limit"><h4 data-i18n="t2.intro.limit.title">🧠 Grenze der Vorhersage: Periodik vs. Chaos</h4><p data-i18n="t2.intro.limit.text">Auch wenn Sinus und Kosinus perfekt periodisch sind: Schon die Überlagerung weniger Frequenzen oder winzige Abweichungen bei Startwerten machen langfristige Vorhersagen (Chaos) praktisch unmöglich.</p></div>
 </div>
 </details>
 <details class="acc" open><summary data-i18n="t2.g1.title">1 · Einheitskreis &amp; Bogenmaß</summary><div class="acc-body">
@@ -242,6 +244,7 @@ function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,''
 function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
 /* ---------- i18n ---------- */
 const I18N={de:{},en:{}};
+Object.assign(I18N.de,{"t2.intro.limit.title":"🧠 Grenze der Vorhersage: Periodik vs. Chaos","t2.intro.limit.text":"Auch wenn Sinus und Kosinus perfekt periodisch sind: Schon die Überlagerung weniger Frequenzen oder winzige Abweichungen bei Startwerten machen langfristige Vorhersagen (Chaos) praktisch unmöglich."});Object.assign(I18N.en,{"t2.intro.limit.title":"🧠 Limit of prediction: Periodicity vs. chaos","t2.intro.limit.text":"Even though sine and cosine are perfectly periodic, combining just a few frequencies or tiny changes in initial values can make long-term prediction practically impossible."});
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('trig2TrainerExternalLangs')||'{}');
 const URL_LANG=new URLSearchParams(location.search).get('lang');
 let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';

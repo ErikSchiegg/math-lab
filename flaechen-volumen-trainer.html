@@ -130,6 +130,7 @@ updateSoundButton();
 <div class="intro-card teal"><h4>📜</h4><p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Nach den Nil-Flutkatastrophen musste Ägypten Feldgrenzen neu vermessen – daher stammt das Wort Geometrie („Erdmessung“) angeblich aus genau dieser Praxis. Archimedes berechnete das Kugelvolumen zu 4/3·π·r³ und verlangte sich eine Kugel mit Zylinder als Grabmal – eine Inschrift, die man noch heute wiederfindet.</p></div>
 <div class="intro-card orange"><h4>🧩</h4><p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> Die <b>Krone des Hiero</b> – wie erkannte Archimedes im Bad, ob die Goldkrone echt war? (Prinzip des verdrängten Wassers.) <b>Quadrat-Kubus-Gesetz</b> – warum brauchen Tiere mit großer Körpergröße im Maßstab viel kräftigere Beine? (Galilei.) <b>1 Liter = 1 dm³</b> – die verblüffende Brücke zwischen Volumen- und Flächenmaßen, die genau so konstruiert ist.</p></div>
 </div>
+<div class="intro-limit"><h4 data-i18n="intro.limit.title">🧠 Grenze der Konstruktion: Die Quadratur des Kreises</h4><p data-i18n="intro.limit.text">Ein Kreis lässt sich mit Zirkel und Lineal allein nicht exakt in ein flächengleiches Quadrat umwandeln, weil π transzendent ist (Lindemann, 1882).</p></div>
 </div>
 </details>
 <details class="acc" open>
@@ -421,6 +422,7 @@ function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,''
 function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
 /* ---------- i18n ---------- */
 const I18N={de:{},en:{}};
+Object.assign(I18N.de,{"intro.limit.title":"🧠 Grenze der Konstruktion: Die Quadratur des Kreises","intro.limit.text":"Ein Kreis lässt sich mit Zirkel und Lineal allein nicht exakt in ein flächengleiches Quadrat umwandeln, weil π transzendent ist (Lindemann, 1882)."});Object.assign(I18N.en,{"intro.limit.title":"🧠 Limit of construction: Squaring the circle","intro.limit.text":"A circle cannot be constructed into a square of equal area using only compass and straightedge, because π is transcendental (Lindemann, 1882)."});
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('flaechenVolumenTrainerExternalLangs')||'{}');
 const URL_LANG=new URLSearchParams(location.search).get('lang');
 let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';

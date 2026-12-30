@@ -214,6 +214,7 @@ updateSoundButton();
 <div class="intro-card teal"><h4>📜</h4><p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Babylonier und griechische Astronomen wie Hipparch (um 150 v. Chr.) und Ptolemäus (um 150 n. Chr.) entwickelten Sehnen-Tabellen für Sternkarten. Im 15. Jahrhundert regte Regiomontanus die eigenständige Entwicklung an; Euler machte Sinus und Kosinus zum Fundament der Analysis.</p></div>
 <div class="intro-card orange"><h4>🧩</h4><p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Warum sind Winkelperioden?</b> – 360° und 0° beschreiben dieselbe Richtung. <b>sin(x)/x gegen 0</b> – die „verschwundene“ Stelle, die paradoxerweise gerade 1 ist. <b>Der Satz des Pythagoras als Kosinus</b> – wie hängt ein Winkel mit einem Seitenverhältnis zusammen?</p></div>
 </div>
+<div class="intro-limit"><h4 data-i18n="intro.limit.title">🧠 Grenze der Konstruktion: Dreiteilung des Winkels</h4><p data-i18n="intro.limit.text">Mit Zirkel und Lineal lässt sich kein beliebiger Winkel exakt in drei gleiche Teile zerlegen (Wantzel, 1837).</p></div>
 </div>
 </details>
 <details class="acc" open>
@@ -376,6 +377,7 @@ function fmt(x){let r=Math.round(x*100)/100;if(Object.is(r,-0))r=0;if(Number.isI
 function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:cm²|cm|m²|m|°|grad|zoll)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
 function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}/* ---------- i18n ---------- */
 const I18N={de:{},en:{}};
+Object.assign(I18N.de,{"intro.limit.title":"🧠 Grenze der Konstruktion: Dreiteilung des Winkels","intro.limit.text":"Mit Zirkel und Lineal lässt sich kein beliebiger Winkel exakt in drei gleiche Teile zerlegen (Wantzel, 1837)."});Object.assign(I18N.en,{"intro.limit.title":"🧠 Limit of construction: Angle trisection","intro.limit.text":"An arbitrary angle cannot be exactly divided into three equal parts using only compass and straightedge (Wantzel, 1837)."});
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('trigTrainerExternalLangs')||'{}');
 const URL_LANG=new URLSearchParams(location.search).get('lang');
 let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';

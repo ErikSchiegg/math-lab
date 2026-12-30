@@ -83,6 +83,7 @@ table.vt{border-collapse:collapse;margin:8px 0}table.vt th,table.vt td{border:1p
   body.lm-printing main{display:none!important}
   body.lm-printing #printSheet{display:block!important}
 }
+.intro-limit{border-left:3px solid var(--purple);background:#080c14;border-radius:8px;padding:12px 14px;margin-top:12px}.intro-limit h4{font-size:14px;color:var(--purple);margin-bottom:6px}.intro-limit p{font-size:14px;line-height:1.6}
 </style>
 </head><body>
 <button id="hamburger" title="Menü umschalten">☰</button>
@@ -162,6 +163,7 @@ updateSoundButton();
 <p data-i18n="fn.intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Funktionen beschreiben Abhängigkeiten: Jeder Eingabewert x wird auf genau einen Ausgabewert f(x) abgebildet. Sie sind die Sprache, in der Mathematik Naturgesetze formuliert – Bewegung, Wachstum, Zinsen, Wellen und Kurse. Ohne Funktionsdenken gibt es keine Analysis, keine Physik, keine Datenanalyse und keine Simulationen.</p>
 <p data-i18n="fn.intro.b2"><b>Kleine Geschichte:</b> Das Wort „Funktion“ prägte Gottfried Wilhelm Leibniz (1673/1692). Descartes verband 1637 Algebra und Geometrie durch das Koordinatensystem – plötzlich waren Kurven Gleichungen. Leonhard Euler (18. Jh.) etablierte die Notation f(x) und den modernen Abhängigkeitsbegriff; der Vertikalentest ist Didaxe daraus: Nur so wird sichtbar, warum Kreise „keine Funktionen“ sind.</p>
 <p data-i18n="fn.intro.b3"><b>Klassische Paradeprobleme:</b> Der Kreis x² + y² = 100 ist eine völlig „gute“ Kurve – aber keine Funktion, denn eine vertikale Linie schneidet ihn doppelt. Die <b>Dirichlet-Funktion</b> (1 für rationale, 0 für irrationale x) ist nirgends stetig und lässt sich nie zeichnen: Gezeichnetes ist nur ein winziger Bruchteil aller Funktionen. Und <b>exponentielles Wachstum</b> sprengt jede Intuition: 0,1 mm dickes Papier 42-mal gefaltet – seine Dicke überschreitet die Monddistanz.</p>
+<div class="intro-limit"><h4 data-i18n="fn.intro.limit.title">🧠 Grenze der Anschauung: Stetig, aber nirgends differenzierbar</h4><p data-i18n="fn.intro.limit.text">Unsere Intuition sagt: Jede glatte Linie hat eine Steigung. Tatsächlich gibt es stetige Kurven (z. B. die Weierstraß-Funktion), die an keinem einzigen Punkt eine Tangente besitzen.</p></div>
 </div>
 </details>
 <details class="acc" open><summary data-i18n="fn.g1.title">1 · Funktionsbegriff &amp; Vertikalentest</summary><div class="acc-body">
@@ -351,6 +353,7 @@ var I18N={'de':{
 'fn.cheat.t1':"Linear function",'fn.cheat.t2':"Quadratic function",'fn.cheat.t3':"Quadratic formula (p-q)",'fn.cheat.t4':"Exponential function",'fn.cheat.t5':"Logarithm",'fn.cheat.t6':"Inverse function",'fn.cheat.t7':"Rational function",'fn.cheat.t8':"Transformations",'fn.cheat.t9':"Slope & grade",'fn.cheat.t10':"Growth types",'fn.cheat.d9':"Horizontal length dx vs. slope length s: s = √(dx² + dy²) · grade in % = (dy/dx)·100 · in ‰ = (dy/dx)·1000",'fn.cheat.d10':"Linear: constant difference · quadratic: constant 2nd difference · exponential: constant factor · doubling: N(t) = N₀·2ᵗ",
 }
 };/* ---------- helpers ---------- */
+Object.assign(I18N.de,{"fn.intro.limit.title":"🧠 Grenze der Anschauung: Stetig, aber nirgends differenzierbar","fn.intro.limit.text":"Unsere Intuition sagt: Jede glatte Linie hat eine Steigung. Tatsächlich gibt es stetige Kurven (z. B. die Weierstraß-Funktion), die an keinem einzigen Punkt eine Tangente besitzen."});Object.assign(I18N.en,{"fn.intro.limit.title":"🧠 Limit of intuition: Continuous, yet nowhere differentiable","fn.intro.limit.text":"Intuition suggests every continuous line has a slope. Yet continuous curves exist (e.g. the Weierstrass function) that have no tangent anywhere."});
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));

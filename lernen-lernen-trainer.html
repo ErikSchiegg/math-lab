@@ -131,6 +131,7 @@ updateSoundButton();
 <div class="intro-card teal"><h4>📜</h4><p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Die Loci-Methode (Gedächtnispalast) geht auf den griechischen Rhetoriker Simonides von Keos zurück – überliefert, nachdem sein Symposion eingestürzt war: Überlebende erkannten die Opfer wieder, weil jeder Gast an einem anderen Platz gesessen hatte. Seit Antike nutzen Redner sie für Reden.</p></div>
 <div class="intro-card orange"><h4>🧩</h4><p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Warum vergessen wir fast alles Gelernte?</b> – die Ebbinghaus’sche Vergessenskurve. <b>Bilder vs. Logik</b> – warum ist ein absurdes Bild oft besser als eine saubere Definition? <b>Wiederholung oder Verweilen?</b> – was bringt mehr?</p></div>
 </div>
+<div class="intro-limit"><h4 data-i18n="intro.limit.title">🧠 Grenze des Lernens: Die Illusion der Kompetenz</h4><p data-i18n="intro.limit.text">Etwas beim Durchlesen zu „verstehen" heißt nicht, es unter Druck selbst lösen zu können (Fluency Illusion) – erst aktives Abrufen und Rechnen zeigt die echte Grenze des eigenen Wissens.</p></div>
 </div>
 </details>
 <details class="acc">
@@ -535,6 +536,7 @@ en:{
 'info.l2':'Your progress is stored exclusively locally in your browser (localStorage).','info.l3':'Each module supports German, English and custom JSON language packs.'
 },
 };
+Object.assign(I18N.de,{"intro.limit.title":"🧠 Grenze des Lernens: Die Illusion der Kompetenz","intro.limit.text":"Etwas beim Durchlesen zu „verstehen\" heißt nicht, es unter Druck selbst lösen zu können (Fluency Illusion) – erst aktives Abrufen und Rechnen zeigt die echte Grenze des eigenen Wissens."});Object.assign(I18N.en,{"intro.limit.title":"🧠 Limit of learning: The illusion of competence","intro.limit.text":"Feeling that you \"understand\" while reading does not mean you can solve it under pressure (fluency illusion)—only active recall reveals the real boundary of your knowledge."});
 /* ============ Helpers ============ */
 const $=id=>document.getElementById(id);
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}

@@ -174,6 +174,7 @@ updateSoundButton();
 <div class="intro-card teal"><h4>📜</h4><p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Das Alphabet übernahmen die Griechen um 800 v. Chr. von den Phöniziern und ergänzten die Vokale. Ihre Mathematiker (Euklid, Archimedes, Apollonius) nutzten Buchstaben für Winkel und Größen. Die heutige Notation verankerte sich in der Aufklärung und im 19. Jh.: Euler wählte π für die „Peripherie“, Σ für Summen, f für Funktionen; griechische Buchstaben wurden Standard für Variable, Koeffizienten und Teilchen (α-Strahlung, μ-Meson).</p></div>
 <div class="intro-card orange"><h4>🧩</h4><p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Derselbe Buchstabe, zehn Bedeutungen</b> – μ bedeutet Mikrometer, Mittelwert, Reibungskoeffizient oder Steifigkeit: erst der Kontext entscheidet. <b>π ist nicht 3,14</b> – die Kreiszahl ist irrational: ihre Nachkommastellen enden nie und folgen keinem Muster; „π = 22/7“ ist falsch, 3,14 nur eine Näherung. <b>Warum gerade griechisch?</b> – Lateinische Buchstaben waren für bekannte Größen „vergeben“, da griff man auf das griechische Alphabet zurück – eine Konvention, die heute alle Sprachen der Welt teilen.</p></div>
 </div>
+<div class="intro-limit"><h4 data-i18n="intro.limit.title">🧠 Grenze der Notation: Mehrdeutige Symbole</h4><p data-i18n="intro.limit.text">Symbole machen Mathematik erst handhabbar, verbergen aber leicht, dass wir für dasselbe Zeichen (z. B. π, λ, σ) je nach Fachgebiet völlig verschiedene Dinge meinen.</p></div>
 </div>
 </details>
 <details class="acc" open>
@@ -444,6 +445,7 @@ var I18N={
 'cheat.t1':"Lowercase letters",'cheat.t2':"Capital letters",'cheat.t3':"Summation sign",'cheat.t4':"Statistics",'cheat.t5':"Analysis",'cheat.t6':"Geometry",'cheat.t7':"Physics",'cheat.t8':"Memory aid"
 }
 };
+Object.assign(I18N.de,{"intro.limit.title":"🧠 Grenze der Notation: Mehrdeutige Symbole","intro.limit.text":"Symbole machen Mathematik erst handhabbar, verbergen aber leicht, dass wir für dasselbe Zeichen (z. B. π, λ, σ) je nach Fachgebiet völlig verschiedene Dinge meinen."});Object.assign(I18N.en,{"intro.limit.title":"🧠 Limit of notation: Ambiguous symbols","intro.limit.text":"Symbols make math manageable, yet easily hide the fact that the same character (e.g. π, λ, σ) can mean completely different things across fields."});
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];

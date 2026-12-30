@@ -123,6 +123,7 @@ updateSoundButton();
 <div class="intro-card teal"><h4>📜</h4><p data-i18n="intro.b2"><b>Kleine Geschichte:</b> René Descartes verband im 17. Jahrhundert Algebra und Geometrie, als er beobachtete, wie eine Made ihre Spur im Muster der Fliesenkacheln hinterlässt – so geboren das kartesische Koordinatensystem. Matrizen tauchten später in Gleichungssystemen auf; William Rowan Hamilton nannte sie 1843 „matrices“, wie Familien: eine Mutter-Matrix, aus der Töchter abgeleitet werden.</p></div>
 <div class="intro-card orange"><h4>🧩</h4><p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> Die <b>krummste Route</b> – in einem Labyrinth oder auf der Erdoberfläche ist die gerade Linie oft gar nicht der kürzeste Weg. <b>Einmal gedreht, zweimal gedreht?</b> Vektoren drehen und spiegeln: warum kehrt eine Drehung um 360° alles unverändert zurück? <b>Die Determinante</b> – warum misst sie genau die Flächen-Vergrößerung einer linearen Abbildung?</p></div>
 </div>
+<div class="intro-limit"><h4 data-i18n="intro.limit.title">🧠 Grenze der Symmetrie: Nicht-Kommutativität</h4><p data-i18n="intro.limit.text">Im Raum gilt A · B ≠ B · A: Die Reihenfolge von Drehungen oder Matrizen verändert das Ergebnis. Und ist det(A) = 0, verliert das System Dimension und lässt sich nicht mehr umkehren.</p></div>
 </div>
 </details>
 <details class="acc" open>
@@ -345,6 +346,7 @@ function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,''
 function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
 /* ---------- i18n ---------- */
 const I18N={de:{},en:{}};
+Object.assign(I18N.de,{"intro.limit.title":"🧠 Grenze der Symmetrie: Nicht-Kommutativität","intro.limit.text":"Im Raum gilt A · B ≠ B · A: Die Reihenfolge von Drehungen oder Matrizen verändert das Ergebnis. Und ist det(A) = 0, verliert das System Dimension und lässt sich nicht mehr umkehren."});Object.assign(I18N.en,{"intro.limit.title":"🧠 Limit of symmetry: Non-commutativity","intro.limit.text":"In space, A · B ≠ B · A: the order of rotations or matrices changes the result. And when det(A) = 0, the system collapses a dimension and cannot be inverted."});
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('kvmTrainerExternalLangs')||'{}');
 const URL_LANG=new URLSearchParams(location.search).get('lang');
 let LANG=URL_LANG||localStorage.getItem('mathLabLang')||'de';

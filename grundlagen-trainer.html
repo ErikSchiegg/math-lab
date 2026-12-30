@@ -1210,11 +1210,12 @@ const PRESET_LANGS=[
 {code:'es',name:'Español',flag:'🇪🇸',file:`./lang/${LANG_PREFIX}-es.json`},
 {code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
 {code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
-{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`}
+{code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`},
+{code:'ja-hira',name:'にほんご（ひらがな）',label:'ひらがな',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja-hira.json`}
 ];
 function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const packs=getPacks();const extra=Object.keys(packs).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:packs[c].name||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!I18N[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
-async function pickLang(code){if(code==='de'||code==='en'||I18N[code]){LANG=code;localStorage.setItem(LANGKEY,LANG);applyLang();return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const data=await res.json();if(!data||typeof data!=='object'||!data.code||!data.strings||typeof data.strings!=='object')throw 0;const c=String(data.code).toLowerCase().replace(/[^a-z]/g,'');if(!c)throw 0;const packs=getPacks();packs[c]={name:data.name||c,strings:data.strings};setPacks(packs);I18N[c]=Object.assign({},I18N.de,data.strings);LANG=c;localStorage.setItem(LANGKEY,LANG);applyLang();flash($('feedback'),fmt(t('lang.ok'),{name:packs[c].name}),'ok')}catch(e){alert(t('lang.err'))}}
+async function pickLang(code){if(code==='de'||code==='en'||I18N[code]){LANG=code;localStorage.setItem(LANGKEY,LANG);applyLang();return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const data=await res.json();if(!data||typeof data!=='object'||!data.code||!data.strings||typeof data.strings!=='object')throw 0;const c=String(data.code).toLowerCase().replace(/[^a-z-]/g,'');if(!c)throw 0;const packs=getPacks();packs[c]={name:data.name||c,strings:data.strings};setPacks(packs);I18N[c]=Object.assign({},I18N.de,data.strings);LANG=c;localStorage.setItem(LANGKEY,LANG);applyLang();flash($('feedback'),fmt(t('lang.ok'),{name:packs[c].name}),'ok')}catch(e){alert(t('lang.err'))}}
 let DB=null,TASK=null;
 function loadDB(){try{DB=JSON.parse(localStorage.getItem(DBKEY))}catch(e){DB=null}
 if(!DB||typeof DB!=='object')DB={level:1,maxLvl:1,total:0,tries:0,correct:0,wrong:0,streak:0,wrongStreak:0,best:0,hints:0,weak:{},badges:[],quiz:{}};}
@@ -1236,7 +1237,7 @@ function loadPacks(){const p=getPacks();for(const c in p){if(c!=='de'&&c!=='en')
 function installLangPack(file){const r=new FileReader();r.onload=()=>{try{
 const data=JSON.parse(r.result);
 if(!data||typeof data!=='object'||!data.code||!data.strings||typeof data.strings!=='object')throw 0;
-const code=String(data.code).toLowerCase().replace(/[^a-z]/g,'');
+const code=String(data.code).toLowerCase().replace(/[^a-z-]/g,'');
 if(!code)throw 0;
 const packs=getPacks();packs[code]={name:data.name||code,strings:data.strings};setPacks(packs);
 I18N[code]=Object.assign({},I18N.de,data.strings);

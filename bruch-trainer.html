@@ -43,6 +43,7 @@ button.ui,select.ui,input.ui{background:var(--bg3);border:1px solid var(--border
 #mobnav{display:none}
 @media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}.intro-card{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:10px;padding:13px 15px}.intro-card.teal{border-left-color:var(--teal)}.intro-card.orange{border-left-color:var(--orange)}.intro-card h4{font-size:14px;margin-bottom:6px;color:var(--blue)}.intro-card.teal h4{color:var(--teal)}.intro-card.orange h4{color:var(--orange)}.intro-card p{font-size:14px;line-height:1.6}.intro-limit{border-left:3px solid var(--purple);background:#080c14;border-radius:8px;padding:12px 14px;margin-top:12px}.intro-limit h4{font-size:14px;color:var(--purple);margin-bottom:6px}.intro-limit p{font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -98,9 +99,11 @@ updateSoundButton();
 <details class="acc">
 <summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
 <div class="acc-body">
-<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Brüche beschreiben Teile eines Ganzen: Backen, Bauen, Geld, Musik und Medizin – überall dort, wo etwas geteilt, verglichen oder skaliert wird. Ohne Brüche gäbe es weder Prozent noch Zinsen noch die spätere Algebra.</p>
-<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Schon babylonische und ägyptische Schreiber rechneten vor über 3500 Jahren mit Brüchen (ägyptische Stammbrüche, Rhind-Papyrus). Die Bruchstrich-Schreibweise, wie wir sie kennen, verdanken wir der arabischen Mathematik (al-Hasar, 11. Jh.); das Wort „Numerator“ und „Denominator“ stammt aus dem Lateinischen: Zähler und Nenner.</p>
-<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>0,999… = 1</b> – gibt es wirklich keine Zahl zwischen 0,999… und 1? <b>Zenos Paradoxon</b> – Achill und die Schildkröte: unendlich viele Teilschritte, trotzdem eingeholt? <b>Dichte der Brüche</b> – zwischen zwei Brüchen liegen immer unendlich viele weitere: „die nächste Zahl“ gibt es nicht.</p>
+<div class="intro-grid">
+<div class="intro-card"><h4>⚖️</h4><p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Brüche beschreiben Teile eines Ganzen: Backen, Bauen, Geld, Musik und Medizin – überall dort, wo etwas geteilt, verglichen oder skaliert wird. Ohne Brüche gäbe es weder Prozent noch Zinsen noch die spätere Algebra.</p></div>
+<div class="intro-card teal"><h4>📜</h4><p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Schon babylonische und ägyptische Schreiber rechneten vor über 3500 Jahren mit Brüchen (ägyptische Stammbrüche, Rhind-Papyrus). Die Bruchstrich-Schreibweise, wie wir sie kennen, verdanken wir der arabischen Mathematik (al-Hasar, 11. Jh.); das Wort „Numerator“ und „Denominator“ stammt aus dem Lateinischen: Zähler und Nenner.</p></div>
+<div class="intro-card orange"><h4>🧩</h4><p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>0,999… = 1</b> – gibt es wirklich keine Zahl zwischen 0,999… und 1? <b>Zenos Paradoxon</b> – Achill und die Schildkröte: unendlich viele Teilschritte, trotzdem eingeholt? <b>Dichte der Brüche</b> – zwischen zwei Brüchen liegen immer unendlich viele weitere: „die nächste Zahl“ gibt es nicht.</p></div>
+</div>
 </div>
 </details>
 <div class="card"><h3 data-i18n="basics.zn">Zähler, Bruchstrich und Nenner</h3>

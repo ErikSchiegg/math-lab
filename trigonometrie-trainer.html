@@ -81,7 +81,7 @@ h2::before{content:"$ ";color:var(--dim)}
 .quiz-item.solved .expl{display:block}
 .quiz-item .expl b.ok{color:var(--green2)}
 .quiz-item .expl b.no{color:var(--red)}
-details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}.intro-card{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:10px;padding:13px 15px}.intro-card.teal{border-left-color:var(--teal)}.intro-card.orange{border-left-color:var(--orange)}.intro-card h4{font-size:14px;margin-bottom:6px;color:var(--blue)}.intro-card.teal h4{color:var(--teal)}.intro-card.orange h4{color:var(--orange)}.intro-card p{font-size:14px;line-height:1.6}.intro-limit{border-left:3px solid var(--purple);background:#080c14;border-radius:8px;padding:12px 14px;margin-top:12px}.intro-limit h4{font-size:14px;color:var(--purple);margin-bottom:6px}.intro-limit p{font-size:14px;line-height:1.6}details.acc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
 details.acc summary{cursor:pointer;padding:14px 16px;font-size:14px;color:var(--fg);background:var(--bg3);list-style:none;transition:color .15s}
 details.acc summary:hover{color:var(--blue)}
 details.acc summary::before{content:"▸ ";color:var(--teal)}
@@ -209,9 +209,11 @@ updateSoundButton();
 <details class="acc">
 <summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
 <div class="acc-body">
-<p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Trigonometrie ist die Mathematik der Dreiecke und Wellen: von der Kartografie über Navigation und Astronomie bis zu Musik, Signalen und Quantenphysik. Sie übersetzt Winkel in Seitenverhältnisse – und macht periodische Vorgänge messbar.</p>
-<p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Babylonier und griechische Astronomen wie Hipparch (um 150 v. Chr.) und Ptolemäus (um 150 n. Chr.) entwickelten Sehnen-Tabellen für Sternkarten. Im 15. Jahrhundert regte Regiomontanus die eigenständige Entwicklung an; Euler machte Sinus und Kosinus zum Fundament der Analysis.</p>
-<p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Warum sind Winkelperioden?</b> – 360° und 0° beschreiben dieselbe Richtung. <b>sin(x)/x gegen 0</b> – die „verschwundene“ Stelle, die paradoxerweise gerade 1 ist. <b>Der Satz des Pythagoras als Kosinus</b> – wie hängt ein Winkel mit einem Seitenverhältnis zusammen?</p>
+<div class="intro-grid">
+<div class="intro-card"><h4>⚖️</h4><p data-i18n="intro.b1"><b>Worum geht es &amp; welche Probleme löst man damit?</b> Trigonometrie ist die Mathematik der Dreiecke und Wellen: von der Kartografie über Navigation und Astronomie bis zu Musik, Signalen und Quantenphysik. Sie übersetzt Winkel in Seitenverhältnisse – und macht periodische Vorgänge messbar.</p></div>
+<div class="intro-card teal"><h4>📜</h4><p data-i18n="intro.b2"><b>Kleine Geschichte:</b> Babylonier und griechische Astronomen wie Hipparch (um 150 v. Chr.) und Ptolemäus (um 150 n. Chr.) entwickelten Sehnen-Tabellen für Sternkarten. Im 15. Jahrhundert regte Regiomontanus die eigenständige Entwicklung an; Euler machte Sinus und Kosinus zum Fundament der Analysis.</p></div>
+<div class="intro-card orange"><h4>🧩</h4><p data-i18n="intro.b3"><b>Klassische Paradeprobleme:</b> <b>Warum sind Winkelperioden?</b> – 360° und 0° beschreiben dieselbe Richtung. <b>sin(x)/x gegen 0</b> – die „verschwundene“ Stelle, die paradoxerweise gerade 1 ist. <b>Der Satz des Pythagoras als Kosinus</b> – wie hängt ein Winkel mit einem Seitenverhältnis zusammen?</p></div>
+</div>
 </div>
 </details>
 <details class="acc" open>

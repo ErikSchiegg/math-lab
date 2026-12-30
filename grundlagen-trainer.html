@@ -451,6 +451,30 @@ updateSoundButton();
 <p class="lead" data-i18n="acc12.trap">⚠ Typische Falle beim Kürzen: (6 + 3)/6 ist NICHT 1 + 3 = 4. Richtig: (6 + 3)/6 = 9/6 = 1,5 = 1 + 3/6. Man darf nur gemeinsame Faktoren streichen, wenn sie vor und nach dem Bruchstrich als Faktor stehen!</p>
 </div>
 </details>
+<details class="acc">
+<summary data-i18n="acc13.title">13. SI-Vorsätze &amp; technische Einheiten – Elektro-Praxis (EIT)</summary>
+<div class="acc-body">
+<p class="lead" data-i18n="si.lead">In der Elektro-Praxis und Technik rechnest du ständig mit SI-Vorsätzen und Unitenumrechnungen. Diese Kurzübersicht gibt dir die wichtigsten Vorsätze und Umrechnungsfaktoren auf einen Blick – ideal als Nachschlagewerk beim Lösen von Praxis-Aufgaben.</p>
+<h3 style="color:var(--accent2);margin:14px 0 6px" data-i18n="si.h1">Die 5 wichtigsten SI-Vorsätze</h3>
+<table class="cmp-table"><thead><tr><th data-i18n="si.thSym">Zeichen</th><th data-i18n="si.thName">Name</th><th data-i18n="si.thFac">Faktor</th><th data-i18n="si.thEx">Beispiel</th></tr></thead><tbody>
+<tr><td><b>μ</b></td><td data-i18n="si.n.mu">Mikro</td><td>10⁻⁶</td><td data-i18n="si.ex.mu">1 μA = 10⁻⁶ A</td></tr>
+<tr><td><b>m</b></td><td data-i18n="si.n.m">Milli</td><td>10⁻³</td><td data-i18n="si.ex.m">1 mA = 10⁻³ A</td></tr>
+<tr><td><b>k</b></td><td data-i18n="si.n.k">Kilo</td><td>10³</td><td data-i18n="si.ex.k">1 kV = 10³ V</td></tr>
+<tr><td><b>M</b></td><td data-i18n="si.n.M">Mega</td><td>10⁶</td><td data-i18n="si.ex.M">1 MΩ = 10⁶ Ω</td></tr>
+<tr><td><b>G</b></td><td data-i18n="si.n.G">Giga</td><td>10⁹</td><td data-i18n="si.ex.G">1 GHz = 10⁹ Hz</td></tr>
+</tbody></table>
+<p class="muted" data-i18n="si.tip">💡 Merke: kleine Vorsätze (μ, m) machen kleiner (× 10⁻⁶ bzw. × 10⁻³), große Vorsätze (k, M, G) machen größer (× 10³, 10⁶, 10⁹).</p>
+<h3 style="color:var(--accent2);margin:16px 0 6px" data-i18n="si.h2">Wichtige Umrechnungen</h3>
+<div class="rule-grid">
+<div class="rule-card"><b data-i18n="si.c1t">Geschwindigkeit</b><div class="formula">km/h ÷ 3,6 = m/s<br>m/s × 3,6 = km/h</div><p data-i18n="si.c1p">Beispiel: 72 km/h ÷ 3,6 = 20 m/s. Und zurück: 5 m/s × 3,6 = 18 km/h.</p></div>
+<div class="rule-card"><b data-i18n="si.c2t">Volumen</b><div class="formula">1 m³ = 1000 L<br>1 dm³ = 1 L · 1 cm³ = 1 mL</div><p data-i18n="si.c2p">Ein Kubikmeter ist 1000 Liter – wichtig z. B. für Wasser- und Tankmengen.</p></div>
+<div class="rule-card"><b data-i18n="si.c3t">Fläche</b><div class="formula">1 ha = 0,01 km²<br>1 ha = 10 000 m²</div><p data-i18n="si.c3p">Ein Hektar (z. B. ein Fußballfeld) = 0,01 Quadratkilometer = 10 000 Quadratmeter.</p></div>
+<div class="rule-card"><b data-i18n="si.c4t">Energie</b><div class="formula">1 kWh = 3,6 · 10⁶ Ws</div><p data-i18n="si.c4p">Ein Kilowattstündchen (Elektrizitätszähler) entspricht 3,6 Millionen Wattsekunden (Joule).</p></div>
+<div class="rule-card"><b data-i18n="si.c5t">Zeit</b><div class="formula">1 h = 60 min · 1 min = 60 s<br>1 h = 3600 s</div><p data-i18n="si.c5p">Zeit ist sexagesimal: jede Stunde hat 60 Minuten, jede Minute 60 Sekunden.</p></div>
+<div class="rule-card"><b data-i18n="si.c6t">Winkel</b><div class="formula">1° = 60′ · 1′ = 60″<br>1° = 3600″</div><p data-i18n="si.c6p">Winkel nutzt Bogenminuten (′) und Bogensekunden (″): eine Gradzahl in Minute, eine Minute in Sekunde.</p></div>
+</div>
+</div>
+</details>
 <div class="card">
 <h3 data-i18n="symbols.h2">⭐ Merkblick: Rundungs- &amp; Vergleichszeichen</h3>
 <p class="lead" style="margin-bottom:12px" data-i18n="symbols.lead">Diese Zeichen siehst du überall in der Mathematik – eine kompakte Merk-Tabelle mit Alltagsbeispielen:</p>
@@ -465,8 +489,8 @@ updateSoundButton();
 <p class="lead" style="margin-top:10px;margin-bottom:0" data-i18n="symbols.tip">💡 Merk-Tipp: Die offene Spitze des Zeigers zeigt immer zur <b>kleineren</b> Zahl – „die kleine Seite schaut zur kleinen Zahl“.</p>
 </div>
 <div class="card">
-<h3 data-i18n="quiz.title">13. Interaktiver Schnellcheck (16 Fragen)</h3>
-<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Sechzehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich, negativen Zahlen, Rechengesetzen, Vorzeichen und Klammern – mit freundlicher Begründung.</p>
+<h3 data-i18n="quiz.title">14. Interaktiver Schnellcheck (19 Fragen)</h3>
+<p class="lead" style="margin-bottom:12px" data-i18n="quiz.lead">Neunzehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich, negativen Zahlen, Rechengesetzen, Tausch- und Assoziativgesetz, Vorzeichen und Klammern – mit freundlicher Begründung.</p>
 <div id="quizList"></div>
 <div class="row" style="justify-content:space-between"><span class="muted" id="quizScore"></span><button class="ui" id="btnQuizReset" data-i18n="quiz.reset">↺ Schnellcheck zurücksetzen</button></div>
 </div>
@@ -722,12 +746,28 @@ de:{
 'acc12.f2':'Betrag: der Abstand ohne Vorzeichen','acc12.f2p':'Der Betrag |x| ist der Abstand einer Zahl von der 0 auf der Zahlengerade – immer positiv oder null. |−5| = 5 und |5| = 5. Er sagt „wie weit weg“, nicht „in welche Richtung“.',
 'acc12.f3':'Überschlagsrechnung: grob prüfen','acc12.f3p':'Runde Zahlen auf und rechne im Kopf: 47 · 21 ≈ 50 · 20 = 1000. So prüfst du, ob ein Ergebnis plausibel ist – z. B. ist 47 · 21 = 987, und 987 ist nah an 1000. ✓',
 'acc12.trap':'⚠ Typische Falle beim Kürzen: (6 + 3)/6 ist NICHT 1 + 3 = 4. Richtig: (6 + 3)/6 = 9/6 = 1,5 = 1 + 3/6. Man darf nur gemeinsame Faktoren streichen, wenn sie vor und nach dem Bruchstrich als Faktor stehen!',
+'acc13.title':'13. SI-Vorsätze &amp; technische Einheiten – Elektro-Praxis (EIT)',
+'si.lead':'In der Elektro-Praxis und Technik rechnest du ständig mit SI-Vorsätzen und Unitenumrechnungen. Diese Kurzübersicht gibt dir die wichtigsten Vorsätze und Umrechnungsfaktoren auf einen Blick – ideal als Nachschlagewerk beim Lösen von Praxis-Aufgaben.',
+'si.h1':'Die 5 wichtigsten SI-Vorsätze','si.h2':'Wichtige Umrechnungen',
+'si.thSym':'Zeichen','si.thName':'Name','si.thFac':'Faktor','si.thEx':'Beispiel',
+'si.n.mu':'Mikro','si.n.m':'Milli','si.n.k':'Kilo','si.n.M':'Mega','si.n.G':'Giga',
+'si.ex.mu':'1 μA = 10⁻⁶ A','si.ex.m':'1 mA = 10⁻³ A','si.ex.k':'1 kV = 10³ V','si.ex.M':'1 MΩ = 10⁶ Ω','si.ex.G':'1 GHz = 10⁹ Hz',
+'si.tip':'💡 Merke: kleine Vorsätze (μ, m) machen kleiner (× 10⁻⁶ bzw. × 10⁻³), große Vorsätze (k, M, G) machen größer (× 10³, 10⁶, 10⁹).',
+'si.c1t':'Geschwindigkeit','si.c1p':'Beispiel: 72 km/h ÷ 3,6 = 20 m/s. Und zurück: 5 m/s × 3,6 = 18 km/h.',
+'si.c2t':'Volumen','si.c2p':'Ein Kubikmeter ist 1000 Liter – wichtig z. B. für Wasser- und Tankmengen.',
+'si.c3t':'Fläche','si.c3p':'Ein Hektar (z. B. ein Fußballfeld) = 0,01 Quadratkilometer = 10 000 Quadratmeter.',
+'si.c4t':'Energie','si.c4p':'Ein Kilowattstündchen (Elektrizitätszähler) entspricht 3,6 Millionen Wattsekunden (Joule).',
+'si.c5t':'Zeit','si.c5p':'Zeit ist sexagesimal: jede Stunde hat 60 Minuten, jede Minute 60 Sekunden.',
+'si.c6t':'Winkel','si.c6p':'Winkel nutzt Bogenminuten (′) und Bogensekunden (″): eine Gradzahl in Minute, eine Minute in Sekunde.',
 'quiz.q11':'12 : 3 · 2 = 2.','quiz.e11':'<b class="no">Falsch!</b> Geteilt und Mal sind gleichwertig – von links nach rechts: 12 : 3 = 4, dann 4 · 2 = 8.',
 'quiz.q12':'5 − 3 ist dasselbe wie 3 − 5.','quiz.e12':'<b class="no">Falsch!</b> Das Tauschgesetz (Kommutativgesetz) gilt nur für Plus und Mal, nicht für Minus. 5 − 3 = 2, aber 3 − 5 = −2.',
 'quiz.q13':'4 · (10 + 3) = 4 · 10 + 4 · 3.','quiz.e13':'<b class="ok">Wahr!</b> Das ist das Distributivgesetz: 4 · 13 = 40 + 12 = 52.',
 'quiz.q14':'5 − (3 − 1) = 5 − 3 − 1.','quiz.e14':'<b class="no">Falsch!</b> Vor der Minus-Klammer kippen alle Vorzeichen: 5 − (3 − 1) = 5 − 3 + 1 = 3.',
 'quiz.q15':'−3² ist dasselbe wie (−3)².','quiz.e15':'<b class="no">Falsch!</b> −3² = −9, aber (−3)² = 9. In der Klammer wird das Minus mitquadriert!',
 'quiz.q16':'(6 + 3) : 6 = 1 + 3.','quiz.e16':'<b class="no">Falsch!</b> (6 + 3) : 6 = 9 : 6 = 1,5. Die 6 darf nicht einfach weggekürzt werden – sie steht vor der ganzen Summe.',
+'quiz.q17':'Beim Dividieren darf man vertauschen: a : b ist dasselbe wie b : a.','quiz.e17':'<b class="no">Falsch!</b> Division ist nicht kommutativ: 12 : 3 = 4, aber 3 : 12 = 0,25. Es gilt a : b ≠ b : a.',
+'quiz.q18':'Beim Subtrahieren gilt das Tauschgesetz: a − b ist dasselbe wie b − a.','quiz.e18':'<b class="no">Falsch!</b> Subtraktion ist nicht kommutativ: 5 − 3 = 2, aber 3 − 5 = −2. Es gilt a − b ≠ b − a.',
+'quiz.q19':'Beim Subtrahieren darf man frei klammern: (a − b) − c = a − (b − c).','quiz.e19':'<b class="no">Falsch!</b> Subtraktion ist nicht assoziativ: (10 − 5) − 2 = 3, aber 10 − (5 − 2) = 7. Bei Minus ändert die Klammer das Ergebnis.',
 'q.dist':'Multipliziere aus und rechne: {a} · ({b} + {c}) = ?',
 'h1.dist':'Erst der Teil in der Klammer: {b} + {c} = {sum}.','h2.dist':'Oder ausmultiplizieren: {a} · {b} + {a} · {c} = {part1} + {part2}.','h3.dist':'Beide Wege geben dasselbe: {ans}.',
 'q.lnr':'Rechnen von links nach rechts: {lhs} = ?',
@@ -754,9 +794,9 @@ de:{
 'symbols.r5':'kleiner oder gleich','symbols.ex5':'x ≤ 5 – du darfst höchstens 5 sein (5 selbst zählt!).',
 'symbols.r6':'grösser oder gleich','symbols.ex6':'ab 18 Jahren ≥ 18 – wer 18 oder älter ist, bekommt das Ticket.',
 'symbols.tip':'💡 Merk-Tipp: Die offene Spitze des Zeigers zeigt immer zur <b>kleineren</b> Zahl – „die kleine Seite schaut zur kleinen Zahl“.',
-'quiz.title':'13. Interaktiver Schnellcheck (16 Fragen)',
-'quiz.lead':'Sechzehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich, negativen Zahlen, Rechengesetzen, Vorzeichen und Klammern – mit freundlicher Begründung.',
-'quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'Richtig: {n} / 16 – {msg}',
+'quiz.title':'14. Interaktiver Schnellcheck (19 Fragen)',
+'quiz.lead':'Neunzehn kurze Wahr/Falsch-Fragen zu Stellenwert, verliebten Zahlen, Einmaleins, Division durch 0, Rest, Punkt vor Strich, negativen Zahlen, Rechengesetzen, Tausch- und Assoziativgesetz, Vorzeichen und Klammern – mit freundlicher Begründung.',
+'quiz.reset':'↺ Schnellcheck zurücksetzen','quiz.true':'Wahr','quiz.false':'Falsch','quiz.score':'Richtig: {n} / 19 – {msg}',
 'quiz.score1':'Super, alles klar! 🌟','quiz.score2':'Gut gemacht! 👍','quiz.score3':'Übe weiter – die Grundlagen-Seite hilft! 📚',
 'train.h2':'./train --aufgabe',
 'train.lead':'Wähle deine Stufe oder lass die adaptive Stufung arbeiten. Der erste Tipp kommt erst nach einem Fehler – tippe erneut, wenn du mehr Hilfe brauchst.',
@@ -831,6 +871,26 @@ de:{
 'h1.negCalc':'Zieh die Zahlengerade heran: Starte bei {a} und springe {b} Schritte {dir}.',
 'h2.negCalc':'Plus heißt: nach rechts springen. Minus heißt: nach links springen.',
 'h3.negCalc':'{a} {op} {b} = <b>{ans}</b>.','dir.right':'nach rechts','dir.left':'nach links',
+'q.volt':'Ein Voltmeter zeigt {a} V. Dann kommen drei Schwankungen: {d1} V, {d2} V, {d3} V. Welche Endanzeige zeigt das Voltmeter?',
+'h1.volt':'Jede Schwankung wird zur Anzeige addiert: Plus schiebt nach rechts, Minus nach links.',
+'h2.volt':'Schritt für Schritt: {a} {s1} {a1} = {r1}, dann {r1} {s2} {a2} = {r2}, zum Schluss {r2} {s3} {a3} = ?',
+'h3.volt':'Zusammengerechnet: {a} {s1} {a1} {s2} {a2} {s3} {a3} = <b>{ans} V</b>.',
+'q.consec':'Drei aufeinanderfolgende Zahlen ergeben {sum}. Die mittlere Zahl ist {mid}. Welche Zahlen sind es? (Kleinste zuerst, mit Komma, z. B. 1,2,3)',
+'h1.consec':'Bei drei aufeinanderfolgenden Zahlen ist die mittlere Zahl genau der Durchschnitt.',
+'h2.consec':'Probe: {mid1} + {mid} + {mid2} = {sum}. Stimmt das?',
+'h3.consec':'Die Zahlen sind <b>{mid1}, {mid}, {mid2}</b>.',
+'q.tempf':'Es sind {f} °F. Wie viel °C sind das? (°C = (°F − 32) · 5 : 9)',
+'h1.tempf':'Setze {f} für °F in die Formel ein: zuerst 32 abziehen.',
+'h2.tempf':'{f} − 32 = {sub}, dann × 5 = {mul}, dann : 9 = {C}',
+'h3.tempf':'({f} − 32) · 5 : 9 = <b>{ans} °C</b>.',
+'q.law':'Gesetz prüfen und Lücke füllen: {lhs} = {rhs} + __',
+'h1.law':'Welches Gesetz gilt hier? Bei Plus und Mal darf man die Reihenfolge vertauschen (Kommutativgesetz).',
+'h2.law':'Schau genau: {lhs} und {rhs} sind nur in anderer Reihenfolge geschrieben. Die Lücke ist die Zahl, die noch fehlt.',
+'h3.law':'Die Lücke ist <b>{ans}</b>, weil {lhs} = {rhs} + {ans}.',
+'q.conv':'Umrechnen: {x} {from} = __ {to}',
+'h1.conv':'Überlege: Welche Einheit ist größer? Beim größeren Einheiten-Schritt multiplizieren, beim kleineren dividieren.',
+'h2.conv':'Merksatz: {rule}',
+'h3.conv':'{x} {from} = <b>{ans} {to}</b>.',
 'quiz.q1':'305 hat in der Zehner-Spalte eine 0.','quiz.e1':'<b class="ok">Wahr!</b> Ohne Zehner bleibt die 0 als „leere Kiste“ stehen: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, weil 7 − 2 = 5.','quiz.e2':'<b class="no">Falsch!</b> Subtrahieren macht die Zahl kleiner: 52 − 7 = 45. Kontrolle: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">Falsch!</b> Punkt vor Strich: erst 3 · 4 = 12, dann 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">Falsch!</b> Division durch 0 ist nicht erlaubt – es gibt kein Ergebnis.','quiz.q5':'14 : 4 = 3 Rest 2.','quiz.e5':'<b class="ok">Wahr!</b> 3 · 4 = 12 und 14 − 12 = 2, der Rest ist kleiner als 4.','quiz.q6':'3 · 8 und 8 · 3 ergeben dasselbe.','quiz.e6':'<b class="ok">Wahr!</b> Tausch-Regel: a · b = b · a – beide sind 24.','quiz.q7':'In 48 steht die 8 für 80.','quiz.e7':'<b class="no">Falsch!</b> Die 8 sitzt auf der Einer-Stelle und ist <b>8</b> wert; die 4 ist es für 40.','quiz.q8':'5 · 6 ist die Hälfte von 10 · 6.','quiz.e8':'<b class="ok">Wahr!</b> 10 · 6 = 60, die Hälfte ist <b>30</b> – genau 5 · 6.','quiz.q9':'−3 °C ist kälter als +2 °C.','quiz.e9':'<b class="ok">Wahr!</b> −3 °C liegt auf der Zahlengeraden links von +2 °C – links ist immer kälter (und kleiner).','quiz.q10':'−8 ist größer als −2, weil 8 größer als 2 ist.','quiz.e10':'<b class="no">Falsch!</b> Auf der Zahlengeraden liegt −8 links von −2. Je weiter links, desto kleiner: −8 &lt; −2.',
 'lang.ok':'✓ Sprachpaket „{name}“ installiert!','lang.err':'✗ Ungültiges JSON – bitte Format prüfen (Keys wie in der Vorlage).','lang.installed':'Installierte Pakete','lang.del':'Entfernen',
 'confirm.reset':'Wirklich alles zurücksetzen? Fortschritt, Abzeichen und Schnellcheck gehen verloren.','confirm.del':'Paket „{name}“ entfernen?','export.done':'✓ Fortschritt exportiert.',
@@ -965,12 +1025,28 @@ de:{
 'acc12.f2':'Absolute value: the distance without sign','acc12.f2p':'The absolute value |x| is the distance of a number from 0 on the number line – always positive or zero. |−5| = 5 and |5| = 5. It says "how far away", not "in which direction".',
 'acc12.f3':'Estimating: check roughly','acc12.f3p':'Round numbers up and calculate in your head: 47 · 21 ≈ 50 · 20 = 1000. That is how you check whether a result is plausible – for example 47 · 21 = 987, and 987 is close to 1000. ✓',
 'acc12.trap':'⚠ Typical cancelling trap: (6 + 3)/6 is NOT 1 + 3 = 4. Correct: (6 + 3)/6 = 9/6 = 1.5 = 1 + 3/6. You may only cancel common factors when they stand as factors before and after the fraction bar!',
+'acc13.title':'13. SI prefixes &amp; technical units – electrical practice (EIT)',
+'si.lead':'In electrical practice and technology you constantly work with SI prefixes and unit conversions. This quick reference gives you the most important prefixes and conversion factors at a glance – ideal as a lookup while solving practical tasks.',
+'si.h1':'The 5 most important SI prefixes','si.h2':'Important conversions',
+'si.thSym':'Symbol','si.thName':'Name','si.thFac':'Factor','si.thEx':'Example',
+'si.n.mu':'Micro','si.n.m':'Milli','si.n.k':'Kilo','si.n.M':'Mega','si.n.G':'Giga',
+'si.ex.mu':'1 μA = 10⁻⁶ A','si.ex.m':'1 mA = 10⁻³ A','si.ex.k':'1 kV = 10³ V','si.ex.M':'1 MΩ = 10⁶ Ω','si.ex.G':'1 GHz = 10⁹ Hz',
+'si.tip':'💡 Remember: small prefixes (μ, m) make things smaller (× 10⁻⁶ or × 10⁻³), large prefixes (k, M, G) make things larger (× 10³, 10⁶, 10⁹).',
+'si.c1t':'Speed','si.c1p':'Example: 72 km/h ÷ 3.6 = 20 m/s. And back: 5 m/s × 3.6 = 18 km/h.',
+'si.c2t':'Volume','si.c2p':'One cubic metre is 1000 litres – important e.g. for water and tank quantities.',
+'si.c3t':'Area','si.c3p':'One hectare (e.g. a football pitch) = 0.01 square kilometres = 10 000 square metres.',
+'si.c4t':'Energy','si.c4p':'One kilowatt-hour (electricity meter) corresponds to 3.6 million watt-seconds (joules).',
+'si.c5t':'Time','si.c5p':'Time is sexagesimal: every hour has 60 minutes, every minute 60 seconds.',
+'si.c6t':'Angles','si.c6p':'Angles use arcminutes (′) and arcseconds (″): degrees down to minutes, minutes down to seconds.',
 'quiz.q11':'12 : 3 · 2 = 2.','quiz.e11':'<b class="no">False!</b> Dividing and multiplying are equal – left to right: 12 : 3 = 4, then 4 · 2 = 8.',
 'quiz.q12':'5 − 3 is the same as 3 − 5.','quiz.e12':'<b class="no">False!</b> The swap law (commutative law) only applies to plus and times, not to minus. 5 − 3 = 2, but 3 − 5 = −2.',
 'quiz.q13':'4 · (10 + 3) = 4 · 10 + 4 · 3.','quiz.e13':'<b class="ok">True!</b> That is the distributive law: 4 · 13 = 40 + 12 = 52.',
 'quiz.q14':'5 − (3 − 1) = 5 − 3 − 1.','quiz.e14':'<b class="no">False!</b> Before a minus bracket all signs flip: 5 − (3 − 1) = 5 − 3 + 1 = 3.',
 'quiz.q15':'−3² is the same as (−3)².','quiz.e15':'<b class="no">False!</b> −3² = −9, but (−3)² = 9. In the bracket the minus gets squared too!',
 'quiz.q16':'(6 + 3) : 6 = 1 + 3.','quiz.e16':'<b class="no">False!</b> (6 + 3) : 6 = 9 : 6 = 1.5. The 6 may not simply be cancelled – it stands before the whole sum.',
+'quiz.q17':'When dividing you may swap: a : b is the same as b : a.','quiz.e17':'<b class="no">False!</b> Division is not commutative: 12 : 3 = 4, but 3 : 12 = 0.25. So a : b ≠ b : a.',
+'quiz.q18':'The swap law applies to subtraction: a − b is the same as b − a.','quiz.e18':'<b class="no">False!</b> Subtraction is not commutative: 5 − 3 = 2, but 3 − 5 = −2. So a − b ≠ b − a.',
+'quiz.q19':'With subtraction you may bracket freely: (a − b) − c = a − (b − c).','quiz.e19':'<b class="no">False!</b> Subtraction is not associative: (10 − 5) − 2 = 3, but 10 − (5 − 2) = 7. With minus, the bracket changes the result.',
 'q.dist':'Expand and calculate: {a} · ({b} + {c}) = ?',
 'h1.dist':'First the part in the bracket: {b} + {c} = {sum}.','h2.dist':'Or expand: {a} · {b} + {a} · {c} = {part1} + {part2}.','h3.dist':'Both ways give the same: {ans}.',
 'q.lnr':'Calculate from left to right: {lhs} = ?',
@@ -997,9 +1073,9 @@ de:{
 'symbols.r5':'less than or equal to','symbols.ex5':'x ≤ 5 – you may be at most 5 (5 itself counts!).',
 'symbols.r6':'greater than or equal to','symbols.ex6':'18 years and over ≥ 18 – whoever is 18 or older gets the ticket.',
 'symbols.tip':'💡 Memory tip: the open tip of the sign always points to the <b>smaller</b> number – “the small side looks at the small number”.',
-'quiz.title':'13. Interactive quick check (16 questions)',
-'quiz.lead':'Sixteen short true/false questions about place value, partners of ten, times tables, dividing by 0, remainders, order of operations, negative numbers, laws, signs and brackets – with friendly explanations.',
-'quiz.reset':'↺ Reset quick check','quiz.true':'True','quiz.false':'False','quiz.score':'Correct: {n} / 16 – {msg}',
+'quiz.title':'14. Interactive quick check (19 questions)',
+'quiz.lead':'Nineteen short true/false questions about place value, partners of ten, times tables, dividing by 0, remainders, order of operations, negative numbers, laws, commutative and associative law, signs and brackets – with friendly explanations.',
+'quiz.reset':'↺ Reset quick check','quiz.true':'True','quiz.false':'False','quiz.score':'Correct: {n} / 19 – {msg}',
 'quiz.score1':'Great, all clear! 🌟','quiz.score2':'Well done! 👍','quiz.score3':'Keep practising – the basics page helps! 📚',
 'train.h2':'./train --task',
 'train.lead':'Pick your level or let the adaptive levels work. The first hint appears only after a wrong answer – click again if you need more help.',
@@ -1074,6 +1150,26 @@ de:{
 'h1.negCalc':'Bring the number line to mind: start at {a} and jump {b} steps {dir}.',
 'h2.negCalc':'Plus means: jump right. Minus means: jump left.',
 'h3.negCalc':'{a} {op} {b} = <b>{ans}</b>.','dir.right':'to the right','dir.left':'to the left',
+'q.volt':'A voltmeter shows {a} V. Then come three fluctuations: {d1} V, {d2} V, {d3} V. What final reading does the voltmeter show?',
+'h1.volt':'Each fluctuation is added to the reading: plus shifts right, minus shifts left.',
+'h2.volt':'Step by step: {a} {s1} {a1} = {r1}, then {r1} {s2} {a2} = {r2}, finally {r2} {s3} {a3} = ?',
+'h3.volt':'All together: {a} {s1} {a1} {s2} {a2} {s3} {a3} = <b>{ans} V</b>.',
+'q.consec':'Three consecutive numbers add up to {sum}. The middle number is {mid}. Which numbers are they? (Smallest first, comma-separated, e.g. 1,2,3)',
+'h1.consec':'For three consecutive numbers, the middle number is exactly the average.',
+'h2.consec':'Check: {mid1} + {mid} + {mid2} = {sum}. Does that hold?',
+'h3.consec':'The numbers are <b>{mid1}, {mid}, {mid2}</b>.',
+'q.tempf':'It is {f} °F. How many °C is that? (°C = (°F − 32) · 5 / 9)',
+'h1.tempf':'Substitute {f} for °F in the formula: subtract 32 first.',
+'h2.tempf':'{f} − 32 = {sub}, then × 5 = {mul}, then ÷ 9 = {C}',
+'h3.tempf':'({f} − 32) · 5 / 9 = <b>{ans} °C</b>.',
+'q.law':'Check the law and fill the gap: {lhs} = {rhs} + __',
+'h1.law':'Which law applies here? For plus and times you may swap the order (commutative law).',
+'h2.law':'Look closely: {lhs} and {rhs} are just written in a different order. The gap is the number that is still missing.',
+'h3.law':'The gap is <b>{ans}</b>, because {lhs} = {rhs} + {ans}.',
+'q.conv':'Convert: {x} {from} = __ {to}',
+'h1.conv':'Think: which unit is larger? When stepping to a larger unit multiply, when stepping to a smaller one divide.',
+'h2.conv':'Remember: {rule}',
+'h3.conv':'{x} {from} = <b>{ans} {to}</b>.',
 'quiz.q1':'305 has a 0 in the tens column.','quiz.e1':'<b class="ok">True!</b> Without tens, the 0 stays as an “empty box”: 305 = 300 + 0 + 5.','quiz.q2':'52 − 7 = 55, because 7 − 2 = 5.','quiz.e2':'<b class="no">False!</b> Subtracting makes the number smaller: 52 − 7 = 45. Check: 45 + 7 = 52 ✓','quiz.q3':'2 + 3 · 4 = 20.','quiz.e3':'<b class="no">False!</b> Multiply first: 3 · 4 = 12, then 2 + 12 = <b>14</b>.','quiz.q4':'12 : 0 = 0.','quiz.e4':'<b class="no">False!</b> Dividing by 0 is not allowed – there is no result.','quiz.q5':'14 : 4 = 3 remainder 2.','quiz.e5':'<b class="ok">True!</b> 3 · 4 = 12 and 14 − 12 = 2; the remainder is smaller than 4.','quiz.q6':'3 · 8 and 8 · 3 give the same result.','quiz.e6':'<b class="ok">True!</b> Swap rule: a · b = b · a – both are 24.','quiz.q7':'In 48 the 8 stands for 80.','quiz.e7':'<b class="no">False!</b> The 8 sits in the ones place and is worth <b>8</b>; the 4 is worth 40.','quiz.q8':'5 · 6 is half of 10 · 6.','quiz.e8':'<b class="ok">True!</b> 10 · 6 = 60, half of that is <b>30</b> – exactly 5 · 6.','quiz.q9':'−3 °C is colder than +2 °C.','quiz.e9':'<b class="ok">True!</b> −3 °C lies left of +2 °C on the number line – left is always colder (and smaller).','quiz.q10':'−8 is bigger than −2 because 8 is bigger than 2.','quiz.e10':'<b class="no">False!</b> On the number line −8 lies left of −2. Further left means smaller: −8 &lt; −2.',
 'lang.ok':'✓ Language pack “{name}” installed!','lang.err':'✗ Invalid JSON – please check the format (keys like in the template).','lang.installed':'Installed packs','lang.del':'Remove',
 'confirm.reset':'Really reset everything? Progress, badges and quick check will be lost.','confirm.del':'Remove pack “{name}”?','export.done':'✓ Progress exported.',
@@ -1291,7 +1387,7 @@ $('areaParts').textContent=(a*b)+' + '+(a*c)+' = '+(a*b+a*c);
 }
 function areaInit(){$('areaA').addEventListener('input',renderArea);$('areaB').addEventListener('input',renderArea);$('areaC').addEventListener('input',renderArea);renderArea()}
 /* ================= Schnellcheck ================= */
-const QDEF=[['quiz.q1',1,'quiz.e1'],['quiz.q2',0,'quiz.e2'],['quiz.q3',0,'quiz.e3'],['quiz.q4',0,'quiz.e4'],['quiz.q5',1,'quiz.e5'],['quiz.q6',1,'quiz.e6'],['quiz.q7',0,'quiz.e7'],['quiz.q8',1,'quiz.e8'],['quiz.q9',1,'quiz.e9'],['quiz.q10',0,'quiz.e10'],['quiz.q11',0,'quiz.e11'],['quiz.q12',0,'quiz.e12'],['quiz.q13',1,'quiz.e13'],['quiz.q14',0,'quiz.e14'],['quiz.q15',0,'quiz.e15'],['quiz.q16',0,'quiz.e16']];
+const QDEF=[['quiz.q1',1,'quiz.e1'],['quiz.q2',0,'quiz.e2'],['quiz.q3',0,'quiz.e3'],['quiz.q4',0,'quiz.e4'],['quiz.q5',1,'quiz.e5'],['quiz.q6',1,'quiz.e6'],['quiz.q7',0,'quiz.e7'],['quiz.q8',1,'quiz.e8'],['quiz.q9',1,'quiz.e9'],['quiz.q10',0,'quiz.e10'],['quiz.q11',0,'quiz.e11'],['quiz.q12',0,'quiz.e12'],['quiz.q13',1,'quiz.e13'],['quiz.q14',0,'quiz.e14'],['quiz.q15',0,'quiz.e15'],['quiz.q16',0,'quiz.e16'],['quiz.q17',0,'quiz.e17'],['quiz.q18',0,'quiz.e18'],['quiz.q19',0,'quiz.e19']];
 function renderQuiz(){
 $('quizList').innerHTML=QDEF.map((q,i)=>{const done=DB.quiz[i]!=null;
 let btns='';for(const a of[1,0]){let cls='qopt';
@@ -1337,6 +1433,7 @@ return{type:'word',a:a,b:b,ans:a+b,op:'+',prompt:fmt(t('q.word1'),{name:name,a:a
 const a=ri(5,15),b=ri(3,12);
 return{type:'word',a:a,b:b,ans:a+b,op:'+',prompt:fmt(t('q.word2'),{name:name,a:a,b:b}),hints:['h1.word','h2.word','h3.word'],hm:{op:'+'}};
 }function genL3(){
+if(ri(0,3)===0)return pickEit();
 const r=ri(0,5);
 if(r===0){const a=ri(2,10),b=ri(2,10);
 return{type:'mul',a:a,b:b,ans:a*b,prompt:fmt(t('q.mul'),{a:a,b:b}),hints:['h1.mul','h2.mul','h3.mul'],hm:{step:b}};}
@@ -1352,6 +1449,7 @@ const a=ri(2,25)*2,ans=a/2;
 return{type:'half',a:a,ans:ans,prompt:fmt(t('q.half'),{a:a}),hints:['h1.half','h2.half','h3.half'],hm:{}};
 }
 function genL4(){
+if(ri(0,3)===0)return pickEit();
 const r=ri(0,3),names=t('q.names').split(',');
 if(r===0){const b=ri(2,10),q=ri(2,10),a=b*q;
 return{type:'div',a:a,b:b,ans:q,prompt:fmt(t('q.div'),{a:a,b:b}),hints:['h1.div','h2.div','h3.div'],hm:{}};}
@@ -1362,6 +1460,7 @@ return{type:'missDiv',a:a,c:c,ans:ans,prompt:fmt(t('q.missDiv'),{a:a,c:c}),hints
 const name=pick(names),b=ri(2,4),q=ri(2,6),a=b*q;
 return{type:'word',a:a,b:b,ans:q,op:':',prompt:fmt(t('q.word3'),{name:name,a:a,b:b}),hints:['h1.word','h2.word','h3.word'],hm:{op:':'}};
 }function genL5(){
+if(ri(0,3)===0)return pickEit();
 const r=ri(0,8),names=t('q.names').split(',');
 if(r===0){const a=ri(2,9),b=ri(2,9),c=ri(2,9);
 const lhs=a+' + '+b+' · '+c,ans=a+b*c;
@@ -1394,6 +1493,65 @@ return{type:'pown',a:-base,b:base,ans:ans,prompt:fmt(t('q.pown'),{lhs:lhs}),hint
 const gens=[genL1,genL2,genL3,genL4];
 return pick(gens)();
 }
+/* ================= EIT task generators (levels 3-5) ================= */
+const CONVS=[
+ {from:'km',to:'m',factor:1000},
+ {from:'m',to:'km',factor:0.001},
+ {from:'kg',to:'g',factor:1000},
+ {from:'g',to:'kg',factor:0.001},
+ {from:'l',to:'ml',factor:1000},
+ {from:'ml',to:'l',factor:0.001},
+ {from:'h',to:'min',factor:60},
+ {from:'min',to:'h',factor:1/60},
+ {from:'min',to:'s',factor:60},
+ {from:'s',to:'min',factor:1/60}
+];
+function sgn(n){return n<0?'\u2212'+Math.abs(n):'+'+n}
+function genEit(){
+ const r=ri(0,4);
+ if(r===0){ /* Voltmeter / signed walk */
+  const a=ri(1,4)*50,d1=ri(1,9)*10,d2=ri(1,9)*10,d3=ri(1,9)*10;
+  const v1=ri(0,1)?d1:-d1,v2=ri(0,1)?d2:-d2,v3=ri(0,1)?d3:-d3;
+  const r1=a+v1,r2=r1+v2,ans=r2+v3;
+  return{type:'voltWalk',a:a,ans:ans,
+   prompt:fmt(t('q.volt'),{a:a,d1:sgn(v1),d2:sgn(v2),d3:sgn(v3)}),
+   hints:['h1.volt','h2.volt','h3.volt'],
+   hm:{a1:Math.abs(v1),a2:Math.abs(v2),a3:Math.abs(v3),s1:v1<0?'\u2212':'+',s2:v2<0?'\u2212':'+',s3:v3<0?'\u2212':'+',r1:r1,r2:r2}};
+ }
+ if(r===1){ /* Three consecutive numbers, middle known */
+  const mid=ri(11,60),sum=3*mid;
+  return{type:'consec',a:mid,ans:mid,
+   prompt:fmt(t('q.consec'),{sum:sum,mid:mid}),
+   hints:['h1.consec','h2.consec','h3.consec'],
+   hm:{sum:sum,mid:mid,mid1:mid-1,mid2:mid+1}};
+ }
+ if(r===2){ /* Fahrenheit to Celsius */
+  const k=ri(0,5),F=32+9*k,C=5*k;
+  return{type:'tempf',a:F,ans:C,
+   prompt:fmt(t('q.tempf'),{f:F}),
+   hints:['h1.tempf','h2.tempf','h3.tempf'],
+   hm:{f:F,sub:F-32,mul:(F-32)*5,C:C}};
+ }
+ if(r===3){ /* Commutative-law gap fill */
+  const a=ri(2,20),b=ri(2,20),c=ri(2,20);
+  const lhs=a+' + '+b+' + '+c,rhs=a+' + '+c;
+  return{type:'law',a:a,ans:b,
+   prompt:fmt(t('q.law'),{lhs:lhs,rhs:rhs}),
+   hints:['h1.law','h2.law','h3.law'],
+   hm:{lhs:lhs,rhs:rhs}};
+ }
+ /* Unit conversion */
+ const cv=pick(CONVS);
+ let x,ans;
+ if(cv.factor>1){x=ri(2,50);ans=x*cv.factor;}
+ else{ans=ri(2,20);x=ans/cv.factor;}
+ const rule=(cv.factor>1?('1 '+cv.from+' = '+cv.factor+' '+cv.to):((1/cv.factor)+' '+cv.from+' = 1 '+cv.to))+'. '+cv.from+'\u2192'+cv.to+': '+(cv.factor>1?'\u00d7 '+cv.factor:': '+(1/cv.factor))+'.';
+ return{type:'conv',a:x,ans:ans,
+  prompt:fmt(t('q.conv'),{x:x,from:cv.from,to:cv.to}),
+  hints:['h1.conv','h2.conv','h3.conv'],
+  hm:{x:x,from:cv.from,to:cv.to,rule:rule}};
+}
+function pickEit(){return genEit()}
 const GEN={1:genL1,2:genL2,3:genL3,4:genL4,5:genL5};
 function newTask(){
 const lvl=DB.level;
@@ -1409,7 +1567,7 @@ function renderTask(){
 if(!TASK)return;
 $('taskPrompt').innerHTML='<span class="tag">Stufe '+TASK.lvl+'</span> '+TASK.prompt;
 const pin=$('ansInput');
-const textTypes=['divRest','negCmp','negCalc','tempWarm','tempCold','signmul','minkl','pown'];
+const textTypes=['divRest','negCmp','negCalc','tempWarm','tempCold','signmul','minkl','pown','voltWalk'];
 pin.inputMode=textTypes.indexOf(TASK.type)>=0?'text':'numeric';
 pin.placeholder=TASK.type==='divRest'?t('ans.hint'):t('ans.ph');
 $('progInner').style.width=Math.min(100,DB.streak/5*100)+'%';

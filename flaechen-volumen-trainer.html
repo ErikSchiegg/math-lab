@@ -103,9 +103,9 @@ updateSoundButton();
 <select id="levelSelect" class="ui" style="width:100%;margin-bottom:12px">
 <option value="1" data-i18n="lvl.1">1 – Rechteck, Quadrat &amp; Einheiten: Umfang, Fläche, Umrechnen</option>
 <option value="2" data-i18n="lvl.2">2 – Dreieck, Parallelogramm &amp; Trapez: Flächen</option>
-<option value="3" data-i18n="lvl.3">3 – Kreis: Umfang &amp; Flächeninhalt</option>
-<option value="4" data-i18n="lvl.4">4 – Würfel, Quader, Prisma &amp; Zylinder: Volumen &amp; Oberfläche</option>
-<option value="5" data-i18n="lvl.5">5 – Zusammengesetzte Figuren, Pyramide &amp; Rückwärtsrechnen (Profi)</option>
+<option value="3" data-i18n="lvl.3">3 – Kreis &amp; Kreisteile: Umfang, Fläche, Keilringe &amp; Anwendungen</option>
+<option value="4" data-i18n="lvl.4">4 – Würfel, Quader, Prisma, Zylinder &amp; Rohr: Volumen, Oberfläche &amp; Dichte</option>
+<option value="5" data-i18n="lvl.5">5 – Zusammengesetzte Figuren, Pyramide, Kegestumpf, Ähnlichkeit &amp; Rückwärtsrechnen (Profi)</option>
 </select>
 <label class="ck" style="display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer"><input type="checkbox" id="chkProg" checked style="accent-color:var(--blue);width:16px;height:16px"><span data-i18n="start.progmode">Adaptive Stufung: automatisch hoch &amp; runter</span></label>
 <p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
@@ -397,7 +397,7 @@ updateSoundButton();
 <div class="dnode"><b data-i18n="info.ui">UI-Schicht</b><br><span data-i18n="info.ui.t">Start · Grundlagen · Training · Info (Sidebar-Navigation)</span></div>
 <div class="darrow">↓</div>
 <div class="drow">
-<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Rechteck &amp; Einheiten → Dreieck &amp; Trapez → Kreis → Körper → gemischt</span></div>
+<div class="dnode small"><b data-i18n="info.gen">Generatoren</b><br><span data-i18n="info.gen.t">5 Stufen: Rechteck &amp; Einheiten → Dreieck &amp; Trapez → Kreis &amp; Kreisteile → Körper, Rohr &amp; Dichte → gemischt (inkl. Ähnlichkeit &amp; Alltagsanwendungen)</span></div>
 <div class="dnode small"><b data-i18n="info.hint">Tipp-System</b><br><span data-i18n="info.hint.t">3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg</span></div>
 <div class="dnode small"><b data-i18n="info.prog">Fortschritt</b><br><span data-i18n="info.prog.t">localStorage + adaptive Stufung</span></div>
 </div>
@@ -415,7 +415,7 @@ const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const randi=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function fmt(x){let r=Math.round(x*1e4)/1e4;if(Object.is(r,-0))r=0;if(Number.isInteger(r))return String(r);let s=String(r);return LANG==='de'?s.replace('.',','):s}
-function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:cm³|cm²|dm³|dm²|m³|m²|mm|cm|dm|liter|l|ml|m)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
+function parseNum(s){if(s==null)return null;s=String(s).trim().replace(/\s+/g,'');if(!s)return null;s=s.replace(/(?:kg|g|%|cm³|cm²|dm³|dm²|m³|m²|mm|cm|dm|liter|l|ml|m)$/i,'').trim();if(!s)return null;s=s.replace(',','.');let m;if(/^[-+]?\d+$/.test(s))return parseInt(s,10);if((m=s.match(/^([-+]?\d*)\/(\d+)$/))&&+m[2]!==0)return (m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1])/+m[2];if(/^[-+]?\d*\.?\d+$/.test(s))return parseFloat(s);return null}
 function numEq(u,v,tol){return Math.abs(u-v)<=(tol===undefined?1e-9:tol)}
 /* ---------- i18n ---------- */
 const I18N={de:{},en:{}};
@@ -484,8 +484,17 @@ function gL5a(){const w=randi(3,8),H=randi(6,12),d=randi(2,6),W1=w*H,W2=d*(H-4),
 function gL5b(){const a=randi(2,8),h=rnd([3,6,9]),G=a*a,V=G*h/3;return{key:'l5b',prompt:t('q.pyramidV',{a,h}),ans:V,tol:1e-9,unit:'cm³',h1:t('h.pyrV1'),h2:t('h.pyrV2',{a,h,G}),h3:t('h.pyrV3',{G,h,V})}}
 function gL5c(){const a=randi(3,12),A=a*a;return{key:'l5c',prompt:t('q.revSq',{A}),ans:a,tol:1e-9,unit:'cm',h1:t('h.revSq1'),h2:t('h.revSq2',{A}),h3:t('h.revSq3',{A,a})}}
 function gL5d(){const a=randi(3,12),V=a*a*a;return{key:'l5d',prompt:t('q.revCube',{V}),ans:a,tol:1e-9,unit:'cm',h1:t('h.revCube1'),h2:t('h.revCube2',{V}),h3:t('h.revCube3',{V,a})}}
+function gL3d(){const d=12742,h=35786,u=round2(PI*(d+2*h));return{key:'l3d',prompt:t('q.orbit',{d,h}),ans:u,tol:1,unit:'km',h1:t('h.orbit1'),h2:t('h.orbit2',{d,h}),h3:t('h.orbit3',{d,h,u})}}
+function gL3e(){const a=rnd([90,120,180]),r=randi(4,9),R=r+randi(4,12),A=round2(a/360*PI*(R*R-r*r));return{key:'l3e',prompt:t('q.fan',{a,r,R}),ans:A,tol:0.15,unit:'cm²',h1:t('h.fan1'),h2:t('h.fan2',{a,r,R}),h3:t('h.fan3',{a,r,R,A})}}
+function gL4f(){const R=randi(14,25),w=randi(3,8),r=R-w,L=randi(5,12)*100,V=PI*(R*R-r*r)*L,lit=round2(V/1000);return{key:'l4f',prompt:t('q.pipe',{R,w,L}),ans:lit,tol:0.5,unit:'l',h1:t('h.pipe1'),h2:t('h.pipe2',{R,r,L}),h3:t('h.pipe3',{R,r,L,lit})}}
+function gL4g(){const a=randi(4,10),b=randi(3,8),c=randi(2,6),V=a*b*c,m=round2(2.7*V);return{key:'l4g',prompt:t('q.density',{a,b,c}),ans:m,tol:0.05,unit:'kg',h1:t('h.dens1'),h2:t('h.dens2',{a,b,c,V}),h3:t('h.dens3',{a,b,c,V,m})}}
+function gL5e(){const pairs=[[12,6],[20,10],[15,10],[24,12],[10,5],[18,6]],p=rnd(pairs),r1=p[0],r2=p[1],h1=rnd([8,10,12,15,20]),h2=round2(h1*(r1/r2)*(r1/r2));return{key:'l5e',prompt:t('q.transfer',{r1,r2,h1}),ans:h2,tol:0.05,unit:'cm',h1:t('h.trans1'),h2:t('h.trans2',{r1,r2,h1}),h3:t('h.trans3',{r1,r2,h1,h2})}}
+function gL5f(){const pr=rnd([[10,6],[10,8],[12,6],[12,8],[12,10],[15,6],[15,8],[15,10]]),R=pr[0],r=pr[1],h=rnd([20,25,30]),V=round2(h*PI/3*(R*R+R*r+r*r)),Vlit=round2(V/1000),fill=round2(0.85*V);return{key:'l5f',prompt:t('q.bucket',{R,r,h}),ans:fill,tol:0.5,unit:'l',h1:t('h.buck1'),h2:t('h.buck2',{R,r,h,V}),h3:t('h.buck3',{R,r,h,V,Vlit,fill})}}
+function gL5g(){const V1=rnd([1000,2000,4000,8000]),V2=V1/8;return{key:'l5g',prompt:t('q.boiler',{V1}),ans:V2,tol:1e-9,unit:'l',h1:t('h.boil1'),h2:t('h.boil2',{V1}),h3:t('h.boil3',{V1,V2})}}
+function gL5h(){const p=round2(100/Math.sqrt(2));return{key:'l5h',prompt:t('q.a3a4'),ans:p,tol:0.05,unit:'%',h1:t('h.a341'),h2:t('h.a342'),h3:t('h.a343',{p})}}
+function gL5i(){const a=randi(3,6),b=randi(3,5),H=randi(24,30)/10,Aw=round2(2*(a+b)*H),Ao=5.6,Ap=round2(Aw-Ao),lit=round2(Ap/9);return{key:'l5i',prompt:t('q.paint',{a,b,H}),ans:lit,tol:0.05,unit:'l',h1:t('h.pain1'),h2:t('h.pain2',{a,b,H,Aw,Ao,Ap}),h3:t('h.pain3',{Ap,lit})}}
 function round2(x){return Math.round(x*100)/100}
-const GENS={1:()=>rnd([gL1a,gL1b,gL1c,gL1d,gL1e])(),2:()=>rnd([gL2a,gL2b,gL2c,gL2d])(),3:()=>rnd([gL3a,gL3b,gL3c])(),4:()=>rnd([gL4a,gL4b,gL4c,gL4d,gL4e])(),5:()=>rnd([gL5a,gL5b,gL5c,gL5d])()};
+const GENS={1:()=>rnd([gL1a,gL1b,gL1c,gL1d,gL1e])(),2:()=>rnd([gL2a,gL2b,gL2c,gL2d])(),3:()=>rnd([gL3a,gL3b,gL3c,gL3d,gL3e])(),4:()=>rnd([gL4a,gL4b,gL4c,gL4d,gL4e,gL4f,gL4g])(),5:()=>rnd([gL5a,gL5b,gL5c,gL5d,gL5e,gL5f,gL5g,gL5h,gL5i])()};
 /* ---------- quiz (Wahr/Falsch) ---------- */
 const QUIZ=[
 {q:'quiz.q1',a:false,w:'quiz.e1'},
@@ -537,7 +546,7 @@ Object.assign(I18N.de,{
 'start.h2':'./start --fortschritt','start.lead':'Progressives Training von Flächen, Volumen und Einheiten (Umfang, Flächeninhalt, Oberfläche, Volumen, Umrechnen) nach Schweizer Mittelschul-Referenz (DMK/DPK „Formeln und Tafeln“) – mit Textaufgaben, stufenweisen Tipps und adaptiver Stufung.',
 'start.progress':'Dein Fortschritt','stat.solved':'Gelöste Aufgaben','stat.acc':'Trefferquote','stat.streak':'Aktuelle Serie','stat.best':'Beste Serie','stat.level':'Aktuelles Level','stat.hints':'Genutzte Tipps',
 'start.levels':'Level-Auswahl (gezieltes Training)',
-'lvl.1':'1 – Rechteck, Quadrat &amp; Einheiten: Umfang, Fläche, Umrechnen','lvl.2':'2 – Dreieck, Parallelogramm &amp; Trapez: Flächen','lvl.3':'3 – Kreis: Umfang &amp; Flächeninhalt','lvl.4':'4 – Würfel, Quader, Prisma &amp; Zylinder: Volumen &amp; Oberfläche','lvl.5':'5 – Zusammengesetzte Figuren, Pyramide &amp; Rückwärtsrechnen (Profi)',
+'lvl.1':'1 – Rechteck, Quadrat &amp; Einheiten: Umfang, Fläche, Umrechnen','lvl.2':'2 – Dreieck, Parallelogramm &amp; Trapez: Flächen','lvl.3':'3 – Kreis &amp; Kreisteile: Umfang, Fläche, Keilringe &amp; Anwendungen','lvl.4':'4 – Würfel, Quader, Prisma, Zylinder &amp; Rohr: Volumen, Oberfläche &amp; Dichte','lvl.5':'5 – Zusammengesetzte Figuren, Pyramide, Kegestumpf, Ähnlichkeit &amp; Rückwärtsrechnen (Profi)',
 'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
 'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
 'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Umfang &amp; Flächeninhalt ebener Figuren, Oberfläche &amp; Volumen von Körpern, zerlegte Figuren, Einheiten umrechnen und typische Stolperfallen – mit interaktivem Rechteck-Widget zum Nachschlagen vor dem Training.',
@@ -598,12 +607,12 @@ Object.assign(I18N.de,{
 'stats.weak':'Schwerpunkte zum Üben: {types}',
 'task.l1a':'Rechteck: Umfang','task.l1b':'Rechteck: Flächeninhalt','task.l1c':'Quadrat: Umfang','task.l1d':'Quadrat: Flächeninhalt','task.l1e':'Einheiten umrechnen',
 'task.l2a':'Dreieck: Fläche','task.l2b':'Parallelogramm: Fläche','task.l2c':'Trapez: Fläche','task.l2d':'Dreieck: Textaufgabe',
-'task.l3a':'Kreis: Umfang','task.l3b':'Kreis: Umfang (d)','task.l3c':'Kreis: Fläche',
-'task.l4a':'Würfel: Volumen','task.l4b':'Quader: Volumen','task.l4c':'Prisma: Volumen','task.l4d':'Zylinder: Volumen','task.l4e':'Aquarium: Liter',
-'task.l5a':'L-Form: Fläche','task.l5b':'Pyramide: Volumen','task.l5c':'Rückwärts: Quadratseite','task.l5d':'Rückwärts: Würfelkante',
+'task.l3a':'Kreis: Umfang','task.l3b':'Kreis: Umfang (d)','task.l3c':'Kreis: Fläche','task.l3d':'Geostationärer Satellit: Umfang','task.l3e':'Keilring (Fächer): Fläche',
+'task.l4a':'Würfel: Volumen','task.l4b':'Quader: Volumen','task.l4c':'Prisma: Volumen','task.l4d':'Zylinder: Volumen','task.l4e':'Aquarium: Liter','task.l4f':'Betrohr: Beton in Litern','task.l4g':'Masse aus Dichte (Alu)',
+'task.l5a':'L-Form: Fläche','task.l5b':'Pyramide: Volumen','task.l5c':'Rückwärts: Quadratseite','task.l5d':'Rückwärts: Würfelkante','task.l5e':'Wasser umfüllen: Zylinder','task.l5f':'Kegestumpf: Eimer zu 85 %','task.l5g':'Ähnlichkeit: Kessel 1/8','task.l5h':'Ähnlichkeit: A3 → A4','task.l5i':'Zimmer streichen: Liter',
 'info.h2':'architektur --info','info.lead':'Flächen- &amp; Volumen-Trainer: Eine einzige HTML-Datei, keine Abhängigkeiten, komplett offline.',
 'info.module':'Modulstruktur','info.ui':'UI-Schicht','info.ui.t':'Start · Grundlagen · Training · Info (Sidebar-Navigation)',
-'info.gen':'Generatoren','info.gen.t':'5 Stufen: Rechteck &amp; Einheiten → Dreieck &amp; Trapez → Kreis → Körper → gemischt',
+'info.gen':'Generatoren','info.gen.t':'5 Stufen: Rechteck &amp; Einheiten → Dreieck &amp; Trapez → Kreis &amp; Kreisteile → Körper, Rohr &amp; Dichte → gemischt (inkl. Ähnlichkeit &amp; Alltagsanwendungen)',
 'info.hint':'Tipp-System','info.hint.t':'3 Stufen: Formel &amp; Idee → Ansatz → Lösungsweg',
 'info.prog':'Fortschritt','info.prog.t':'localStorage + adaptive Stufung',
 'info.i18n':'i18n-Schicht','info.i18n.t':'DE/EN eingebaut + externe Sprachpakete (JSON)','info.ls':'Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.'
@@ -688,7 +697,43 @@ Object.assign(I18N.de,{
 'h.revSq3':'a² = {A}, also a = {a} cm.',
 'h.revCube1':'Die Kantenlänge eines Würfels ist die dritte Wurzel aus dem Volumen: a = ³√V.',
 'h.revCube2':'Gesucht ist eine Zahl, deren dritte Potenz {V} ergibt.',
-'h.revCube3':'a³ = {V}, also a = {a} cm.'
+'h.revCube3':'a³ = {V}, also a = {a} cm.',
+'q.orbit':'Die Erde hat den Durchmesser d = {d} km. Ein geostationärer Satellit umkreist sie in einer Höhe von h = {h} km über der Erdoberfläche. Wie lang ist seine Umlaufbahn u? (Verwende π und runde auf 2 Nachkommastellen.)',
+'q.fan':'Ein Fächerrad hat den Radius R = {R} cm; in der Mitte bleibt ein kreisrunder Ausschnitt mit dem Radius r = {r} cm frei. Der Fächerausschnitt überdeckt den Winkel α = {a}°. Wie gross ist seine Fläche A? (Verwende π und runde auf 2 Nachkommastellen.)',
+'q.pipe':'Ein Betonrohr hat den Aussenradius R = {R} cm, die Wandstärke beträgt {w} cm und die Länge ist L = {L} cm. Wie viel Liter Beton enthält das Rohr? (1 dm³ = 1 l; verwende π und runde auf 2 Nachkommastellen.)',
+'q.density':'Ein Quader aus Aluminium hat die Kanten a = {a} cm, b = {b} cm und c = {c} cm. Die Dichte von Aluminium beträgt 2,7 g/cm³. Wie viel kg wiegt der Quader? (Runde auf 2 Nachkommastellen.)',
+'q.transfer':'Zylinder A hat den Radius r₁ = {r1} cm und enthält Wasser mit der Höhe h₁ = {h1} cm. Das Wasser wird in Zylinder B mit dem Radius r₂ = {r2} cm umgefüllt. Auf welche Höhe h₂ steigt das Wasser in Zylinder B? (Runde auf 2 Nachkommastellen.)',
+'q.bucket':'Ein kegelförmiger Eimer (Kegestumpf) hat den Unterradius r = {r} cm, den Oberradius R = {R} cm und die Höhe h = {h} cm. Wie viel Liter Wasser fasst ihn zu 85 %? (1 dm³ = 1 l; verwende π und runde auf 2 Nachkommastellen.)',
+'q.boiler':'Ein Kessel hat das Volumen V₁ = {V1} l. Ein kleinerer, ähnlich geformter Kessel hat alle Längen um den Faktor 1/2 kleiner (Ähnlichkeitsfaktor k = 1/2). Wie gross ist das Volumen V₂ des kleineren Kessels? (Gib nur die Zahl an.)',
+'q.a3a4':'Alle A-Formate haben dasselbe Seitenverhältnis und halbieren sich der Länge nach: Aus A3 wird A4, indem man die längere Seite halbiert. Wie lang ist die längere Seite von A4 im Vergleich zu A3? (In Prozent, auf 2 Nachkommastellen runden.)',
+'q.paint':'Ein Zimmer ist a = {a} m lang, b = {b} m breit und H = {H} m hoch. Die vier Wände werden gestrichen; 2 Fenster (à 1,5 m × 1,2 m) und eine Tür (2 m × 1 m) bleiben frei. 1 Liter Farbe reicht für 9 m² Wandfläche. Wie viel Liter Farbe werden benötigt? (Runde auf 2 Nachkommastellen.)',
+'h.orbit1':'Die Umlaufbahn ist ein Kreis mit dem Radius r = d/2 + h (Erdradius plus Flughöhe). Ihr Umfang ist u = 2 · π · r.',
+'h.orbit2':'Setze ein: u = 2 · π · ({d}/2 + {h}) km = π · ({d} + 2 · {h}) km.',
+'h.orbit3':'u = π · ({d} + 2 · {h}) ≈ {u} km.',
+'h.fan1':'Der Fächerausschnitt ist ein Keilring (Kreisringsektor): A = α/360 · π · (R² − r²).',
+'h.fan2':'Setze ein: A = {a}/360 · π · ({R}² − {r}²) cm².',
+'h.fan3':'A = {a}/360 · π · ({R}² − {r}²) ≈ {A} cm².',
+'h.pipe1':'Das Rohr ist ein hohler Zylinder: V = π · (R² − r²) · L mit dem Aussenradius R, dem Innenradius r = R − Wandstärke und der Länge L. Dann in Liter umrechnen: 1000 cm³ = 1 l.',
+'h.pipe2':'Innenradius: r = R − Wandstärke. Dann V = π · ({R}² − r²) · {L} cm³.',
+'h.pipe3':'V = π · ({R}² − r²) · {L} ≈ {lit} l.',
+'h.dens1':'Masse = Dichte × Volumen: m = ρ · V mit ρ = 2,7 g/cm³. Zuerst das Volumen des Quaders berechnen.',
+'h.dens2':'V = {a} cm · {b} cm · {c} cm = {V} cm³.',
+'h.dens3':'m = 2,7 · {V} g ÷ 1000 = {m} kg.',
+'h.trans1':'Das Wasservolumen ist gleich gross: V = π · r₁² · h₁ = π · r₂² · h₂. Die π und die r₁² kürzen sich heraus – es bleibt h₂ = h₁ · (r₁/r₂)².',
+'h.trans2':'Setze ein: h₂ = {h1} cm · ({r1}/{r2})².',
+'h.trans3':'h₂ = {h1} · ({r1}/{r2})² = {h2} cm.',
+'h.buck1':'Das Volumen eines Kegestumpfes ist V = h · π/3 · (R² + R·r + r²) mit dem Unterradius r, dem Oberradius R und der Höhe h. Dann in Liter umrechnen (1000 cm³ = 1 l) und 85 % davon nehmen.',
+'h.buck2':'V = {h} · π/3 · ({R}² + {R} · {r} + {r}²) ≈ {V} cm³.',
+'h.buck3':'V ≈ {V} cm³ = {Vlit} l; 85 % davon: {fill} l.',
+'h.boil1':'Bei Ähnlichkeit gilt: Längen × k, Flächen × k², Volumina × k³. Hier ist k = 1/2, also V₂ = V₁ · (1/2)³ = V₁/8.',
+'h.boil2':'Setze ein: V₂ = {V1} l · (1/2)³ = {V1} l / 8.',
+'h.boil3':'V₂ = {V1}/8 = {V2} l.',
+'h.a341':'Alle A-Formate sind ähnlich: Die längere Seite von A4 ist die längere Seite von A3 geteilt durch √2 – denn A4 ist genau die Hälfte von A3 (Fläche × 1/2, Linearfaktor 1/√2).',
+'h.a342':'Linearfaktor: 1/√2 ≈ 0,7071.',
+'h.a343':'In Prozent: 100/√2 ≈ {p} %.',
+'h.pain1':'Zuerst die Wandfläche: A_Wand = 2 · (a + b) · H. Dann die Fenster und die Tür abziehen und durch 9 m²/l teilen.',
+'h.pain2':'A_Wand = 2 · ({a} + {b}) · {H} = {Aw} m²; Fenster und Tür: {Ao} m². Restfläche: {Ap} m².',
+'h.pain3':'{Ap} m² ÷ 9 m²/l ≈ {lit} l.'
 });
 Object.assign(I18N.en,{
 'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.b1':'<b>What is it about &amp; what problems does it solve?</b> Areas and volumes are the mathematics of shape and space: how much paint for the wall, how much water for the pool, how much material for the can? The square-cube law teaches: double a length, the area quadruples – but the volume octuples.','intro.b2':'<b>A little history:</b> After the Nile floods, Egypt had to re-measure field boundaries – the word geometry („earth measurement“) is said to come from exactly this practice. Archimedes calculated the volume of a sphere as 4/3·π·r³ and demanded a sphere with a cylinder as his tomb decoration – an inscription we still find today.','intro.b3':'<b>Classic paradox problems:</b> King Hiero’s crown – how did Archimedes discover in the bath whether the gold crown was genuine? (The principle of displaced water.) <b>Square-cube law</b> – why do very large animals need much thicker legs? (Galileo.) <b>1 litre = 1 dm³</b> – the astonishing bridge between volume and area units that is constructed exactly this way.','app.title':'Areas &amp; Volumes Trainer','app.sub':'Area · Volume · Units · Circle · Solids · Offline · v1.0',
@@ -697,7 +742,7 @@ Object.assign(I18N.en,{
 'start.h2':'./start --progress','start.lead':'Progressive training of areas, volumes and units (perimeter, area, surface, volume, conversion) based on the Swiss secondary-school reference (DMK/DPK „Formulas and Tables“) – with word problems, step-by-step hints and adaptive levels.',
 'start.progress':'Your progress','stat.solved':'Tasks solved','stat.acc':'Hit rate','stat.streak':'Current streak','stat.best':'Best streak','stat.level':'Current level','stat.hints':'Hints used',
 'start.levels':'Level selection (targeted training)',
-'lvl.1':'1 – Rectangle, square &amp; units: perimeter, area, conversion','lvl.2':'2 – Triangle, parallelogram &amp; trapezium: areas','lvl.3':'3 – Circle: circumference &amp; area','lvl.4':'4 – Cube, cuboid, prism &amp; cylinder: volume &amp; surface','lvl.5':'5 – Composite shapes, pyramid &amp; working backwards (pro)',
+'lvl.1':'1 – Rectangle, square &amp; units: perimeter, area, conversion','lvl.2':'2 – Triangle, parallelogram &amp; trapezium: areas','lvl.3':'3 – Circle &amp; circular parts: circumference, area, annular sectors &amp; applications','lvl.4':'4 – Cube, cuboid, prism, cylinder &amp; pipe: volume, surface &amp; density','lvl.5':'5 – Composite shapes, pyramid, frustum, similarity &amp; working backwards (pro)',
 'start.progmode':'Adaptive levels: automatically up &amp; down','start.auto':'5 correct answers in a row → level up · 3 wrong in a row → level down (min. 1, max. 5).',
 'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
 'basics.h2':'basics --theory','basics.lead':'Quick reference based on the DMK/DPK „Formulas and Tables“: perimeter &amp; area of plane figures, surface &amp; volume of solids, composite shapes, unit conversion and typical pitfalls – with an interactive rectangle widget to look things up before training.',
@@ -758,12 +803,12 @@ Object.assign(I18N.en,{
 'stats.weak':'Focus areas for practice: {types}',
 'task.l1a':'Rectangle: perimeter','task.l1b':'Rectangle: area','task.l1c':'Square: perimeter','task.l1d':'Square: area','task.l1e':'Unit conversion',
 'task.l2a':'Triangle: area','task.l2b':'Parallelogram: area','task.l2c':'Trapezium: area','task.l2d':'Triangle: word problem',
-'task.l3a':'Circle: circumference','task.l3b':'Circle: circumference (d)','task.l3c':'Circle: area',
-'task.l4a':'Cube: volume','task.l4b':'Cuboid: volume','task.l4c':'Prism: volume','task.l4d':'Cylinder: volume','task.l4e':'Aquarium: litres',
-'task.l5a':'L-shape: area','task.l5b':'Pyramid: volume','task.l5c':'Backwards: square side','task.l5d':'Backwards: cube edge',
+'task.l3a':'Circle: circumference','task.l3b':'Circle: circumference (d)','task.l3c':'Circle: area','task.l3d':'Geostationary satellite: circumference','task.l3e':'Annular sector (fan): area',
+'task.l4a':'Cube: volume','task.l4b':'Cuboid: volume','task.l4c':'Prism: volume','task.l4d':'Cylinder: volume','task.l4e':'Aquarium: litres','task.l4f':'Concrete pipe: litres of concrete','task.l4g':'Mass from density (aluminium)',
+'task.l5a':'L-shape: area','task.l5b':'Pyramid: volume','task.l5c':'Backwards: square side','task.l5d':'Backwards: cube edge','task.l5e':'Pouring water: cylinders','task.l5f':'Frustum: bucket at 85 %','task.l5g':'Similarity: boiler 1/8','task.l5h':'Similarity: A3 → A4','task.l5i':'Painting a room: litres',
 'info.h2':'architecture --info','info.lead':'Areas &amp; Volumes Trainer: A single HTML file, no dependencies, completely offline.',
 'info.module':'Module structure','info.ui':'UI layer','info.ui.t':'Start · Basics · Training · Info (sidebar navigation)',
-'info.gen':'Generators','info.gen.t':'5 levels: rectangle &amp; units → triangle &amp; trapezium → circle → solids → mixed',
+'info.gen':'Generators','info.gen.t':'5 levels: rectangle &amp; units → triangle &amp; trapezium → circle &amp; circular parts → solids, pipe &amp; density → mixed (incl. similarity &amp; real-world applications)',
 'info.hint':'Hint system','info.hint.t':'3 levels: formula &amp; idea → approach → solution path',
 'info.prog':'Progress','info.prog.t':'localStorage + adaptive levels',
 'info.i18n':'i18n layer','info.i18n.t':'DE/EN built in + external language packs (JSON)','info.ls':'Everything is stored locally in the browser (localStorage). No data is transmitted.'
@@ -848,7 +893,43 @@ Object.assign(I18N.en,{
 'h.revSq3':'a² = {A}, so a = {a} cm.',
 'h.revCube1':'The edge length of a cube is the cube root of the volume: a = ³√V.',
 'h.revCube2':'You are looking for a number whose cube is {V}.',
-'h.revCube3':'a³ = {V}, so a = {a} cm.'
+'h.revCube3':'a³ = {V}, so a = {a} cm.',
+'q.orbit':'The Earth has a diameter of d = {d} km. A geostationary satellite orbits it at a height of h = {h} km above the surface. How long is its orbit u? (Use π and round to 2 decimal places.)',
+'q.fan':'A fan wheel has radius R = {R} cm; in the middle a circular cut-out with radius r = {r} cm remains free. The fan sector covers an angle of α = {a}°. What is its area A? (Use π and round to 2 decimal places.)',
+'q.pipe':'A concrete pipe has outer radius R = {R} cm, a wall thickness of {w} cm and a length of L = {L} cm. How many litres of concrete does the pipe contain? (1 dm³ = 1 l; use π and round to 2 decimal places.)',
+'q.density':'An aluminium cuboid has edges a = {a} cm, b = {b} cm and c = {c} cm. The density of aluminium is 2.7 g/cm³. How many kg does the cuboid weigh? (Round to 2 decimal places.)',
+'q.transfer':'Cylinder A has radius r₁ = {r1} cm and contains water at height h₁ = {h1} cm. The water is poured into cylinder B with radius r₂ = {r2} cm. To what height h₂ does the water rise in cylinder B? (Round to 2 decimal places.)',
+'q.bucket':'A conical bucket (frustum) has bottom radius r = {r} cm, top radius R = {R} cm and height h = {h} cm. How many litres of water does it hold when filled to 85 %? (1 dm³ = 1 l; use π and round to 2 decimal places.)',
+'q.boiler':'A boiler has a volume of V₁ = {V1} l. A smaller, similarly shaped boiler has all lengths smaller by a factor of 1/2 (similarity factor k = 1/2). What is the volume V₂ of the smaller boiler? (Enter the number only.)',
+'q.a3a4':'All A formats have the same aspect ratio and halve along the length: A3 becomes A4 by cutting the longer side in half. How long is the longer side of A4 compared to A3? (In percent, rounded to 2 decimal places.)',
+'q.paint':'A room is a = {a} m long, b = {b} m wide and H = {H} m high. The four walls are painted; 2 windows (each 1.5 m × 1.2 m) and a door (2 m × 1 m) remain free. 1 litre of paint covers 9 m² of wall. How many litres of paint are needed? (Round to 2 decimal places.)',
+'h.orbit1':'The orbit is a circle with radius r = d/2 + h (Earth radius plus flight altitude). Its circumference is u = 2 · π · r.',
+'h.orbit2':'Insert: u = 2 · π · ({d}/2 + {h}) km = π · ({d} + 2 · {h}) km.',
+'h.orbit3':'u = π · ({d} + 2 · {h}) ≈ {u} km.',
+'h.fan1':'The fan sector is an annular sector: A = α/360 · π · (R² − r²).',
+'h.fan2':'Insert: A = {a}/360 · π · ({R}² − {r}²) cm².',
+'h.fan3':'A = {a}/360 · π · ({R}² − {r}²) ≈ {A} cm².',
+'h.pipe1':'The pipe is a hollow cylinder: V = π · (R² − r²) · L with outer radius R, inner radius r = R − wall thickness and length L. Then convert to litres: 1000 cm³ = 1 l.',
+'h.pipe2':'Inner radius: r = R − wall thickness. Then V = π · ({R}² − r²) · {L} cm³.',
+'h.pipe3':'V = π · ({R}² − r²) · {L} ≈ {lit} l.',
+'h.dens1':'Mass = density × volume: m = ρ · V with ρ = 2.7 g/cm³. First compute the volume of the cuboid.',
+'h.dens2':'V = {a} cm · {b} cm · {c} cm = {V} cm³.',
+'h.dens3':'m = 2.7 · {V} g ÷ 1000 = {m} kg.',
+'h.trans1':'The water volume stays the same: V = π · r₁² · h₁ = π · r₂² · h₂. The π and the r₁² cancel out – what remains is h₂ = h₁ · (r₁/r₂)².',
+'h.trans2':'Insert: h₂ = {h1} cm · ({r1}/{r2})².',
+'h.trans3':'h₂ = {h1} · ({r1}/{r2})² = {h2} cm.',
+'h.buck1':'The volume of a frustum is V = h · π/3 · (R² + R·r + r²) with bottom radius r, top radius R and height h. Then convert to litres (1000 cm³ = 1 l) and take 85 % of it.',
+'h.buck2':'V = {h} · π/3 · ({R}² + {R} · {r} + {r}²) ≈ {V} cm³.',
+'h.buck3':'V ≈ {V} cm³ = {Vlit} l; 85 % of it: {fill} l.',
+'h.boil1':'With similarity: lengths × k, areas × k², volumes × k³. Here k = 1/2, so V₂ = V₁ · (1/2)³ = V₁/8.',
+'h.boil2':'Insert: V₂ = {V1} l · (1/2)³ = {V1} l / 8.',
+'h.boil3':'V₂ = {V1}/8 = {V2} l.',
+'h.a341':'All A formats are similar: the longer side of A4 is the longer side of A3 divided by √2 – because A4 is exactly half of A3 (area × 1/2, linear factor 1/√2).',
+'h.a342':'Linear factor: 1/√2 ≈ 0.7071.',
+'h.a343':'In percent: 100/√2 ≈ {p} %.',
+'h.pain1':'First the wall area: A_wall = 2 · (a + b) · H. Then subtract the windows and the door and divide by 9 m²/l.',
+'h.pain2':'A_wall = 2 · ({a} + {b}) · {H} = {Aw} m²; windows and door: {Ao} m². Remaining area: {Ap} m².',
+'h.pain3':'{Ap} m² ÷ 9 m²/l ≈ {lit} l.'
 });
 /* ---------- boot ---------- */
 refreshLangOptions();

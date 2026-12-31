@@ -9,10 +9,10 @@
 <style>
 :root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--green);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
-#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-blitz{--pa:var(--teal)}#page-info{--pa:var(--purple)}
+#page-start{--pa:var(--green)}#page-basics{--pa:var(--blue)}#page-train{--pa:var(--orange)}#page-blitz{--pa:var(--teal)}#page-tetris{--pa:var(--teal)}#page-info{--pa:var(--purple)}
 #sidebar{width:289px;min-width:289px;align-self:stretch;background:linear-gradient(180deg,var(--bg2),#101623);border-right:1px solid var(--border);padding:56px 12px 18px;position:sticky;top:0;height:auto;min-height:100%;overflow-y:visible;transition:margin-left .25s}#sidebar.hidden{margin-left:-289px}#sidebar h1{font-size:17px;margin-bottom:4px;background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}#sidebar .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
 .lang-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lang-toggle button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;flex:1 1 56px;min-width:52px;background:var(--bg3);border:1px solid var(--border);color:var(--dim);font-family:var(--mono);font-size:14px;font-weight:bold;padding:9px 6px;border-radius:8px;cursor:pointer;transition:all .15s}.lang-toggle .lflag{font-size:17px;line-height:1}.lang-toggle button span:not(.lflag){font-size:12px}.lang-toggle button:hover{color:var(--fg);border-color:var(--blue)}.lang-toggle button.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(135deg,#16283f,#151d2c);box-shadow:0 0 0 1px rgba(88,166,255,.35)}.lang-toggle button.soon{opacity:.5}.lang-toggle button.soon:hover{opacity:.85}
-.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0;background:transparent}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="blitz"]{--na:var(--teal)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px;margin-top:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
+.lang-panel{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);margin-bottom:0;background:transparent}.lang-panel label{display:block;font-size:11px;color:var(--dim);margin-bottom:6px}.lang-panel select{width:100%;margin-bottom:8px}.lang-panel .row{gap:6px}.lang-panel button{flex:1;padding:8px 6px}.lang-panel input{display:none}.nav-btn{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-left:3px solid transparent;color:var(--fg);font-family:var(--mono);font-size:14px;padding:10px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;transition:all .15s}.nav-btn:hover{background:var(--bg3);color:var(--na,var(--accent))}.nav-btn.active{background:var(--bg3);border-color:var(--border);border-left-color:var(--na,var(--accent));color:var(--na,var(--accent))}.nav-btn[data-page="start"]{--na:var(--green)}.nav-btn[data-page="basics"]{--na:var(--blue)}.nav-btn[data-page="train"]{--na:var(--orange)}.nav-btn[data-page="blitz"]{--na:var(--teal)}.nav-btn[data-page="tetris"]{--na:var(--teal)}.nav-btn[data-page="info"]{--na:var(--purple)}.nav-btn.home-link{text-decoration:none;margin-bottom:10px;border-bottom:1px solid var(--border);border-radius:6px 6px 0 0;color:var(--dim);padding-bottom:12px;margin-top:12px}.nav-btn.home-link:hover{color:var(--teal);border-left-color:var(--teal);background:var(--bg3)}
 #hamburger{position:fixed;top:12px;left:12px;z-index:50;background:var(--bg3);border:1px solid var(--border);color:var(--green2);font-size:18px;border-radius:8px;padding:8px 13px;cursor:pointer}
 main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{color:var(--pa,var(--green));font-size:20px;margin-bottom:6px}h2::before{content:"$ ";color:var(--dim)}.lead{color:var(--dim);margin-bottom:20px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}.card h3{font-size:15px;color:var(--pa,var(--accent2));margin-bottom:10px}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--dim);margin-right:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ui{background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-family:var(--mono);font-size:14px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s}.ui:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}.ui:disabled{opacity:.45;cursor:not-allowed}.ui.primary{border-color:var(--green);color:var(--green2);background:linear-gradient(135deg,#16281c,#131f16)}.ui.primary:hover{border-color:var(--green2)}.ui.big{font-size:15px;padding:12px 18px}select.ui{appearance:none}
@@ -109,6 +109,28 @@ button.mt-f:hover{border-color:var(--teal)}
 @media(prefers-reduced-motion:reduce){.mt-cell.on,.mt-cell.fin{animation:none}}
 @media(max-width:760px){#blitzTask{font-size:32px}#blitzInput{width:160px;font-size:22px}}
 
+/* ---------- Mathe-Tetris ---------- */
+.tet-hud{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+.tet-field{position:relative;height:400px;background:#080c14;border:1px solid var(--border);border-radius:12px;overflow:hidden;background-image:linear-gradient(to right,transparent calc(33.333% - 1px),var(--border) calc(33.333% - 1px),var(--border) calc(33.333% + 1px),transparent calc(33.333% + 1px)),linear-gradient(to right,transparent calc(66.666% - 1px),var(--border) calc(66.666% - 1px),var(--border) calc(66.666% + 1px),transparent calc(66.666% + 1px));background-size:100% 100%}
+.tet-block{position:absolute;top:0;left:0;width:33.333%;display:flex;justify-content:center;transform:translateY(-70px);transition:transform .12s ease-out;z-index:2;pointer-events:none}
+.tet-block .tet-card{background:var(--bg3);border:1px solid var(--teal);border-radius:10px;color:var(--fg);font-family:var(--mono);font-size:clamp(18px,4vw,26px);padding:10px 18px;box-shadow:0 0 12px rgba(57,210,192,.25);white-space:nowrap}
+.tet-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tet-slot{background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--fg);font-family:var(--mono);font-size:clamp(17px,3.6vw,22px);padding:14px 6px;cursor:pointer;transition:border-color .15s,background .15s}
+.tet-slot:hover{border-color:var(--teal)}
+.tet-slot.ok{border-color:var(--green);background:#12261a;color:var(--green2)}
+.tet-slot.no{border-color:var(--red);background:#2d1416;color:var(--red)}
+.tet-fb{text-align:center;min-height:26px;margin-top:8px;font-size:14px}
+.tet-fb.ok{color:var(--green2)}
+.tet-fb.no{color:var(--red)}
+.tet-ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tet-ctl .ui{min-width:52px}
+.tet-overlay{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,12,20,.88);text-align:center;padding:16px}
+.tet-overlay h3{color:var(--red);font-size:20px}
+.tet-overlay .v{font-size:30px;color:var(--teal)}
+.tet-overlay .muted{font-size:13px}
+@media(max-width:760px){.tet-field{height:340px}.tet-ctl .ui{min-width:56px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.tet-block{transition:none}}
+
 /* ---------- Neue Grundlagen-Widgets (Reihenfolge, Gesetze, Vorzeichen, Klammern) ---------- */
 .pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
 .pyr .lvl{border:1px solid var(--border);border-radius:10px;padding:10px 16px;text-align:center;background:var(--bg3);width:100%;max-width:560px}
@@ -171,6 +193,7 @@ updateSoundButton();
 <button class="nav-btn" data-page="basics" data-i18n="nav.basics">📚 Grundlagen &amp; Definitionen</button>
 <button class="nav-btn" data-page="train" data-i18n="nav.train">🎯 Grundlagen-Trainer</button>
 <button class="nav-btn" data-page="blitz" data-i18n="nav.blitz">⚡ Einmaleins-Blitz</button>
+<button class="nav-btn" data-page="tetris" data-i18n="nav.tetris">🎮 Mathe-Tetris</button>
 <div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
 <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
 <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px">
@@ -597,6 +620,38 @@ updateSoundButton();
 </div>
 <p class="muted" id="blBestNote" style="margin-top:10px"></p>
 </div>
+</section><section class="page" id="page-tetris">
+<h2 data-i18n="tetris.h2">./tetris --mathe</h2>
+<p class="lead" data-i18n="tetris.lead">Eine Rechenaufgabe fällt dir entgegen – fange sie in der richtigen Spalte! Weiche mit ← → aus, lass sie mit ↓ oder Leertaste schnell fallen, oder tipp einfach auf ein Antwortfeld. Drei Fehler und du bist draußen.</p>
+<details class="acc" id="tetCard" open>
+<summary data-i18n="nav.tetris">🎮 Mathe-Tetris</summary>
+<div class="acc-body">
+<div class="tet-hud">
+<span class="chip"><span data-i18n="tetris.score">Punkte</span> <b id="tetScore">0</b></span>
+<span class="chip"><span data-i18n="tetris.best">Rekord</span> <b id="tetBest">0</b></span>
+<span class="chip"><span data-i18n="tetris.streak">Serie</span> <b id="tetStreak">0</b></span>
+<span class="chip"><span data-i18n="tetris.lives">Leben</span> <b id="tetLives">❤️❤️❤️</b></span>
+</div>
+<div class="tet-field" id="tetField">
+<div class="tet-block" id="tetBlock"><span class="tet-card" id="tetTask">? + ? = ?</span></div>
+<div class="tet-overlay" id="tetOverlay">
+<button class="ui primary big" id="btnTetStart" data-i18n="tetris.start">▶ Start</button>
+</div>
+</div>
+<div class="tet-slots" id="tetSlots">
+<button class="tet-slot" type="button" data-c="0">–</button>
+<button class="tet-slot" type="button" data-c="1">–</button>
+<button class="tet-slot" type="button" data-c="2">–</button>
+</div>
+<div class="tet-fb" id="tetFb"></div>
+<div class="tet-ctl">
+<button class="ui" id="btnTetLeft" type="button" aria-label="links">◀</button>
+<button class="ui" id="btnTetDown" type="button" aria-label="schnell fallen lassen">⬇</button>
+<button class="ui" id="btnTetRight" type="button" aria-label="rechts">▶</button>
+</div>
+<p class="muted" style="text-align:center;margin-top:10px" data-i18n="tetris.controls">Steuerung: ← → Spalte wechseln · ↓/Leertaste = schnell fallen · oder auf ein Antwortfeld tippen.</p>
+</div>
+</details>
 </section><section class="page" id="page-info">
 <h2 data-i18n="info.h2">./info --architektur</h2>
 <p class="lead" data-i18n="info.lead">Dieser Trainer ist eine eigenständige, komplett offline lauffähige HTML-Datei. So ist er gebaut:</p>
@@ -920,6 +975,17 @@ de:{
 'mt.replay':'▶ Nochmal abspielen','mt.swap':'⇄ Tauschen',
 'mt.swapHint':'Tauschaufgabe: {a} · {b} = {b} · {a} = {p}',
 'mt.errClick':'💡 Tipp: Klicke auf eine Aufgabe – die Tabelle zeigt sie als Addition.',
+ 'nav.tetris':'🎮 Mathe-Tetris',
+ 'tetris.h2':'./tetris --mathe',
+ 'tetris.lead':'Eine Rechenaufgabe fällt dir entgegen – fange sie in der richtigen Spalte! Weiche mit ← → aus, lass sie mit ↓ oder Leertaste schnell fallen, oder tipp einfach auf ein Antwortfeld. Drei Fehler und du bist draußen.',
+ 'tetris.start':'▶ Start',
+ 'tetris.restart':'↻ Nochmal spielen',
+ 'tetris.score':'Punkte',
+ 'tetris.best':'Rekord',
+ 'tetris.lives':'Leben',
+ 'tetris.streak':'Serie',
+ 'tetris.gameover':'Game Over!',
+ 'tetris.controls':'Steuerung: ← → Spalte wechseln · ↓/Leertaste = schnell fallen · oder auf ein Antwortfeld tippen.',
 },en:{
 'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.c1t':'⚖️ Trade & Practice','intro.c1':'The root of mathematics is thoroughly practical: it brought people to <b>agree on trade</b>. Before abstract theories existed, reliable numbers, measures and weights were needed to exchange goods fairly, keep track of debts and share supplies. In practice, mathematics still serves to <b>model reality as accurately as possible</b> – from the market till to space travel.','intro.c2t':'📜 A Little History','intro.c2':'The digits 0–9 and our place-value system came to Europe via Arab traders from India; al-Khwarizmi’s arithmetic tractate gave the algorithm its name. Arithmetic was for centuries a merchant’s craft – „to reckon“ meant „to reckon like a tradesman“.','intro.c3t':'🧩 Classic Paradox Problems','intro.c3':'<b>Why can’t you divide by 0?</b> – the answer runs deeper than „it’s impossible“. <b>0.1 + 0.2 ≠ 0.3 on the computer?</b> – floating point rounds. <b>Why „multiply before add“?</b> – a convention without which cash registers would turn into chaos.','intro.limt':'🧠 The Limits of Mathematics: Gödel’s Incompleteness Theorems','intro.limb':'As powerful as mathematics is – it too has principled limits. In <b>1931</b> <b>Kurt Gödel</b> mathematically <b>proved</b> that in any sufficiently powerful, consistent system not everything that is true can also be proven. In principle and categorically, only part of reality can ever be captured formally – some true statements escape every proof.',
 'app.title':'Basics Trainer',
@@ -1188,6 +1254,17 @@ de:{
 'blitz.time':'Time','blitz.ok':'Correct','blitz.no':'Wrong','blitz.streak':'Streak',
 'blitz.result':'🏁 Results','blitz.acc':'Accuracy','blitz.usedtime':'Time used',
 'blitz.errTitle':'🔍 Tasks to review:','blitz.noErr':'No mistakes – perfect! 🌟','blitz.given':'your answer',
+ 'nav.tetris':'🎮 Math Tetris',
+ 'tetris.h2':'./tetris --math',
+ 'tetris.lead':'A math task falls towards you – catch it in the right column! Dodge with ← →, drop it fast with ↓ or Space, or just tap an answer slot. Three mistakes and you are out.',
+ 'tetris.start':'▶ Start',
+ 'tetris.restart':'↻ Play again',
+ 'tetris.score':'Score',
+ 'tetris.best':'Best',
+ 'tetris.lives':'Lives',
+ 'tetris.streak':'Streak',
+ 'tetris.gameover':'Game Over!',
+ 'tetris.controls':'Controls: ← → change column · ↓/Space = fast drop · or tap an answer slot.',
 'blitz.again':'↻ Play again','blitz.backsetup':'⚙ Settings',
 'blitz.bestTitle':'🏆 Personal best list','blitz.bestSprint':'60s sprint: best count','blitz.best20':'20-round: best time',
 'blitz.noRecords':'No record yet – start your first round!',
@@ -1841,6 +1918,149 @@ function mtInit(){
   $('btnMtReplay').addEventListener('click',()=>{if(MT.a)mtRender(MT.a,MT.b)});
   $('btnMtSwap').addEventListener('click',()=>{if(MT.a)mtRender(MT.b,MT.a)});
 }
+/* ================= Widget: Mathe-Tetris ================= */
+const TETKEY='glt-tetris-best';
+let TET={score:0,best:0,streak:0,lives:3,col:1,y:-70,task:null,running:false,timer:null,lock:false,dropMs:1000};
+function tetLoad(){try{TET.best=Math.max(0,+localStorage.getItem(TETKEY)||0)}catch(e){TET.best=0}}
+function tetSaveBest(){try{localStorage.setItem(TETKEY,String(TET.best))}catch(e){}}
+function tetLevel(){return 1+Math.floor(TET.score/5)}
+function tetDropMs(){return Math.max(380,1000-80*(tetLevel()-1))}
+function tetTask(){
+ const lvl=tetLevel();let txt,ans;
+ const r=ri(0,lvl>=4?3:lvl>=2?2:1);
+ if(r===0){const a=ri(2,lvl>=3?20:10),b=ri(2,lvl>=3?20:10);ans=a+b;txt=a+' + '+b+' = ?'}
+ else if(r===1){const a=ri(6,lvl>=3?40:20),b=ri(1,Math.min(a-1,lvl>=3?20:10));ans=a-b;txt=a+' − '+b+' = ?'}
+ else if(r===2){const a=ri(2,lvl>=3?10:5),b=ri(2,lvl>=3?10:5);ans=a*b;txt=a+' · '+b+' = ?'}
+ else{const b=ri(2,9),q=ri(2,lvl>=5?10:9);ans=q;txt=(b*q)+' : '+b+' = ?'}
+ const opts=[ans],deltas=[1,2,10,-1,-2,-10];
+ let guard=0;
+ while(opts.length<3&&guard++<60){
+  const d=pick(deltas),v=ans+d;
+  if(v>=0&&opts.indexOf(v)<0)opts.push(v);
+ }
+ while(opts.length<3){const v=ans+opts.length+1;if(opts.indexOf(v)<0)opts.push(v)}
+ const slots=opts.map((v,i)=>({v:v,i:i}));
+ for(let i=slots.length-1;i>0;i--){const j=ri(0,i);const tmp=slots[i].i;slots[i].i=slots[j].i;slots[j].i=tmp}
+ return{ans:ans,txt:txt,slots:slots};
+}
+function tetRenderHud(){
+ $('tetScore').textContent=TET.score;
+ $('tetBest').textContent=TET.best;
+ $('tetStreak').textContent=TET.streak;
+ $('tetLives').textContent='❤️'.repeat(TET.lives)+'🖤'.repeat(Math.max(0,3-TET.lives));
+}
+function tetRenderSlots(){
+ const slots=TET.task?TET.task.slots:[{v:'–',i:0},{v:'–',i:1},{v:'–',i:2}];
+ document.querySelectorAll('#tetSlots .tet-slot').forEach(b=>{
+  const i=+b.dataset.c;
+  b.textContent=slots[i].v;
+  b.classList.remove('ok','no');
+ });
+}
+function tetPlace(){
+ const blk=$('tetBlock');
+ blk.style.left=(TET.col*33.333)+'%';
+ blk.style.transform='translateY('+TET.y+'px)';
+}
+function tetNewBlock(){
+ TET.task=tetTask();TET.y=-70;TET.col=1;TET.lock=false;
+ $('tetTask').textContent=TET.task.txt;
+ $('tetFb').textContent='';$('tetFb').className='tet-fb';
+ tetRenderSlots();tetPlace();
+}
+function tetOverlay(msg,btnLabel,show){
+ const ov=$('tetOverlay');
+ if(!show){ov.style.display='none';return}
+ ov.innerHTML='<h3>'+msg+'</h3><button class="ui primary big" id="btnTetStart">'+btnLabel+'</button><p class="muted">'+t('tetris.controls')+'</p>';
+ ov.style.display='flex';
+ $('btnTetStart').addEventListener('click',tetStart);
+}
+function tetStart(){
+ TET.score=0;TET.streak=0;TET.lives=3;TET.running=true;
+ tetOverlay('',t('tetris.start'),false);
+ tetRenderHud();tetNewBlock();
+ clearInterval(TET.timer);
+ TET.dropMs=tetDropMs();
+ TET.timer=setInterval(tetTick,50);
+}
+function tetTick(){
+ if(!TET.running)return;
+ TET.y+=3+(tetLevel()-1);
+ tetPlace();
+ const field=$('tetField');
+ if(TET.y>=field.clientHeight-40){tetMiss()}
+}
+function tetFastDrop(){
+ if(!TET.running||TET.lock)return;
+ TET.y+=60;tetPlace();
+ if(TET.y>=$('tetField').clientHeight-40)tetMiss();
+}
+function tetFlashSlot(i,ok){
+ const b=document.querySelectorAll('#tetSlots .tet-slot')[i];
+ if(!b)return;
+ b.classList.add(ok?'ok':'no');
+ setTimeout(()=>b.classList.remove('ok','no'),350);
+}
+function tetResolve(col){
+ if(!TET.running||TET.lock||!TET.task)return;
+ TET.lock=true;
+ const ok=TET.task.slots[col].v===TET.task.ans;
+ playSound(ok);
+ if(ok){
+  TET.score++;TET.streak++;
+  if(TET.score>TET.best){TET.best=TET.score;tetSaveBest()}
+  $('tetFb').textContent=t('blitz.fbOk');$('tetFb').className='tet-fb ok';
+  tetFlashSlot(col,true);
+  setTimeout(()=>{if(TET.running){tetNewBlock()}},180);
+ }else{
+  tetMiss(col);
+ }
+ tetRenderHud();
+}
+function tetMiss(col){
+ if(!TET.running||TET.lock)return;
+ TET.lock=true;TET.lives--;TET.streak=0;
+ playSound(false);
+ if(col!=null){
+  const right=TET.task.slots.findIndex(s=>s.v===TET.task.ans);
+  tetFlashSlot(right,true);
+  $('tetFb').textContent=t('blitz.fbNo')+' '+TET.task.ans;
+ }else{
+  $('tetFb').textContent=t('blitz.fbNo')+' '+TET.task.ans;
+ }
+ $('tetFb').className='tet-fb no';
+ tetRenderHud();
+ if(TET.lives<=0){tetEnd()}
+ else setTimeout(()=>{if(TET.running)tetNewBlock()},600);
+}
+function tetEnd(){
+ TET.running=false;clearInterval(TET.timer);TET.timer=null;
+ $('tetBlock').style.transform='translateY(-70px)';
+ tetOverlay(t('tetris.gameover')+' '+TET.score,t('tetris.restart'),true);
+}
+function tetMove(d){
+ if(!TET.running)return;
+ TET.col=Math.max(0,Math.min(2,TET.col+d));
+ tetPlace();
+}
+function tetInit(){
+ tetLoad();tetRenderHud();tetRenderSlots();
+ $('btnTetStart').addEventListener('click',tetStart);
+ $('btnTetLeft').addEventListener('click',()=>tetMove(-1));
+ $('btnTetRight').addEventListener('click',()=>tetMove(1));
+ $('btnTetDown').addEventListener('click',tetFastDrop);
+ $('tetSlots').addEventListener('click',e=>{
+  const b=e.target.closest('.tet-slot');if(!b)return;
+  tetResolve(+b.dataset.c);
+ });
+ document.addEventListener('keydown',e=>{
+  const page=document.getElementById('page-tetris');
+  if(!page||!page.classList.contains('active')||!TET.running)return;
+  if(e.key==='ArrowLeft'){e.preventDefault();tetMove(-1)}
+  else if(e.key==='ArrowRight'){e.preventDefault();tetMove(1)}
+  else if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();tetFastDrop()}
+ });
+}
 /* ================= Wiring ================= */
 function init(){
 loadDB();loadPacks();if(!I18N[LANG])LANG='de';
@@ -1862,7 +2082,7 @@ $('btnCheck').addEventListener('click',check);
 $('btnNew').addEventListener('click',newTask);
 $('btnHint').addEventListener('click',showHint);
 $('ansInput').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
-pvInit();dotsInit();candyInit();nlInit();exInit();areaInit();quizInit();blitzInit();mtInit();
+pvInit();dotsInit();candyInit();nlInit();exInit();areaInit();quizInit();blitzInit();mtInit();tetInit();
 applyLang();
 if(window.innerWidth<=760)$('sidebar').classList.add('hidden');
 newTask();

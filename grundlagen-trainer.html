@@ -940,6 +940,9 @@ de:{
  'tetris.streak':'Serie',
  'tetris.gameover':'Game Over!',
  'tetris.controls':'Steuerung: ← → Spalte wechseln · ↓/Leertaste = schnell fallen · oder auf ein Antwortfeld tippen.',
+ 'tetris.newRecord':'NEUER REKORD!',
+ 'tetris.lvlUp':'LEVEL AUF!',
+ 'tetris.combo':'KOMBO!',
 },en:{
 'intro.sum':'0 · Introduction: What is it about? History & paradox problems','intro.c1t':'⚖️ Trade & Practice','intro.c1':'The root of mathematics is thoroughly practical: it brought people to <b>agree on trade</b>. Before abstract theories existed, reliable numbers, measures and weights were needed to exchange goods fairly, keep track of debts and share supplies. In practice, mathematics still serves to <b>model reality as accurately as possible</b> – from the market till to space travel.','intro.c2t':'📜 A Little History','intro.c2':'The digits 0–9 and our place-value system came to Europe via Arab traders from India; al-Khwarizmi’s arithmetic tractate gave the algorithm its name. Arithmetic was for centuries a merchant’s craft – „to reckon“ meant „to reckon like a tradesman“.','intro.c3t':'🧩 Classic Paradox Problems','intro.c3':'<b>Why can’t you divide by 0?</b> – the answer runs deeper than „it’s impossible“. <b>0.1 + 0.2 ≠ 0.3 on the computer?</b> – floating point rounds. <b>Why „multiply before add“?</b> – a convention without which cash registers would turn into chaos.','intro.limt':'🧠 The Limits of Mathematics: Gödel’s Incompleteness Theorems','intro.limb':'As powerful as mathematics is – it too has principled limits. In <b>1931</b> <b>Kurt Gödel</b> mathematically <b>proved</b> that in any sufficiently powerful, consistent system not everything that is true can also be proven. In principle and categorically, only part of reality can ever be captured formally – some true statements escape every proof.',
 'app.title':'Basics Trainer',
@@ -1219,6 +1222,9 @@ de:{
  'tetris.streak':'Streak',
  'tetris.gameover':'Game Over!',
  'tetris.controls':'Controls: ← → change column · ↓/Space = fast drop · or tap an answer slot.',
+ 'tetris.newRecord':'NEW RECORD!',
+ 'tetris.lvlUp':'LVL UP!',
+ 'tetris.combo':'COMBO!',
 'blitz.again':'↻ Play again','blitz.backsetup':'⚙ Settings',
 'blitz.bestTitle':'🏆 Personal best list','blitz.bestSprint':'60s sprint: best count','blitz.best20':'20-round: best time',
 'blitz.noRecords':'No record yet – start your first round!',
@@ -1877,11 +1883,24 @@ function mtInit(){
 let tetrisInstance=null;
 function tetGen(level){
  const lvl=Math.max(1,level|0);let txt,ans;
- const r=ri(0,lvl>=4?3:lvl>=2?2:1);
- if(r===0){const a=ri(2,lvl>=3?20:10),b=ri(2,lvl>=3?20:10);ans=a+b;txt=a+' + '+b+' = ?'}
- else if(r===1){const a=ri(6,lvl>=3?40:20),b=ri(1,Math.min(a-1,lvl>=3?20:10));ans=a-b;txt=a+' − '+b+' = ?'}
- else if(r===2){const a=ri(2,lvl>=3?10:5),b=ri(2,lvl>=3?10:5);ans=a*b;txt=a+' · '+b+' = ?'}
- else{const b=ri(2,9),q=ri(2,lvl>=5?10:9);ans=q;txt=(b*q)+' : '+b+' = ?'}
+ /* Aufgabengemisch skaliert sanft mit dem Level:
+    L1: +/− bis 20 · L2: + · Kleines 1×1 (2–6) · L3: volles 10×10, +/− bis 50
+    L4+: sauberes :, Verdoppeln/Teilen, gelegentlich 2-Schritt-Aufgaben */
+ const opMax=lvl>=3?25:lvl>=2?15:10;
+ const subMax=lvl>=3?50:lvl>=2?30:20;
+ const r=ri(0,lvl>=4?7:lvl>=3?5:lvl>=2?4:2);
+ if(r===0||r===1){const a=ri(2,opMax),b=ri(2,opMax);ans=a+b;txt=a+' + '+b+' = ?'}
+ else if(r===2){const a=ri(4,subMax),b=ri(1,Math.min(a-1,Math.floor(subMax/2)));ans=a-b;txt=a+' − '+b+' = ?'}
+ else if(r===3){const m=lvl>=3?10:6;const a=ri(2,m),b=ri(2,m);ans=a*b;txt=a+' · '+b+' = ?'}
+ else if(r===4){
+  if(lvl>=5&&ri(0,1)){const a=ri(3,25)*2;ans=a/2;txt='½ · '+a+' = ?'}
+  else{const a=ri(2,lvl>=4?25:12);ans=2*a;txt='2 · '+a+' = ?'}
+ }
+ else if(r===5){const b=ri(2,lvl>=4?9:6),q=ri(2,lvl>=4?10:9);ans=q;txt=(b*q)+' : '+b+' = ?'}
+ else{ /* 2-Schritt (erst ab Level 4) */
+  if(ri(0,1)){const a=ri(2,6),b=ri(2,6),c=ri(1,9);ans=a*b+c;txt=a+' · '+b+' + '+c+' = ?'}
+  else{const b=ri(2,6),q=ri(2,9),c=ri(1,Math.max(1,q-1));ans=q-c;txt=(b*q)+' : '+b+' − '+c+' = ?'}
+ }
  const opts=[ans],deltas=[1,2,10,-1,-2,-10];
  let guard=0;
  while(opts.length<3&&guard++<60){
@@ -1889,14 +1908,16 @@ function tetGen(level){
   if(v>=0&&opts.indexOf(v)<0)opts.push(v);
  }
  while(opts.length<3){const v=ans+opts.length+1;if(opts.indexOf(v)<0)opts.push(v)}
- const slots=opts.map((v,i)=>({v:v,i:i}));
- for(let i=slots.length-1;i>0;i--){const j=ri(0,i);const tmp=slots[i].i;slots[i].i=slots[j].i;slots[j].i=tmp}
- let answerIndex=slots.findIndex(s=>s.v===ans);
+ /* Fisher-Yates: Elemente selbst tauschen (nicht slots[i].i), damit die
+    richtige Antwort wirklich über alle 3 Spuren (0,1,2) randomisiert wird */
+ const slots=opts.slice();
+ for(let i=slots.length-1;i>0;i--){const j=ri(0,i);const tmp=slots[i];slots[i]=slots[j];slots[j]=tmp}
+ let answerIndex=slots.indexOf(ans);
  if(answerIndex<0)answerIndex=0;
- return{prompt:txt,choices:slots.map(s=>s.v),answerIndex:answerIndex};
+ return{prompt:txt,choices:slots,answerIndex:answerIndex};
 }
 function tetLabels(){
- return{start:t('tetris.start'),restart:t('tetris.restart'),score:t('tetris.score'),best:t('tetris.best'),lives:t('tetris.lives'),streak:t('tetris.streak'),gameover:t('tetris.gameover'),controls:t('tetris.controls')};
+ return{start:t('tetris.start'),restart:t('tetris.restart'),score:t('tetris.score'),best:t('tetris.best'),lives:t('tetris.lives'),streak:t('tetris.streak'),gameover:t('tetris.gameover'),controls:t('tetris.controls'),newRecord:t('tetris.newRecord'),lvlUp:t('tetris.lvlUp'),combo:t('tetris.combo')};
 }
 /* ================= Wiring ================= */
 function init(){

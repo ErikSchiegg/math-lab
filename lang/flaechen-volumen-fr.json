@@ -46,6 +46,7 @@
     "acc1.f4": "Parallélogramme",
     "acc1.f5": "Trapèze",
     "acc1.f6": "Cercle",
+    "acc1.clickHint": "💡 <b>Conseil :</b> Clique sur l'un des polygones ou sur le cercle pour lancer l'animation glow progressive. Elle dure 12 secondes et te montre successivement chaque variable puis l'aire.",
     "acc1.note": "Légende : a, b = côtés · g = base · h = hauteur correspondante · c = second côté parallèle · r = rayon · π ≈ 3,14159. Pour le cercle, u = πd fonctionne aussi (d = diamètre).",
     "acc1.widget": "<b>Interactif : la calculatrice d'aire du rectangle.</b> Déplace les curseurs pour a et b (1–12 cm) et regarde le rectangle quadrillé, le périmètre et l'aire changer en même temps :",
     "acc1.wa": "Longueur a",

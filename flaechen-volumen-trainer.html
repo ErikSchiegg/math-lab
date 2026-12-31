@@ -43,6 +43,11 @@ main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{d
 .fig-card[data-fig]{cursor:pointer}
 .fig-card[data-fig]:hover{border-color:var(--teal)}
 .fig-card[data-fig]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* Click-hint callout card in the figures grid (acc1) */
+.fig-hint-card{grid-column:1/-1;background:#080c14;border:1px solid var(--teal);border-radius:10px;padding:14px 16px;display:flex;align-items:center}
+.fig-hint-inner{font-size:12px;color:var(--dim);line-height:1.55;text-align:left}
+.fig-hint-inner b{color:var(--gold)}
+@media(min-width:700px){.fig-hint-card{grid-column:span 2}}
 /* Sequential SVG↔formula glow animation (acc1) */
 .fvar{color:var(--dim);border-radius:3px;padding:0 1px;transition:color .35s,text-shadow .35s}
 .fvar .fvar{color:inherit;text-shadow:inherit}
@@ -236,6 +241,9 @@ updateSoundButton();
 <text class="glow-part" data-step="1" x="100" y="138" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">d = 2r</text>
 </svg>
 <div class="cap">u = 2π<span class="fvar" data-step="1">r</span> · A = π<span class="fvar" data-step="area">r²</span></div></div>
+<div class="fig-hint-card">
+<div class="fig-hint-inner" data-i18n="acc1.clickHint">💡 <b>Tipp:</b> Klicke auf eines der Polygone oder den Kreis, um die schrittweise Glow-Animation zu starten. Sie läuft 12 Sekunden und zeigt dir nacheinander jede Variable und die Fläche.</div>
+</div>
 </div>
 <p class="muted" data-i18n="acc1.note">Legende: a, b = Seiten · g = Grundlinie · h = zugehörige Höhe · c = zweite Parallelseite · r = Radius · π ≈ 3,14159. Beim Kreis ist auch u = πd möglich (d = Durchmesser).</p>
 <p data-i18n="acc1.widget"><b>Interaktiv: Der Rechteck-Flächenrechner.</b> Schiebe die Regler für a und b (1–12 cm) und beobachte, wie sich das Raster-Rechteck, der Umfang und der Flächeninhalt gleichzeitig ändern:</p>
@@ -607,6 +615,7 @@ Object.assign(I18N.de,{
 'acc1.p1':'<b>Der Umfang ist die Länge aller Seiten zusammen</b> (der „Zaun“ um die Figur), <b>der Flächeninhalt ist die Anzahl Quadrateinheiten</b>, die die Figur ausfüllt (der „Rasen“ darin). Die wichtigsten Formeln auf einen Blick:',
 'acc1.th1':'Figur','acc1.th2':'Umfang u','acc1.th3':'Flächeninhalt A',
 'acc1.f1':'Quadrat','acc1.f2':'Rechteck','acc1.f3':'Dreieck','acc1.f4':'Parallelogramm','acc1.f5':'Trapez','acc1.f6':'Kreis',
+'acc1.clickHint':'💡 <b>Tipp:</b> Klicke auf eines der Polygone oder den Kreis, um die schrittweise Glow-Animation zu starten. Sie läuft 12 Sekunden und zeigt dir nacheinander jede Variable und die Fläche.',
 'acc1.note':'Legende: a, b = Seiten · g = Grundlinie · h = zugehörige Höhe · c = zweite Parallelseite · r = Radius · π ≈ 3,14159. Beim Kreis ist auch u = πd möglich (d = Durchmesser).',
 'acc1.widget':'<b>Interaktiv: Der Rechteck-Flächenrechner.</b> Schiebe die Regler für a und b (1–12 cm) und beobachte, wie sich das Raster-Rechteck, der Umfang und der Flächeninhalt gleichzeitig ändern:',
 'acc1.wa':'Länge a','acc1.wb':'Breite b','acc1.grid':'Jedes kleine Kästchen im Raster ist genau 1 cm².','acc1.ru':'Umfang u','acc1.ra':'Flächeninhalt A',
@@ -803,6 +812,7 @@ Object.assign(I18N.en,{
 'acc1.p1':'<b>The perimeter is the total length of all sides</b> (the “fence” around the figure), <b>the area is the number of unit squares</b> the figure covers (the “lawn” inside it). The most important formulas at a glance:',
 'acc1.th1':'Figure','acc1.th2':'Perimeter u','acc1.th3':'Area A',
 'acc1.f1':'Square','acc1.f2':'Rectangle','acc1.f3':'Triangle','acc1.f4':'Parallelogram','acc1.f5':'Trapezium','acc1.f6':'Circle',
+'acc1.clickHint':'💡 <b>Tip:</b> Click one of the polygons or the circle to start the step-by-step glow animation. It runs for 12 seconds and shows you each variable and the area in turn.',
 'acc1.note':'Legend: a, b = sides · g = base · h = corresponding height · c = second parallel side · r = radius · π ≈ 3.14159. For the circle, u = πd also works (d = diameter).',
 'acc1.widget':'<b>Interactive: the rectangle area calculator.</b> Move the sliders for a and b (1–12 cm) and watch the grid rectangle, the perimeter and the area change at the same time:',
 'acc1.wa':'Length a','acc1.wb':'Width b','acc1.grid':'Every small square in the grid is exactly 1 cm².','acc1.ru':'Perimeter u','acc1.ra':'Area A',
@@ -1001,21 +1011,26 @@ function setGlow(card,step){
   var els=card.querySelectorAll('.glow-part,.glow-fill,.fvar'),i;
   for(i=0;i<els.length;i++){if(step!==null&&els[i].getAttribute('data-step')===step)els[i].classList.add('glow-active');else els[i].classList.remove('glow-active');}
 }
+var RUN_MS=12000;var activeFig=null;
 function initFig(card){
-  var st={card:card,steps:orderSteps(card),idx:0,timer:null,pinned:false,hover:false,focus:false};
-  function shouldRun(){return st.pinned||st.hover||st.focus;}
-  function start(){
-    if(st.timer||!shouldRun()||!st.steps.length)return;
-    st.idx=0;setGlow(card,st.steps[0]);
-    if(REDUCE)return;
-    st.timer=setInterval(function(){st.idx=(st.idx+1)%st.steps.length;setGlow(card,st.steps[st.idx]);},STEP_MS);
+  var st={card:card,steps:orderSteps(card),idx:0,timer:null,stopTimer:null};
+  function stop(){
+    if(st.timer){clearInterval(st.timer);st.timer=null;}
+    if(st.stopTimer){clearTimeout(st.stopTimer);st.stopTimer=null;}
+    setGlow(card,null);
+    if(activeFig===card)activeFig=null;
   }
-  function stop(){if(st.timer){clearInterval(st.timer);st.timer=null;}setGlow(card,null);}
-  card.addEventListener('mouseenter',function(){st.hover=true;start();});
-  card.addEventListener('mouseleave',function(){st.hover=false;if(!st.pinned&&!st.focus)stop();});
-  card.addEventListener('focus',function(){st.focus=true;start();},true);
-  card.addEventListener('blur',function(){st.focus=false;if(!st.pinned&&!st.hover)stop();},true);
-  card.addEventListener('click',function(){st.pinned=!st.pinned;if(st.pinned)start();else if(!st.hover&&!st.focus)stop();});
+  function start(){
+    if(!st.steps.length)return;
+    if(activeFig&&activeFig!==card&&activeFig._stop)activeFig._stop();
+    activeFig=card;
+    st.idx=0;setGlow(card,st.steps[0]);
+    if(!REDUCE)st.timer=setInterval(function(){st.idx=(st.idx+1)%st.steps.length;setGlow(card,st.steps[st.idx]);},STEP_MS);
+    if(st.stopTimer)clearTimeout(st.stopTimer);
+    st.stopTimer=setTimeout(stop,RUN_MS);
+  }
+  card._stop=stop;
+  card.addEventListener('click',function(){if(st.timer||st.stopTimer)stop();else start();});
   card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();card.click();}});
 }
 var figEls=document.querySelectorAll('.fig-card[data-fig]'),fi;

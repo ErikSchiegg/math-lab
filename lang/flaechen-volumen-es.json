@@ -46,6 +46,7 @@
     "acc1.f4": "Paralelogramo",
     "acc1.f5": "Trapecio",
     "acc1.f6": "Círculo",
+    "acc1.clickHint": "💡 <b>Consejo:</b> Haz clic en uno de los polígonos o en el círculo para iniciar la animación glow paso a paso. Dura 12 segundos y te muestra sucesivamente cada variable y el área.",
     "acc1.note": "Leyenda: a, b = lados · g = base · h = altura correspondiente · c = segundo lado paralelo · r = radio · π ≈ 3,14159. Para el círculo también vale u = πd (d = diámetro).",
     "acc1.widget": "<b>Interactivo: la calculadora de área del rectángulo.</b> Mueve los cursores de a y b (1–12 cm) y observa cómo cambian a la vez el rectángulo cuadriculado, el perímetro y el área:",
     "acc1.wa": "Longitud a",

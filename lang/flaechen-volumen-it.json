@@ -46,6 +46,7 @@
     "acc1.f4": "Parallelogramma",
     "acc1.f5": "Trapezio",
     "acc1.f6": "Cerchio",
+    "acc1.clickHint": "💡 <b>Suggerimento:</b> Fai clic su uno dei poligoni o sul cerchio per avviare l'animazione glow passo dopo passo. Dura 12 secondi e mostra a turno ogni variabile e l'area.",
     "acc1.note": "Legenda: a, b = lati · g = base · h = altezza corrispondente · c = secondo lato parallelo · r = raggio · π ≈ 3,14159. Per il cerchio funziona anche u = πd (d = diametro).",
     "acc1.widget": "<b>Interattivo: il calcolatore dell'area del rettangolo.</b> Muovi i cursori per a e b (1–12 cm) e guarda il rettangolo sulla griglia, il perimetro e l'area cambiare insieme:",
     "acc1.wa": "Lunghezza a",

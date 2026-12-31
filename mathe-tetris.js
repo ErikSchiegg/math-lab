@@ -151,7 +151,7 @@ function mount(config){
  var genFn=typeof cfg.generate==="function"?cfg.generate:function(l){return{prompt:l+" + "+l+" = ?",choices:[2*l,l,l+1],answerIndex:0}};
  injectStyles();
  var L=labelsFn()||{};
- var S={score:0,streak:0,lives:3,col:1,y:-80,task:null,running:false,timer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
+ var S={score:0,streak:0,lives:3,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
  try{S.best=Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0)}catch(e){S.best=0}
  var RM=false;
  function checkRM(){RM=reducedMotion()}
@@ -304,6 +304,7 @@ function mount(config){
  function hideOverlay(){overlay.style.display="none"}
  /* ---- game flow ---- */
  function newBlock(){
+  clearTimeout(S.nextTimer);S.nextTimer=null;
   S.task=genFn(S.level)||{prompt:"? + ? = ?",choices:[0,1,2],answerIndex:0};
   S.y=-80;S.col=1;S.lock=false;S.fast=false;
   card.textContent=S.task.prompt;
@@ -311,10 +312,11 @@ function mount(config){
   renderSlots();place();
  }
  function start(){
+  clearTimeout(S.nextTimer);S.nextTimer=null;
+  clearInterval(S.timer);S.timer=null;
   S.score=0;S.streak=0;S.lives=3;S.correctCount=0;S.level=1;S.running=true;S.record=false;
   hideOverlay();renderHud();newBlock();
   sfx.start();
-  clearInterval(S.timer);
   S.timer=setInterval(tick,50);
  }
  /* Level 1 ≈ 12 s top-to-bottom; smooth acceleration, capped so it stays playable. */
@@ -325,7 +327,7 @@ function mount(config){
   return step;
  }
  function tick(){
-  if(!S.running)return;
+  if(!S.running||S.lock)return;
   S.y+=fallStep();
   place();
   if(S.y>=landY()){
@@ -378,7 +380,8 @@ function mount(config){
    fb.textContent="✓";fb.className="mt-fb ok";
    flashSlot(col,"ok");
    renderHud();
-   setTimeout(function(){if(S.running)newBlock()},260);
+   clearTimeout(S.nextTimer);
+   S.nextTimer=setTimeout(function(){if(S.running)newBlock()},260);
   }else{
    miss(col);
   }
@@ -396,10 +399,12 @@ function mount(config){
   fb.textContent="✗ "+ans;fb.className="mt-fb no";
   renderHud();
   if(S.lives<=0)end();
-  else setTimeout(function(){if(S.running)newBlock()},700);
+  else{clearTimeout(S.nextTimer);S.nextTimer=setTimeout(function(){if(S.running)newBlock()},700)}
  }
  function end(){
   S.running=false;clearInterval(S.timer);S.timer=null;
+  clearTimeout(S.nextTimer);S.nextTimer=null;
+  S.lock=false;S.fast=false;
   block.style.transform="translateY(-80px)";
   slotEls.forEach(function(b){b.classList.remove("lit")});
   sfx.over();
@@ -419,7 +424,8 @@ function mount(config){
   resolve(col);
  });
  function onKey(e){
-  if(!S.running)return;
+  if(!S.running||S.lock)return;
+  if(e.repeat)return; /* ignore OS auto-repeat (esp. for fast drop) */
   if(container.offsetParent===null)return; /* only act while visible/active */
   if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
   else if(e.key==="ArrowRight"){e.preventDefault();move(1)}
@@ -433,7 +439,9 @@ function mount(config){
  return{
   refreshLabels:function(){renderLabels()},
   destroy:function(){
-   clearInterval(S.timer);S.running=false;
+   clearInterval(S.timer);S.timer=null;
+   clearTimeout(S.nextTimer);S.nextTimer=null;
+   S.running=false;
    document.removeEventListener("keydown",onKey);
    container.innerHTML="";
   }

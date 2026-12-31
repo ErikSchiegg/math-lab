@@ -208,6 +208,17 @@
     "fn.intro.b2": "<b>Un poco de historia:</b> La palabra «función» la acuñó Gottfried Wilhelm Leibniz (1673/1692). Descartes unió en 1637 el álgebra y la geometría mediante el sistema de coordenadas – de repente, las curvas eran ecuaciones. Leonhard Euler (s. XVIII) estableció la notación f(x) y el concepto moderno de dependencia; la prueba de la vertical es didáctica de ello: solo así se hace visible por qué los círculos «no son funciones».",
     "fn.intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La circunferencia x² + y² = 100 es una curva perfectamente «buena» – pero no una función, porque una línea vertical la corta dos veces. La <b>función de Dirichlet</b> (1 para racionales, 0 para irracionales x) no es continua en ningún punto y nunca se puede dibujar: lo que se dibuja es solo una minúscula parte de todas las funciones. Y el <b>crecimiento exponencial</b> estalla toda intuición: papel de 0,1 mm de grosor doblado 42 veces – su grosor supera la distancia a la Luna.",
     "fn.intro.limit.title": "🧠 Limite de la intuición: Continua, pero en ningún punto derivable",
-    "fn.intro.limit.text": "La intuición sugiere que toda línea suave tiene pendiente. Sin embargo, existen curvas continuas (p. ej. la función de Weierstrass) que no tienen tangente en ningún punto."
+    "fn.intro.limit.text": "La intuición sugiere que toda línea suave tiene pendiente. Sin embargo, existen curvas continuas (p. ej. la función de Weierstrass) que no tienen tangente en ningún punto.",
+    "fn.cmd.l2d": "Encuentra la pendiente (en porcentaje o por mil):",
+    "fn.cmd.l3d": "¿Qué función corresponde a esta tabla de valores?",
+    "fn.cmd.l4d": "Las bacterias se duplican cada día. ¿Cuántas bacterias hay después de {0} días?",
+    "fn.cmd.l4e": "Cada cristal deja pasar solo el 75 % de la luz. ¿Cuántos cristales hay que apilar para que pase menos del 10 %?",
+    "fn.h2.s2": "Pendiente: primero determinar la longitud horizontal dx y la diferencia de altura dy (si solo se da la longitud de la pendiente s: Pitágoras dx = √(s² − dy²)). Luego pendiente = (dy/dx)·100 % o (dy/dx)·1000 ‰.",
+    "fn.h3.s2": "Revisar la tabla: ¿son constantes las primeras diferencias → lineal? ¿Son constantes las segundas diferencias → cuadrática? ¿Se mantiene constante el factor entre valores consecutivos → exponencial?",
+    "fn.h4.s2": "Duplicación: N(t) = N₀·2ᵗ – dividir por dos o duplicar t días seguidos. Luz: después de n cristales solo queda 0,75ⁿ de la luz inicial – hasta que baja del 10 %.",
+    "fn.cheat.t9": "Pendiente &amp; pendiente en %",
+    "fn.cheat.t10": "Tipos de crecimiento",
+    "fn.cheat.d9": "Longitud horizontal dx vs longitud de la pendiente s: s = √(dx² + dy²) · pendiente en % = (dy/dx)·100 · en ‰ = (dy/dx)·1000",
+    "fn.cheat.d10": "Función lineal: diferencia constante · función cuadrática: segunda diferencia constante · función exponencial: factor constante · duplicación: N(t) = N₀·2ᵗ"
   }
 }

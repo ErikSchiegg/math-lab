@@ -570,7 +570,8 @@ const PRESET_LANGS=[
 {code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
 {code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
 {code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`},
-{code:'ja-hira',name:'にほんご（ひらがな）',label:'ひらがな',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja-hira.json`}
+{code:'ja-hira',name:'にほんご（ひらがな）',label:'ひらがな',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja-hira.json`},
+{code:'ko',name:'한국어',label:'한국어',flag:'🇰🇷',file:`./lang/${LANG_PREFIX}-ko.json`}
 ];
 function t(k,vars){let v=(I18N[LANG]&&I18N[LANG][k]);if(v==null)v=I18N.de[k];if(v==null)return k;if(vars)for(const g in vars)v=String(v).split('{'+g+'}').join(vars[g]);return v}
 function fmt(s,map){return String(s).replace(/\{(\w+)\}/g,(m,g)=>map[g]!=null?map[g]:m)}

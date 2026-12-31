@@ -309,7 +309,8 @@ const PRESET_LANGS=[
 {code:'uk',name:'Українська',label:'УКР',flag:'🇺🇦',file:`./lang/${LANG_PREFIX}-uk.json`},
 {code:'pt',name:'Português (Brasil)',label:'PT',flag:'🇧🇷',file:`./lang/${LANG_PREFIX}-pt.json`},
 {code:'ja',name:'日本語',label:'日本語',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja.json`},
-{code:'ja-hira',name:'にほんご（ひらがな）',label:'ひらがな',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja-hira.json`}
+{code:'ja-hira',name:'にほんご（ひらがな）',label:'ひらがな',flag:'🇯🇵',file:`./lang/${LANG_PREFIX}-ja-hira.json`},
+{code:'ko',name:'한국어',label:'한국어',flag:'🇰🇷',file:`./lang/${LANG_PREFIX}-ko.json`}
 ];
 function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}

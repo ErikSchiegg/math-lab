@@ -353,9 +353,9 @@ var BADGES=['firstWin','streak5','streak10','level2','level3','level4','level5',
 function loadDB(){try{var r=localStorage.getItem(DBKEY);if(r){var d=JSON.parse(r);for(var k in DEF_DB)if(d[k]===undefined)d[k]=DEF_DB[k];return d}}catch(e){}return JSON.parse(JSON.stringify(DEF_DB))}
 function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}}
 var DB=loadDB();
-var PRESET_LANGS=['fr','it','es','uk','pt','ja','ja-hira'];
-var LANG_NAMES={de:'Deutsch',en:'English',fr:'Français',it:'Italiano',es:'Español',uk:'Українська',pt:'Português',ja:'日本語','ja-hira':'ひらがな'};
-var LANG_FLAGS={de:'🇩🇪',en:'🇬🇧',fr:'🇫🇷',it:'🇮🇹',es:'🇪🇸',uk:'🇺🇦',pt:'🇧🇷',ja:'🇯🇵','ja-hira':'🇯🇵'};
+var PRESET_LANGS=['fr','it','es','uk','pt','ja','ja-hira','ko'];
+var LANG_NAMES={de:'Deutsch',en:'English',fr:'Français',it:'Italiano',es:'Español',uk:'Українська',pt:'Português',ja:'日本語','ja-hira':'ひらがな',ko:'한국어'};
+var LANG_FLAGS={de:'🇩🇪',en:'🇬🇧',fr:'🇫🇷',it:'🇮🇹',es:'🇪🇸',uk:'🇺🇦',pt:'🇧🇷',ja:'🇯🇵','ja-hira':'🇯🇵',ko:'🇰🇷'};
 var LANG_PREFIX='folgen-komplex';
 function installedLangs(){var out=[];try{var keys=Object.keys(localStorage);for(var i=0;i<keys.length;i++){if(keys[i].indexOf('fkcLang.')===0)out.push(keys[i].slice(7))}}catch(e){}return out}
 function loadLang(code){try{var r=localStorage.getItem('fkcLang.'+code);if(r)return JSON.parse(r)}catch(e){}return null}

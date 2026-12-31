@@ -208,6 +208,17 @@
     "fn.intro.b2": "<b>Un peu d'histoire :</b> Le mot «fonction» a été forgé par Gottfried Wilhelm Leibniz (1673/1692). En 1637, Descartes a relié l'algèbre et la géométrie par le système de coordonnées – soudain, les courbes étaient des équations. Leonhard Euler (XVIIIe s.) a établi la notation f(x) et le concept moderne de dépendance ; le test de la verticale est la conséquence didactique : c'est ainsi seulement qu'apparaît pourquoi les cercles «ne sont pas des fonctions».",
     "fn.intro.b3": "<b>Problèmes paradoxaux classiques :</b> Le cercle x² + y² = 100 est une courbe parfaitement «bonne» – mais pas une fonction, car une ligne verticale le coupe deux fois. La <b>fonction de Dirichlet</b> (1 pour les rationnels, 0 pour les irrationnels x) n'est continue nulle part et ne peut jamais être dessinée : ce qui est dessiné n'est qu'une infime fraction de toutes les fonctions. Et la <b>croissance exponentielle</b> fait sauter toute intuition : un papier de 0,1 mm d'épaisseur plié 42 fois – son épaisseur dépasse la distance jusqu'à la Lune.",
     "fn.intro.limit.title": "🧠 Limite de l'intuition : Continue, mais impossible à dériver",
-    "fn.intro.limit.text": "L'intuition suggère que toute ligne lisse a une pente. Pourtant, il existe des courbes continues (ex. la fonction de Weierstrass) qui n'ont pas de tangente en aucun point."
+    "fn.intro.limit.text": "L'intuition suggère que toute ligne lisse a une pente. Pourtant, il existe des courbes continues (ex. la fonction de Weierstrass) qui n'ont pas de tangente en aucun point.",
+    "fn.cmd.l2d": "Trouvez la pente (en pourcentage ou pour mille) :",
+    "fn.cmd.l3d": "Quelle fonction correspond à ce tableau de valeurs ?",
+    "fn.cmd.l4d": "Des bactéries doublent chaque jour. Combien y a-t-il de bactéries après {0} jours ?",
+    "fn.cmd.l4e": "Chaque vitre ne laisse passer que 75 % de la lumière. Combien de vitres faut-il superposer pour que moins de 10 % passe ?",
+    "fn.h2.s2": "Pente : d'abord déterminer la longueur horizontale dx et la différence de hauteur dy (si seule la longueur de la pente s est donnée : Pythagore dx = √(s² − dy²)). Puis pente = (dy/dx)·100 % ou (dy/dx)·1000 ‰.",
+    "fn.h3.s2": "Vérifier le tableau : les premières différences sont-elles constantes → linéaire ? Les deuxièmes différences sont-elles constantes → quadratique ? Le facteur entre valeurs consécutives reste-t-il constant → exponentielle ?",
+    "fn.h4.s2": "Doublement : N(t) = N₀·2ᵗ – diviser par deux ou doubler t jours de suite. Lumière : après n vitres il ne reste que 0,75ⁿ de la lumière initiale – jusqu'à ce qu'elle passe sous 10 %.",
+    "fn.cheat.t9": "Pente &amp; pente en %",
+    "fn.cheat.t10": "Types de croissance",
+    "fn.cheat.d9": "Longueur horizontale dx vs longueur de la pente s : s = √(dx² + dy²) · pente en % = (dy/dx)·100 · en ‰ = (dy/dx)·1000",
+    "fn.cheat.d10": "Fonction linéaire : différence constante · fonction quadratique : deuxième différence constante · fonction exponentielle : facteur constant · doublement : N(t) = N₀·2ᵗ"
   }
 }

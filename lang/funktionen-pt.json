@@ -208,6 +208,17 @@
     "fn.intro.b2": "<b>Um pouco de história:</b> A palavra «função» foi cunhada por Gottfried Wilhelm Leibniz (1673/1692). Em 1637, Descartes uniu a álgebra e a geometria através do sistema de coordenadas – de repente, as curvas eram equações. Leonhard Euler (séc. XVIII) estabeleceu a notação f(x) e o conceito moderno de dependência; o teste da vertical é a consequência didática disso: só assim se torna visível por que os círculos «não são funções».",
     "fn.intro.b3": "<b>Problemas paradoxais clássicos:</b> A circunferência x² + y² = 100 é uma curva perfeitamente «boa» – mas não uma função, porque uma linha vertical a corta duas vezes. A <b>função de Dirichlet</b> (1 para racionais, 0 para irracionais x) não é contínua em lugar nenhum e nunca pode ser desenhada: o que se pode desenhar é apenas uma pequena fração de todas as funções. E o <b>crescimento exponencial</b> rebenta com toda a intuição: papel de 0,1 mm de espessura dobrado 42 vezes – a sua espessura excede a distância até à Lua.",
     "fn.intro.limit.title": "🧠 Limite da intuição: Contínua, mas em nenhum ponto derivável",
-    "fn.intro.limit.text": "A intuição sugere que toda linha suave tem inclinação. Porém existem curvas contínuas (ex. a função de Weierstrass) que não têm tangente em nenhum ponto."
+    "fn.intro.limit.text": "A intuição sugere que toda linha suave tem inclinação. Porém existem curvas contínuas (ex. a função de Weierstrass) que não têm tangente em nenhum ponto.",
+    "fn.cmd.l2d": "Encontre a inclinação (em percentagem ou por mil):",
+    "fn.cmd.l3d": "Que função corresponde a esta tabela de valores?",
+    "fn.cmd.l4d": "As bactérias duplicam todos os dias. Quantas bactérias há após {0} dias?",
+    "fn.cmd.l4e": "Cada vidro deixa passar apenas 75 % da luz. Quantos vidros é preciso empilhar para que passem menos de 10 %?",
+    "fn.h2.s2": "Inclinação: primeiro determinar o comprimento horizontal dx e a diferença de altura dy (se só for dada a inclinação s: Pitágoras dx = √(s² − dy²)). Depois inclinação = (dy/dx)·100 % ou (dy/dx)·1000 ‰.",
+    "fn.h3.s2": "Verificar a tabela: as primeiras diferenças são constantes → linear? As segundas diferenças são constantes → quadrática? O fator entre valores consecutivos mantém-se constante → exponencial?",
+    "fn.h4.s2": "Duplicação: N(t) = N₀·2ᵗ – dividir por dois ou duplicar t dias seguidos. Luz: depois de n vidros resta apenas 0,75ⁿ da luz inicial – até descer de 10 %.",
+    "fn.cheat.t9": "Inclinação &amp; inclinação em %",
+    "fn.cheat.t10": "Tipos de crescimento",
+    "fn.cheat.d9": "Comprimento horizontal dx vs comprimento da inclinação s: s = √(dx² + dy²) · inclinação em % = (dy/dx)·100 · em ‰ = (dy/dx)·1000",
+    "fn.cheat.d10": "Função linear: diferença constante · função quadrática: segunda diferença constante · função exponencial: fator constante · duplicação: N(t) = N₀·2ᵗ"
   }
 }

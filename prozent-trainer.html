@@ -37,6 +37,26 @@ main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{d
 .sidebar-logo img{width:84px;max-width:60%;height:auto;opacity:.88;filter:invert(1);transition:opacity .15s}
 .sidebar-logo img:hover{opacity:1}
 
+/* Interaktives Pizza-Widget (Grundbegriffe G/p/W) */
+.pizza-widget{background:#080c14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}
+.pizza-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pizza-svg{width:230px;max-width:100%;height:auto;flex:0 0 auto}
+.pizza-side{flex:1 1 220px;min-width:200px}
+.pizza-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pizza-btn{background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:13px;padding:8px 12px;cursor:pointer;transition:all .15s}
+.pizza-btn:hover{color:var(--fg);border-color:var(--blue)}
+.pizza-btn.active{border-color:var(--teal);color:var(--teal);background:linear-gradient(135deg,#122a2a,#12202c);box-shadow:0 0 0 1px rgba(57,210,192,.3)}
+.pizza-legend{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.pizza-legend .pstat{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--dim);transition:border-color .25s,color .25s}
+.pizza-legend .pstat b{color:var(--fg)}
+.pizza-legend .pstat.g.on{border-left-color:var(--blue)}
+.pizza-legend .pstat.p.on{border-left-color:var(--teal)}
+.pizza-legend .pstat.w.on{border-left-color:var(--gold)}
+.pizza-legend .pstat.on{color:var(--fg)}
+.pizza-svg .pslice{cursor:pointer;transition:transform .4s ease,filter .35s ease}
+.pizza-svg .pslice.on{filter:drop-shadow(0 0 5px rgba(227,179,65,.75)) drop-shadow(0 0 2px rgba(227,179,65,.55))}
+@media(prefers-reduced-motion:reduce){.pizza-svg .pslice,.pizza-svg .pslice.on,.pizza-btn,.pizza-legend .pstat{transition:none}}
+
 /* Mobile Schnell-Navigation (<=820px) */
 #mobnav{display:none}
 @media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
@@ -117,7 +137,7 @@ updateSoundButton();
 </section>
 <section class="page" id="page-basics">
 <h2 data-i18n="basics.h2">grundlagen --theorie</h2>
-<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Prozent sind, die drei Grundbegriffe G, W und p %, Rabatt &amp; Aufschlag, MWST und Zins – mit kindgerechten Bildern, Ankerwerten und einem interaktiven Prozent-Balken zum Nachschlagen vor dem Training.</p>
+<p class="lead" data-i18n="basics.lead">Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Prozent sind, die drei Grundbegriffe G, W und p %, Rabatt &amp; Aufschlag, MWST und Zins – mit anschaulichen Bildern, Ankerwerten und einem interaktiven Prozent-Balken zum Nachschlagen vor dem Training.</p>
 <details class="acc">
 <summary data-i18n="intro.sum">0 · Einführung: Worum geht es? Geschichte &amp; Paradeprobleme</summary>
 <div class="acc-body">
@@ -161,7 +181,26 @@ updateSoundButton();
 <summary data-i18n="acc2.title">2. Die drei Grundbegriffe: Grundwert (G), Prozentwert (W), Prozentsatz (p %)</summary>
 <div class="acc-body">
 <p data-i18n="acc2.p1"><b>Jede Prozentaufgabe besteht aus genau drei Grössen.</b> Der <b>Grundwert G</b> ist das Ganze – also 100 % (der Preis, die Anzahl, die Summe). Der <b>Prozentsatz p %</b> gibt an, wie viel Hundertstel gemeint sind. Der <b>Prozentwert W</b> ist der Teil, den du berechnest oder erkennst.</p>
-<div class="rule-example" data-i18n="acc2.story"><b>Kindgerechtes Bild: die Pizza.</b> Du bestellst eine Pizza (= Grundwert G = 100 %). Du isst ein Viertel davon: der Prozentsatz ist p = 25 %, und die Stückchen, die du gegessen hast, sind der Prozentwert W = 25 % von G.</div>
+<div class="rule-example" data-i18n="acc2.story"><b>Anschauliches Modell: die Pizza.</b> Du bestellst eine Pizza (= Grundwert G = 100 %). Du isst ein Viertel davon: der Prozentsatz ist p = 25 %, und die Stückchen, die du gegessen hast, sind der Prozentwert W = 25 % von G.</div>
+<div class="pizza-widget" id="pizzaWidget">
+<p data-i18n="acc2.pizzahint"><b>Interaktiv: Die Pizza zum Anfassen.</b> Wähle einen Anteil (oder klicke/fahre über die Stücke) – die passenden Stücke werden hervorgehoben:</p>
+<div class="pizza-row">
+<svg id="pizzaSvg" class="pizza-svg" viewBox="0 0 260 260" role="img" aria-label="Interaktive Pizza mit 8 gleichen Stücken"></svg>
+<div class="pizza-side">
+<div class="pizza-btns" role="group" aria-label="Anteil wählen">
+<button type="button" class="pizza-btn active" data-p="25">25 %</button>
+<button type="button" class="pizza-btn" data-p="50">50 %</button>
+<button type="button" class="pizza-btn" data-p="75">75 %</button>
+<button type="button" class="pizza-btn" data-p="100">100 %</button>
+</div>
+<div class="pizza-legend">
+<div class="pstat g on" id="pzG"><b>G</b> <span data-i18n="acc2.pizzaG">= ganze Pizza (100 %)</span></div>
+<div class="pstat p on" id="pzP"><b>p</b> <span data-i18n="acc2.pizzap">= gewählter Anteil: 25 %</span></div>
+<div class="pstat w on" id="pzW"><b>W</b> <span data-i18n="acc2.pizzaW">= 2 von 8 Stücken</span></div>
+</div>
+</div>
+</div>
+</div>
 <p data-i18n="acc2.formulas"><b>Die drei Formeln</b> (das bekannte Formeldreieck – decke die gesuchte Grösse ab, was übrig bleibt, steht in der Rechnung):</p>
 <span class="formula">Prozentwert: W = G · p / 100</span>
 <span class="formula">Prozentsatz: p = W / G · 100</span>
@@ -175,12 +214,13 @@ updateSoundButton();
 <details class="acc">
 <summary data-i18n="acc3.title">3. Prozent im Alltag: Rabatt, Aufschlag &amp; Mehrwertsteuer (MWST)</summary>
 <div class="acc-body">
-<p data-i18n="acc3.p1"><b>Kindgerechtes Bild: Das Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.</p>
+<p data-i18n="acc3.p1"><b>Anschauliches Modell: das Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.</p>
 <div class="rule-example" data-i18n="acc3.rabatt"><b>Rabatt / Preisnachlass:</b> 20 % Rabatt → man bezahlt noch 80 % · neu = alt · 0,8. Beispiel: 120 CHF mit 25 % Rabatt → 120 · 0,75 = <b>90 CHF</b>.</div>
 <div class="rule-example" data-i18n="acc3.aufschlag"><b>Aufschlag / Teuerung:</b> +10 % → neuer Wert ist 110 % · neu = alt · 1,1. Beispiel: 80 CHF + 10 % → 80 · 1,1 = <b>88 CHF</b>.</div>
 <p data-i18n="acc3.mwst"><b>Schweizer MWST als Praxisbeispiel:</b> Der Normalsatz beträgt <b>8,1 %</b>, der reduzierte Satz <b>2,6 %</b> (z. B. für Lebensmittel, Bücher, Arzneimittel). Der Bruttopreis (Endpreis für dich) = Nettopreis · 1,081 bzw. Nettopreis · 1,026.</p>
 <div class="rule-example" data-i18n="acc3.ex">Ein Buch kostet 40 CHF netto → mit 2,6 % MWST: 40 · 1,026 = <b>41,04 CHF</b> brutto. Ein Handy kostet 200 CHF netto → mit 8,1 % MWST: 200 · 1,081 = <b>216,20 CHF</b> brutto.</div>
 <p data-i18n="acc3.note"><b>Merke:</b> „−p % Rabatt“ ist immer Multiplikation mit (1 − p/100), „+p % Aufschlag“ ist Multiplikation mit (1 + p/100). Nie zwei Prozente einfach addieren, wenn einer auf dem bereits veränderten Wert sitzt!</p>
+<img src="./percent_discout_price_tags.png" alt="Rabatt-Preisschilder mit Prozentangaben um ein Fragezeichen" data-i18n="acc3.img" style="width:100%;max-width:460px;height:auto;border-radius:10px;border:1px solid var(--border);display:block;margin:14px auto 4px;">
 </div>
 </details>
 <details class="acc">
@@ -188,7 +228,7 @@ updateSoundButton();
 <div class="acc-body">
 <p data-i18n="acc4.p1"><b>Zinsen sind „Prozent auf Geld“.</b> Du leihst einer Bank Geld (Kapital K), sie zahlt dir dafür eine Gebühr – den Zins Z – pro Jahr. Der Zinssatz p % gibt an, wie viel Prozent deines Kapitals pro Jahr an Zinsen dazukommen.</p>
 <span class="formula">Jahreszins: Z = K · p / 100&nbsp;&nbsp;(K = Kapital, p = Zinssatz in %)</span>
-<p data-i18n="acc4.story"><b>Kindgerechtes Bild: Die Zins-Bank.</b> Du stellst 1000 CHF auf die „Prozent-Bank“. Bei 4 % Zins pro Jahr legt die Bank pro Jahr 4 % von 1000 = 40 CHF dazu – so, als ob die Bank 4 % deines Kapitals „als Geschenk“ überwiese.</p>
+<p data-i18n="acc4.story"><b>Anschauliches Modell: die Zins-Bank.</b> Du stellst 1000 CHF auf die „Prozent-Bank“. Bei 4 % Zins pro Jahr legt die Bank pro Jahr 4 % von 1000 = 40 CHF dazu – so, als ob die Bank 4 % deines Kapitals „als Geschenk“ überwiese.</p>
 <p data-i18n="acc4.month"><b>Monatszins (Schweizer Usanz, 360-Tage-Jahr / 12 Monate):</b> Für Teile eines Jahres rechnet man monatsproportional – einfach die Jahreszinsen mit m/12:</p>
 <span class="formula">Monatszins: Z = K · p / 100 · m / 12&nbsp;&nbsp;(m = Anzahl Monate)</span>
 <p data-i18n="acc4.ex1"><b>Beispiel Jahreszins:</b> K = 2000 CHF, p = 4 % → Z = 2000 · 4/100 = <b>80 CHF</b> pro Jahr.</p>
@@ -343,7 +383,7 @@ function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".h
 function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('prozentTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);langStatus(t('lang.installed'),'ok')}catch(e){langStatus(t('lang.invalid'),'err')}}
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
-function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updatePctWidget();updateCpWidget();updateShock()}
+function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons();updatePctWidget();updatePizzaWidget();updateCpWidget();updateShock()}
 function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
 function setLang(code){LANG=code;try{localStorage.setItem('prozentTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();if(PAGE==='train'&&CUR)newQuestion();try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks();}
 /* ---------- persistence & adaptive levels ---------- */
@@ -409,6 +449,36 @@ function renderQuizScore(){const done=QANS.filter(v=>v!==undefined).length;const
 /* ---------- percent widget ---------- */
 function gcd(a,b){return b?gcd(b,a%b):a}
 function updatePctWidget(){const s=$('pctSlider');if(!s)return;const p=+s.value,g=gcd(p,100);$('pctBar').style.width=p+'%';$('pctPct').textContent=p+' %';$('pctDec').textContent=fmt(p/100);$('pctFrac').textContent=p===0?'0':p===100?'1':(g===1?p+'/100':(p/g)+'/'+(100/g))}
+/* ---------- pizza widget (G/p/W) ---------- */
+const PIZZA_N=8;let pizzaP=25;
+function buildPizza(){const svg=$('pizzaSvg');if(!svg)return;svg.setAttribute('aria-label',t('acc2.pizzaAria'));
+const cx=130,cy=130,rc=112,rs=96,step=360/PIZA_N;let h='';
+h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rc+'" fill="#8a5a2b" stroke="#5f3d1c" stroke-width="2"/>';
+h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rc-7)+'" fill="none" stroke="#a06f38" stroke-width="3" opacity=".55"/>';
+for(let i=0;i<PIZZA_N;i++){const a0=(-90+i*step)*Math.PI/180,a1=a0+step*Math.PI/180,am=(a0+a1)/2;
+const x0=(cx+rs*Math.cos(a0)).toFixed(2),y0=(cy+rs*Math.sin(a0)).toFixed(2),x1=(cx+rs*Math.cos(a1)).toFixed(2),y1=(cy+rs*Math.sin(a1)).toFixed(2);
+h+='<g class="pslice" data-i="'+i+'"><path d="M'+cx+' '+cy+' L'+x0+' '+y0+' A'+rs+' '+rs+' 0 0 1 '+x1+' '+y1+' Z" fill="#e8b64c" stroke="#7a4f22" stroke-width="2" stroke-linejoin="round"/>';
+for(const[fr,off]of[[0.55,0],[0.72,-0.16],[0.72,0.16]]){const a=am+off,px=(cx+rs*fr*Math.cos(a)).toFixed(2),py=(cy+rs*fr*Math.sin(a)).toFixed(2);
+h+='<circle cx="'+px+'" cy="'+py+'" r="6.5" fill="#c0392b" stroke="#8e2a1e" stroke-width="1.5"/><circle cx="'+px+'" cy="'+py+'" r="2" fill="#e74c3c" opacity=".8"/>';}
+h+='</g>';}
+svg.innerHTML=h;
+svg.querySelectorAll('.pslice').forEach(g=>{const i=+g.dataset.i;
+g.addEventListener('click',()=>setPizza(pizzaP/100*PIZZA_N===i+1?0:(i+1)/PIZZA_N*100));
+g.addEventListener('mouseenter',()=>setPizza(i+1));});
+svg.addEventListener('mouseleave',()=>setPizza(pizzaP));}
+function setPizza(p){pizzaP=p;updatePizzaWidget();}
+function updatePizzaWidget(){const svg=$('pizzaSvg');if(!svg||!svg.querySelector('.pslice'))return;const n=pizzaP/100*PIZZA_N,d=11,step=360/PIZZA_N;
+svg.querySelectorAll('.pslice').forEach(g=>{const i=+g.dataset.i,on=i<n;
+if(on){const am=(-90+(i+0.5)*step)*Math.PI/180;g.style.transform='translate('+(d*Math.cos(am)).toFixed(2)+'px,'+(d*Math.sin(am)).toFixed(2)+'px)';}
+else g.style.transform='';
+g.classList.toggle('on',on);});
+document.querySelectorAll('.pizza-btn').forEach(b=>b.classList.toggle('active',+b.dataset.p===pizzaP));
+const pEl=$('pzP'),wEl=$('pzW');
+if(pEl)pEl.querySelector('span').textContent=t('acc2.pizzap',{p:pizzaP});
+if(wEl)wEl.querySelector('span').textContent=t('acc2.pizzaW',{n:n});
+$('pzG').classList.toggle('on',pizzaP===100);
+pEl.classList.toggle('on',pizzaP>0);
+wEl.classList.toggle('on',pizzaP>0);}
 /* ---------- zinseszins- & zins-schock-widgets ---------- */
 const THSEP={de:"'",en:",",ja:",",fr:" ",it:".",es:".",pt:".",uk:" "};
 function grpN(x){const s=THSEP[LANG]||",";return String(Math.round(Math.abs(x))).replace(/\B(?=(\d{3})+(?!\d))/g,s)}
@@ -469,6 +539,8 @@ $('btnNext').addEventListener('click',()=>newQuestion());
 $('ansMain').addEventListener('keydown',e=>{if(e.key==='Enter'){if($('btnCheck').style.display!=='none')check(false);else newQuestion()}});
 $('hintArea').addEventListener('click',e=>{if(e.target.id==='hintBtn')showHint()});
 $('pctSlider').addEventListener('input',updatePctWidget);
+document.querySelectorAll('.pizza-btn').forEach(b=>b.addEventListener('click',()=>setPizza(+b.dataset.p)));
+buildPizza();updatePizzaWidget();
 ['cpK0','cpP','cpN'].forEach(id=>$(id).addEventListener('input',updateCpWidget));
 $('shDp').addEventListener('input',updateShock);
 $('shPay').addEventListener('input',updateShock);
@@ -495,7 +567,7 @@ Object.assign(I18N.de,{
 'lvl.1':'1 – Grundlagen &amp; Ankerwerte: Umrechnen &amp; Kopfrechnen','lvl.2':'2 – Grundbegriffe: Grundwert G, Prozentwert W, Prozentsatz p','lvl.3':'3 – Rabatt &amp; Aufschlag: Preise im Alltag','lvl.4':'4 – Mehrwertsteuer &amp; Zinsrechnung','lvl.5':'5 – Gemischt &amp; Rückwärtsrechnen (Profi)',
 'start.progmode':'Adaptive Stufung: automatisch hoch &amp; runter','start.auto':'5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).',
 'start.manage':'Fortschritt verwalten','btn.start':'Training starten','btn.export':'⇩ Fortschritt exportieren','btn.reset':'↺ Zurücksetzen',
-'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Prozent sind, die drei Grundbegriffe G, W und p %, Rabatt &amp; Aufschlag, MWST und Zins – mit kindgerechten Bildern, Ankerwerten und einem interaktiven Prozent-Balken zum Nachschlagen vor dem Training.',
+'basics.h2':'grundlagen --theorie','basics.lead':'Kurzreferenz nach DMK/DPK „Formeln und Tafeln“: Was Prozent sind, die drei Grundbegriffe G, W und p %, Rabatt &amp; Aufschlag, MWST und Zins – mit anschaulichen Bildern, Ankerwerten und einem interaktiven Prozent-Balken zum Nachschlagen vor dem Training.',
 'acc1.title':'1. Was sind Prozent? – Von „pro Hundert“ zu Bruch &amp; Dezimalzahl',
 'acc1.p1':'<b>„Prozent“ heisst wörtlich „pro Hundert“.</b> Ein Prozent ist ein Hundertstel: <b>1 % = 1/100 = 0,01</b>. Stell dir ein Hunderterfeld vor – 100 kleine Kästchen – oder einen „Prozent-Akku“ mit 100 Zellen: 25 % sind genau 25 von diesen 100 Kästchen (bzw. Zellen).',
 'acc1.battery':'<b>Das Anschaulich-Bild:</b> Ein Balken mit 100 gleichen Teilen = 100 %. Färbst du 25 Teile farbig, dann hast du 25 % = 25/100 = 0,25 = 1/4 gefärbt. Prozent, Bruch und Dezimalzahl sind nur drei verschiedene Ansichten derselben Menge.',
@@ -506,22 +578,28 @@ Object.assign(I18N.de,{
 'acc1.rpct':'Prozentsatz','acc1.rdec':'Dezimalzahl','acc1.rfrac':'Gekürzter Bruch',
 'acc2.title':'2. Die drei Grundbegriffe: Grundwert (G), Prozentwert (W), Prozentsatz (p %)',
 'acc2.p1':'<b>Jede Prozentaufgabe besteht aus genau drei Grössen.</b> Der <b>Grundwert G</b> ist das Ganze – also 100 % (der Preis, die Anzahl, die Summe). Der <b>Prozentsatz p %</b> gibt an, wie viel Hundertstel gemeint sind. Der <b>Prozentwert W</b> ist der Teil, den du berechnest oder erkennst.',
-'acc2.story':'<b>Kindgerechtes Bild: die Pizza.</b> Du bestellst eine Pizza (= Grundwert G = 100 %). Du isst ein Viertel davon: der Prozentsatz ist p = 25 %, und die Stückchen, die du gegessen hast, sind der Prozentwert W = 25 % von G.',
+'acc2.story':'<b>Anschauliches Modell: die Pizza.</b> Du bestellst eine Pizza (= Grundwert G = 100 %). Du isst ein Viertel davon: der Prozentsatz ist p = 25 %, und die Stückchen, die du gegessen hast, sind der Prozentwert W = 25 % von G.',
 'acc2.formulas':'<b>Die drei Formeln</b> (das bekannte Formeldreieck – decke die gesuchte Grösse ab, was übrig bleibt, steht in der Rechnung):',
 'acc2.ex1':'<b>Beispiel:</b> Eine Jacke kostet 120 CHF (G = 100 %). Bei 25 % Rabatt sind das W = 120 · 25/100 = <b>30 CHF</b>. Umgekehrt: 30 CHF sind 25 % von 120 CHF, denn p = 30/120 · 100 = <b>25 %</b>. Und: 30 CHF sind 25 % eines Preises → G = 30 · 100/25 = <b>120 CHF</b>.',
 'acc2.trick':'<b>Kopfrechen-Trick: 10 % und 1 % als Bausteine.</b> 10 % eines Wertes: Komma eine Stelle nach links. 1 %: Komma zwei Stellen nach links. Alles andere baust du daraus: 15 % = 10 % + 5 % (5 % ist die Hälfte von 10 %), 20 % = doppelter Zehntel, 50 % = Hälfte.',
 'acc2.ex2':'Beispiel 15 % von 80 CHF: 10 % = 8 CHF · 5 % = 4 CHF → 15 % = 8 + 4 = <b>12 CHF</b>',
 'acc2.ex3':'Beispiel 1 % von 350 CHF: Komma zwei Stellen nach links → <b>3,50 CHF</b>',
+'acc2.pizzahint':'<b>Interaktiv: Die Pizza zum Anfassen.</b> Wähle einen Anteil (oder klicke/fahre über die Stücke) – die passenden Stücke werden hervorgehoben:',
+'acc2.pizzaG':'= ganze Pizza (100 %)',
+'acc2.pizzap':'= gewählter Anteil: {p} %',
+'acc2.pizzaW':'= {n} von 8 Stücken',
+'acc2.pizzaAria':'Interaktive Pizza mit 8 gleichen Stücken zur Veranschaulichung von Grundwert, Prozentsatz und Prozentwert',
 'acc3.title':'3. Prozent im Alltag: Rabatt, Aufschlag &amp; Mehrwertsteuer (MWST)',
-'acc3.p1':'<b>Kindgerechtes Bild: Das Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.',
+'acc3.p1':'<b>Anschauliches Modell: das Preisschild.</b> Im Sale steht „−20 %“: Du bezahlst nicht die 20 %, sondern die restlichen <b>80 %</b> – also einfach mit 0,8 multiplizieren. Bei einer Teuerung „+10 %“ ist der neue Preis <b>110 %</b> des alten – also mit 1,1 multiplizieren.',
 'acc3.rabatt':'<b>Rabatt / Preisnachlass:</b> 20 % Rabatt → man bezahlt noch 80 % · neu = alt · 0,8. Beispiel: 120 CHF mit 25 % Rabatt → 120 · 0,75 = <b>90 CHF</b>.',
 'acc3.aufschlag':'<b>Aufschlag / Teuerung:</b> +10 % → neuer Wert ist 110 % · neu = alt · 1,1. Beispiel: 80 CHF + 10 % → 80 · 1,1 = <b>88 CHF</b>.',
 'acc3.mwst':'<b>Schweizer MWST als Praxisbeispiel:</b> Der Normalsatz beträgt <b>8,1 %</b>, der reduzierte Satz <b>2,6 %</b> (z. B. für Lebensmittel, Bücher, Arzneimittel). Der Bruttopreis (Endpreis für dich) = Nettopreis · 1,081 bzw. Nettopreis · 1,026.',
 'acc3.ex':'Ein Buch kostet 40 CHF netto → mit 2,6 % MWST: 40 · 1,026 = <b>41,04 CHF</b> brutto. Ein Handy kostet 200 CHF netto → mit 8,1 % MWST: 200 · 1,081 = <b>216,20 CHF</b> brutto.',
 'acc3.note':'<b>Merke:</b> „−p % Rabatt“ ist immer Multiplikation mit (1 − p/100), „+p % Aufschlag“ ist Multiplikation mit (1 + p/100). Nie zwei Prozente einfach addieren, wenn einer auf dem bereits veränderten Wert sitzt!',
+'acc3.img':'Rabatt-Preisschilder mit Prozentangaben um ein Fragezeichen',
 'acc4.title':'4. Einfache Zinsrechnung – Geld auf dem Konto',
 'acc4.p1':'<b>Zinsen sind „Prozent auf Geld“.</b> Du leihst einer Bank Geld (Kapital K), sie zahlt dir dafür eine Gebühr – den Zins Z – pro Jahr. Der Zinssatz p % gibt an, wie viel Prozent deines Kapitals pro Jahr an Zinsen dazukommen.',
-'acc4.story':'<b>Kindgerechtes Bild: Die Zins-Bank.</b> Du stellst 1000 CHF auf die „Prozent-Bank“. Bei 4 % Zins pro Jahr legt die Bank pro Jahr 4 % von 1000 = 40 CHF dazu – so, als ob die Bank 4 % deines Kapitals „als Geschenk“ überwiese.',
+'acc4.story':'<b>Anschauliches Modell: die Zins-Bank.</b> Du stellst 1000 CHF auf die „Prozent-Bank“. Bei 4 % Zins pro Jahr legt die Bank pro Jahr 4 % von 1000 = 40 CHF dazu – so, als ob die Bank 4 % deines Kapitals „als Geschenk“ überwiese.',
 'acc4.month':'<b>Monatszins (Schweizer Usanz, 360-Tage-Jahr / 12 Monate):</b> Für Teile eines Jahres rechnet man monatsproportional – einfach die Jahreszinsen mit m/12:',
 'acc4.ex1':'<b>Beispiel Jahreszins:</b> K = 2000 CHF, p = 4 % → Z = 2000 · 4/100 = <b>80 CHF</b> pro Jahr.',
 'acc4.ex2':'<b>Beispiel Monatszins:</b> K = 2400 CHF, p = 6 %, m = 4 Monate → Z = 2400 · 6/100 · 4/12 = 144 · 4/12 = <b>48 CHF</b>.',
@@ -700,7 +778,7 @@ Object.assign(I18N.en,{
 'lvl.1':'1 – Basics &amp; anchor values: converting &amp; mental math','lvl.2':'2 – Core concepts: base value G, percentage value W, percentage rate p','lvl.3':'3 – Discount &amp; markup: prices in everyday life','lvl.4':'4 – VAT &amp; interest calculation','lvl.5':'5 – Mixed &amp; reverse calculation (pro)',
 'start.progmode':'Adaptive leveling: automatically up &amp; down','start.auto':'5 tasks in a row correct → level up · 3 wrong in a row → level down (min. 1, max. 5).',
 'start.manage':'Manage progress','btn.start':'Start training','btn.export':'⇩ Export progress','btn.reset':'↺ Reset',
-'basics.h2':'basics --theory','basics.lead':'Quick reference following DMK/DPK "Formulas and Tables": what percent means, the three core concepts G, W and p %, discount &amp; markup, VAT and interest – with child-friendly images, anchor values and an interactive percent bar to look up before training.',
+'basics.h2':'basics --theory','basics.lead':'Quick reference following DMK/DPK "Formulas and Tables": what percent means, the three core concepts G, W and p %, discount &amp; markup, VAT and interest – with visual models, anchor values and an interactive percent bar to look up before training.',
 'acc1.title':'1. What is percent? – From "per hundred" to fraction &amp; decimal',
 'acc1.p1':'<b>"Percent" literally means "per hundred".</b> One percent is one hundredth: <b>1 % = 1/100 = 0.01</b>. Picture a hundred-square – 100 little boxes – or a "percent battery" with 100 cells: 25 % are exactly 25 of these 100 boxes (cells).',
 'acc1.battery':'<b>The visual:</b> A bar with 100 equal parts = 100 %. If you colour 25 parts, you have coloured 25 % = 25/100 = 0.25 = 1/4. Percent, fraction and decimal are just three different views of the same amount.',
@@ -711,22 +789,28 @@ Object.assign(I18N.en,{
 'acc1.rpct':'Percent rate','acc1.rdec':'Decimal','acc1.rfrac':'Reduced fraction',
 'acc2.title':'2. The three core concepts: base value (G), percentage value (W), percentage rate (p %)',
 'acc2.p1':'<b>Every percent task has exactly three quantities.</b> The <b>base value G</b> is the whole – i.e. 100 % (the price, the amount, the sum). The <b>percentage rate p %</b> says how many hundredths are meant. The <b>percentage value W</b> is the part you calculate or recognise.',
-'acc2.story':'<b>Child-friendly image: the pizza.</b> You order a pizza (= base value G = 100 %). You eat a quarter of it: the percentage rate is p = 25 %, and the slices you ate are the percentage value W = 25 % of G.',
+'acc2.story':'<b>Visual model: the pizza.</b> You order a pizza (= base value G = 100 %). You eat a quarter of it: the percentage rate is p = 25 %, and the slices you ate are the percentage value W = 25 % of G.',
 'acc2.formulas':'<b>The three formulas</b> (the familiar formula triangle – cover the quantity you seek, what remains is the calculation):',
 'acc2.ex1':'<b>Example:</b> A jacket costs 120 CHF (G = 100 %). With 25 % discount that is W = 120 · 25/100 = <b>30 CHF</b>. Conversely: 30 CHF are 25 % of 120 CHF, since p = 30/120 · 100 = <b>25 %</b>. And: 30 CHF are 25 % of a price → G = 30 · 100/25 = <b>120 CHF</b>.',
 'acc2.trick':'<b>Mental math trick: 10 % and 1 % as building blocks.</b> 10 % of a value: move the decimal point one place left. 1 %: two places left. Build everything else from these: 15 % = 10 % + 5 % (5 % is half of 10 %), 20 % = double tenth, 50 % = half.',
 'acc2.ex2':'Example 15 % of 80 CHF: 10 % = 8 CHF · 5 % = 4 CHF → 15 % = 8 + 4 = <b>12 CHF</b>',
 'acc2.ex3':'Example 1 % of 350 CHF: move the decimal two places left → <b>3.50 CHF</b>',
+'acc2.pizzahint':'<b>Interactive: the pizza you can touch.</b> Pick a share (or click/hover the slices) – the matching slices are highlighted:',
+'acc2.pizzaG':'= whole pizza (100 %)',
+'acc2.pizzap':'= selected share: {p} %',
+'acc2.pizzaW':'= {n} of 8 slices',
+'acc2.pizzaAria':'Interactive pizza with 8 equal slices illustrating base value, percentage rate and percentage value',
 'acc3.title':'3. Percent in everyday life: discount, markup &amp; VAT',
-'acc3.p1':'<b>Child-friendly image: the price tag.</b> The sale says "−20 %": you do not pay the 20 %, but the remaining <b>80 %</b> – just multiply by 0.8. With a price rise "+10 %" the new price is <b>110 %</b> of the old – multiply by 1.1.',
+'acc3.p1':'<b>Visual model: the price tag.</b> The sale says "−20 %": you do not pay the 20 %, but the remaining <b>80 %</b> – just multiply by 0.8. With a price rise "+10 %" the new price is <b>110 %</b> of the old – multiply by 1.1.',
 'acc3.rabatt':'<b>Discount:</b> 20 % off → you still pay 80 % · new = old · 0.8. Example: 120 CHF with 25 % discount → 120 · 0.75 = <b>90 CHF</b>.',
 'acc3.aufschlag':'<b>Markup:</b> +10 % → new value is 110 % · new = old · 1.1. Example: 80 CHF + 10 % → 80 · 1.1 = <b>88 CHF</b>.',
 'acc3.mwst':'<b>Swiss VAT as a practical example:</b> the standard rate is <b>8.1 %</b>, the reduced rate <b>2.6 %</b> (e.g. food, books, medicine). Gross price (what you pay) = net price · 1.081 or net price · 1.026.',
 'acc3.ex':'A book costs 40 CHF net → with 2.6 % VAT: 40 · 1.026 = <b>41.04 CHF</b> gross. A phone costs 200 CHF net → with 8.1 % VAT: 200 · 1.081 = <b>216.20 CHF</b> gross.',
 'acc3.note':'<b>Remember:</b> "−p % discount" is always multiplication by (1 − p/100), "+p % markup" is multiplication by (1 + p/100). Never simply add two percents when one applies to an already changed value!',
+'acc3.img':'Discount price tags with percentages around a question mark',
 'acc4.title':'4. Simple interest calculation – money on a bank account',
 'acc4.p1':'<b>Interest is "percent on money".</b> You lend a bank money (capital K), and it pays you a fee – the interest Z – per year. The interest rate p % says how many percent of your capital are added as interest per year.',
-'acc4.story':'<b>Child-friendly image: the interest bank.</b> You put 1000 CHF into the "percent bank". At 4 % interest per year, the bank adds 4 % of 1000 = 40 CHF per year – as if it wired 4 % of your capital "as a gift".',
+'acc4.story':'<b>Visual model: the interest bank.</b> You put 1000 CHF into the "percent bank". At 4 % interest per year, the bank adds 4 % of 1000 = 40 CHF per year – as if it wired 4 % of your capital "as a gift".',
 'acc4.month':'<b>Monthly interest (Swiss convention, 360-day year / 12 months):</b> for parts of a year, calculate proportionally – just take the annual interest times m/12:',
 'acc4.ex1':'<b>Example annual interest:</b> K = 2000 CHF, p = 4 % → Z = 2000 · 4/100 = <b>80 CHF</b> per year.',
 'acc4.ex2':'<b>Example monthly interest:</b> K = 2400 CHF, p = 6 %, m = 4 months → Z = 2400 · 6/100 · 4/12 = 144 · 4/12 = <b>48 CHF</b>.',

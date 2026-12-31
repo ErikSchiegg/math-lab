@@ -6,9 +6,11 @@
  * config = {
  *   container:  CSS selector or DOM element,
  *   storageKey: localStorage key for the per-module high score,
- *   labels:     function returning {start, restart, score, best, lives,
- *               streak, gameover, controls, newRecord, lvlUp, combo}
- *               (called on mount & refresh; new keys optional),
+ *   labels:     function returning {start, restart, score, best,
+ *               streak, gameover, controls, newRecord, lvlUp, combo,
+ *               danger, stackUp}
+ *               (called on mount & refresh; all keys optional – sensible
+ *               built-in fallbacks are used when a key is missing),
  *   generate:   function(level) -> {prompt, choices:[c0,c1,c2], answerIndex}
  * }
  * Returns instance with .refreshLabels() and .destroy().
@@ -41,7 +43,12 @@ var CSS=[
 ".mt-bestbox b{color:var(--gold,#e3b341)}",
 ".mt-record{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font-family:var(--mono,monospace);font-size:10px;letter-spacing:1px;color:var(--gold,#e3b341);text-shadow:0 0 8px rgba(227,179,65,.8);white-space:nowrap;animation:mt-blink .5s steps(2) 6}",
 "@keyframes mt-blink{50%{opacity:0}}",
-".mt-lives{font-size:14px;letter-spacing:2px}",
+".mt-stack{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end}",
+".mt-grow{display:flex;gap:3px;padding:0 3px;height:24px;margin-top:4px;flex:none;animation:mt-grow-in .18s ease-out}",
+"@keyframes mt-grow-in{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}",
+".mt-gcell{flex:1;background:linear-gradient(180deg,#3d171b,#2a0e12);border:1px solid rgba(248,81,73,.55);border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 8px rgba(248,81,73,.18)}",
+".mt-chip.mt-danger{color:var(--red,#f85149);border-color:var(--red,#f85149);text-shadow:0 0 8px rgba(248,81,73,.5)}",
+".mt-chip.mt-danger b{color:var(--red,#f85149)}",
 ".mt-lvlbox{flex:1 1 100%;display:flex;align-items:center;gap:8px}",
 ".mt-lvl{font-family:var(--mono,monospace);font-size:11px;color:var(--blue,#58a6ff);letter-spacing:1px;flex:none}",
 ".mt-lvlbar{flex:1;height:8px;background:rgba(0,0,0,.45);border:1px solid var(--border,#30363d);border-radius:999px;overflow:hidden}",
@@ -82,7 +89,7 @@ var CSS=[
 ".mt-overlay .mt-final{font-size:32px;color:var(--teal,#39d2c0);font-family:var(--mono,monospace);text-shadow:0 0 14px rgba(57,210,192,.6)}",
 ".mt-overlay .mt-sub{color:var(--dim,#8b949e);font-size:13px;font-family:var(--mono,monospace)}",
 "@media(max-width:760px){.mt-field{height:min(480px,58vh)}.mt-badge{letter-spacing:2px;font-size:12px}.mt-score{font-size:22px}}",
-"@media(prefers-reduced-motion:reduce){.mt-block.mt-bump,.mt-score.mt-pop,.mt-console.mt-shake,.mt-record{animation:none}.mt-beam{transition:none}.mt-pop-txt{animation:mt-fade 1s forwards}}",
+"@media(prefers-reduced-motion:reduce){.mt-block.mt-bump,.mt-score.mt-pop,.mt-console.mt-shake,.mt-record,.mt-grow{animation:none}.mt-beam{transition:none}.mt-pop-txt{animation:mt-fade 1s forwards}}",
 "@keyframes mt-fade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}"
 ].join("\n");
 function injectStyles(){
@@ -138,6 +145,7 @@ var sfx={
   if((streak||0)>=5)tone(f*1.5,0.14,"square",0.05,0.16);
  },
  bad:function(){tone(220,0.28,"sawtooth",0.07,0,110)},
+ rise:function(){tone(150,0.12,"sawtooth",0.06,0.02,90)},
  lvl:function(){tone(523,0.09,"square",0.06);tone(659,0.09,"square",0.06,0.09);tone(784,0.14,"square",0.06,0.18)},
  over:function(){tone(392,0.16,"triangle",0.07);tone(330,0.16,"triangle",0.07,0.17);tone(262,0.16,"triangle",0.07,0.34);tone(196,0.3,"triangle",0.07,0.51)},
  start:function(){tone(440,0.09,"square",0.06);tone(660,0.12,"square",0.06,0.1)}
@@ -151,7 +159,7 @@ function mount(config){
  var genFn=typeof cfg.generate==="function"?cfg.generate:function(l){return{prompt:l+" + "+l+" = ?",choices:[2*l,l,l+1],answerIndex:0}};
  injectStyles();
  var L=labelsFn()||{};
- var S={score:0,streak:0,lives:3,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
+ var S={score:0,streak:0,rows:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
  try{S.best=Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0)}catch(e){S.best=0}
  var RM=false;
  function checkRM(){RM=reducedMotion()}
@@ -175,8 +183,9 @@ function mount(config){
  var chipCombo=el("span","mt-chip mt-combo","<b></b>");
  chipCombo.style.display="none";
  var bestbox=el("span","mt-bestbox","<span></span> <b>00000</b>");
- var lives=el("span","mt-lives","");
- rowline.appendChild(chipCombo);rowline.appendChild(bestbox);rowline.appendChild(lives);
+ var danger=el("span","mt-chip mt-danger","<b></b>");
+ danger.style.display="none";
+ rowline.appendChild(chipCombo);rowline.appendChild(bestbox);rowline.appendChild(danger);
  var lvlbox=el("div","mt-lvlbox");
  var lvlTxt=el("span","mt-lvl","LV 1");
  var lvlbar=el("div","mt-lvlbar");
@@ -195,8 +204,9 @@ function mount(config){
  var card=el("span","mt-card","? + ? = ?");
  block.appendChild(card);
  var pops=el("div","mt-pops");
+ var stack=el("div","mt-stack");
  var overlay=el("div","mt-overlay");
- field.appendChild(block);field.appendChild(pops);field.appendChild(overlay);
+ field.appendChild(stack);field.appendChild(block);field.appendChild(pops);field.appendChild(overlay);
  console_.appendChild(field);
  /* ---- landing pads / feedback / controls ---- */
  var slotsBox=el("div","mt-slots");
@@ -230,7 +240,10 @@ function mount(config){
    chipCombo.style.display="";
    chipCombo.innerHTML="🔥 <b>×"+multiplier()+"</b>";
   }else{chipCombo.style.display="none"}
-  lives.textContent=("❤️".repeat(S.lives)+"🖤".repeat(Math.max(0,3-S.lives)));
+  if(S.rows>0){
+   danger.style.display="";
+   danger.innerHTML="⚠ <b>"+(L.danger||"STACK")+" "+S.rows+"</b>";
+  }else{danger.style.display="none"}
   lvlTxt.textContent="LV "+S.level;
   lvlfill.style.width=(100*((S.correctCount%5)/5))+"%";
  }
@@ -250,7 +263,21 @@ function mount(config){
   ctrls.textContent=L.controls||"";
   if(!S.running)showOverlay(false);
  }
- function landY(){return Math.max(120,field.clientHeight-76)}
+ /* Rising-stack geometry: every wrong answer adds one garbage row (ROW_H px)
+    at the bottom, which shortens the fall height until the field fills up. */
+ var ROW_H=28;
+ function landY(){return Math.max(84,field.clientHeight-76-S.rows*ROW_H)}
+ function stackTop(){return field.clientHeight-S.rows*ROW_H}
+ function renderStack(){
+  stack.innerHTML="";
+  for(var r=0;r<S.rows;r++){
+   var row=el("div","mt-grow");
+   row.appendChild(el("div","mt-gcell"));
+   row.appendChild(el("div","mt-gcell"));
+   row.appendChild(el("div","mt-gcell"));
+   stack.appendChild(row);
+  }
+ }
  function place(){
   block.style.left=(S.col*33.333)+"%";
   block.style.transform="translateY("+S.y+"px)";
@@ -314,7 +341,8 @@ function mount(config){
  function start(){
   clearTimeout(S.nextTimer);S.nextTimer=null;
   clearInterval(S.timer);S.timer=null;
-  S.score=0;S.streak=0;S.lives=3;S.correctCount=0;S.level=1;S.running=true;S.record=false;
+  S.score=0;S.streak=0;S.rows=0;S.correctCount=0;S.level=1;S.running=true;S.record=false;
+  renderStack();
   hideOverlay();renderHud();newBlock();
   sfx.start();
   S.timer=setInterval(tick,50);
@@ -331,7 +359,8 @@ function mount(config){
   S.y+=fallStep();
   place();
   if(S.y>=landY()){
-   if(S.fast)resolve(S.col);
+   /* landing in the CORRECT lane counts as a catch, even without fast drop */
+   if(S.fast||(S.task&&S.col===S.task.answerIndex))resolve(S.col);
    else miss(null);
   }
  }
@@ -388,23 +417,26 @@ function mount(config){
  }
  function miss(col){
   if(!S.running||S.lock)return;
-  S.lock=true;S.lives--;S.streak=0;
-  sfx.bad();
+  S.lock=true;S.streak=0;
+  S.rows++;
+  sfx.bad();sfx.rise();
+  renderStack();
   var right=S.task?S.task.answerIndex:0;
   if(col!=null&&col!==right)flashSlot(col,"no");
   flashSlot(right,"hint");
   var ans=(S.task&&S.task.choices)?S.task.choices[right]:"?";
-  popup("−1 ❤️","no",(col!=null?col*33.333+16.666:50),Math.max(40,S.y));
+  popup("▲ "+(L.stackUp||"STACK!"),"no",(col!=null?col*33.333+16.666:50),Math.max(40,S.y));
   shake();
   fb.textContent="✗ "+ans;fb.className="mt-fb no";
   renderHud();
-  if(S.lives<=0)end();
+  if(stackTop()<=84)end();
   else{clearTimeout(S.nextTimer);S.nextTimer=setTimeout(function(){if(S.running)newBlock()},700)}
  }
  function end(){
   S.running=false;clearInterval(S.timer);S.timer=null;
   clearTimeout(S.nextTimer);S.nextTimer=null;
   S.lock=false;S.fast=false;
+  S.rows=0;renderStack();
   block.style.transform="translateY(-80px)";
   slotEls.forEach(function(b){b.classList.remove("lit")});
   sfx.over();
@@ -442,6 +474,7 @@ function mount(config){
    clearInterval(S.timer);S.timer=null;
    clearTimeout(S.nextTimer);S.nextTimer=null;
    S.running=false;
+   S.rows=0;renderStack();
    document.removeEventListener("keydown",onKey);
    container.innerHTML="";
   }

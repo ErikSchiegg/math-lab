@@ -44,12 +44,12 @@ main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{d
 .fig-card[data-fig]:hover{border-color:var(--teal)}
 .fig-card[data-fig]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* Sequential SVG↔formula glow animation (acc1) */
-.fvar{color:var(--dim);border-radius:3px;padding:0 1px;transition:color .25s,text-shadow .25s}
+.fvar{color:var(--dim);border-radius:3px;padding:0 1px;transition:color .35s,text-shadow .35s}
 .fvar .fvar{color:inherit;text-shadow:inherit}
 .fvar.glow-active{color:var(--gold);text-shadow:0 0 8px rgba(227,179,65,.8)}
-.glow-part{transition:filter .25s,stroke-width .25s}
+.glow-part{transition:filter .35s,stroke-width .35s}
 svg .glow-active.glow-part{filter:drop-shadow(0 0 6px currentColor)}
-svg .glow-fill{transition:fill-opacity .35s,filter .35s}
+svg .glow-fill{transition:fill-opacity .45s,filter .45s}
 svg .glow-fill.glow-active{fill-opacity:.42;filter:drop-shadow(0 0 7px currentColor)}
 /* Interactive 3D solids (acc2) */
 .solid-card{cursor:pointer}
@@ -334,6 +334,9 @@ updateSoundButton();
 <text x="172" y="88" fill="#d29922" font-size="14" text-anchor="start" font-family="inherit">h</text>
 </svg>
 <div class="cap">V = πr²h</div></div>
+</div>
+<div class="rule-example" data-i18n="acc2.stack"><b>Stapelbarer Körper (Salami-Scheiben-Prinzip)</b> Stell dir vor, du schneidest den Körper in hauchdünne, gleich große Scheiben – wie bei einer Salami oder einem Turm aus Spielkarten. Jede Scheibe hat dieselbe Grundfläche <b>G</b>. Multipliziert man diese Fläche mit der Höhe bzw. Länge <b>h</b>, erhält man das ganze Volumen: <b>V = G · h</b>. Deshalb gehören Würfel, Quader, Prisma und Zylinder zur selben Familie.</div>
+<div class="fig-grid">
 <div class="fig-card solid-card" data-solid="pyramid" tabindex="0"><h4 data-i18n="acc2.f5">Pyramide</h4>
 <canvas data-rot="pyramid" width="400" height="330" role="img" aria-label="Pyramide – rotierendes 3D-Drahtgittermodell"></canvas>
 <svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Pyramide mit Grundfläche G und Höhe h">
@@ -370,7 +373,6 @@ updateSoundButton();
 <div class="cap">O = 4πr² · V = 4/3·πr³</div></div>
 </div>
 <p class="muted" data-i18n="acc2.note">Legende: G = Grundfläche · h = Höhe · a, b, c = Kanten · r = Radius. Beim Prisma/Zylinder ist G jede der beiden parallelen Grundflächen.</p>
-<div class="rule-example" data-i18n="acc2.stack"><b>Stapelbarer Körper (Salami-Scheiben-Prinzip)</b> Stell dir vor, du schneidest den Körper in hauchdünde, gleich große Scheiben – wie bei einer Salami oder einem Turm aus Spielkarten. Jede Scheibe hat dieselbe Grundfläche <b>G</b>. Multipliziert man diese Fläche mit der Höhe bzw. Länge <b>h</b>, erhält man das ganze Volumen: <b>V = G · h</b>. Deshalb gehören Würfel, Quader, Prisma und Zylinder zur selben Familie.</div>
 <div class="rule-example" data-i18n="acc2.third"><b>Spitze Körper (Drittel-Volumen-Prinzip)</b> Bei Körpern, die spitz zulaufen (Pyramide, Kegel), wird die Querschnittsfläche nach oben hin immer kleiner. Dadurch haben sie genau <b>ein Drittel</b> des Volumens eines stapelbaren Körpers mit gleicher Grundfläche <b>G</b> und Höhe <b>h</b>: <b>V = 1/3 · G · h</b>. Anschaulich: Drei gleiche Pyramiden (oder Kegel) passen exakt in denselben Quader (bzw. Zylinder). <i>(Die <b>Kugel</b> bildet eine Sonderform zwischen beiden: <b>V = 4/3 · πr³</b>.)</i></div>
 </div>
 </details>
@@ -613,7 +615,7 @@ Object.assign(I18N.de,{
 'acc2.th1':'Körper','acc2.th2':'Oberfläche O','acc2.th3':'Volumen V',
 'acc2.f1':'Würfel','acc2.f2':'Quader','acc2.f3':'Prisma','acc2.f4':'Zylinder','acc2.f5':'Pyramide','acc2.f6':'Kegel','acc2.f7':'Kugel',
 'acc2.note':'Legende: G = Grundfläche · h = Höhe · a, b, c = Kanten · r = Radius. Beim Prisma/Zylinder ist G jede der beiden parallelen Grundflächen.',
-'acc2.stack':'<b>Stapelbarer Körper (Salami-Scheiben-Prinzip)</b> Stell dir vor, du schneidest den Körper in hauchdünde, gleich große Scheiben – wie bei einer Salami oder einem Turm aus Spielkarten. Jede Scheibe hat dieselbe Grundfläche <b>G</b>. Multipliziert man diese Fläche mit der Höhe bzw. Länge <b>h</b>, erhält man das ganze Volumen: <b>V = G · h</b>. Deshalb gehören Würfel, Quader, Prisma und Zylinder zur selben Familie.',
+'acc2.stack':'<b>Stapelbarer Körper (Salami-Scheiben-Prinzip)</b> Stell dir vor, du schneidest den Körper in hauchdünne, gleich große Scheiben – wie bei einer Salami oder einem Turm aus Spielkarten. Jede Scheibe hat dieselbe Grundfläche <b>G</b>. Multipliziert man diese Fläche mit der Höhe bzw. Länge <b>h</b>, erhält man das ganze Volumen: <b>V = G · h</b>. Deshalb gehören Würfel, Quader, Prisma und Zylinder zur selben Familie.',
 'acc2.third':'<b>Spitze Körper (Drittel-Volumen-Prinzip)</b> Bei Körpern, die spitz zulaufen (Pyramide, Kegel), wird die Querschnittsfläche nach oben hin immer kleiner. Dadurch haben sie genau <b>ein Drittel</b> des Volumens eines stapelbaren Körpers mit gleicher Grundfläche <b>G</b> und Höhe <b>h</b>: <b>V = 1/3 · G · h</b>. Anschaulich: Drei gleiche Pyramiden (oder Kegel) passen exakt in denselben Quader (bzw. Zylinder). <i>(Die <b>Kugel</b> bildet eine Sonderform zwischen beiden: <b>V = 4/3 · πr³</b>.)</i>',
 'acc3.title':'3. Zusammengesetzte Figuren &amp; Körper',
 'acc3.p1':'<b>Methode 1 – Zerlegen:</b> Eine unregelmässige Figur (z. B. L-Form) in zwei (oder mehr) einfache Teile zerlegen, deren Flächen du einzeln berechnest, und die Teile addieren: A_ges = A₁ + A₂.',
@@ -987,7 +989,7 @@ Object.assign(I18N.en,{
 "use strict";
 var REDUCE=false;
 try{REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-var STEP_MS=650;
+var STEP_MS=820;
 /* ===== Glow stepper for plane figures (acc1) ===== */
 function orderSteps(card){
   var seen={},nums=[],area=null,els=card.querySelectorAll('[data-step]'),i,st;

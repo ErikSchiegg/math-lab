@@ -40,6 +40,11 @@ main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{d
 .pv-ctrl button:disabled{opacity:.35;cursor:not-allowed}
 .pv-num{text-align:center;font-size:24px;color:var(--gold);margin-top:12px;letter-spacing:2px}
 .pv-decomp{text-align:center;font-size:14px;color:var(--dim);margin-top:4px}
+.pv-animbar{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;max-width:520px;margin:12px auto 0}
+.pv-animbar .ui{flex:0 0 auto;min-height:44px}
+.pv-anim-msg{flex:1 1 240px;min-width:200px;font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--fg);background:var(--bg2);border:1px solid var(--teal);border-radius:8px;padding:9px 12px;display:flex;align-items:center}
+#pvStage{display:block;width:100%;max-width:520px;height:170px;margin:12px auto 0;background:#080c14;border:1px solid var(--border);border-radius:10px}
+.pv-cell.pv-hl{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,179,65,.5)}
 .svgwrap{text-align:center;margin-top:12px;overflow-x:auto}
 .op7-layout{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
 .op7-pyramid{flex:0 1 auto;max-width:380px;width:100%;min-width:260px}
@@ -243,6 +248,8 @@ updateSoundButton();
 <p data-i18n="acc1.ex"><b>Beispiel 247:</b> 2 Hunderter-Kisten (200) + 4 Zehner-Beutel (40) + 7 Einer-Münzen (7) → 200 + 40 + 7 = <b>247</b>. Und bei <b>305</b> gilt: In der Zehner-Spalte ist es leer – dort muss eine <b>0</b> als „leere Kiste“ stehen bleiben (305 ≠ 35!).</p>
 <div class="widget">
 <h4 data-i18n="acc1.widget">🎮 Interaktive Stellenwerttafel – lege Steine und schau, was zusammenkommt!</h4>
+<div class="pv-animbar"><button type="button" class="ui primary" id="pvAnimBtn">▶ Bündelungs-Animation starten</button><div class="pv-anim-msg" id="pvAnimMsg" aria-live="polite"></div></div>
+<canvas id="pvStage" width="492" height="170" aria-hidden="true"></canvas>
 <table class="pv-table"><tr><th data-i18n="pv.T">Tausender</th><th data-i18n="pv.H">Hunderter</th><th data-i18n="pv.Z">Zehner</th><th data-i18n="pv.E">Einer</th></tr>
 <tr>
 <td class="pv-cell"><div class="chips" id="pvChips3"></div><div class="pv-ctrl"><button type="button" id="pvMinus3" aria-label="minus">−</button><button type="button" id="pvPlus3" aria-label="plus">+</button></div></td>
@@ -677,7 +684,7 @@ de:{
 'acc1.rule':'<b>Die goldene Regel:</b> Sind <b>10 Stück</b> einer Verpackung voll, werden sie gegen <b>eine nächstgrößere</b> getauscht: 10 Einer-Münzen → 1 Zehner-Beutel · 10 Zehner-Beutel → 1 Hunderter-Kiste · 10 Hunderter-Kisten → 1 Tausender-Truhe. Deshalb darf eine Spalte immer nur 0–9 zeigen.',
 'acc1.ex':'<b>Beispiel 247:</b> 2 Hunderter-Kisten (200) + 4 Zehner-Beutel (40) + 7 Einer-Münzen (7) → 200 + 40 + 7 = <b>247</b>. Und bei <b>305</b> gilt: In der Zehner-Spalte ist es leer – dort muss eine <b>0</b> als „leere Kiste“ stehen bleiben (305 ≠ 35!).',
 'acc1.widget':'🎮 Interaktive Stellenwerttafel – lege Steine und schau, was zusammenkommt!',
-'pv.T':'Tausender','pv.H':'Hunderter','pv.Z':'Zehner','pv.E':'Einer','acc2.title':'2. Addieren &amp; Subtrahieren – schlaue Rechenstrategien',
+'pv.T':'Tausender','pv.H':'Hunderter','pv.Z':'Zehner','pv.E':'Einer','pv.animStart':'▶ Bündelungs-Animation starten','pv.animStop':'■ Animation stoppen','pv.animHint':'Tipp: Start die Animation – eine zufällige Zahl wird Schritt für Schritt gebündelt.','pv.animCloud':'Zufällige Menge: {n} Punkte — wir sortieren von links nach rechts!','pv.animT':'Tausender bündeln: {t} × 1000 → {t} in die Tausender-Spalte! (Rest: {rest})','pv.animH':'Hunderter bündeln: {h} × 100 → {h} in die Hunderter-Spalte! (Rest: {rest})','pv.animZ':'Zehner bündeln: {z} × 10 → {z} in die Zehner-Spalte! (Rest: {rest})','pv.animE':'Übrige Einer: {e} → {e} in die Einer-Spalte!','pv.animE0':'Keine Einer übrig → 0 bleibt in der Einer-Spalte!','pv.animDone':'Fertig! {t}·1000 + {h}·100 + {z}·10 + {e}·1 = {n}','pv.animStopped':'Animation gestoppt – die Tafel bleibt, wie sie ist.','acc2.title':'2. Addieren &amp; Subtrahieren – schlaue Rechenstrategien',
 'acc2.p1':'<b>Trick 1 – Verliebte Zahlen (Partner der 10):</b> Manche Zahlen sind einander treu: <b>1 + 9</b>, <b>2 + 8</b>, <b>3 + 7</b>, <b>4 + 6</b> und <b>5 + 5</b> ergeben immer <b>10</b>. Kennst du diese Paare, wird Kopfrechnen kinderleicht: Bei 8 + 7 nimmst du zuerst 2 von der 7 weg → 8 + 2 = 10, dann noch 5 → <b>15</b>.',
 'acc2.p2':'<b>Trick 2 – Schrittweise über den Zehner:</b> Erst bis zum nächsten Zehner springen, dann den Rest addieren. Beispiel 28 + 7: Erst +2 → 30 (runder Zehner!), dann noch +5 → <b>35</b>.',
 'acc2.svgcap':'Der Rechenstrich: 28 → (+2) → 30 → (+5) → 35. Also ist 28 + 7 = <b>35</b>.',
@@ -970,7 +977,7 @@ de:{
 'acc1.rule':'<b>The golden rule:</b> When <b>10 items</b> of one package are full, they are swapped for <b>one bigger package</b>: 10 ones-coins → 1 tens-pouch · 10 tens-pouches → 1 hundreds-chest · 10 hundreds-chests → 1 thousands-trunk. That is why a column may only ever show 0–9.',
 'acc1.ex':'<b>Example 247:</b> 2 hundreds-chests (200) + 4 tens-pouches (40) + 7 ones-coins (7) → 200 + 40 + 7 = <b>247</b>. And for <b>305</b>: the tens column is empty – a <b>0</b> must stand there as an “empty box” (305 ≠ 35!).',
 'acc1.widget':'🎮 Interactive place value chart – add chips and see what they make!',
-'pv.T':'Thousands','pv.H':'Hundreds','pv.Z':'Tens','pv.E':'Ones','acc2.title':'2. Adding &amp; subtracting – smart calculation strategies',
+'pv.T':'Thousands','pv.H':'Hundreds','pv.Z':'Tens','pv.E':'Ones','pv.animStart':'▶ Start bundling animation','pv.animStop':'■ Stop animation','pv.animHint':'Tip: Start the animation – a random number gets bundled step by step.','pv.animCloud':'Random amount: {n} dots — let’s group from left to right!','pv.animT':'Bundling thousands: {t} × 1000 → {t} into the Thousands column! (Left: {rest})','pv.animH':'Bundling hundreds: {h} × 100 → {h} into the Hundreds column! (Left: {rest})','pv.animZ':'Bundling tens: {z} × 10 → {z} into the Tens column! (Left: {rest})','pv.animE':'Remaining ones: {e} → {e} into the Ones column!','pv.animE0':'No ones left → 0 stays in the Ones column!','pv.animDone':'Done! {t}·1000 + {h}·100 + {z}·10 + {e}·1 = {n}','pv.animStopped':'Animation stopped – the chart stays as it is.','acc2.title':'2. Adding &amp; subtracting – smart calculation strategies',
 'acc2.p1':'<b>Trick 1 – In-love numbers (partners of 10):</b> Some numbers are loyal to each other: <b>1 + 9</b>, <b>2 + 8</b>, <b>3 + 7</b>, <b>4 + 6</b> and <b>5 + 5</b> always make <b>10</b>. Know these pairs and mental maths becomes easy: for 8 + 7, take 2 away from the 7 first → 8 + 2 = 10, then add 5 more → <b>15</b>.',
 'acc2.p2':'<b>Trick 2 – Step by step over the ten:</b> First jump to the next ten, then add the rest. Example 28 + 7: first +2 → 30 (round ten!), then +5 more → <b>35</b>.',
 'acc2.svgcap':'The number line: 28 → (+2) → 30 → (+5) → 35. So 28 + 7 = <b>35</b>.',
@@ -1268,7 +1275,7 @@ document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute(
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=t(el.getAttribute('data-i18n-ph'));if(v!=null)el.placeholder=v});
 renderLangButtons();
 if(tetrisInstance&&tetrisInstance.refreshLabels)tetrisInstance.refreshLabels();
-renderStats();renderBadges();renderQuiz();renderPv();renderDots();renderNumberline();renderArea();renderBlitzSetup();if(MT.a)mtRender(MT.a,MT.b);if(TASK)renderTask();
+renderStats();renderBadges();renderQuiz();renderPv();pvAnimSync();renderDots();renderNumberline();renderArea();renderBlitzSetup();if(MT.a)mtRender(MT.a,MT.b);if(TASK)renderTask();
 try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks();
 }
 /* ================= Language packs ================= */
@@ -1327,8 +1334,28 @@ $('pvNum').textContent=n;
 const parts=[];if(pv[3])parts.push(pv[3]+'·1000');if(pv[2])parts.push(pv[2]+'·100');if(pv[1])parts.push(pv[1]+'·10');if(pv[0]||!parts.length)parts.push(pv[0]+'·1');
 $('pvDecomp').textContent=parts.join(' + ')+' = '+n;
 }
-function pvInit(){for(let i=0;i<4;i++){$('pvPlus'+i).addEventListener('click',()=>{pv[i]=Math.min(9,pv[i]+1);renderPv()});
-$('pvMinus'+i).addEventListener('click',()=>{pv[i]=Math.max(0,pv[i]-1);renderPv()})}renderPv()}
+function pvInit(){for(let i=0;i<4;i++){$('pvPlus'+i).addEventListener('click',()=>{pvAnimStop();pv[i]=Math.min(9,pv[i]+1);renderPv()});
+$('pvMinus'+i).addEventListener('click',()=>{pvAnimStop();pv[i]=Math.max(0,pv[i]-1);renderPv()})}
+$('pvAnimBtn').addEventListener('click',pvAnimToggle);
+window.addEventListener('resize',pvStageFit);
+pvStageFit();renderPv()}
+/* ---- Widget: Stellenwerttafel – Schritt-für-Schritt-Bündelungs-Animation ---- */
+const PVA={running:false,stage:-1,n:0,t:0,h:0,z:0,e:0,dots:[],raf:0,timers:[],hlTimer:0,msgKey:null,params:null};
+function pvAnimClearTimers(){PVA.timers.forEach(clearTimeout);PVA.timers=[];if(PVA.raf)cancelAnimationFrame(PVA.raf);PVA.raf=0}
+function pvAnimLater(fn,ms){PVA.timers.push(setTimeout(fn,ms))}
+function pvStageFit(){const c=$('pvStage');if(!c)return;const dpr=Math.min(2,window.devicePixelRatio||1);const w=c.clientWidth||492,h=170;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const g=c.getContext('2d');if(g)g.setTransform(dpr,0,0,dpr,0,0);pvStageDraw()}
+function pvStageDraw(){const c=$('pvStage');if(!c)return;const g=c.getContext('2d');if(!g)return;const w=c.clientWidth||492,h=170;g.clearRect(0,0,w,h);if(!PVA.dots.length)return;const colW=w/4;g.save();g.globalAlpha=.25;g.strokeStyle='#2e3a52';g.setLineDash([4,5]);for(let i=1;i<4;i++){g.beginPath();g.moveTo(i*colW,10);g.lineTo(i*colW,h-10);g.stroke()}g.restore();const now=performance.now();for(const d of PVA.dots){const p=d.dur>0?Math.max(0,Math.min(1,(now-d.t0)/d.dur)):1;const e=1-Math.pow(1-p,3);const x=d.sx+(d.tx-d.sx)*e,y=d.sy+(d.ty-d.sy)*e;g.globalAlpha=.45+.55*p;g.fillStyle=d.col;g.beginPath();g.arc(x,y,3.4,0,6.2832);g.fill();if(p>=1&&d.done){g.globalAlpha=.35;g.strokeStyle=d.col;g.lineWidth=1.2;g.beginPath();g.arc(d.tx,d.ty,6,0,6.2832);g.stroke()}}}
+function pvAnimLoop(){PVA.raf=0;const now=performance.now();let all=true;for(const d of PVA.dots){if(!d.done){if(now-d.t0<d.dur)all=false;else d.done=true}}pvStageDraw();if(!all&&PVA.running)PVA.raf=requestAnimationFrame(pvAnimLoop)}
+function pvAnimScatter(){const c=$('pvStage');const w=c.clientWidth||492,h=170;const cols=22,rows=Math.ceil(PVA.n/cols);for(let i=0;i<PVA.dots.length;i++){const d=PVA.dots[i];const r=Math.floor(i/cols),cc=i%cols;const inRow=Math.min(cols,PVA.n-r*cols);const x0=(w-inRow*16)/2+cc*16+8+(Math.random()*6-3);const y0=(rows>1?26+r*((h-56)/(rows-1)):h/2-20)+(Math.random()*6-3);d.sx=Math.max(8,Math.min(w-8,x0));d.sy=Math.max(12,Math.min(h-12,y0))}}
+function pvAnimMsg(key,params){PVA.msgKey=key;PVA.params=params||null;pvAnimSync()}
+function pvAnimSync(){const b=$('pvAnimBtn');if(b)b.textContent=PVA.running?t('pv.animStop'):t('pv.animStart');const m=$('pvAnimMsg');if(!m)return;m.textContent=PVA.msgKey?fmt(t(PVA.msgKey),PVA.params||{}):t('pv.animHint')}
+function pvAnimHl(i){const cell=$('pvChips'+i);if(!cell)return;const td=cell.closest?cell.closest('.pv-cell'):null;if(!td)return;clearTimeout(PVA.hlTimer);document.querySelectorAll('.pv-cell.pv-hl').forEach(el=>el.classList.remove('pv-hl'));td.classList.add('pv-hl');PVA.hlTimer=setTimeout(()=>td.classList.remove('pv-hl'),1200)}
+function pvAnimTake(count,idx,col){const now=performance.now();const dur=mtReduced()?0:520;const c=$('pvStage');const w=c.clientWidth||492,h=170;const colX=(3-idx)*(w/4)+(w/8);const kind='g'+idx;const cols=Math.min(50,Math.max(1,count));const gapX=Math.min(12,(w-30)/cols);const gapY=Math.min(11,(h-50)/Math.max(1,Math.ceil(count/cols)));let taken=0;for(const d of PVA.dots){if(taken>=count)break;if(d.kind==='rest'){d.kind=kind;d.col=col;d.tx=Math.max(10,Math.min(w-10,colX+((taken%cols)-(Math.min(cols,count)-1)/2)*gapX));d.ty=Math.max(14,Math.min(h-14,30+Math.floor(taken/cols)*gapY));d.t0=now+(mtReduced()?0:Math.random()*140);d.dur=dur;d.done=dur===0;taken++}}PVA.stage=idx;if(!PVA.raf&&PVA.running)PVA.raf=requestAnimationFrame(pvAnimLoop);pvStageDraw()}
+function pvAnimDropKind(kind){PVA.dots=PVA.dots.filter(d=>d.kind!==kind);pvStageDraw()}
+function pvAnimPick(){if(Math.random()<.18){const mid=Math.random()<.5?1:2;return Math.min(3999,(1+Math.floor(Math.random()*3))*1000+mid*100+Math.floor(Math.random()*10))}return 1000+Math.floor(Math.random()*3000)}
+function pvAnimRun(){const n=pvAnimPick();const t=Math.floor(n/1000),h=Math.floor((n%1000)/100),z=Math.floor((n%100)/10),e=n%10;Object.assign(PVA,{running:true,stage:-1,n:n,t:t,h:h,z:z,e:e});PVA.dots=[];for(let i=0;i<n;i++)PVA.dots.push({kind:'rest',col:'#8b98b8',sx:0,sy:0,tx:0,ty:0,t0:0,dur:0,done:true});pv=[0,0,0,0];renderPv();pvAnimScatter();for(const d of PVA.dots){d.tx=d.sx;d.ty=d.sy}pvAnimMsg('pv.animCloud',{n:n});if(!PVA.raf)PVA.raf=requestAnimationFrame(pvAnimLoop);const step=mtReduced()?120:2000;pvAnimLater(()=>{if(!PVA.running)return;pvAnimTake(t*1000,3,PVCOL[3]);pvAnimMsg('pv.animT',{t:t,rest:n-t*1000});pvAnimLater(()=>{if(!PVA.running)return;pv[3]=t;renderPv();pvAnimHl(3);pvAnimDropKind('g3');pvAnimLater(()=>{if(!PVA.running)return;pvAnimTake(h*100,2,PVCOL[2]);pvAnimMsg('pv.animH',{h:h,rest:n%1000});pvAnimLater(()=>{if(!PVA.running)return;pv[2]=h;renderPv();pvAnimHl(2);pvAnimDropKind('g2');pvAnimLater(()=>{if(!PVA.running)return;pvAnimTake(z*10,1,PVCOL[1]);pvAnimMsg('pv.animZ',{z:z,rest:n%100});pvAnimLater(()=>{if(!PVA.running)return;pv[1]=z;renderPv();pvAnimHl(1);pvAnimDropKind('g1');pvAnimLater(()=>{if(!PVA.running)return;pvAnimTake(e,0,PVCOL[0]);pvAnimMsg(e>0?'pv.animE':'pv.animE0',{e:e});pvAnimLater(()=>{if(!PVA.running)return;pv[0]=e;renderPv();pvAnimHl(0);pvAnimDropKind('g0');pvAnimMsg('pv.animDone',{t:t,h:h,z:z,e:e,n:n});PVA.running=false;PVA.stage=-1;pvAnimSync()},step)},step)},step)},step)},step)},step)},step)},step)}
+function pvAnimStop(){if(!PVA.running&&!PVA.timers.length&&!PVA.raf)return;pvAnimClearTimers();clearTimeout(PVA.hlTimer);PVA.running=false;PVA.stage=-1;PVA.dots=[];PVA.msgKey='pv.animStopped';PVA.params=null;document.querySelectorAll('.pv-cell.pv-hl').forEach(el=>el.classList.remove('pv-hl'));pvStageDraw();pvAnimSync()}
+function pvAnimToggle(){if(PVA.running){pvAnimStop();return}pvAnimClearTimers();pv=[0,0,0,0];renderPv();pvAnimRun()}
 /* ================= Widget: Punktfeld ================= */
 function renderDots(){
 const r=+$('dotRows').value,c=+$('dotCols').value;

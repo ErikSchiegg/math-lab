@@ -196,6 +196,8 @@
     "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
     "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Os números primos são os «átomos» da aritmética: cada número natural decompõe-se de forma única no seu produto. Eles são o fundamento da criptografia – o RSA baseia-se no facto de multiplicar ser fácil, mas factorizar ser extremamente difícil.",
     "intro.b2": "<b>Um pouco de história:</b> Já por volta de 300 a.C. Euclides provou nos Elementos que há infinitos números primos – uma prova que continua a ser um modelo de elegância. A peneira de Eratóstenes (cerca de 240 a.C.) filtra-os; no século XVII Mersenne encontrou primos grandes, e hoje computadores distribuídos caçam primos com milhões de dígitos.",
-    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que é que os primos são «sós»?</b> – entre dois primos podem haver lacunas arbitariamente grandes. <b>A questão dos intervalos entre primos</b> – quão pequena pode ser, em média, a distância entre primos consecutivos? (Desconhecido!) <b>1 não é primo</b> – por que é que o número mais óbvio foi subitamente excluído?"
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que é que os primos são «sós»?</b> – entre dois primos podem haver lacunas arbitariamente grandes. <b>A questão dos intervalos entre primos</b> – quão pequena pode ser, em média, a distância entre primos consecutivos? (Desconhecido!) <b>1 não é primo</b> – por que é que o número mais óbvio foi subitamente excluído?",
+    "intro.limit.title": "🧠 Limite do conhecimento: Sem padrão fechado",
+    "intro.limit.text": "Existem infinitos números primos (Euclides), mas nenhuma fórmula simples os gera todos – e a hipótese de Riemann sobre sua distribuição fina ainda não é comprovada."
   }
 }

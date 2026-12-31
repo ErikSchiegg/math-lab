@@ -124,6 +124,8 @@
   "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
   "intro.b1": "<b>Do que se trata e que problemas resolve?</b> A regra de três é a matemática da proporcionalidade: 3 kg custam 9 € – quanto custam 5 kg? Receitas, cálculos de velocidade, moedas, juros: onde duas grandezas estão numa razão fixa, a regra de três é a ferramenta de eleição.",
   "intro.b2": "<b>Um pouco de história:</b> A «regra de ouro» (regula de tri) vem da matemática mercantil da Itália medieval. Leonardo Pisano – chamado Fibonacci – transmitiu este saber mercantil à Europa em 1202 no seu «Liber Abaci», e a regra de três tornou-se rapidamente a ferramenta padrão de lojas, oficinas e contabilistas.",
-  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Gatos e ratos</b> – 1 gato apanha 1 rato em 1 minuto: quantos gatos precisam de 100 ratos em 100 minutos? (Só um!) <b>Mais é menos</b> – grandezas inversamente proporcionais: 4 pintores pintam em 6 dias, 8 em 3 – por que se calcula aqui «ao contrário»? <b>Regra de três composta</b> – quando máquinas, horas e quantidade variam ao mesmo tempo, quando falha a regra simples?"
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Gatos e ratos</b> – 1 gato apanha 1 rato em 1 minuto: quantos gatos precisam de 100 ratos em 100 minutos? (Só um!) <b>Mais é menos</b> – grandezas inversamente proporcionais: 4 pintores pintam em 6 dias, 8 em 3 – por que se calcula aqui «ao contrário»? <b>Regra de três composta</b> – quando máquinas, horas e quantidade variam ao mesmo tempo, quando falha a regra simples?",
+  "intro.limit.title": "🧠 Limite da regra de três: Nem tudo é proporcional",
+  "intro.limit.text": "A regra de três só vale para relações lineares que passam pela origem. Na prática (ex. distância de frenagem, crescimento ou descontos), a proporcionalidade cega engana frequentemente."
  }
 }

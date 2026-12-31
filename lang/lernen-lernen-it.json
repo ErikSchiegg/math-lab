@@ -215,6 +215,8 @@
     "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
     "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Imparare a imparare è la matematica della memoria: come trasformo dati secchi in immagini memorabili? Questi metodi – viaggio delle immagini, metodo dei loci, catene di associazione – rendono esperibile l'astratto e sono le tecniche di memoria più efficaci dall'antichità.",
     "intro.b2": "<b>Un po' di storia:</b> Il metodo dei loci (palazzo della memoria) risale al retore greco Simonide di Ceos – si racconta che, dopo il crollo del suo simposio, i sopravvissuti riconobbero le vittime perché ogni invitato era seduto in un posto diverso. Fin dall'antichità gli oratori lo usano per i discorsi.",
-    "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché dimentichiamo quasi tutto ciò che impariamo?</b> – la curva dell'oblio di Ebbinghaus. <b>Immagini contro logica</b> – perché un'immagine assurda è spesso migliore di una definizione pulita? <b>Ripetizione o permanenza?</b> – cosa porta più risultati?"
+    "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché dimentichiamo quasi tutto ciò che impariamo?</b> – la curva dell'oblio di Ebbinghaus. <b>Immagini contro logica</b> – perché un'immagine assurda è spesso migliore di una definizione pulita? <b>Ripetizione o permanenza?</b> – cosa porta più risultati?",
+    "intro.limit.title": "🧠 Limite dell'apprendimento: L'illusione di competenza",
+    "intro.limit.text": "Credere di « capire » rileggendo non significa saper risolvere da soli sotto pressione (illusione di fluency) – solo il richiamo attivo e il calcolo rivelano il vero limite delle proprie conoscenze."
   }
 }

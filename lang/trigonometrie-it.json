@@ -217,6 +217,8 @@
         "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
         "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> La trigonometria è la matematica dei triangoli e delle onde: dalla cartografia alla navigazione, all'astronomia, alla musica, ai segnali e alla fisica quantistica. Traduce gli angoli in rapporti tra lati – e rende misurabili i processi periodici.",
         "intro.b2": "<b>Un po' di storia:</b> Babilonesi e astronomi greci come Ipparco (verso il 150 a.C.) e Tolomeo (verso il 150 d.C.) svilupparono tavole delle corde per carte stellari. Nel XV secolo Regiomontano incentivò il suo sviluppo indipendente; Euler fece del seno e del coseno il fondamento dell'analisi.",
-        "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché gli angoli sono periodici?</b> – 360° e 0° descrivono la stessa direzione. <b>sin(x)/x per x→0</b> – il punto «scomparso» che paradossalmente vale esattamente 1. <b>Pitagora come coseno</b> – come è legato un angolo a un rapporto tra lati?"
+        "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché gli angoli sono periodici?</b> – 360° e 0° descrivono la stessa direzione. <b>sin(x)/x per x→0</b> – il punto «scomparso» che paradossalmente vale esattamente 1. <b>Pitagora come coseno</b> – come è legato un angolo a un rapporto tra lati?",
+        "intro.limit.title": "🧠 Limite della costruzione: Trisezione dell'angolo",
+        "intro.limit.text": "Nessun angolo arbitrario può essere esattamente diviso in tre parti uguali solo con riga e compasso (Wantzel, 1837)."
     }
 }

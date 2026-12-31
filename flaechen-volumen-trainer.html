@@ -40,6 +40,22 @@ main{flex:1;padding:26px 32px;max-width:1100px}.page{display:none}.page.active{d
 .fig-card h4{font-size:13px;color:var(--teal);margin-bottom:4px}
 .fig-card .cap{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.4}
 .fig-card svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig-card[data-fig]{cursor:pointer}
+.fig-card[data-fig]:hover{border-color:var(--teal)}
+.fig-card[data-fig]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* Sequential SVG↔formula glow animation (acc1) */
+.fvar{color:var(--dim);border-radius:3px;padding:0 1px;transition:color .25s,text-shadow .25s}
+.fvar .fvar{color:inherit;text-shadow:inherit}
+.fvar.glow-active{color:var(--gold);text-shadow:0 0 8px rgba(227,179,65,.8)}
+.glow-part{transition:filter .25s,stroke-width .25s}
+svg .glow-active.glow-part{filter:drop-shadow(0 0 6px currentColor)}
+svg .glow-fill{transition:fill-opacity .35s,filter .35s}
+svg .glow-fill.glow-active{fill-opacity:.42;filter:drop-shadow(0 0 7px currentColor)}
+/* Interactive 3D solids (acc2) */
+.solid-card{cursor:pointer}
+.solid-card:hover{border-color:var(--green)}
+.solid-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.solid-card canvas{max-width:100%;height:auto;display:block;margin:10px auto}
 
 /* Mobile Schnell-Navigation (<=820px) */
 #mobnav{display:none}
@@ -147,60 +163,79 @@ updateSoundButton();
 <tr><td data-i18n="acc1.f6">Kreis</td><td><b>u = 2πr</b></td><td><b>A = πr²</b></td></tr>
 </table>
 <div class="fig-grid">
-<div class="fig-card"><h4>Quadrat</h4>
-<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Quadrat mit Seite a">
-<rect x="55" y="25" width="90" height="90" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="2"></rect>
-<path d="M55 41 L71 41 L71 25" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
-<text x="100" y="135" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
-<text x="40" y="75" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
-<text x="100" y="152" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">u = 4a · A = a²</text>
-</svg></div>
-<div class="fig-card"><h4>Rechteck</h4>
-<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Rechteck mit den Seiten a und b">
-<rect x="40" y="35" width="120" height="80" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="2"></rect>
+<div class="fig-card" data-fig="sq" tabindex="0"><h4 data-i18n="acc1.f1">Quadrat</h4>
+<svg viewBox="0 0 200 140" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Quadrat mit Seite a">
+<polygon class="glow-fill" data-step="area" points="55,25 145,25 145,115 55,115" fill="#58a6ff" fill-opacity=".14" stroke="none"></polygon>
+<line class="glow-part" data-step="1" x1="55" y1="25" x2="55" y2="115" stroke="#58a6ff" stroke-width="2"></line>
+<line class="glow-part" data-step="2" x1="55" y1="25" x2="145" y2="25" stroke="#58a6ff" stroke-width="2"></line>
+<line class="glow-part" data-step="2" x1="145" y1="25" x2="145" y2="115" stroke="#58a6ff" stroke-width="2"></line>
+<line class="glow-part" data-step="2" x1="145" y1="115" x2="55" y2="115" stroke="#58a6ff" stroke-width="2"></line>
+<path class="glow-part" data-step="1" d="M55 41 L71 41 L71 25" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
+<text class="glow-part" data-step="1" x="40" y="75" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
+<text class="glow-part" data-step="2" x="100" y="135" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
+</svg>
+<div class="cap">u = <span class="fvar" data-step="2">4<span class="fvar" data-step="1">a</span></span> · A = <span class="fvar" data-step="area">a²</span></div></div>
+<div class="fig-card" data-fig="rect" tabindex="0"><h4 data-i18n="acc1.f2">Rechteck</h4>
+<svg viewBox="0 0 200 140" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Rechteck mit den Seiten a und b">
+<polygon class="glow-fill" data-step="area" points="40,35 160,35 160,115 40,115" fill="#58a6ff" fill-opacity=".14" stroke="none"></polygon>
+<line class="glow-part" data-step="1" x1="40" y1="115" x2="160" y2="115" stroke="#58a6ff" stroke-width="2"></line>
+<line class="glow-part" data-step="2" x1="40" y1="35" x2="40" y2="115" stroke="#58a6ff" stroke-width="2"></line>
+<line x1="40" y1="35" x2="160" y2="35" stroke="#58a6ff" stroke-width="2"></line>
+<line x1="160" y1="35" x2="160" y2="115" stroke="#58a6ff" stroke-width="2"></line>
 <path d="M40 51 L56 51 L56 35" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
-<text x="100" y="135" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
-<text x="26" y="80" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">b</text>
-<text x="100" y="152" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">u = 2(a+b) · A = a·b</text>
-</svg></div>
-<div class="fig-card"><h4>Dreieck</h4>
-<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Dreieck mit Grundlinie g und Höhe h">
-<polygon points="100,25 35,120 165,120" fill="rgba(63,185,80,.14)" stroke="#3fb950" stroke-width="2"></polygon>
-<line x1="100" y1="25" x2="100" y2="120" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"></line>
-<path d="M100 106 L114 106 L114 120" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
-<text x="100" y="140" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">g</text>
-<text x="112" y="70" fill="#d29922" font-size="14" text-anchor="start" font-family="inherit">h</text>
-<text x="100" y="155" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">A = g·h/2</text>
-</svg></div>
-<div class="fig-card"><h4>Parallelogramm</h4>
-<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Parallelogramm mit Grundlinie g und Höhe h">
-<polygon points="45,120 145,120 175,40 75,40" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="2"></polygon>
-<line x1="75" y1="40" x2="75" y2="120" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"></line>
-<path d="M75 106 L89 106 L89 120" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
-<text x="95" y="140" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">g</text>
-<text x="60" y="85" fill="#d29922" font-size="14" text-anchor="end" font-family="inherit">h</text>
-<text x="100" y="155" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">A = g·h</text>
-</svg></div>
-<div class="fig-card"><h4>Trapez</h4>
-<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Trapez mit parallelen Seiten a und c und Höhe h">
-<polygon points="35,120 165,120 130,45 70,45" fill="rgba(240,136,62,.14)" stroke="#f0883e" stroke-width="2"></polygon>
-<line x1="70" y1="45" x2="70" y2="120" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"></line>
-<path d="M70 106 L84 106 L84 120" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
-<text x="100" y="140" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
-<text x="100" y="36" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">c</text>
-<text x="56" y="85" fill="#d29922" font-size="14" text-anchor="end" font-family="inherit">h</text>
-<text x="100" y="155" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">A = (a+c)/2 · h</text>
-</svg></div>
-<div class="fig-card"><h4>Kreis</h4>
-<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Kreis mit Radius r und Durchmesser d">
-<circle cx="100" cy="75" r="52" fill="rgba(56,211,100,.12)" stroke="#56d364" stroke-width="2"></circle>
-<line x1="100" y1="75" x2="152" y2="75" stroke="#d29922" stroke-width="2"></line>
-<line x1="48" y1="75" x2="152" y2="75" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"></line>
+<text class="glow-part" data-step="1" x="100" y="135" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
+<text class="glow-part" data-step="2" x="26" y="80" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">b</text>
+</svg>
+<div class="cap">u = 2(<span class="fvar" data-step="1">a</span>+<span class="fvar" data-step="2">b</span>) · A = <span class="fvar" data-step="area">a·b</span></div></div>
+<div class="fig-card" data-fig="tri" tabindex="0"><h4 data-i18n="acc1.f3">Dreieck</h4>
+<svg viewBox="0 0 200 140" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Dreieck mit Grundlinie g und Höhe h">
+<polygon class="glow-fill" data-step="area" points="100,25 35,120 165,120" fill="#3fb950" fill-opacity=".14" stroke="none"></polygon>
+<line class="glow-part" data-step="1" x1="35" y1="120" x2="165" y2="120" stroke="#3fb950" stroke-width="2"></line>
+<line x1="100" y1="25" x2="35" y2="120" stroke="#3fb950" stroke-width="2"></line>
+<line x1="100" y1="25" x2="165" y2="120" stroke="#3fb950" stroke-width="2"></line>
+<line class="glow-part" data-step="2" x1="100" y1="25" x2="100" y2="120" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"></line>
+<path class="glow-part" data-step="2" d="M100 106 L114 106 L114 120" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
+<text class="glow-part" data-step="1" x="100" y="140" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">g</text>
+<text class="glow-part" data-step="2" x="112" y="70" fill="#d29922" font-size="14" text-anchor="start" font-family="inherit">h</text>
+</svg>
+<div class="cap">A = <span class="fvar" data-step="1">g</span>·<span class="fvar" data-step="2">h</span>/2</div></div>
+<div class="fig-card" data-fig="par" tabindex="0"><h4 data-i18n="acc1.f4">Parallelogramm</h4>
+<svg viewBox="0 0 200 140" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Parallelogramm mit Grundlinie g und Höhe h">
+<polygon class="glow-fill" data-step="area" points="45,120 145,120 175,40 75,40" fill="#58a6ff" fill-opacity=".14" stroke="none"></polygon>
+<line class="glow-part" data-step="1" x1="45" y1="120" x2="145" y2="120" stroke="#58a6ff" stroke-width="2"></line>
+<line x1="45" y1="120" x2="75" y2="40" stroke="#58a6ff" stroke-width="2"></line>
+<line x1="145" y1="120" x2="175" y2="40" stroke="#58a6ff" stroke-width="2"></line>
+<line class="glow-part" data-step="2" x1="75" y1="40" x2="75" y2="120" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"></line>
+<path class="glow-part" data-step="2" d="M75 106 L89 106 L89 120" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
+<text class="glow-part" data-step="1" x="95" y="140" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">g</text>
+<text class="glow-part" data-step="2" x="60" y="85" fill="#d29922" font-size="14" text-anchor="end" font-family="inherit">h</text>
+</svg>
+<div class="cap">A = <span class="fvar" data-step="1">g</span>·<span class="fvar" data-step="2">h</span></div></div>
+<div class="fig-card" data-fig="trap" tabindex="0"><h4 data-i18n="acc1.f5">Trapez</h4>
+<svg viewBox="0 0 200 140" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Trapez mit parallelen Seiten a und c und Höhe h">
+<polygon class="glow-fill" data-step="area" points="35,120 165,120 130,45 70,45" fill="#f0883e" fill-opacity=".14" stroke="none"></polygon>
+<line class="glow-part" data-step="1" x1="35" y1="120" x2="165" y2="120" stroke="#f0883e" stroke-width="2"></line>
+<line class="glow-part" data-step="2" x1="70" y1="45" x2="130" y2="45" stroke="#f0883e" stroke-width="2"></line>
+<line x1="35" y1="120" x2="70" y2="45" stroke="#f0883e" stroke-width="2"></line>
+<line x1="165" y1="120" x2="130" y2="45" stroke="#f0883e" stroke-width="2"></line>
+<line class="glow-part" data-step="3" x1="70" y1="45" x2="70" y2="120" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"></line>
+<path class="glow-part" data-step="3" d="M70 106 L84 106 L84 120" fill="none" stroke="#8b98b8" stroke-width="1.5"></path>
+<text class="glow-part" data-step="1" x="100" y="140" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
+<text class="glow-part" data-step="2" x="100" y="36" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">c</text>
+<text class="glow-part" data-step="3" x="56" y="85" fill="#d29922" font-size="14" text-anchor="end" font-family="inherit">h</text>
+</svg>
+<div class="cap">A = (<span class="fvar" data-step="1">a</span>+<span class="fvar" data-step="2">c</span>)/2 · <span class="fvar" data-step="3">h</span></div></div>
+<div class="fig-card" data-fig="circ" tabindex="0"><h4 data-i18n="acc1.f6">Kreis</h4>
+<svg viewBox="0 0 200 140" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Kreis mit Radius r und Durchmesser d">
+<circle class="glow-fill" data-step="area" cx="100" cy="75" r="52" fill="#56d364" fill-opacity=".12" stroke="none"></circle>
+<circle cx="100" cy="75" r="52" fill="none" stroke="#56d364" stroke-width="2"></circle>
+<line class="glow-part" data-step="1" x1="100" y1="75" x2="152" y2="75" stroke="#d29922" stroke-width="2"></line>
+<line class="glow-part" data-step="1" x1="48" y1="75" x2="152" y2="75" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"></line>
 <circle cx="100" cy="75" r="2.5" fill="#e6edf3"></circle>
-<text x="126" y="66" fill="#d29922" font-size="14" text-anchor="middle" font-family="inherit">r</text>
-<text x="100" y="143" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">d = 2r</text>
-<text x="100" y="156" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">u = 2πr · A = πr²</text>
-</svg></div>
+<text class="glow-part" data-step="1" x="126" y="66" fill="#d29922" font-size="14" text-anchor="middle" font-family="inherit">r</text>
+<text class="glow-part" data-step="1" x="100" y="138" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">d = 2r</text>
+</svg>
+<div class="cap">u = 2π<span class="fvar" data-step="1">r</span> · A = π<span class="fvar" data-step="area">r²</span></div></div>
 </div>
 <p class="muted" data-i18n="acc1.note">Legende: a, b = Seiten · g = Grundlinie · h = zugehörige Höhe · c = zweite Parallelseite · r = Radius · π ≈ 3,14159. Beim Kreis ist auch u = πd möglich (d = Durchmesser).</p>
 <p data-i18n="acc1.widget"><b>Interaktiv: Der Rechteck-Flächenrechner.</b> Schiebe die Regler für a und b (1–12 cm) und beobachte, wie sich das Raster-Rechteck, der Umfang und der Flächeninhalt gleichzeitig ändern:</p>
@@ -237,8 +272,9 @@ updateSoundButton();
 <tr><td data-i18n="acc2.f7">Kugel</td><td><b>O = 4πr²</b></td><td><b>V = 4/3 · πr³</b></td></tr>
 </table>
 <div class="fig-grid">
-<div class="fig-card"><h4>Würfel</h4>
-<svg viewBox="0 0 200 180" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Würfel mit Kante a">
+<div class="fig-card solid-card" data-solid="cube" tabindex="0"><h4 data-i18n="acc2.f1">Würfel</h4>
+<canvas data-rot="cube" width="400" height="330" role="img" aria-label="Würfel – rotierendes 3D-Drahtgittermodell"></canvas>
+<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Würfel mit Kante a">
 <polygon points="50,50 130,50 160,25 80,25" fill="rgba(88,166,255,.07)" stroke="#58a6ff" stroke-width="1.5"></polygon>
 <polygon points="130,50 160,25 160,105 130,130" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="1.5"></polygon>
 <rect x="50" y="50" width="80" height="80" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="2"></rect>
@@ -247,10 +283,11 @@ updateSoundButton();
 <line x1="80" y1="105" x2="160" y2="105" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></line>
 <text x="90" y="148" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
 <text x="36" y="95" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
-<text x="100" y="172" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">O = 6a² · V = a³</text>
-</svg></div>
-<div class="fig-card"><h4>Quader</h4>
-<svg viewBox="0 0 200 180" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Quader mit den Kanten a, b und c">
+</svg>
+<div class="cap">O = 6a² · V = a³</div></div>
+<div class="fig-card solid-card" data-solid="cuboid" tabindex="0"><h4 data-i18n="acc2.f2">Quader</h4>
+<canvas data-rot="cuboid" width="400" height="330" role="img" aria-label="Quader – rotierendes 3D-Drahtgittermodell"></canvas>
+<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Quader mit den Kanten a, b und c">
 <polygon points="40,55 130,55 165,30 75,30" fill="rgba(88,166,255,.07)" stroke="#58a6ff" stroke-width="1.5"></polygon>
 <polygon points="130,55 165,30 165,110 130,135" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="1.5"></polygon>
 <rect x="40" y="55" width="90" height="80" fill="rgba(88,166,255,.14)" stroke="#58a6ff" stroke-width="2"></rect>
@@ -260,22 +297,28 @@ updateSoundButton();
 <text x="85" y="152" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">a</text>
 <text x="26" y="100" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">c</text>
 <text x="152" y="24" fill="#8b98b8" font-size="14" text-anchor="middle" font-family="inherit">b</text>
-<text x="100" y="172" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">O = 2(ab+ac+bc) · V = a·b·c</text>
-</svg></div>
-<div class="fig-card"><h4>Prisma</h4>
-<svg viewBox="0 0 200 180" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Prisma mit Grundfläche G und Höhe h">
-<polygon points="55,125 125,125 90,55" fill="rgba(63,185,80,.16)" stroke="#3fb950" stroke-width="2"></polygon>
-<polygon points="125,125 165,103 130,33 90,55" fill="rgba(63,185,80,.10)" stroke="#3fb950" stroke-width="1.5"></polygon>
-<polygon points="90,55 130,33 160,33 120,55" fill="none" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></polygon>
-<line x1="125" y1="125" x2="165" y2="103" stroke="#3fb950" stroke-width="1.5"></line>
-<line x1="165" y1="103" x2="130" y2="33" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></line>
-<line x1="55" y1="125" x2="95" y2="103" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></line>
-<line x1="95" y1="103" x2="165" y2="103" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></line>
-<line x1="95" y1="103" x2="130" y2="33" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></line>
-<line x1="135" y1="114" x2="175" y2="92" stroke="#d29922" stroke-width="2"></line>
-<text x="160" y="118" fill="#d29922" font-size="14" text-anchor="start" font-family="inherit">h</text>
-<text x="90" y="145" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">V = G·h</text>
-</svg></div>
+</svg>
+<div class="cap">O = 2(ab+ac+bc) · V = a·b·c</div></div>
+<div class="fig-card solid-card" data-solid="prism" tabindex="0"><h4 data-i18n="acc2.f3">Prisma</h4>
+<canvas data-rot="prism" width="400" height="330" role="img" aria-label="Prisma – rotierendes 3D-Drahtgittermodell"></canvas>
+<svg viewBox="0 0 200 160" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Prisma, aufrecht mit dreieckiger Grundfläche G und Höhe h">
+<polygon points="60,140 140,140 100,116" fill="#3fb950" fill-opacity=".18" stroke="none"></polygon>
+<polygon points="60,140 100,116 130,36 90,60" fill="#3fb950" fill-opacity=".08" stroke="none"></polygon>
+<polygon points="140,140 100,116 130,36 170,60" fill="#3fb950" fill-opacity=".08" stroke="none"></polygon>
+<line x1="100" y1="116" x2="130" y2="36" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></line>
+<line x1="100" y1="116" x2="140" y2="140" stroke="#8b98b8" stroke-width="1.5" stroke-dasharray="5 5"></line>
+<line x1="60" y1="140" x2="90" y2="60" stroke="#3fb950" stroke-width="2"></line>
+<line x1="140" y1="140" x2="170" y2="60" stroke="#3fb950" stroke-width="2"></line>
+<line x1="60" y1="140" x2="140" y2="140" stroke="#3fb950" stroke-width="2"></line>
+<polygon points="90,60 170,60 130,36" fill="#3fb950" fill-opacity=".16" stroke="#3fb950" stroke-width="2"></polygon>
+<line x1="182" y1="60" x2="182" y2="140" stroke="#d29922" stroke-width="2"></line>
+<line x1="176" y1="60" x2="188" y2="60" stroke="#d29922" stroke-width="2"></line>
+<line x1="176" y1="140" x2="188" y2="140" stroke="#d29922" stroke-width="2"></line>
+<text x="192" y="104" fill="#d29922" font-size="14" text-anchor="start" font-family="inherit">h</text>
+<text x="100" y="137" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">G</text>
+<text x="130" y="55" fill="#39d2c0" font-size="12" text-anchor="middle" font-family="inherit">G</text>
+</svg>
+<div class="cap">V = G·h</div></div>
 <div class="fig-card"><h4>Zylinder</h4>
 <svg viewBox="0 0 200 180" style="max-width:100%;height:auto;display:block;margin:10px auto" role="img" aria-label="Zylinder mit Radius r und Höhe h">
 <rect x="55" y="55" width="90" height="90" fill="rgba(56,211,100,.10)" stroke="none"></rect>

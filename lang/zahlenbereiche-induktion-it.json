@@ -229,6 +229,8 @@
   "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
   "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Gli insiemi di numeri ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ rispondono alla domanda « quali numeri esistono davvero? » – e mostrano perché ogni estensione di un insieme è stata necessaria: debiti negativi, divisori, radici, soluzioni complesse. L'induzione è lo strumento dimostrativo per un numero infinito di casi in un solo passo.",
   "intro.b2": "<b>Un po' di storia:</b> I numeri negativi furono a lungo considerati numeri « falsi » – Cardano li chiamava « tanto assurdi da essere più vicini all'aritmetica dello zero stesso ». Dedekind (1872) costruì i reali a partire dai razionali; Hamilton (1843) inventò i complessi come « coppie di numeri reali ». L'induzione completa fu sistematizzata da Peano alla fine del XIX secolo.",
-  "intro.b3": "<b>Problemi paradossi classici:</b> <b>√2 è irrazionale</b> – il teorema di Pitagora confutò la visione del mondo dei pitagorici. <b>1 = 0,999…</b> – le decimali infinite spingono a riflettere sulla completezza. <b>Trappole dell'induzione</b> – « tutti i cavalli sono dello stesso colore »: un passo d'induzione apparentemente valido che è sbagliato. Dove si incastra esattamente il problema?"
+  "intro.b3": "<b>Problemi paradossi classici:</b> <b>√2 è irrazionale</b> – il teorema di Pitagora confutò la visione del mondo dei pitagorici. <b>1 = 0,999…</b> – le decimali infinite spingono a riflettere sulla completezza. <b>Trappole dell'induzione</b> – « tutti i cavalli sono dello stesso colore »: un passo d'induzione apparentemente valido che è sbagliato. Dove si incastra esattamente il problema?",
+  "intro.limit.title": "🧠 Limite dell'infinito: Indenumerabilità",
+  "intro.limit.text": "Non tutte le infinità hanno la stessa dimensione: ℕ e ℚ sono numerabili, ℝ è strettamente più grande (argomento diagonale di Cantor, 1874)."
  }
 }

@@ -259,6 +259,8 @@
     "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
     "intro.b1": "<b>Do que se trata e que problemas resolve?</b> As áreas e os volumes são a matemática da forma e do espaço: quanta tinta para a parede, quanta água para a piscina, quanta matéria-prima para a lata? A lei quadrado-cubo ensina: duplica-se um comprimento, a área quadruplica – mas o volume octuplica.",
     "intro.b2": "<b>Um pouco de história:</b> Após as catástrofes das cheias do Nilo, o Egito teve de medir novamente os limites dos campos – a palavra geometria («medição da terra») provém precisamente desta prática. Arquimedes calculou o volume da esfera como 4/3·π·r³ e exigiu uma esfera com um cilindro como monumento funerário – uma inscrição que ainda hoje se encontra.",
-    "intro.b3": "<b>Problemas paradoxais clássicos:</b> A <b>coroa de Hiéron</b> – como descobriu Arquimedes no banho se a coroa de ouro era autêntica? (O princípio da água deslocada.) <b>Lei quadrado-cubo</b> – porque é que os animais de grande dimensão precisam de pernas muito mais robustas à escala? (Galileu.) <b>1 litro = 1 dm³</b> – a ponte surpreendente entre as medidas de volume e de área, construída exatamente assim."
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> A <b>coroa de Hiéron</b> – como descobriu Arquimedes no banho se a coroa de ouro era autêntica? (O princípio da água deslocada.) <b>Lei quadrado-cubo</b> – porque é que os animais de grande dimensão precisam de pernas muito mais robustas à escala? (Galileu.) <b>1 litro = 1 dm³</b> – a ponte surpreendente entre as medidas de volume e de área, construída exatamente assim.",
+    "intro.limit.title": "🧠 Limite da construção: A quadratura do círculo",
+    "intro.limit.text": "Um círculo não pode ser transformado exatamente em um quadrado de igual área apenas com régua e compasso, porque π é transcendente (Lindemann, 1882)."
   }
 }

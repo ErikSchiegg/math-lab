@@ -239,6 +239,8 @@
     "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
     "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Encontrar errores es una de las habilidades más valiosas que existen – en programación (depuración), en medicina (control de dosis), en construcción (estática) y en la vida diaria (cálculo de descuentos). Quien encuentra errores puede evitarlos antes de que se vuelvan caros.",
     "intro.b2": "<b>Un poco de historia:</b> En 1999 la NASA perdió el Mars Climate Orbiter porque un equipo calculaba en libras-segundo (sistema imperial) y el otro en newton-segundo (sistema métrico) – un error de unidades costó 125 millones de dólares. Un pequeño error de cálculo, un gran desastre: por eso precisamente los matemáticos e ingenieros practican revisar críticamente los cálculos ajenos.",
-    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La <b>«prueba» de que 1 = 2</b> – escondida hay una división por cero. El <b>cuadrado perdido</b> – de las mismas piezas «se suma» un rectángulo 5×13 con 65 en lugar de 64 unidades: ¿de dónde sale el cuadrado extra? <b>«Todo triángulo es isósceles»</b> – una «prueba» con un dibujo engañoso: ¿qué está mal?"
+    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La <b>«prueba» de que 1 = 2</b> – escondida hay una división por cero. El <b>cuadrado perdido</b> – de las mismas piezas «se suma» un rectángulo 5×13 con 65 en lugar de 64 unidades: ¿de dónde sale el cuadrado extra? <b>«Todo triángulo es isósceles»</b> – una «prueba» con un dibujo engañoso: ¿qué está mal?",
+    "intro.limit.title": "🧠 Límite de la verificación: Prueba vs contraejemplo",
+    "intro.limit.text": "Mil ejemplos conformes nunca prueban un enunciado matemático – pero un solo contraejemplo lo refuta instantáneamente."
   }
 }

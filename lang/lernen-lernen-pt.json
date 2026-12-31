@@ -215,6 +215,8 @@
     "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
     "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Aprender a aprender é a matemática da memória: como transformo dados secos em imagens memoráveis? Estes métodos – viagem de imagens, método dos loci, cadeias de associação – transformam o abstrato em vivência e são as técnicas de memória mais eficazes desde a Antiguidade.",
     "intro.b2": "<b>Um pouco de história:</b> O método dos loci (palácio da memória) remonta ao retórico grego Simónides de Ceos – conta-se que, depois o seu simpósio ter desabado, os sobreviventes reconheceram as vítimas porque cada convidado tinha estado sentado num lugar diferente. Desde a Antiguidade, os oradores usam-no para os discursos.",
-    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que esquecemos quase tudo o que aprendemos?</b> – a curva do esquecimento de Ebbinghaus. <b>Imagens versus lógica</b> – por que é que uma imagem absurda é muitas vezes melhor do que uma definição limpa? <b>Repetição ou permanência?</b> – o que traz mais resultados?"
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que esquecemos quase tudo o que aprendemos?</b> – a curva do esquecimento de Ebbinghaus. <b>Imagens versus lógica</b> – por que é que uma imagem absurda é muitas vezes melhor do que uma definição limpa? <b>Repetição ou permanência?</b> – o que traz mais resultados?",
+    "intro.limit.title": "🧠 Limite da aprendizagem: A ilusão de competência",
+    "intro.limit.text": "Achar que «entende» ao reler não significa saber resolver sozinho sob pressão (ilusão de fluência) – apenas a recordação ativa e o cálculo revelam o verdadeiro limite do conhecimento."
   }
 }

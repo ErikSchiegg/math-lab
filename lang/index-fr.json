@@ -149,6 +149,7 @@
         "info2.l1": "Nombres naturels : ℕ = {1, 2, 3, …} (convention DMK/DPK, commence à 1).",
         "info2.l2": "√x désigne la racine principale non négative.",
         "info2.l3": "Angles et formules suivent la référence suisse DMK/DPK « Formules et tables ».",
-        "dash.export": "⇩ Exporter la progression en JSON"
+        "dash.export": "⇩ Exporter la progression en JSON",
+        "ui.guide": "📘 Guide"
     }
 }

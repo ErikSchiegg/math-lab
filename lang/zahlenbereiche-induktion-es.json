@@ -229,6 +229,8 @@
   "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
   "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Los conjuntos de números ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ responden a la pregunta «¿qué números existen en realidad?» – y muestran por qué cada ampliación de un conjunto fue necesaria: deudas negativas, divisores, raíces, soluciones complejas. La inducción es la herramienta de demostración para infinitos casos en un solo paso.",
   "intro.b2": "<b>Un poco de historia:</b> Los números negativos se consideraron durante mucho tiempo números «falsos» – Cardano los llamó «tan absurdos que están más cerca de la aritmética que el cero mismo». Dedekind (1872) construyó los reales a partir de los racionales; Hamilton (1843) inventó los complejos como «pares de números reales». La inducción completa la sistematizó Peano a finales del siglo XIX.",
-  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>√2 es irracional</b> – el teorema de Pitágoras refutó la visión del mundo de los pitagóricos. <b>1 = 0,999…</b> – los decimales infinitos invitan a pensar sobre la completitud. <b>Trampas de la inducción</b> – «todos los caballos son del mismo color»: un paso de inducción aparentemente válido que está equivocado. ¿Dónde está exactamente el fallo?"
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>√2 es irracional</b> – el teorema de Pitágoras refutó la visión del mundo de los pitagóricos. <b>1 = 0,999…</b> – los decimales infinitos invitan a pensar sobre la completitud. <b>Trampas de la inducción</b> – «todos los caballos son del mismo color»: un paso de inducción aparentemente válido que está equivocado. ¿Dónde está exactamente el fallo?",
+  "intro.limit.title": "🧠 Límite del infinito: Incapacidad de numeración",
+  "intro.limit.text": "No todas las infinitudes son del mismo tamaño: ℕ y ℚ son numerables, ℝ estrictamente mayor (argumento diagonal de Cantor, 1874)."
  }
 }

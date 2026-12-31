@@ -217,6 +217,8 @@
         "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
         "intro.b1": "<b>Do que se trata e que problemas resolve?</b> A trigonometria é a matemática dos triângulos e das ondas: da cartografia à navegação, astronomia, música, sinais e física quântica. Traduz ângulos em razões entre lados – e torna mensuráveis os processos periódicos.",
         "intro.b2": "<b>Um pouco de história:</b> Astrónomos babilónicos e gregos como Hiparco (cerca de 150 a.C.) e Ptolomeu (cerca de 150 d.C.) desenvolveram tabelas de cordas para cartas celestes. No século XV, Regiomontano incentivou o seu desenvolvimento independente; Euler fez do seno e do cosseno o fundamento da análise.",
-        "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que é que os ângulos são periódicos?</b> – 360° e 0° descrevem a mesma direção. <b>sin(x)/x quando x → 0</b> – o ponto «desaparecido» que, paradoxalmente, é igual a 1. <b>Pitágoras como cosseno</b> – como é que um ângulo se relaciona com uma razão entre lados?"
+        "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que é que os ângulos são periódicos?</b> – 360° e 0° descrevem a mesma direção. <b>sin(x)/x quando x → 0</b> – o ponto «desaparecido» que, paradoxalmente, é igual a 1. <b>Pitágoras como cosseno</b> – como é que um ângulo se relaciona com uma razão entre lados?",
+        "intro.limit.title": "🧠 Limite da construção: Trisseção do ângulo",
+        "intro.limit.text": "Nenhum ângulo arbitrário pode ser exatamente dividido em três partes iguais apenas com régua e compasso (Wantzel, 1837)."
     }
 }

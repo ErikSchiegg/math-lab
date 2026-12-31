@@ -234,6 +234,8 @@
   "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
   "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las medias condensan muchos valores medidos en un único representante: notas medias, renta media, medias meteorológicas. Pero la media puede engañar – quien solo mira el promedio pasa por alto la dispersión, los extremos y la distribución real.",
   "intro.b2": "<b>Un poco de historia:</b> Ya babilonios y egipcios calculaban promedios para provisiones y salarios. La palabra «promedio» surgió en la contabilidad; las cuatro medias que hoy se enseñan – H, G, A y Q – las sistematizó la estadística del siglo XIX, impulsada por la matemática actuarial y por la pregunta de cómo separar los extremos del centro.",
-  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>La paradoja del ingreso</b> – entra un multimillonario al pueblo: el promedio salta por las nubes, y sin embargo nadie se ha hecho más rico. <b>La rana del ahorro</b> – en promedio se gana, pero la mayoría pierde: ¿por qué? <b>¿Mediana o media?</b> – con precios de la vivienda y salarios, ambas cuentan historias totalmente distintas: ¿qué número es el honesto?"
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>La paradoja del ingreso</b> – entra un multimillonario al pueblo: el promedio salta por las nubes, y sin embargo nadie se ha hecho más rico. <b>La rana del ahorro</b> – en promedio se gana, pero la mayoría pierde: ¿por qué? <b>¿Mediana o media?</b> – con precios de la vivienda y salarios, ambas cuentan historias totalmente distintas: ¿qué número es el honesto?",
+  "intro.limit.title": "🧠 Límite de la estadística: El promedio engañoso",
+  "intro.limit.text": "Un solo valor atípico puede distorsionar masivamente el promedio – y una correlación nunca prueba una causalidad (correlación espuria)."
  }
 }

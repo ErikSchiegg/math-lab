@@ -248,6 +248,8 @@
   "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
   "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las potencias y las raíces hacen manejables los números muy grandes y muy pequeños: desde mil millones hasta el diámetro de un átomo, desde las sondas espaciales hasta los virus. Son el lenguaje de las leyes de la naturaleza – y la base del interés compuesto, los chips y la criptografía digital.",
   "intro.b2": "<b>Un poco de historia:</b> Ya hacia el 250 a. C. Arquímedes calculó cuántos granos de arena llenarían el mundo entero – con potencias hasta el millón de órdenes de magnitud, una especie de predecesor de la notación científica. La escritura de potencias (aⁿ) que usamos hoy solo se difundió con René Descartes (1637).",
-  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>0⁰ = 1?</b> – incluso los matemáticos discuten este valor. <b>(−1)^(1/2)</b> – la raíz de un número negativo: conduce directamente a los números complejos. <b>10⁸⁰ granos de arena</b> – el cálculo de la arena de Arquímedes: ¿qué tan grande es realmente un número cuando intentas escribirlo por completo?"
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>0⁰ = 1?</b> – incluso los matemáticos discuten este valor. <b>(−1)^(1/2)</b> – la raíz de un número negativo: conduce directamente a los números complejos. <b>10⁸⁰ granos de arena</b> – el cálculo de la arena de Arquímedes: ¿qué tan grande es realmente un número cuando intentas escribirlo por completo?",
+  "intro.limit.title": "🧠 Límite de las reglas: Signos & convenciones",
+  "intro.limit.text": "No todo número tiene raíz cuadrada real (√−1 ∉ ℝ), y 0⁰ es una convención según el contexto – no una verdad absoluta."
  }
 }

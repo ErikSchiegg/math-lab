@@ -229,6 +229,8 @@
   "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
   "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Os conjuntos de números ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ respondem à pergunta «que números existem mesmo?» e mostram porque cada extensão foi necessária: dívidas negativas, divisores, raízes, soluções complexas. A indução é a ferramenta demonstrativa para um número infinito de casos num só passo.",
   "intro.b2": "<b>Um pouco de história:</b> Os números negativos foram muito tempo considerados números «falsos» – Cardano chamava-lhes «tão absurdos que estão mais próximos da aritmética do que o próprio zero». Dedekind (1872) construiu os reais a partir dos racionais; Hamilton (1843) inventou os complexos como «pares de números reais». A indução completa foi sistematizada por Peano no final do século XIX.",
-  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>√2 é irracional</b> – o teorema de Pitágoras refutou a visão de mundo dos pitagóricos. <b>1 = 0,999…</b> – os decimais infinitos convidam a pensar na completude. <b>Armadilhas da indução</b> – «todos os cavalos são da mesma cor»: um passo de indução aparentemente válido e no entanto falso. Onde exatamente está o problema?"
-  }
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>√2 é irracional</b> – o teorema de Pitágoras refutou a visão de mundo dos pitagóricos. <b>1 = 0,999…</b> – os decimais infinitos convidam a pensar na completude. <b>Armadilhas da indução</b> – «todos os cavalos são da mesma cor»: um passo de indução aparentemente válido e no entanto falso. Onde exatamente está o problema?",
+  "intro.limit.title": "🧠 Limite do infinito: Incontabilidade",
+  "intro.limit.text": "Nem todos os infinitos têm o mesmo tamanho: ℕ e ℚ são contáveis, ℝ é estritamente maior (argumento diagonal de Cantor, 1874)."
+ }
 }

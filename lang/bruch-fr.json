@@ -148,6 +148,8 @@
   "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
   "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les fractions décrivent des parties d'un tout : cuisine, construction, argent, musique et médecine – partout où l'on divise, compare ou met à l'échelle. Sans fractions, il n'y aurait ni pourcentages, ni intérêts, ni algèbre ultérieure.",
   "intro.b2": "<b>Un peu d'histoire :</b> Des scribes babyloniens et égyptiens calculaient déjà avec des fractions il y a plus de 3500 ans (fractions unitaires égyptiennes, papyrus Rhind). La barre de fraction telle que nous la connaissons vient des mathématiques arabes (al-Hasar, XIe s.) ; les mots «numérateur» et «dénominateur» viennent du latin : «compteur» et «diviseur».",
-  "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>0,999… = 1</b> – existe-t-il vraiment un nombre entre 0,999… et 1 ? Le <b>paradoxe de Zénon</b> – Achille et la tortue : une infinité de pas intermédiaires, et pourtant il l'attrape ? La <b>densité des fractions</b> – entre deux fractions il y en a toujours une infinité d'autres : le «nombre suivant» n'existe pas."
+  "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>0,999… = 1</b> – existe-t-il vraiment un nombre entre 0,999… et 1 ? Le <b>paradoxe de Zénon</b> – Achille et la tortue : une infinité de pas intermédiaires, et pourtant il l'attrape ? La <b>densité des fractions</b> – entre deux fractions il y en a toujours une infinité d'autres : le «nombre suivant» n'existe pas.",
+  "intro.limit.title": "🧠 Limite des fractions : Le vide dans ℚ",
+  "intro.limit.text": "Les fractions sont denses partout, pourtant elles ne couvrent pas la droite numérique : √2 ne peut pas s'écrire comme une fraction (irrationalité)."
  }
 }

@@ -234,6 +234,8 @@
   "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
   "intro.b1": "<b>Do que se trata e que problemas resolve?</b> As médias condensam muitos valores medidos num único representante: notas médias, rendimento médio, médias meteorológicas. Mas a média pode enganar – quem só vê a média deixa passar a dispersão, os extremos e a verdadeira distribuição.",
   "intro.b2": "<b>Um pouco de história:</b> Já babilónios e egípcios calculavam médias para víveres e salários. A palavra «média» surgiu na contabilidade; as quatro médias hoje ensinadas – H, G, A e Q – foram sistematizadas pela estatística do século XIX, impulsionada pela matemática atuarial e pela questão de como separar os extremos do centro.",
-  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>O paradoxo do rendimento</b> – um multimilionário entra na aldeia: a média salta para cima, ainda assim ninguém ficou mais rico. <b>A rã da poupança</b> – em média ganha-se, mas a maioria perde: porquê? <b>Mediana ou média?</b> – para preços de casas e salários, ambas contam histórias completamente diferentes: que número é o honesto?"
-  }
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>O paradoxo do rendimento</b> – um multimilionário entra na aldeia: a média salta para cima, ainda assim ninguém ficou mais rico. <b>A rã da poupança</b> – em média ganha-se, mas a maioria perde: porquê? <b>Mediana ou média?</b> – para preços de casas e salários, ambas contam histórias completamente diferentes: que número é o honesto?",
+  "intro.limit.title": "🧠 Limite da estatística: A média enganosa",
+  "intro.limit.text": "Um único valor atípico pode distorcer massivamente a média – e correlação nunca prova causalidade (correlação espúria)."
+ }
 }

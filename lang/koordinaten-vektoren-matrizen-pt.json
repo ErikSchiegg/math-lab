@@ -66,11 +66,6 @@
     "acc4.add": "<b>Soma &amp; multiplicação por um escalar – completamente elemento a elemento:</b> Duas matrizes do mesmo tamanho somam-se termo a termo, e um número multiplica cada elemento:",
     "acc4.mv": "<b>Produto matriz-vetor – « linha vezes coluna »:</b> Cada linha da matriz é « multiplicada escalarmente » com o vetor (multiplicar por pares e depois somar):",
     "acc4.mvx": "Exemplo: A = (1 2 ; 3 1), v = (4 ; 5) → A · v = (1·4 + 2·5 ; 3·4 + 1·5) = (14 ; 17).",
-    "acc4.title": "4. Bases do cálculo matricial (matrizes 2×2)",
-    "acc4.p1": "<b>Uma matriz é uma tabela de números</b> em linhas e colunas – por exemplo uma <b>matriz 2×2</b> com 2 linhas e 2 colunas:",
-    "acc4.add": "<b>Soma &amp; multiplicação por um escalar – completamente elemento a elemento:</b> Duas matrizes do mesmo tamanho somam-se termo a termo, e um número multiplica cada elemento:",
-    "acc4.mv": "<b>Produto matriz-vetor – « linha vezes coluna »:</b> Cada linha da matriz é « multiplicada escalarmente » com o vetor (multiplicar por pares e depois somar):",
-    "acc4.mvx": "Exemplo: A = (1 2 ; 3 1), v = (4 ; 5) → A · v = (1·4 + 2·5 ; 3·4 + 1·5) = (14 ; 17).",
     "acc4.det": "<b>Determinante de uma matriz 2×2:</b> Produto da diagonal principal menos produto da diagonal secundária. Sentido geométrico: <b>|det(A)| é o fator de área</b> – em quanto cada área é deformada (ampliada ou reduzida) pela matriz:",
     "acc4.eye": "<b>A matriz identidade</b> é o « 1 » das matrizes – ela deixa cada vetor inalterado:",
     "acc5.title": "5. Armadilhas típicas",
@@ -231,6 +226,8 @@
     "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
     "intro.b1": "<b>Do que se trata e que problemas resolve?</b> Coordenadas, vetores e matrizes são a ferramenta para descrever posições e movimentos com exatidão: da navegação e da física de jogos à gráficos 3D, robótica, IA e criptografia. As matrizes condensam regras de cálculo inteiras numa única linha.",
     "intro.b2": "<b>Um pouco de história:</b> No século XVII, René Descartes uniu álgebra e geometria ao observar uma lagarta deixando o rasto no padrão dos azulejos do chão – assim nasceu o sistema de coordenadas cartesianas. As matrizes surgiram mais tarde em sistemas de equações; William Rowan Hamilton chamou-lhes em 1843 «matrices», como uma família: uma matriz-mãe da qual se derivam filhas.",
-    "intro.b3": "<b>Problemas paradoxais clássicos:</b> O <b>percurso mais tortuoso</b> – num labirinto ou na superfície da Terra a linha reta muitas vezes não é o caminho mais curto. <b>Girar uma vez, girar duas vezes?</b> Vetores giram e espelham: por que uma rotação de 360° devolve tudo inalterado? <b>O determinante</b> – por que mede exatamente a ampliação de área de uma aplicação linear?"
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> O <b>percurso mais tortuoso</b> – num labirinto ou na superfície da Terra a linha reta muitas vezes não é o caminho mais curto. <b>Girar uma vez, girar duas vezes?</b> Vetores giram e espelham: por que uma rotação de 360° devolve tudo inalterado? <b>O determinante</b> – por que mede exatamente a ampliação de área de uma aplicação linear?",
+    "intro.limit.title": "🧠 Limite da simetria: Não comutatividade",
+    "intro.limit.text": "No espaço, A · B ≠ B · A: a ordem de rotações ou matrizes muda o resultado. E se det(A) = 0, o sistema perde uma dimensão e não pode mais ser invertido."
   }
 }

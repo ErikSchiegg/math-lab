@@ -248,6 +248,8 @@
   "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
   "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le potenze e le radici rendono gestibili i numeri molto grandi e molto piccoli: da un miliardo al diametro di un atomo, dalle sonde spaziali ai virus. Sono il linguaggio delle leggi della natura – e la base degli interessi composti, dei chip e della crittografia digitale.",
   "intro.b2": "<b>Un po' di storia:</b> Già verso il 250 a.C. Archimede calcolò quanti grani di sabbia riempirebbero il mondo intero – con potenze fino al milionesimo ordine di grandezza, una specie di precursore della notazione scientifica. La scrittura delle potenze (aⁿ) che usiamo oggi si diffuse solo con René Descartes (1637).",
-  "intro.b3": "<b>Problemi paradossi classici:</b> <b>0⁰ = 1?</b> – anche i matematici discutono di questo valore. <b>(−1)^(1/2)</b> – la radice di un numero negativo: conduce direttamente ai numeri complessi. <b>10⁸⁰ grani di sabbia</b> – il calcolo della sabbia di Archimede: quanto è grande davvero un numero quando si cerca di scriverlo per intero?"
+  "intro.b3": "<b>Problemi paradossi classici:</b> <b>0⁰ = 1?</b> – anche i matematici discutono di questo valore. <b>(−1)^(1/2)</b> – la radice di un numero negativo: conduce direttamente ai numeri complessi. <b>10⁸⁰ grani di sabbia</b> – il calcolo della sabbia di Archimede: quanto è grande davvero un numero quando si cerca di scriverlo per intero?",
+  "intro.limit.title": "🧠 Limite delle regole: Segni & convenzioni",
+  "intro.limit.text": "Non ogni numero ha una radice quadrata reale (√−1 ∉ ℝ), e 0⁰ è una convenzione a seconda del contesto – non una verità assoluta."
  }
 }

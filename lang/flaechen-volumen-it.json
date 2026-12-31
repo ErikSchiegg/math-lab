@@ -259,6 +259,8 @@
     "intro.sum": "0 · Introduction: di che cosa si tratta? Storia e problemi paradossi",
     "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le aree e i volumi sono la matematica della forma e dello spazio: quanta vernice per il muro, quanta acqua per la piscina, quanta materia per la lattina? La legge quadrato-cubo insegna: si raddoppia una lunghezza, l'area si quadruplica – ma il volume si ottuplica.",
     "intro.b2": "<b>Un po' di storia:</b> Dopo le catastrofi delle piene del Nilo, l'Egitto dovette rimisurare i confini dei campi – la parola geometria («misura della terra») deriverebbe proprio da questa pratica. Archimede calcolò il volume di una sfera come 4/3·π·r³ e volle una sfera con un cilindro come monumento funerario – un'iscrizione che si trova ancora oggi.",
-    "intro.b3": "<b>Problemi paradossi classici:</b> La <b>corona di Ierone</b> – come fece Archimede a capire in bagno se la corona d'oro era autentica? (Il principio dell'acqua spostata.) <b>Legge quadrato-cubo</b> – perché gli animali di grandi dimensioni hanno bisogno di zampe molto più robuste su scala? (Galileo.) <b>1 litro = 1 dm³</b> – il ponte sorprendente tra le misure di volume e di superficie, costruito esattamente così."
+    "intro.b3": "<b>Problemi paradossi classici:</b> La <b>corona di Ierone</b> – come fece Archimede a capire in bagno se la corona d'oro era autentica? (Il principio dell'acqua spostata.) <b>Legge quadrato-cubo</b> – perché gli animali di grandi dimensioni hanno bisogno di zampe molto più robuste su scala? (Galileo.) <b>1 litro = 1 dm³</b> – il ponte sorprendente tra le misure di volume e di superficie, costruito esattamente così.",
+    "intro.limit.title": "🧠 Limite della costruzione: La quadratura del cerchio",
+    "intro.limit.text": "Un cerchio non può essere trasformato esattamente in un quadrato di uguale area solo con riga e compasso, perché π è trascendente (Lindemann, 1882)."
   }
 }

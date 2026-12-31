@@ -148,6 +148,8 @@
   "intro.sum": "0 · Introduction: di che cosa si tratta? Storia e problemi paradossi",
   "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le frazioni descrivono parti di un tutto: cucina, edilizia, denaro, musica e medicina – ovunque qualcosa viene diviso, confrontato o messo su scala. Senza frazioni non ci sarebbero né percentuali, né interessi, né la futura algebra.",
   "intro.b2": "<b>Un po' di storia:</b> Scribi babilonesi ed egizi calcolavano già con le frazioni oltre 3500 anni fa (frazioni unitarie egizie, papiro Rhind). La scrittura con la linea di frazione, come la conosciamo, la dobbiamo alla matematica araba (al-Hasar, XI sec.); le parole «numeratore» e «denominatore» vengono dal latino: contatore e divisore.",
-  "intro.b3": "<b>Problemi paradossi classici:</b> <b>0,999… = 1</b> – esiste davvero un numero tra 0,999… e 1? Il <b>paradosso di Zenone</b> – Achille e la tartaruga: infiniti passi parziali eppure la raggiunge? La <b>densità delle frazioni</b> – tra due frazioni ce ne sono sempre infinite altre: «il numero successivo» non esiste."
+  "intro.b3": "<b>Problemi paradossi classici:</b> <b>0,999… = 1</b> – esiste davvero un numero tra 0,999… e 1? Il <b>paradosso di Zenone</b> – Achille e la tartaruga: infiniti passi parziali eppure la raggiunge? La <b>densità delle frazioni</b> – tra due frazioni ce ne sono sempre infinite altre: «il numero successivo» non esiste.",
+  "intro.limit.title": "🧠 Limite delle frazioni: Lo spazio in ℚ",
+  "intro.limit.text": "Le frazioni sono dense ovunque, eppure non coprono la retta dei numeri: √2 non può essere scritto come frazione (irrazionalità)."
  }
 }

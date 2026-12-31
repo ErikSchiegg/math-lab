@@ -148,6 +148,8 @@
   "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
   "intro.b1": "<b>Do que se trata e que problemas resolve?</b> As frações descrevem partes de um todo: cozinhar, construir, dinheiro, música e medicina – em todos os lugares onde algo é dividido, comparado ou escalado. Sem frações não haveria nem percentagens, nem juros, nem a álgebra posterior.",
   "intro.b2": "<b>Um pouco de história:</b> Escribas babilónicos e egípcios já calculavam com frações há mais de 3500 anos (frações unitárias egípcias, papiro de Rhind). A escrita com barra de fração, como a conhecemos, deve-a à matemática árabe (al-Hasar, séc. XI); as palavras «numerador» e «denominador» vêm do latim: contador e divisor.",
-  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>0,999… = 1</b> – não existirá realmente nenhum número entre 0,999… e 1? <b>Paradoxo de Zenão</b> – Aquiles e a tartaruga: infinitos passos parciais e, ainda assim, ele a alcança? <b>Densidade das frações</b> – entre duas frações há sempre infinitas outras: «o número seguinte» não existe."
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>0,999… = 1</b> – não existirá realmente nenhum número entre 0,999… e 1? <b>Paradoxo de Zenão</b> – Aquiles e a tartaruga: infinitos passos parciais e, ainda assim, ele a alcança? <b>Densidade das frações</b> – entre duas frações há sempre infinitas outras: «o número seguinte» não existe.",
+  "intro.limit.title": "🧠 Limite das frações: O vazio em ℚ",
+  "intro.limit.text": "Frações são densas em toda parte, mas ainda assim não cobrem a reta numérica: √2 não pode ser escrito como fração (irracionalidade)."
  }
 }

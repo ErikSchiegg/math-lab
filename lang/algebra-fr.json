@@ -197,6 +197,8 @@
   "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
   "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> L'algèbre est le langage des dépendances : avec x, y et compagnie, nous enfermons des inconnues dans des règles de calcul et les résolvons systématiquement – la base de la physique, de l'économie, de la cryptographie et de la vie quotidienne («3 pommes pour une poire …»).",
   "intro.b2": "<b>Un peu d'histoire :</b> Vers 820, le mathématicien perse al-Khwarizmi écrivit son traité «Hisab al-jabr wa-l-muqabala» – sur la «restauration et la mise en balance». De «al-jabr» vient notre mot <b>algèbre</b>, et de son nom, la notion d'<b>algorithme</b>.",
-  "intro.b3": "<b>Problèmes paradoxaux classiques :</b> L'<b>épitaphe de Diophante</b> – un poème funéraire raconte la vie d'un mathématicien comme une équation. L'astuce de <b>«pense à un nombre»</b> – pourquoi obtient-on toujours le même résultat ? Le <b>problème des cent oiseaux</b> – 100 oiseaux pour 100 pièces : un classique indien des nombres."
+  "intro.b3": "<b>Problèmes paradoxaux classiques :</b> L'<b>épitaphe de Diophante</b> – un poème funéraire raconte la vie d'un mathématicien comme une équation. L'astuce de <b>«pense à un nombre»</b> – pourquoi obtient-on toujours le même résultat ? Le <b>problème des cent oiseaux</b> – 100 oiseaux pour 100 pièces : un classique indien des nombres.",
+  "intro.limit.title": "🧠 Limite de l'algèbre : Pas de formule au-delà du degré 5",
+  "intro.limit.text": "Jusqu'au degré 4, les équations polynomiales ont des formulas radicales fermées – dès le degré 5, c'est prouvé impossible (théorème d'Abel–Ruffini, 1824)."
  }
 }

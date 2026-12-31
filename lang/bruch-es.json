@@ -148,6 +148,8 @@
   "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
   "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las fracciones describen partes de un todo: hornear, construir, dinero, música y medicina – en todas partes donde algo se divide, se compara o se escala. Sin fracciones no habría ni porcentajes, ni intereses, ni el álgebra posterior.",
   "intro.b2": "<b>Un poco de historia:</b> Escribas babilonios y egipcios ya calculaban con fracciones hace más de 3500 años (fracciones unitarias egipcias, papiro de Rhind). La escritura con barra de fracción, como la conocemos, se la debemos a la matemática árabe (al-Hasar, s. XI); las palabras «numerador» y «denominador» vienen del latín: contador y divisor.",
-  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>0,999… = 1</b> – ¿existe de verdad ningún número entre 0,999… y 1? <b>La paradoja de Zenón</b> – Aquiles y la tortuga: ¿infinitos pasos parciales y, sin embargo, lo alcanza? <b>Densidad de las fracciones</b> – entre dos fracciones siempre hay infinitas otras: «el número siguiente» no existe."
+  "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>0,999… = 1</b> – ¿existe de verdad ningún número entre 0,999… y 1? <b>La paradoja de Zenón</b> – Aquiles y la tortuga: ¿infinitos pasos parciales y, sin embargo, lo alcanza? <b>Densidad de las fracciones</b> – entre dos fracciones siempre hay infinitas otras: «el número siguiente» no existe.",
+  "intro.limit.title": "🧠 Límite de las fracciones: El vacío en ℚ",
+  "intro.limit.text": "Las fracciones son densas en todas partes, pero aún así no cubren la recta numérica: √2 no se puede escribir como fracción (irracionalidad)."
  }
 }

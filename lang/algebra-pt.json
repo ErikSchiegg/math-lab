@@ -197,6 +197,8 @@
   "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
   "intro.b1": "<b>Do que se trata e que problemas resolve?</b> A álgebra é a linguagem das dependências: com x, y e cia. fechamos incógnitas em regras de cálculo e as resolvemos de forma sistemática – a base da física, da economia, da criptografia e do dia a dia («3 maçãs por pera …»).",
   "intro.b2": "<b>Um pouco de história:</b> Por volta de 820, o matemático persa al-Khwarizmi escreveu sua obra «Hisab al-jabr wa-l-muqabala» – sobre a «restauração e o equilibrado». De «al-jabr» veio nossa palavra <b>álgebra</b>, e de seu nome, o conceito de <b>algoritmo</b>.",
-  "intro.b3": "<b>Problemas paradoxais clássicos:</b> O <b>epitáfio de Diofanto</b> – um poema funerário conta a vida de um matemático como uma equação. O truque de <b>«pense em um número»</b> – por que sai sempre o mesmo resultado? O <b>problema dos cem pássaros</b> – 100 pássaros por 100 moedas: clássica magia numérica indiana."
+  "intro.b3": "<b>Problemas paradoxais clássicos:</b> O <b>epitáfio de Diofanto</b> – um poema funerário conta a vida de um matemático como uma equação. O truque de <b>«pense em um número»</b> – por que sai sempre o mesmo resultado? O <b>problema dos cem pássaros</b> – 100 pássaros por 100 moedas: clássica magia numérica indiana.",
+  "intro.limit.title": "🧠 Limite da álgebra: Não há fórmula além do grau 5",
+  "intro.limit.text": "Equações polinomiais até o grau 4 têm fórmulas radiciais fechadas – a partir do grau 5 é comprovadamente impossível (teorema de Abel–Ruffini, 1824)."
  }
 }

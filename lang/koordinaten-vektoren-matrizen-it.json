@@ -226,6 +226,8 @@
     "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
     "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Coordinate, vettori e matrici sono lo strumento per descrivere con esattezza posizioni e movimenti: dalla navigazione e dalla fisica dei videogiochi alla grafica 3D, alla robotica, all'IA e alla crittografia. Le matrici condensano intere regole di calcolo in una sola riga.",
     "intro.b2": "<b>Un po' di storia:</b> Nel XVII secolo René Descartes unì algebra e geometria osservando un bruco lasciare la sua traccia nel motivo delle piastrelle del pavimento – così nacque il sistema di coordinate cartesiane. Le matrici apparvero dopo nei sistemi di equazioni; William Rowan Hamilton le chiamò nel 1843 «matrici», come una famiglia: una matrice madre dalla quale derivano figlie.",
-    "intro.b3": "<b>Problemi paradossi classici:</b> Il <b>percorso più storto</b> – in un labirinto o sulla superficie della Terra la linea retta spesso non è il cammino più breve. <b>Ruotare una volta, ruotare due volte?</b> I vettori ruotano e si specchiano: perché una rotazione di 360° riporta tutto immutato? <b>Il determinante</b> – perché misura esattamente l'ingrandimento di superficie di una trasformazione lineare?"
+    "intro.b3": "<b>Problemi paradossi classici:</b> Il <b>percorso più storto</b> – in un labirinto o sulla superficie della Terra la linea retta spesso non è il cammino più breve. <b>Ruotare una volta, ruotare due volte?</b> I vettori ruotano e si specchiano: perché una rotazione di 360° riporta tutto immutato? <b>Il determinante</b> – perché misura esattamente l'ingrandimento di superficie di una trasformazione lineare?",
+    "intro.limit.title": "🧠 Limite della simmetria: Non-commutatività",
+    "intro.limit.text": "Nello spazio, A · B ≠ B · A: l'ordine di rotazioni o matrici cambia il risultato. E se det(A) = 0, il sistema perde una dimensione e non può più essere invertito."
   }
 }

@@ -226,6 +226,8 @@
     "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
     "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Las coordenadas, los vectores y las matrices son la herramienta para describir posiciones y movimientos con exactitud: desde la navegación y la física de videojuegos hasta los gráficos 3D, la robótica, la IA y la criptografía. Las matrices condensan reglas de cálculo enteras en una sola línea.",
     "intro.b2": "<b>Un poco de historia:</b> En el siglo XVII René Descartes unió el álgebra y la geometría al observar cómo una larva dejaba su rastro en el patrón de las losetas del suelo – así nació el sistema de coordenadas cartesianas. Las matrices aparecieron después en los sistemas de ecuaciones; William Rowan Hamilton las llamó en 1843 «matrices», como una familia: una matriz madre de la que se derivan hijas.",
-    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La <b>ruta más torcida</b> – en un laberinto o sobre la superficie de la Tierra, la línea recta a menudo no es el camino más corto. <b>¿Girar una vez, girar dos?</b> Los vectores giran y reflejan: ¿por qué una rotación de 360° devuelve todo sin cambios? <b>El determinante</b> – ¿por qué mide exactamente la ampliación de área de una aplicación lineal?"
+    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La <b>ruta más torcida</b> – en un laberinto o sobre la superficie de la Tierra, la línea recta a menudo no es el camino más corto. <b>¿Girar una vez, girar dos?</b> Los vectores giran y reflejan: ¿por qué una rotación de 360° devuelve todo sin cambios? <b>El determinante</b> – ¿por qué mide exactamente la ampliación de área de una aplicación lineal?",
+    "intro.limit.title": "🧠 Límite de la simetría: No conmutatividad",
+    "intro.limit.text": "En el espacio, A · B ≠ B · A: el orden de rotaciones o matrices cambia el resultado. Y si det(A) = 0, el sistema pierde una dimensión y ya no puede invertirse."
   }
 }

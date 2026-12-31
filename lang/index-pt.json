@@ -149,6 +149,7 @@
         "info2.l1": "Números naturais: ℕ = {1, 2, 3, …} (convenção DMK/DPK, começa em 1).",
         "info2.l2": "√x denota a raiz principal não negativa.",
         "info2.l3": "Ângulos e fórmulas seguem a referência suíça DMK/DPK « Fórmulas e tabelas ».",
-        "dash.export": "⇩ Exportar progresso em JSON"
+        "dash.export": "⇩ Exportar progresso em JSON",
+        "ui.guide": "📘 Guia"
     }
 }

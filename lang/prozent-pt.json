@@ -291,6 +291,8 @@
     "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
     "intro.b1": "<b>Do que se trata e que problemas resolve?</b> As percentagens são a matemática das razões: descontos, juros, IVA, estatística, meteorologia. Só elas tornam possível comparar grandezas – uma nota de 84 % só é comparável com outra graças à percentagem.",
     "intro.b2": "<b>Um pouco de história:</b> Os romanos calculavam em «centésimos» – a «centesima rerum venalium» sob Augusto era um imposto de venda de 1/100. O sinal de percentagem entrou na contabilidade do Renascimento; a notação atual com «%» só se tornou padrão nos séculos XVI–XVII.",
-    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>O efeito dos juros compostos</b> – 1 % por ano parece inofensivo, mas ao longo de 100 anos transforma-se num múltiplo. <b>Desconto e acréscimo</b> – primeiro +20 %, depois −20 %: onde é que se fica? <b>«Em média»</b> – um preço sobe 10 % e desce 10 %: fica igual no fim? (Não!)"
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>O efeito dos juros compostos</b> – 1 % por ano parece inofensivo, mas ao longo de 100 anos transforma-se num múltiplo. <b>Desconto e acréscimo</b> – primeiro +20 %, depois −20 %: onde é que se fica? <b>«Em média»</b> – um preço sobe 10 % e desce 10 %: fica igual no fim? (Não!)",
+    "intro.limit.title": "🧠 Limite das porcentagens: Armadilha da base & paradoxo de Simpson",
+    "intro.limit.text": "Porcentagens sem valor base engançam facilmente: +50 % e depois −50 % não resulta em 0 %, mas em −25 %. Em subgrupos, ambas as tendências podem se inverter (paradoxo de Simpson)."
   }
 }

@@ -217,6 +217,8 @@
         "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
         "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> La trigonometría es la matemática de los triángulos y las ondas: desde la cartografía hasta la navegación, la astronomía, la música, las señales y la física cuántica. Traduce los ángulos en razones de lados – y hace medibles los procesos periódicos.",
         "intro.b2": "<b>Un poco de historia:</b> Babilonios y astrónomos griegos como Hiparco (hacia el 150 a. C.) y Ptolomeo (hacia el 150 d. C.) desarrollaron tablas de cuerdas para cartas celestes. En el siglo XV Regiomontano impulsó su desarrollo independiente; Euler convirtió el seno y el coseno en el fundamento del análisis.",
-        "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>¿Por qué son los ángulos periódicos?</b> – 360° y 0° describen la misma dirección. <b>sin(x)/x cuando x→0</b> – el punto «desaparecido» que, paradójicamente, vale justo 1. <b>Pitágoras como coseno</b> – ¿cómo se relaciona un ángulo con una razón de lados?"
+        "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>¿Por qué son los ángulos periódicos?</b> – 360° y 0° describen la misma dirección. <b>sin(x)/x cuando x→0</b> – el punto «desaparecido» que, paradójicamente, vale justo 1. <b>Pitágoras como coseno</b> – ¿cómo se relaciona un ángulo con una razón de lados?",
+        "intro.limit.title": "🧠 Límite de la construcción: Trisección del ángulo",
+        "intro.limit.text": "Ningún ángulo arbitrario puede dividirse exactamente en tres partes iguales solo con regla y compás (Wantzel, 1837)."
     }
 }

@@ -215,6 +215,8 @@
     "intro.sum": "0 · Introducción: ¿De qué se trata? Historia y problemas paradójicos",
     "intro.b1": "<b>¿De qué se trata y qué problemas resuelve?</b> Aprender a aprender es la matemática de la memoria: ¿cómo convierto datos secos en imágenes memorables? Estos métodos – el viaje de imágenes, el método de loci, las cadenas de asociación – convierten lo abstracto en algo vivencial y son las técnicas de memoria más eficaces desde la Antigüedad.",
     "intro.b2": "<b>Un poco de historia:</b> El método de loci (palacio de la memoria) se remonta al retórico griego Simónides de Keos – se cuenta que, después de colapsar su simposio, los supervivientes reconocieron a las víctimas porque cada convidado se había sentado en un lugar distinto. Desde la Antigüedad los oradores lo usan para los discursos.",
-    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>¿Por qué olvidamos casi todo lo aprendido?</b> – la curva del olvido de Ebbinghaus. <b>Imágenes frente a lógica</b> – ¿por qué una imagen absurda suele ser mejor que una definición limpia? <b>¿Repetición o permanencia?</b> – ¿qué aporta más?"
+    "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>¿Por qué olvidamos casi todo lo aprendido?</b> – la curva del olvido de Ebbinghaus. <b>Imágenes frente a lógica</b> – ¿por qué una imagen absurda suele ser mejor que una definición limpia? <b>¿Repetición o permanencia?</b> – ¿qué aporta más?",
+    "intro.limit.title": "🧠 Límite del aprendizaje: La ilusión de competencia",
+    "intro.limit.text": "Creer « entender » al releer no significa poder resolver uno mismo bajo presión (ilusión de fluidez) – solo el recuerdo activo y el cálculo revelan el verdadero límite de los conocimientos."
   }
 }

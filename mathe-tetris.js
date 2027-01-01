@@ -8,10 +8,11 @@
  *   storageKey: localStorage key for the per-module high score,
  *   labels:     function returning {start, restart, score, best,
  *               streak, gameover, controls, newRecord, lvlUp, combo,
- *               danger, recover}
+ *               danger, recover, tipsTitle, tipCorrect, tipFallback}
  *               (called on mount & refresh; all keys optional – sensible
  *               built-in fallbacks are used when a key is missing),
- *   generate:   function(level) -> {prompt, choices:[c0,c1,c2], answerIndex}
+ *   generate:   function(level) -> {prompt, choices:[c0,c1,c2], answerIndex,
+ *               hint?}
  * }
  * Returns instance with .refreshLabels() and .destroy().
  * Sound: internal Web-Audio synth, muted when localStorage 'mathLabSound'==='off'.
@@ -20,6 +21,19 @@
 'use strict';
 var CSS=[
 "/* ===== Mathe-Tetris retro-arcade console ===== */",
+".mt-layout{display:flex;gap:14px;align-items:flex-start;max-width:1074px;margin:0 auto}",
+".mt-layout>.mt-console{flex:1 1 auto;min-width:0;margin:0}",
+".mt-tips{width:280px;max-width:280px;flex:none;align-self:flex-start;background:var(--bg2,#161b22);border:1px solid var(--border,#30363d);border-radius:14px;padding:14px;color:var(--fg,#e6edf3);font-family:var(--mono,monospace)}",
+".mt-tips.mt-tips-in{animation:mt-tips-in .3s ease-out}",
+"@keyframes mt-tips-in{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}",
+".mt-tips-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--border,#30363d);color:var(--gold,#e3b341);font-size:13px;letter-spacing:1px}",
+".mt-tips-count{color:var(--dim,#8b949e);font-size:11px}",
+".mt-tip{background:rgba(0,0,0,.35);border:1px solid var(--border,#30363d);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;line-height:1.55;overflow-wrap:anywhere}",
+".mt-tip-q{color:var(--fg,#e6edf3);font-weight:bold}",
+".mt-tip-a{color:var(--dim,#8b949e);margin-top:3px}",
+".mt-tip-a b{color:var(--green2,#56d364)}",
+".mt-tip-h{color:var(--dim,#8b949e);font-style:italic;margin-top:3px}",
+"@media(max-width:899px){.mt-layout{flex-direction:column;max-width:760px}.mt-layout>.mt-console{width:100%}.mt-tips{width:100%;max-width:100%}}",
 ".mt-console{max-width:760px;margin:0 auto;background:linear-gradient(180deg,#161d2b,#0c111a);border:2px solid var(--border,#30363d);border-radius:18px;padding:14px 14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.45),0 0 22px rgba(57,210,192,.07)}",
 ".mt-console.mt-shake{animation:mt-shake .4s}",
 "@keyframes mt-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}",
@@ -115,7 +129,7 @@ var CSS=[
 ".mt-speed-pill input{accent-color:var(--teal,#39d2c0);margin:0;width:13px;height:13px;cursor:pointer;flex:none}",
 ".mt-speed-pill input:focus-visible{outline:2px solid var(--teal,#39d2c0);outline-offset:2px}",
  "@media(max-width:760px){.mt-field{height:min(480px,58vh);transition:none}.mt-badge{letter-spacing:2px;font-size:12px}.mt-score{font-size:22px}}",
-"@media(prefers-reduced-motion:reduce){.mt-block.mt-bump,.mt-score.mt-pop,.mt-console.mt-shake,.mt-record{animation:none}.mt-beam,.mt-field{transition:none}.mt-pop-txt{animation:mt-fade 1s forwards}}",
+"@media(prefers-reduced-motion:reduce){.mt-block.mt-bump,.mt-score.mt-pop,.mt-console.mt-shake,.mt-record,.mt-tips.mt-tips-in{animation:none}.mt-beam,.mt-field{transition:none}.mt-pop-txt{animation:mt-fade 1s forwards}}",
 "@keyframes mt-fade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}"
 ].join("\n");
 function injectStyles(){
@@ -135,6 +149,7 @@ function reducedMotion(){
  try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}
 }
 function pad5(n){var s=String(Math.max(0,n|0));while(s.length<5)s="0"+s;return s}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 /* ---- internal Web-Audio arcade synth (muted via mathLabSound) ---- */
 var AC=null;
 function ac(){
@@ -190,7 +205,7 @@ function mount(config){
  var genFn=typeof cfg.generate==="function"?cfg.generate:function(l){return{prompt:l+" + "+l+" = ?",choices:[2*l,l,l+1],answerIndex:0}};
  injectStyles();
  var L=labelsFn()||{};
- var S={score:0,streak:0,misses:0,recoverStreak:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false,paused:false};
+ var S={score:0,streak:0,misses:0,recoverStreak:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false,paused:false,tips:[]};
  try{S.best=Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0)}catch(e){S.best=0}
  var speed0="professional";
  try{var sv0=localStorage.getItem(SPEED_KEY);if(sv0==="beginner"||sv0==="advanced"||sv0==="professional")speed0=sv0}catch(e){}
@@ -199,8 +214,9 @@ function mount(config){
  var RM=false;
  function checkRM(){RM=reducedMotion()}
  checkRM();
- /* ---- build DOM: console bezel ---- */
+ /* ---- build DOM: layout wrapper (console + side hint panel) ---- */
  container.innerHTML="";
+ var layout=el("div","mt-layout");
  var console_=el("div","mt-console");
  var topbar=el("div","mt-topbar");
  topbar.appendChild(el("span","mt-led"));
@@ -297,7 +313,18 @@ function mount(config){
  var btnClear=el("button","mt-btn mini","");btnClear.type="button";btnClear.style.display="none";
  actions.appendChild(btnLoad);actions.appendChild(fileInput);actions.appendChild(btnClear);
  console_.appendChild(actions);
- container.appendChild(console_);
+ /* ---- side hint panel: rounded card right of the console, hidden until the first mistake ---- */
+ var tips=el("div","mt-tips");
+ tips.style.display="none";
+ var tipsHead=el("div","mt-tips-head");
+ var tipsTitle=el("span","mt-tips-title","");
+ var tipsCount=el("span","mt-tips-count","");
+ tipsHead.appendChild(tipsTitle);tipsHead.appendChild(tipsCount);
+ var tipsList=el("div","mt-tips-list");
+ tips.appendChild(tipsHead);tips.appendChild(tipsList);
+ layout.appendChild(console_);
+ layout.appendChild(tips);
+ container.appendChild(layout);
  /* ---- collapsible teacher area below the console ---- */
  var teacher=el("details","mt-teacher");
  var tsum=el("summary");
@@ -362,6 +389,7 @@ function mount(config){
   applyUtilLabels();
   applyTeacherLabels();
   applySpeedLabels();
+  applyTipsLabels();
   if(!S.running)showOverlay(false);
  }
  /* ---- teacher task-pack (custom .json) handling ---- */
@@ -422,6 +450,49 @@ function applyTeacherLabels(){
   for(var i=packQueue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=packQueue[i];packQueue[i]=packQueue[j];packQueue[j]=t}
   packPos=0;
  }
+ /* ---- side hints: up to 3 per round, visible until the round restarts or is quit ---- */
+ function applyTipsLabels(){
+  tipsTitle.textContent=packLabel("tipsTitle","\uD83D\uDCA1 Tipps");
+ }
+ function renderTips(){
+  applyTipsLabels();
+  tipsCount.textContent=S.tips.length?(S.tips.length+"/3"):"";
+  var fbMsg=packLabel("tipFallback","\u00DCberpr\u00FCfe die Rechenrichtung: Plus \u2192 zusammenz\u00E4hlen, Minus \u2192 abziehen.");
+  var html="";
+  for(var i=0;i<S.tips.length;i++){
+   var t=S.tips[i];
+   html+="<div class=\"mt-tip\">"+
+    "<div class=\"mt-tip-q\">"+esc(t.prompt)+"</div>"+
+    "<div class=\"mt-tip-a\">"+esc(packLabel("tipCorrect","Richtig:"))+": <b>"+esc(t.correct)+"</b></div>"+
+    "<div class=\"mt-tip-h\">"+esc(t.hint||fbMsg)+"</div>"+
+    "</div>";
+  }
+  tipsList.innerHTML=html;
+ }
+ function addTip(){
+  if(!S.task||S.tips.length>=3)return; /* keep the first 3 mistakes, never a 4th */
+  var t=S.task;
+  var right=(t.answerIndex===0||t.answerIndex===1||t.answerIndex===2)?t.answerIndex:0;
+  S.tips.push({
+   prompt:t.prompt,
+   correct:(t.choices&&t.choices[right]!=null)?t.choices[right]:"?",
+   hint:(typeof t.hint==="string"&&t.hint.trim())?t.hint.trim():""
+  });
+  renderTips();
+  tips.style.display="";
+  if(!RM){
+   tips.classList.remove("mt-tips-in");
+   void tips.offsetWidth;
+   tips.classList.add("mt-tips-in");
+  }
+ }
+ function clearTips(){
+  S.tips=[];
+  tipsList.innerHTML="";
+  tipsCount.textContent="";
+  tips.classList.remove("mt-tips-in");
+  tips.style.display="none";
+ }
  function nextPackTask(){
   if(!pack||!pack.tasks.length)return null;
   if(packPos>=packQueue.length)shuffleQueue();
@@ -430,7 +501,7 @@ function applyTeacherLabels(){
   for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
   var choices=[],ans=0;
   for(var k=0;k<3;k++){choices[k]=src.choices[order[k]];if(order[k]===src.answerIndex)ans=k}
-  return {prompt:src.prompt,choices:choices,answerIndex:ans};
+  return {prompt:src.prompt,choices:choices,answerIndex:ans,hint:(typeof src.hint==="string"&&src.hint.trim())?src.hint:""};
  }
  function validatePack(data){
   if(!data||typeof data!=="object"||Array.isArray(data))return {error:"format"};
@@ -569,6 +640,7 @@ function applyTeacherLabels(){
   block.style.transform="translateY(-80px)";
   slotEls.forEach(function(b){b.classList.remove("ok","no","hint","lit")});
   fb.textContent="";fb.className="mt-fb";
+  clearTips();
   showOverlay(false);
   updatePauseBtn();
  }
@@ -604,6 +676,7 @@ function applyTeacherLabels(){
   clearTimeout(S.nextTimer);S.nextTimer=null;
   clearInterval(S.timer);S.timer=null;
   S.score=0;S.streak=0;S.misses=0;S.recoverStreak=0;S.correctCount=0;S.level=1;S.running=true;S.record=false;
+  clearTips();
   field.style.height="";
   S.baseHeight=field.clientHeight||680;
   S.paused=false;
@@ -701,6 +774,7 @@ function applyTeacherLabels(){
   if(!S.running||S.lock)return;
   S.lock=true;S.streak=0;S.recoverStreak=0;
   S.misses++;
+  addTip();
   sfx.bad();
   applyHeight();
   var right=S.task?S.task.answerIndex:0;
@@ -768,7 +842,7 @@ function applyTeacherLabels(){
  /* ---- public API ---- */
  renderHud();renderSlots();
  ctrls.textContent=L.controls||"";
- applyPackLabels();setBadge();applyUtilLabels();applyTeacherLabels();applySpeedLabels();
+ applyPackLabels();setBadge();applyUtilLabels();applyTeacherLabels();applySpeedLabels();applyTipsLabels();
  showOverlay(false);
  return{
   refreshLabels:function(){renderLabels()},

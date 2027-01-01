@@ -9,7 +9,7 @@ Free, ad-free, offline-ready math trainers built as single-file HTML apps — in
 ## Lizenz & Nutzung (Licensing & Usage)
 
 - **Für Privatpersonen:** Alle Privatpersonen können das **math-lab** einfach so kostenlos nutzen. Wer möchte, kann als Privatperson freiwillig eine Klasse in einem einkommensschwachen Land für **29 CHF** mit dem math-lab ausrüsten („Sponsor a Class“).
-- **Für kommerziell nutzende Schulen:** Nur für kommerziell nutzende Schulen wird eine **einmalige Lizenzgebühr pro Schüler** fällig – siehe Preistabelle in [`pricing.html`](pricing.html) (kaufkraftbasiert nach dem PPP-Prinzip).
+- **Für kommerziell nutzende Schulen:** Nur für kommerziell nutzende Schulen wird eine **einmalige Lizenzgebühr pro Schüler** fällig – siehe Preistabelle in [pricing.html](https://erikschiegg.github.io/math-lab/pricing.html) (kaufkraftbasiert nach dem PPP-Prinzip).
 
 **„Sponsor a Class“ – Musterbriefe für finanzschwache Länder** (zum Weitergeben an NGOs, Rotary-/Lions-Clubs und Förderkommissionen):
 

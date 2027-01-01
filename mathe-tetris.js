@@ -112,7 +112,7 @@ var CSS=[
 ".mt-btn.util:disabled{opacity:.3;cursor:default;pointer-events:none;box-shadow:none;border-color:var(--border,#30363d);color:var(--dim,#8b949e)}",
 ".mt-overlay.pause{background:rgba(9,13,20,.78)}",
 ".mt-overlay.pause h3{color:var(--teal,#39d2c0);text-shadow:0 0 12px rgba(57,210,192,.55)}",
-".mt-teacher{max-width:760px;margin:12px auto 0;background:var(--bg2,#161b22);border:1px solid var(--border,#30363d);border-radius:12px;color:var(--fg,#e6edf3);font-family:var(--mono,monospace);font-size:13px}",
+".mt-teacher{width:100%;max-width:760px;margin-top:12px;margin-right:auto;margin-bottom:0;margin-left:0;align-self:flex-start;background:var(--bg2,#161b22);border:1px solid var(--border,#30363d);border-radius:12px;color:var(--fg,#e6edf3);font-family:var(--mono,monospace);font-size:13px}",
 ".mt-teacher>summary{cursor:pointer;padding:10px 14px;color:var(--teal,#39d2c0);letter-spacing:.5px;list-style:none;border-radius:12px}",
 ".mt-teacher>summary::-webkit-details-marker{display:none}",
 ".mt-teacher>summary:hover{color:var(--teal,#39d2c0);text-shadow:0 0 8px rgba(57,210,192,.4)}",
@@ -470,7 +470,7 @@ function applyTeacherLabels(){
   tipsList.innerHTML=html;
  }
  function addTip(){
-  if(!S.task||S.tips.length>=3)return; /* keep the first 3 mistakes, never a 4th */
+  if(!S.task||S.tips.length>=3)return false; /* keep the first 3 mistakes, never a 4th */
   var t=S.task;
   var right=(t.answerIndex===0||t.answerIndex===1||t.answerIndex===2)?t.answerIndex:0;
   S.tips.push({
@@ -485,6 +485,7 @@ function applyTeacherLabels(){
    void tips.offsetWidth;
    tips.classList.add("mt-tips-in");
   }
+  return true;
  }
  function clearTips(){
   S.tips=[];
@@ -774,7 +775,7 @@ function applyTeacherLabels(){
   if(!S.running||S.lock)return;
   S.lock=true;S.streak=0;S.recoverStreak=0;
   S.misses++;
-  addTip();
+  var tipAdded=addTip();
   sfx.bad();
   applyHeight();
   var right=S.task?S.task.answerIndex:0;
@@ -786,7 +787,11 @@ function applyTeacherLabels(){
   fb.textContent="✗ "+ans;fb.className="mt-fb no";
   renderHud();
   if(S.misses>=MAX_MISSES||heightPct()<=0)end();
-  else{clearTimeout(S.nextTimer);S.nextTimer=setTimeout(function(){if(S.running)newBlock()},700)}
+  else{
+   clearTimeout(S.nextTimer);S.nextTimer=setTimeout(function(){if(S.running)newBlock()},700);
+   /* calm reading time: auto-pause right after a new tip was shown (a miss that ends the round stays on Game Over) */
+   if(tipAdded&&S.running&&!S.paused)setPaused(true);
+  }
  }
  function end(){
   S.running=false;clearInterval(S.timer);S.timer=null;

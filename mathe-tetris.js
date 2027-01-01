@@ -108,6 +108,12 @@ var CSS=[
 ".mt-teacher .mt-tbody ol{margin:6px 0;padding-left:20px}",
 ".mt-teacher pre{background:rgba(0,0,0,.4);border:1px solid var(--border,#30363d);border-radius:8px;padding:10px 12px;overflow:auto;margin:8px 0}",
 ".mt-teacher code{color:var(--teal,#39d2c0);font-family:var(--mono,monospace);font-size:12px}",
+".mt-speed-group{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 0 10px}",
+".mt-speed-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid var(--border,#30363d);border-radius:999px;padding:4px 12px;font-family:var(--mono,monospace);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim,#8b949e);cursor:pointer;transition:border-color .12s,color .12s,box-shadow .12s,background .12s}",
+".mt-speed-pill:hover{border-color:var(--teal,#39d2c0);color:var(--teal,#39d2c0)}",
+".mt-speed-pill.on{border-color:var(--teal,#39d2c0);color:var(--teal,#39d2c0);background:rgba(57,210,192,.08);box-shadow:0 0 10px rgba(57,210,192,.28);text-shadow:0 0 8px rgba(57,210,192,.4)}",
+".mt-speed-pill input{accent-color:var(--teal,#39d2c0);margin:0;width:13px;height:13px;cursor:pointer;flex:none}",
+".mt-speed-pill input:focus-visible{outline:2px solid var(--teal,#39d2c0);outline-offset:2px}",
  "@media(max-width:760px){.mt-field{height:min(480px,58vh);transition:none}.mt-badge{letter-spacing:2px;font-size:12px}.mt-score{font-size:22px}}",
 "@media(prefers-reduced-motion:reduce){.mt-block.mt-bump,.mt-score.mt-pop,.mt-console.mt-shake,.mt-record{animation:none}.mt-beam,.mt-field{transition:none}.mt-pop-txt{animation:mt-fade 1s forwards}}",
 "@keyframes mt-fade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}"
@@ -171,6 +177,10 @@ var sfx={
  over:function(){tone(392,0.16,"triangle",0.07);tone(330,0.16,"triangle",0.07,0.17);tone(262,0.16,"triangle",0.07,0.34);tone(196,0.3,"triangle",0.07,0.51)},
  start:function(){tone(440,0.09,"square",0.06);tone(660,0.12,"square",0.06,0.1)}
 };
+/* ---- selectable player speed levels (persisted in localStorage) ---- */
+var SPEED_FACTORS={beginner:0.1,advanced:0.2,professional:1.0}; /* 10\u00D7 / 5\u00D7 slower than the professional baseline */
+var SPEED_KEY="mathLabTetrisSpeed";
+var mountCount=0;
 function mount(config){
  var cfg=config||{};
  var container=typeof cfg.container==="string"?document.querySelector(cfg.container):cfg.container;
@@ -182,6 +192,9 @@ function mount(config){
  var L=labelsFn()||{};
  var S={score:0,streak:0,misses:0,recoverStreak:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false,paused:false};
  try{S.best=Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0)}catch(e){S.best=0}
+ var speed0="professional";
+ try{var sv0=localStorage.getItem(SPEED_KEY);if(sv0==="beginner"||sv0==="advanced"||sv0==="professional")speed0=sv0}catch(e){}
+ S.speed=speed0;
  var pack=null,packQueue=[],packPos=0;
  var RM=false;
  function checkRM(){RM=reducedMotion()}
@@ -218,6 +231,24 @@ function mount(config){
  side.appendChild(rowline);side.appendChild(lvlbox);
  hud.appendChild(scorebox);hud.appendChild(side);
  console_.appendChild(hud);
+ /* ---- speed level selector (radio pills, applied instantly) ---- */
+ mountCount++;
+ var spdBar=el("div","mt-speed-group");
+ spdBar.setAttribute("role","radiogroup");
+ spdBar.setAttribute("aria-label","Speed");
+ var spdInputs=[],spdTxts=[];
+ var spdDefs=[["beginner","speedBeginner","Beginner"],["advanced","speedAdvanced","Advanced"],["professional","speedProfessional","Professional"]];
+ for(var si=0;si<spdDefs.length;si++){
+  var pill=el("label","mt-speed-pill");
+  var pinp=document.createElement("input");
+  pinp.type="radio";pinp.name="mt-speed-"+mountCount;pinp.value=spdDefs[si][0];
+  pinp.addEventListener("change",function(){setSpeed(this.value)});
+  var ptxt=el("span",null,spdDefs[si][2]);
+  pill.appendChild(pinp);pill.appendChild(ptxt);
+  spdBar.appendChild(pill);
+  spdInputs.push(pinp);spdTxts.push(ptxt);
+ }
+ console_.appendChild(spdBar);
  /* ---- playfield ---- */
  var field=el("div","mt-field");
  field.appendChild(el("div","mt-lanes"));
@@ -331,6 +362,7 @@ function mount(config){
   setBadge();
   applyUtilLabels();
   applyTeacherLabels();
+  applySpeedLabels();
   if(!S.running)showOverlay(false);
  }
  /* ---- teacher task-pack (custom .json) handling ---- */
@@ -354,7 +386,26 @@ function mount(config){
   btnSound.setAttribute("aria-label",btnSound.title);
   btnSound.setAttribute("aria-pressed",on?"false":"true");
  }
- function applyTeacherLabels(){
+ /* ---- speed level: persisted choice, applied instantly (fallStep reads S.speed each tick) ---- */
+ function setSpeed(v){
+  if(!SPEED_FACTORS[v])return;
+  S.speed=v;
+  try{localStorage.setItem(SPEED_KEY,v)}catch(e){}
+  updateSpeedUI();
+ }
+ function updateSpeedUI(){
+  for(var i=0;i<spdInputs.length;i++){
+   var on=spdInputs[i].value===S.speed;
+   spdInputs[i].checked=on;
+   spdInputs[i].parentNode.classList.toggle("on",on);
+  }
+ }
+ function applySpeedLabels(){
+  var names=[packLabel("speedBeginner","Beginner"),packLabel("speedAdvanced","Advanced"),packLabel("speedProfessional","Professional")];
+  for(var i=0;i<spdTxts.length;i++)spdTxts[i].textContent=names[i];
+  updateSpeedUI();
+ }
+function applyTeacherLabels(){
   tsum.textContent=(teacher.open?"\u25BE ":"\u25B8 ")+packLabel("teacherTitle","F\u00FCr Lehrpersonen: Eigene Aufgaben (.json) erstellen");
   btnTpl2.textContent=packLabel("teacherDownload","\u21E9 Vorlage herunterladen");
  }
@@ -566,7 +617,10 @@ function mount(config){
  /* Level 1 ≈ 12 s top-to-bottom; smooth acceleration, capped so it stays playable. */
  function fallStep(){
   var step=Math.min(3+(S.level-1)*0.6,7.5);
+  /* the selected speed level scales the normal fall speed (professional 1x =
+     original baseline, advanced 0.2x, beginner 0.1x); fast drop stays brisk */
   if(S.fast)step=Math.max(step,30);
+  else step*=SPEED_FACTORS[S.speed]||1;
   if(RM)step*=0.6;
   return step;
  }
@@ -717,7 +771,7 @@ function mount(config){
  /* ---- public API ---- */
  renderHud();renderSlots();
  ctrls.textContent=L.controls||"";
- applyPackLabels();setBadge();applyUtilLabels();applyTeacherLabels();
+ applyPackLabels();setBadge();applyUtilLabels();applyTeacherLabels();applySpeedLabels();
  showOverlay(false);
  return{
   refreshLabels:function(){renderLabels()},

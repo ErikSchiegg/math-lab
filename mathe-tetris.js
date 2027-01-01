@@ -84,6 +84,10 @@ var CSS=[
 ".mt-btn:active{transform:translateY(3px);border-bottom-width:1px;box-shadow:none}",
 ".mt-btn.primary{background:linear-gradient(180deg,var(--teal,#39d2c0),#2aa89a);border-color:var(--teal,#39d2c0);color:var(--bg,#0d1117);font-weight:bold;padding:12px 26px;font-size:15px;letter-spacing:1px}",
 ".mt-ctrls{color:var(--dim,#8b949e);font-size:12px;text-align:center;margin-top:10px;font-family:var(--mono,monospace)}",
+".mt-actions{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}",
+".mt-btn.mini{font-size:12px;padding:7px 12px;min-width:0;min-height:0;border-bottom-width:2px;border-radius:9px;color:var(--dim,#8b949e)}",
+".mt-btn.mini:hover{color:var(--teal,#39d2c0);border-color:var(--teal,#39d2c0)}",
+".mt-badge .mt-packchip{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--gold,#e3b341);border-radius:999px;color:var(--gold,#e3b341);font-size:10px;letter-spacing:1px;vertical-align:middle;text-shadow:none}",
 ".mt-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(9,13,20,.92);text-align:center;padding:16px}",
 ".mt-overlay h3{color:var(--red,#f85149);font-size:22px;margin:0;font-family:var(--mono,monospace);letter-spacing:2px;text-shadow:0 0 12px rgba(248,81,73,.5)}",
 ".mt-overlay .mt-final{font-size:32px;color:var(--teal,#39d2c0);font-family:var(--mono,monospace);text-shadow:0 0 14px rgba(57,210,192,.6)}",
@@ -146,6 +150,7 @@ var sfx={
  },
  bad:function(){tone(220,0.28,"sawtooth",0.07,0,110)},
  recover:function(){tone(587,0.08,"triangle",0.055);tone(784,0.08,"triangle",0.055,0.07);tone(1175,0.13,"triangle",0.05,0.14)},
+ bonus:function(){var n=[523,659,784,1047,1319];for(var i=0;i<n.length;i++)tone(n[i],0.12,"triangle",0.06,i*0.07);tone(2093,0.22,"sine",0.035,0.36);tone(1568,0.2,"sine",0.03,0.44)},
  lvl:function(){tone(523,0.09,"square",0.06);tone(659,0.09,"square",0.06,0.09);tone(784,0.14,"square",0.06,0.18)},
  over:function(){tone(392,0.16,"triangle",0.07);tone(330,0.16,"triangle",0.07,0.17);tone(262,0.16,"triangle",0.07,0.34);tone(196,0.3,"triangle",0.07,0.51)},
  start:function(){tone(440,0.09,"square",0.06);tone(660,0.12,"square",0.06,0.1)}
@@ -161,6 +166,7 @@ function mount(config){
  var L=labelsFn()||{};
  var S={score:0,streak:0,misses:0,recoverStreak:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
  try{S.best=Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0)}catch(e){S.best=0}
+ var pack=null,packQueue=[],packPos=0;
  var RM=false;
  function checkRM(){RM=reducedMotion()}
  checkRM();
@@ -169,7 +175,8 @@ function mount(config){
  var console_=el("div","mt-console");
  var topbar=el("div","mt-topbar");
  topbar.appendChild(el("span","mt-led"));
- topbar.appendChild(el("span","mt-badge","MATH-TETRIS"));
+ var badge=el("span","mt-badge","MATH-TETRIS");
+ topbar.appendChild(badge);
  topbar.appendChild(el("span","mt-led dim"));
  console_.appendChild(topbar);
  /* ---- HUD scoreboard ---- */
@@ -228,6 +235,15 @@ function mount(config){
  console_.appendChild(ctl);
  var ctrls=el("p","mt-ctrls","");
  console_.appendChild(ctrls);
+ /* ---- teacher task-pack actions: import .json / clear / download template ---- */
+ var actions=el("div","mt-actions");
+ var btnLoad=el("button","mt-btn mini","");btnLoad.type="button";
+ var fileInput=document.createElement("input");
+ fileInput.type="file";fileInput.accept=".json,application/json";fileInput.style.display="none";
+ var btnClear=el("button","mt-btn mini","");btnClear.type="button";btnClear.style.display="none";
+ var btnTpl=el("button","mt-btn mini","");btnTpl.type="button";
+ actions.appendChild(btnLoad);actions.appendChild(fileInput);actions.appendChild(btnClear);actions.appendChild(btnTpl);
+ console_.appendChild(actions);
  container.appendChild(console_);
  /* ---- rendering ---- */
  function multiplier(){return S.streak>=10?4:S.streak>=5?3:S.streak>=2?2:1}
@@ -261,7 +277,93 @@ function mount(config){
   L=labelsFn()||{};
   renderHud();
   ctrls.textContent=L.controls||"";
+  applyPackLabels();
+  setBadge();
   if(!S.running)showOverlay(false);
+ }
+ /* ---- teacher task-pack (custom .json) handling ---- */
+ function packLabel(k,fb){var v=L[k];return (typeof v==="string"&&v)?v:fb}
+ function applyPackLabels(){
+  btnLoad.textContent=packLabel("loadJson","\uD83D\uDCC2 Aufgaben (.json)");
+  btnClear.textContent=packLabel("clearJson","\u2715 Standard");
+  btnTpl.textContent=packLabel("template","\u21E9 Vorlage");
+ }
+ function setBadge(){
+  if(pack){
+   badge.textContent=pack.title;
+   badge.appendChild(el("span","mt-packchip",String(pack.tasks.length)));
+   badge.title=pack.title+" \u00B7 "+pack.tasks.length;
+  }else{
+   badge.textContent="MATH-TETRIS";
+   badge.title="";
+  }
+ }
+ function shuffleQueue(){
+  packQueue=pack.tasks.map(function(_,i){return i});
+  for(var i=packQueue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=packQueue[i];packQueue[i]=packQueue[j];packQueue[j]=t}
+  packPos=0;
+ }
+ function nextPackTask(){
+  if(!pack||!pack.tasks.length)return null;
+  if(packPos>=packQueue.length)shuffleQueue();
+  var src=pack.tasks[packQueue[packPos++]];
+  var order=[0,1,2];
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
+  var choices=[],ans=0;
+  for(var k=0;k<3;k++){choices[k]=src.choices[order[k]];if(order[k]===src.answerIndex)ans=k}
+  return {prompt:src.prompt,choices:choices,answerIndex:ans};
+ }
+ function validatePack(data){
+  if(!data||typeof data!=="object"||Array.isArray(data))return {error:"format"};
+  var tasks=data.tasks;
+  if(!Array.isArray(tasks)||tasks.length===0)return {error:"tasks"};
+  for(var i=0;i<tasks.length;i++){
+   var t=tasks[i];
+   if(!t||typeof t!=="object"||Array.isArray(t))return {error:"task",i:i};
+   if(typeof t.prompt!=="string"||!t.prompt.trim())return {error:"prompt",i:i};
+   if(!Array.isArray(t.choices)||t.choices.length!==3)return {error:"choices",i:i};
+   if(!(t.answerIndex===0||t.answerIndex===1||t.answerIndex===2))return {error:"answer",i:i};
+  }
+  var title=(typeof data.title==="string"&&data.title.trim())?data.title.trim():"Aufgaben";
+  return {title:title,tasks:tasks};
+ }
+ function loadPackFile(file){
+  if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+   var data;
+   try{data=JSON.parse(String(rd.result))}
+   catch(e){fb.textContent=packLabel("packError","\u2717 Ung\u00FCltiges Aufgaben-JSON");fb.className="mt-fb no";return}
+   var v=validatePack(data);
+   if(v.error){fb.textContent=packLabel("packError","\u2717 Ung\u00FCltiges Aufgaben-JSON");fb.className="mt-fb no";return}
+   pack={title:v.title,tasks:v.tasks};
+   shuffleQueue();
+   btnClear.style.display="";
+   setBadge();
+   fb.textContent=packLabel("packLoaded","\u2713 {title} ({n})").replace("{title}",pack.title).replace("{n}",String(pack.tasks.length));
+   fb.className="mt-fb ok";
+  };
+  rd.onerror=function(){fb.textContent=packLabel("packError","\u2717 Ung\u00FCltiges Aufgaben-JSON");fb.className="mt-fb no"};
+  rd.readAsText(file);
+ }
+ function clearPack(){
+  pack=null;packQueue=[];packPos=0;
+  btnClear.style.display="none";
+  setBadge();
+ }
+ function downloadTemplate(){
+  var tpl={title:"Hausaufgaben",tasks:[
+   {prompt:"1/2 + 1/4 = ?",choices:["2/6","3/4","2/4"],answerIndex:1},
+   {prompt:"3/4 - 1/2 = ?",choices:["1/4","2/2","1/8"],answerIndex:0},
+   {prompt:"2/3 \u00D7 3/4 = ?",choices:["6/7","1/2","5/6"],answerIndex:1}
+  ]};
+  try{
+   var blob=new Blob([JSON.stringify(tpl,null,2)],{type:"application/json"});
+   var url=URL.createObjectURL(blob);
+   var a=el("a");a.href=url;a.download="mathe-tetris-vorlage.json";
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},0);
+  }catch(e){}
  }
  /* Shrinking-playfield geometry: every wrong answer removes 10 % of the
     initial field height (MAX_MISSES misses ⇒ 0 % ⇒ game over); the landing
@@ -329,7 +431,7 @@ function mount(config){
  /* ---- game flow ---- */
  function newBlock(){
   clearTimeout(S.nextTimer);S.nextTimer=null;
-  S.task=genFn(S.level)||{prompt:"? + ? = ?",choices:[0,1,2],answerIndex:0};
+  S.task=(pack?nextPackTask():null)||genFn(S.level)||{prompt:"? + ? = ?",choices:[0,1,2],answerIndex:0};
   S.y=-80;S.col=1;S.lock=false;S.fast=false;
   card.textContent=S.task.prompt;
   fb.textContent="";fb.className="mt-fb";
@@ -404,15 +506,17 @@ function mount(config){
     sfx.lvl();
    }
    /* 3-correct-in-a-row recovery: each 3rd consecutive correct answer while
-      the field is damaged restores 10 % height (one miss forgiven). */
+      the field is damaged restores 10 % height (one miss forgiven), slows the fall by one level. */
    if(S.misses>0){
     S.recoverStreak++;
     if(S.recoverStreak>=3){
      S.recoverStreak=0;
      S.misses=Math.max(0,S.misses-1);
      applyHeight();
-     popup(L.recover||"\u25B2 +10%","gold",mid,Math.max(40,S.y-12));
+     S.level=Math.max(1,S.level-1);
+     popup(packLabel("recover","\u25B2 +10% \u00B7 SPEED \u22121"),"gold",mid,Math.max(40,S.y-12));
      sfx.recover();
+     sfx.bonus();
     }
    }
    popScore();
@@ -474,9 +578,15 @@ function mount(config){
   else if(e.key==="ArrowDown"||e.key===" "||e.key==="Spacebar"){e.preventDefault();fastDrop()}
  }
  document.addEventListener("keydown",onKey);
+ /* ---- teacher task-pack actions ---- */
+ btnLoad.addEventListener("click",function(){fileInput.click()});
+ fileInput.addEventListener("change",function(){if(this.files&&this.files[0])loadPackFile(this.files[0]);this.value=""});
+ btnClear.addEventListener("click",clearPack);
+ btnTpl.addEventListener("click",downloadTemplate);
  /* ---- public API ---- */
  renderHud();renderSlots();
  ctrls.textContent=L.controls||"";
+ applyPackLabels();setBadge();
  showOverlay(false);
  return{
   refreshLabels:function(){renderLabels()},

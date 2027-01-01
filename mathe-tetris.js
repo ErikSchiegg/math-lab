@@ -92,7 +92,23 @@ var CSS=[
 ".mt-overlay h3{color:var(--red,#f85149);font-size:22px;margin:0;font-family:var(--mono,monospace);letter-spacing:2px;text-shadow:0 0 12px rgba(248,81,73,.5)}",
 ".mt-overlay .mt-final{font-size:32px;color:var(--teal,#39d2c0);font-family:var(--mono,monospace);text-shadow:0 0 14px rgba(57,210,192,.6)}",
 ".mt-overlay .mt-sub{color:var(--dim,#8b949e);font-size:13px;font-family:var(--mono,monospace)}",
-"@media(max-width:760px){.mt-field{height:min(480px,58vh);transition:none}.mt-badge{letter-spacing:2px;font-size:12px}.mt-score{font-size:22px}}",
+".mt-util{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}",
+".mt-btn.util{font-size:15px;padding:6px 13px;min-width:0;min-height:0;border-bottom-width:2px;border-radius:9px;color:var(--dim,#8b949e);line-height:1}",
+".mt-btn.util:hover{color:var(--teal,#39d2c0);border-color:var(--teal,#39d2c0);box-shadow:0 0 10px rgba(57,210,192,.25)}",
+".mt-btn.util:disabled{opacity:.3;cursor:default;pointer-events:none;box-shadow:none;border-color:var(--border,#30363d);color:var(--dim,#8b949e)}",
+".mt-overlay.pause{background:rgba(9,13,20,.78)}",
+".mt-overlay.pause h3{color:var(--teal,#39d2c0);text-shadow:0 0 12px rgba(57,210,192,.55)}",
+".mt-teacher{max-width:760px;margin:12px auto 0;background:var(--bg2,#161b22);border:1px solid var(--border,#30363d);border-radius:12px;color:var(--fg,#e6edf3);font-family:var(--mono,monospace);font-size:13px}",
+".mt-teacher>summary{cursor:pointer;padding:10px 14px;color:var(--teal,#39d2c0);letter-spacing:.5px;list-style:none;border-radius:12px}",
+".mt-teacher>summary::-webkit-details-marker{display:none}",
+".mt-teacher>summary:hover{color:var(--teal,#39d2c0);text-shadow:0 0 8px rgba(57,210,192,.4)}",
+".mt-teacher[open]>summary{border-bottom:1px solid var(--border,#30363d);border-bottom-left-radius:0;border-bottom-right-radius:0}",
+".mt-teacher .mt-tbody{padding:10px 16px 16px;color:var(--dim,#8b949e);line-height:1.6}",
+".mt-teacher .mt-tbody b{color:var(--fg,#e6edf3)}",
+".mt-teacher .mt-tbody ol{margin:6px 0;padding-left:20px}",
+".mt-teacher pre{background:rgba(0,0,0,.4);border:1px solid var(--border,#30363d);border-radius:8px;padding:10px 12px;overflow:auto;margin:8px 0}",
+".mt-teacher code{color:var(--teal,#39d2c0);font-family:var(--mono,monospace);font-size:12px}",
+ "@media(max-width:760px){.mt-field{height:min(480px,58vh);transition:none}.mt-badge{letter-spacing:2px;font-size:12px}.mt-score{font-size:22px}}",
 "@media(prefers-reduced-motion:reduce){.mt-block.mt-bump,.mt-score.mt-pop,.mt-console.mt-shake,.mt-record{animation:none}.mt-beam,.mt-field{transition:none}.mt-pop-txt{animation:mt-fade 1s forwards}}",
 "@keyframes mt-fade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}"
 ].join("\n");
@@ -164,7 +180,7 @@ function mount(config){
  var genFn=typeof cfg.generate==="function"?cfg.generate:function(l){return{prompt:l+" + "+l+" = ?",choices:[2*l,l,l+1],answerIndex:0}};
  injectStyles();
  var L=labelsFn()||{};
- var S={score:0,streak:0,misses:0,recoverStreak:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
+ var S={score:0,streak:0,misses:0,recoverStreak:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false,paused:false};
  try{S.best=Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0)}catch(e){S.best=0}
  var pack=null,packQueue=[],packPos=0;
  var RM=false;
@@ -233,6 +249,13 @@ function mount(config){
  var btnR=el("button","mt-btn",'<svg '+MT_ARROW+'><path d="M9 5 L16 12 L9 19"/></svg>');btnR.type="button";btnR.setAttribute("aria-label","right");
  ctl.appendChild(btnL);ctl.appendChild(btnD);ctl.appendChild(btnR);
  console_.appendChild(ctl);
+ /* ---- utility bar: pause / quit / sound ---- */
+ var util=el("div","mt-util");
+ var btnPause=el("button","mt-btn util","\u23F8");btnPause.type="button";
+ var btnQuit=el("button","mt-btn util","\u23F9");btnQuit.type="button";
+ var btnSound=el("button","mt-btn util","\uD83D\uDD0A");btnSound.type="button";
+ util.appendChild(btnPause);util.appendChild(btnQuit);util.appendChild(btnSound);
+ console_.appendChild(util);
  var ctrls=el("p","mt-ctrls","");
  console_.appendChild(ctrls);
  /* ---- teacher task-pack actions: import .json / clear / download template ---- */
@@ -245,6 +268,33 @@ function mount(config){
  actions.appendChild(btnLoad);actions.appendChild(fileInput);actions.appendChild(btnClear);actions.appendChild(btnTpl);
  console_.appendChild(actions);
  container.appendChild(console_);
+ /* ---- collapsible teacher area below the console ---- */
+ var teacher=el("details","mt-teacher");
+ var tsum=el("summary");
+ teacher.appendChild(tsum);
+ var tbody=el("div","mt-tbody");
+ tbody.innerHTML=
+  "<p><b>So erstellst du eigene Aufgaben-Dateien (.json):</b></p>"+
+  "<ol>"+
+   "<li>Die Datei enth\u00E4lt ein <b>\"title\"</b>-Feld und ein <b>\"tasks\"</b>-Array. "+
+   "Jede Aufgabe hat einen <b>\"prompt\"</b>, genau <b>3 \"choices\"</b> "+
+   "und einen <b>\"answerIndex\"</b> mit dem Wert 0, 1 oder 2 (Position der richtigen Antwort).</li>"+
+   "<li>Der Wert von <b>\"title\"</b> erscheint automatisch oben in der Konsole "+
+   "(statt \"MATH-TETRIS\") \u2013 ideal f\u00FCr Klassenname, Thema oder Woche, "+
+   "z.\u00A0B. \"Klasse 5b \u2013 Bruchrechnen\" oder \"Hausaufgaben Woche 12\".</li>"+
+   "<li>Die Antwortm\u00F6glichkeiten werden pro Runde automatisch gemischt; "+
+   "die Aufgaben wiederholen sich in gemischter Reihenfolge, bis <b>\u2715 Standard</b> "+
+   "geklickt wird.</li>"+
+   "<li>Sch\u00FCler laden die Datei \u00FCber <b>\uD83D\uDCC2 Aufgaben (.json)</b> \u2013 "+
+   "funktioniert 100&nbsp;% offline, ohne Server.</li>"+
+  "</ol>"+
+  "<pre><code>{\n  \"title\": \"Klasse 5b \u2013 Bruchrechnen\",\n  \"tasks\": [\n    { \"prompt\": \"1/2 + 1/4 = ?\", \"choices\": [\"2/6\", \"3/4\", \"2/4\"], \"answerIndex\": 1 },\n    { \"prompt\": \"3/4 - 1/2 = ?\", \"choices\": [\"1/4\", \"2/2\", \"1/8\"], \"answerIndex\": 0 }\n  ]\n}</code></pre>";
+ var btnTpl2=el("button","mt-btn mini","");btnTpl2.type="button";
+ btnTpl2.addEventListener("click",downloadTemplate);
+ tbody.appendChild(btnTpl2);
+ teacher.appendChild(tbody);
+ container.appendChild(teacher);
+ teacher.addEventListener("toggle",applyTeacherLabels);
  /* ---- rendering ---- */
  function multiplier(){return S.streak>=10?4:S.streak>=5?3:S.streak>=2?2:1}
  function renderHud(){
@@ -279,6 +329,8 @@ function mount(config){
   ctrls.textContent=L.controls||"";
   applyPackLabels();
   setBadge();
+  applyUtilLabels();
+  applyTeacherLabels();
   if(!S.running)showOverlay(false);
  }
  /* ---- teacher task-pack (custom .json) handling ---- */
@@ -287,6 +339,24 @@ function mount(config){
   btnLoad.textContent=packLabel("loadJson","\uD83D\uDCC2 Aufgaben (.json)");
   btnClear.textContent=packLabel("clearJson","\u2715 Standard");
   btnTpl.textContent=packLabel("template","\u21E9 Vorlage");
+ }
+ function applyUtilLabels(){
+  btnPause.title=packLabel("pause","Pause");
+  btnPause.setAttribute("aria-label",btnPause.title);
+  btnQuit.title=packLabel("quit","Aufh\u00F6ren");
+  btnQuit.setAttribute("aria-label",btnQuit.title);
+  updateSoundBtn();
+ }
+ function updateSoundBtn(){
+  var on=soundOn();
+  btnSound.textContent=on?"\uD83D\uDD0A":"\uD83D\uDD07";
+  btnSound.title=packLabel(on?"soundOn":"soundOff",on?"Ton an":"Ton aus");
+  btnSound.setAttribute("aria-label",btnSound.title);
+  btnSound.setAttribute("aria-pressed",on?"false":"true");
+ }
+ function applyTeacherLabels(){
+  tsum.textContent=(teacher.open?"\u25BE ":"\u25B8 ")+packLabel("teacherTitle","F\u00FCr Lehrpersonen: Eigene Aufgaben (.json) erstellen");
+  btnTpl2.textContent=packLabel("teacherDownload","\u21E9 Vorlage herunterladen");
  }
  function setBadge(){
   if(pack){
@@ -411,6 +481,48 @@ function mount(config){
   bestbox.appendChild(r);
   setTimeout(function(){if(r.parentNode)r.parentNode.removeChild(r)},3200);
  }
+ function showPauseOverlay(){
+  overlay.innerHTML="";
+  overlay.className="mt-overlay pause";
+  overlay.appendChild(el("h3",null,"PAUSE"));
+  var rb=el("button","mt-btn primary",packLabel("resume","\u25B6 Weiter"));rb.type="button";
+  rb.addEventListener("click",function(){setPaused(false)});
+  overlay.appendChild(rb);
+  overlay.style.display="flex";
+ }
+ /* ---- pause / resume / quit ---- */
+ function updatePauseBtn(){
+  btnPause.textContent=S.paused?"\u25B6":"\u23F8";
+  btnPause.title=packLabel(S.paused?"resume":"pause",S.paused?"\u25B6 Weiter":"Pause");
+  btnPause.setAttribute("aria-label",btnPause.title);
+  btnPause.setAttribute("aria-pressed",S.paused?"true":"false");
+  btnPause.disabled=!S.running;
+  btnQuit.disabled=!S.running;
+ }
+ function setPaused(paused){
+  if(!S.running||S.paused===paused)return;
+  S.paused=paused;
+  if(paused){
+   clearTimeout(S.nextTimer);S.nextTimer=null;
+   showPauseOverlay();
+  }else{
+   overlay.className="mt-overlay";
+   hideOverlay();
+   if(S.lock)newBlock(); /* resume during a locked transition so the game never gets stuck */
+  }
+  updatePauseBtn();
+ }
+ /* stop the round cleanly and return to the start overlay (best score already persisted) */
+ function quitToStart(){
+  if(!S.running)return;
+  end(); /* clears timers, resets height, persists best, shows the summary overlay */
+  S.paused=false;
+  block.style.transform="translateY(-80px)";
+  slotEls.forEach(function(b){b.classList.remove("ok","no","hint","lit")});
+  fb.textContent="";fb.className="mt-fb";
+  showOverlay(false);
+  updatePauseBtn();
+ }
  function showOverlay(gameOver){
   overlay.innerHTML="";
   if(gameOver){
@@ -425,7 +537,9 @@ function mount(config){
    sb.addEventListener("click",start);
    overlay.appendChild(sb);
   }
+  overlay.className="mt-overlay";
   overlay.style.display="flex";
+  updatePauseBtn();
  }
  function hideOverlay(){overlay.style.display="none"}
  /* ---- game flow ---- */
@@ -443,7 +557,9 @@ function mount(config){
   S.score=0;S.streak=0;S.misses=0;S.recoverStreak=0;S.correctCount=0;S.level=1;S.running=true;S.record=false;
   field.style.height="";
   S.baseHeight=field.clientHeight||680;
-  hideOverlay();renderHud();newBlock();
+  S.paused=false;
+  overlay.className="mt-overlay";
+  hideOverlay();renderHud();newBlock();updatePauseBtn();
   sfx.start();
   S.timer=setInterval(tick,50);
  }
@@ -455,7 +571,7 @@ function mount(config){
   return step;
  }
  function tick(){
-  if(!S.running||S.lock)return;
+  if(!S.running||S.paused||S.lock)return;
   S.y+=fallStep();
   place();
   if(S.y>=landY()){
@@ -465,12 +581,12 @@ function mount(config){
   }
  }
  function fastDrop(){
-  if(!S.running||S.lock)return;
+  if(!S.running||S.paused||S.lock)return;
   S.fast=true;
   sfx.move();
  }
  function move(d){
-  if(!S.running||S.lock)return;
+  if(!S.running||S.paused||S.lock)return;
   var next=Math.max(0,Math.min(2,S.col+d));
   if(next===S.col)return;
   S.col=next;
@@ -564,13 +680,19 @@ function mount(config){
   var t=e.target;
   var b=t&&t.closest?t.closest(".mt-slot"):null;
   if(!b)return;
-  if(!S.running||S.lock)return;
+  if(!S.running||S.paused||S.lock)return;
   var col=parseInt(b.dataset.mtCol,10);
   if(S.col!==col){S.col=col;place()}
   resolve(col);
  });
  function onKey(e){
-  if(!S.running||S.lock)return;
+  if(!S.running)return;
+  if(S.paused){
+   if(e.key==="p"||e.key==="P"||e.key==="Escape"){e.preventDefault();setPaused(false)}
+   return;
+  }
+  if(e.key==="p"||e.key==="P"||e.key==="Escape"){e.preventDefault();setPaused(true);return}
+  if(S.lock)return;
   if(e.repeat)return; /* ignore OS auto-repeat (esp. for fast drop) */
   if(container.offsetParent===null)return; /* only act while visible/active */
   if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
@@ -583,10 +705,19 @@ function mount(config){
  fileInput.addEventListener("change",function(){if(this.files&&this.files[0])loadPackFile(this.files[0]);this.value=""});
  btnClear.addEventListener("click",clearPack);
  btnTpl.addEventListener("click",downloadTemplate);
+ /* ---- utility bar: pause / quit / sound ---- */
+ btnPause.addEventListener("click",function(){setPaused(!S.paused)});
+ btnQuit.addEventListener("click",quitToStart);
+ btnSound.addEventListener("click",function(){
+  try{localStorage.setItem("mathLabSound",soundOn()?"off":"on")}catch(e){}
+  updateSoundBtn();
+  if(typeof window.updateSoundButton==="function")window.updateSoundButton();
+  if(soundOn())tone(880,0.07,"triangle",0.04);
+ });
  /* ---- public API ---- */
  renderHud();renderSlots();
  ctrls.textContent=L.controls||"";
- applyPackLabels();setBadge();
+ applyPackLabels();setBadge();applyUtilLabels();applyTeacherLabels();
  showOverlay(false);
  return{
   refreshLabels:function(){renderLabels()},

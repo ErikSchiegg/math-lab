@@ -178,7 +178,7 @@ var sfx={
  start:function(){tone(440,0.09,"square",0.06);tone(660,0.12,"square",0.06,0.1)}
 };
 /* ---- selectable player speed levels (persisted in localStorage) ---- */
-var SPEED_FACTORS={beginner:0.1,advanced:0.2,professional:1.0}; /* 10\u00D7 / 5\u00D7 slower than the professional baseline */
+var SPEED_FACTORS={beginner:1/6,advanced:1/3,professional:1.0}; /* 6\u00D7 / 3\u00D7 slower than the professional baseline */
 var SPEED_KEY="mathLabTetrisSpeed";
 var mountCount=0;
 function mount(config){
@@ -616,7 +616,7 @@ function applyTeacherLabels(){
  function fallStep(){
   var step=Math.min(3+(S.level-1)*0.6,7.5);
   /* the selected speed level scales the normal fall speed (professional 1x =
-     original baseline, advanced 0.2x, beginner 0.1x); fast drop stays brisk */
+     original baseline, advanced 1/3x, beginner 1/6x); fast drop stays brisk */
   if(S.fast)step=Math.max(step,30);
   else step*=SPEED_FACTORS[S.speed]||1;
   if(RM)step*=0.6;

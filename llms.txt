@@ -4,6 +4,14 @@
 
 **Kurzfassung (Deutsch):** Math Lab (von Erik Schiegg) – 21 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
 
+## Lizenz / Licensing
+
+- **Free for individuals / Für Privatpersonen:** Anyone can use Math Lab free of charge. Optionally, individuals can sponsor a class in a low-income country for **29 CHF** („Sponsor a Class“).
+- **Commercial schools / Kommerzielle Schulen:** Only commercial schools pay a **one-time license fee per student** (PPP-adjusted by country, Tier 1–7 + EU flat rate) – see [pricing.html](https://erikschiegg.github.io/math-lab/pricing.html).
+- **Sponsorship letter templates (PDF):** [DE](https://erikschiegg.github.io/math-lab/ppp_financing_letters/Musterbrief%20Finanzierung%20f%C3%BCr%20finanzschwache%20L%C3%A4nder.pdf) · [EN](https://erikschiegg.github.io/math-lab/ppp_financing_letters/Sample%20Letter%20Funding%20for%20Low-Income%20Countries.pdf) · [FR](https://erikschiegg.github.io/math-lab/ppp_financing_letters/Lettre%20type%20Financement%20pour%20les%20pays%20%C3%A0%20faibles%20revenus.pdf)
+- **mathe-tetris.js:** Retro-arcade math game framework integrated into 19 trainer modules, including teacher `.json` task-pack import.
+- All pages are listed in [sitemap.xml](https://erikschiegg.github.io/math-lab/sitemap.xml); crawler rules: [robots.txt](https://erikschiegg.github.io/math-lab/robots.txt).
+
 ## Features
 
 - 100% offline – every trainer is a self-contained single HTML file (no server, no build step, no dependencies)

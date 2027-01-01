@@ -6,12 +6,26 @@
 
 Free, ad-free, offline-ready math trainers built as single-file HTML apps — inspired by the Swiss secondary-school reference (*DMK/DPK Formeln und Tafeln*). Runs entirely in the browser with no trackers, cookies, or backend.
 
+## Lizenz & Nutzung (Licensing & Usage)
+
+- **Für Privatpersonen:** Alle Privatpersonen können das **math-lab** einfach so kostenlos nutzen. Wer möchte, kann als Privatperson freiwillig eine Klasse in einem einkommensschwachen Land für **29 CHF** mit dem math-lab ausrüsten („Sponsor a Class“).
+- **Für kommerziell nutzende Schulen:** Nur für kommerziell nutzende Schulen wird eine **einmalige Lizenzgebühr pro Schüler** fällig – siehe Preistabelle in [`pricing.html`](pricing.html) (kaufkraftbasiert nach dem PPP-Prinzip).
+
+**„Sponsor a Class“ – Musterbriefe für finanzschwache Länder** (zum Weitergeben an NGOs, Rotary-/Lions-Clubs und Förderkommissionen):
+
+- 🇩🇪 [Musterbrief Finanzierung für finanzschwache Länder (DE, PDF)](ppp_financing_letters/Musterbrief%20Finanzierung%20f%C3%BCr%20finanzschwache%20L%C3%A4nder.pdf)
+- 🇬🇧 [Sample Letter: Funding for Low-Income Countries (EN, PDF)](ppp_financing_letters/Sample%20Letter%20Funding%20for%20Low-Income%20Countries.pdf)
+- 🇫🇷 [Lettre type Financement pour les pays à faibles revenus (FR, PDF)](ppp_financing_letters/Lettre%20type%20Financement%20pour%20les%20pays%20%C3%A0%20faibles%20revenus.pdf)
+
+Alle Seiten sind über [`sitemap.xml`](sitemap.xml) indexiert; Crawler-Regeln steht in [`robots.txt`](robots.txt).
+
 ## Key Features
 
 - **Multilingual by design (8 languages):** Built-in German and English plus downloadable JSON packs for French, Italian, Spanish, Ukrainian, Portuguese (Brazil), and Japanese. Language selection carries across modules via URL parameter (`?lang=`) and `localStorage`.
 - **Easy community translations:** Download the full English template (`lang/all-en-template.json`) together with `TRANSLATION_GUIDE.txt` (including a ready-to-use AI prompt) and install custom language files directly in the browser.
 - **Playful, adaptive didactics:** Clear fundamentals with inline SVG diagrams, quick-check quizzes, a 3-stage hint system (strategy → first step → solution path), offline Web Audio sound feedback, daily challenges, streaks, and badges. Progress automatically adapts levels up and down.
 - **Teacher Mode (printable worksheets):** Generate clean, black-on-white print/PDF worksheets with selectable topics, difficulty levels, task counts, optional name/date lines, and a separate answer sheet on page 2.
+- **Mathe-Tetris arcade framework (`mathe-tetris.js`):** A retro-arcade math game integrated into all 19 trainer modules — falling pieces with math tasks, adaptive speed, combos, and Web-Audio sfx. Teachers can import their own task packs as `.json` files.
 - **Privacy first:** All progress and settings stay strictly local in your browser (`localStorage`).
 
 ## Modules (21)

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<title>Math Lab – Preise für kommerziell nutzende Schulen</title>
+<meta name="description" content="Preise für kommerziell nutzende Schulen: einmalige Lizenzgebühr pro Schüler, kaufkraftbasiert (PPP) – plus „Sponsor a Class“-Musterbriefe für finanzschwache Länder.">
+<meta property="og:title" content="Math Lab – Preise für kommerziell nutzende Schulen">
+<meta property="og:description" content="Einmalige Lizenzgebühr pro Schüler (kaufkraftbasiert, PPP). Privatpersonen nutzen Math Lab kostenlos – freiwilliges Klassen-Sponsoring über 29 CHF.">
+<meta property="og:url" content="https://erikschiegg.github.io/math-lab/pricing.html">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;
+  --fg:#e6edf3;--dim:#8b98b8;
+  --green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;
+  --orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;
+  --teal:#39d2c0;--gold:#e3b341;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),
+    radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),
+    var(--bg);
+  color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;
+  min-height:100vh;min-height:100dvh
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:rgba(88,166,255,.35)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 18px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.topbar a{font-size:13px}
+h1{
+  font-size:26px;line-height:1.25;margin-bottom:6px;
+  background:linear-gradient(90deg,var(--green2),var(--teal),var(--blue),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.sub{color:var(--dim);font-size:13px;margin-bottom:26px}
+h2{font-size:18px;margin:34px 0 12px;color:var(--fg)}
+h2 .hint{font-size:12px;color:var(--dim);font-weight:normal}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px}
+.notice{border-left:4px solid var(--green)}
+.notice p{margin-bottom:10px}
+.notice p:last-child{margin-bottom:0}
+.notice .tag{display:inline-block;font-size:12px;font-weight:bold;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.tag.free{background:rgba(63,185,80,.15);color:var(--green2);border:1px solid rgba(63,185,80,.4)}
+.tag.paid{background:rgba(240,136,62,.12);color:var(--orange);border:1px solid rgba(240,136,62,.4)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.legend span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg3);color:var(--dim)}
+.legend b{color:var(--fg)}
+.filterbar{margin:14px 0 10px}
+.filterbar input{
+  width:100%;max-width:420px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);
+  font-family:var(--mono);font-size:14px;padding:9px 12px;border-radius:8px
+}
+.filterbar input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+thead th{
+  position:sticky;top:0;background:var(--bg3);color:var(--dim);font-size:12px;text-transform:uppercase;
+  letter-spacing:.04em;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap
+}
+tbody td{padding:8px 12px;border-bottom:1px solid rgba(46,58,82,.55);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(88,166,255,.05)}
+td.code{font-weight:bold;color:var(--dim);white-space:nowrap;width:52px}
+td.price{text-align:right;white-space:nowrap;font-weight:bold;color:var(--fg);width:120px}
+thead th:nth-child(4){text-align:right}
+.tier{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.t1{color:var(--red);border-color:rgba(248,81,73,.45);background:rgba(248,81,73,.10)}
+.teu{color:var(--blue);border-color:rgba(88,166,255,.45);background:rgba(88,166,255,.10)}
+.t2{color:var(--purple);border-color:rgba(188,140,255,.45);background:rgba(188,140,255,.10)}
+.t3{color:var(--gold);border-color:rgba(227,179,65,.45);background:rgba(227,179,65,.10)}
+.t4{color:var(--orange);border-color:rgba(240,136,62,.45);background:rgba(240,136,62,.10)}
+.t5{color:var(--yellow);border-color:rgba(210,153,34,.45);background:rgba(210,153,34,.10)}
+.t6{color:var(--teal);border-color:rgba(57,210,192,.45);background:rgba(57,210,192,.10)}
+.t7{color:var(--green2);border-color:rgba(86,211,100,.45);background:rgba(63,185,80,.10)}
+.note{font-size:12px;color:var(--dim);margin-top:10px}
+.sponsor{border-left:4px solid var(--gold)}
+.sponsor ul{list-style:none;margin-top:12px}
+.sponsor li{margin-bottom:10px}
+.sponsor li a{
+  display:inline-block;background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:8px 14px;font-size:14px
+}
+.sponsor li a:hover{border-color:var(--gold);text-decoration:none}
+.sponsor .flag{margin-right:8px}
+.foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--dim)}
+.foot a{color:var(--dim)}
+.foot a:hover{color:var(--blue)}
+@media (max-width:640px){
+  h1{font-size:21px}
+  td.price{width:86px}
+  .tier{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="index.html">← Zurück zu Math Lab</a>
+    <a href="https://github.com/sponsors/ErikSchiegg">♥ GitHub Sponsors</a>
+  </div>
+  <h1>Preise für kommerziell nutzende Schulen</h1>
+  <p class="sub">Math Lab – 21 interaktive Mathe-Trainer (DMK/DPK), 8 Sprachen, offlinefähig. Einmalige Lizenzgebühr pro Schüler – kaufkraftbasiert nach dem PPP-Prinzip (Purchasing Power Parity).</p>
+  <div class="card notice">
+    <p><span class="tag free">Privatpersonen</span>Alle Privatpersonen können das <strong>math-lab</strong> einfach so kostenlos nutzen. Wer möchte, kann als Privatperson freiwillig eine Klasse in einem einkommensschwachen Land für <strong>29 CHF</strong> mit dem math-lab ausrüsten („Sponsor a Class“ – siehe Musterbriefe unten).</p>
+    <p><span class="tag paid">Kommerzielle Schulen</span>Nur für kommerziell nutzende Schulen wird eine <strong>einmalige Lizenzgebühr pro Schüler</strong> fällig – siehe Preistabelle unten. Der Preis pro Land ist an die lokale Kaufkraft angepasst (PPP).</p>
+  </div>
+
+  <h2>Preistabelle – Einmalpreis pro Schüler <span class="hint">(alle Preise in CHF, einmalig, kein Abo)</span></h2>
+  <div class="legend">
+    <span><b>Tier 1</b> – Sehr hoch (Nicht-EU): 14,90</span>
+    <span><b>EU</b> – Einheitspreis: 12,90</span>
+    <span><b>Tier 2</b> – Hoch: 11,90</span>
+    <span><b>Tier 3</b> – Gehoben mittel: 8,90</span>
+    <span><b>Tier 4</b> – Mittel: 5,90</span>
+    <span><b>Tier 5</b> – Unteres Mittel: 3,90</span>
+    <span><b>Tier 6</b> – Niedrig: 1,90</span>
+    <span><b>Tier 7</b> – Sehr niedrig: 0,90</span>
+  </div>
+  <div class="filterbar">
+    <input type="search" id="tblFilter" placeholder="Land oder ISO-Code filtern …" aria-label="Tabelle filtern">
+  </div>
+  <div class="tablewrap">
+<table id="pppTable">
+  <thead>
+    <tr>
+      <th>ISO</th>
+      <th>Land</th>
+      <th>Preisgruppe</th>
+      <th style="text-align: right;">Einmalpreis / Schüler</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- TIER 1 (Nicht-EU): 14,90 -->
+    <tr><td class="code">AD</td><td>Andorra</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">AU</td><td>Australien</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">BN</td><td>Brunei</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">IS</td><td>Island</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">CA</td><td>Kanada</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">QA</td><td>Katar</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">LI</td><td>Liechtenstein</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">MC</td><td>Monaco</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">NO</td><td>Norwegen</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">SM</td><td>San Marino</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">SA</td><td>Saudi-Arabien</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">CH</td><td>Schweiz</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">SG</td><td>Singapur</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">KR</td><td>Südkorea</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">TW</td><td>Taiwan</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">AE</td><td>Vereinigte Arabische Emirate</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">US</td><td>Vereinigte Staaten</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+    <tr><td class="code">GB</td><td>Vereinigtes Königreich</td><td><span class="tier t1">Tier 1 – Sehr hoch (Nicht-EU)</span></td><td class="price">14,90</td></tr>
+
+    <!-- EU-EINHEITSPREIS (27 Mitgliedstaaten): 12,90 -->
+    <tr><td class="code">BE</td><td>Belgien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">BG</td><td>Bulgarien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">DK</td><td>Dänemark</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">DE</td><td>Deutschland</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">EE</td><td>Estland</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">FI</td><td>Finnland</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">FR</td><td>Frankreich</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">GR</td><td>Griechenland</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">IE</td><td>Irland</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">IT</td><td>Italien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">HR</td><td>Kroatien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">LV</td><td>Lettland</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">LT</td><td>Litauen</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">LU</td><td>Luxemburg</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">MT</td><td>Malta</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">NL</td><td>Niederlande</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">AT</td><td>Österreich</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">PL</td><td>Polen</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">PT</td><td>Portugal</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">RO</td><td>Rumänien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">SE</td><td>Schweden</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">SK</td><td>Slowakei</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">SI</td><td>Slowenien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">ES</td><td>Spanien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">CZ</td><td>Tschechien</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">HU</td><td>Ungarn</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+    <tr><td class="code">CY</td><td>Zypern</td><td><span class="tier teu">EU-Einheitspreis</span></td><td class="price">12,90</td></tr>
+
+    <!-- TIER 2 (Nicht-EU): 11,90 -->
+    <tr><td class="code">BS</td><td>Bahamas</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">BH</td><td>Bahrain</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">GY</td><td>Guyana</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">IL</td><td>Israel</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">JP</td><td>Japan</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">KZ</td><td>Kasachstan</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">KW</td><td>Kuwait</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">MY</td><td>Malaysia</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">NZ</td><td>Neuseeland</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">OM</td><td>Oman</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">PA</td><td>Panama</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">RU</td><td>Russland</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+    <tr><td class="code">TR</td><td>Türkei</td><td><span class="tier t2">Tier 2 – Hoch</span></td><td class="price">11,90</td></tr>
+
+    <!-- TIER 3: 8,90 -->
+    <tr><td class="code">AL</td><td>Albanien</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">AG</td><td>Antigua und Barbuda</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">AR</td><td>Argentinien</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">BY</td><td>Belarus</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">CL</td><td>Chile</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">CN</td><td>China</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">CR</td><td>Costa Rica</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">DO</td><td>Dominikanische Republik</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">GE</td><td>Georgien</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">MV</td><td>Malediven</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">MU</td><td>Mauritius</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">ME</td><td>Montenegro</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">MK</td><td>Nordmazedonien</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">RS</td><td>Serbien</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">SC</td><td>Seychellen</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">KN</td><td>St. Kitts und Nevis</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">LC</td><td>St. Lucia</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">TT</td><td>Trinidad und Tobago</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+    <tr><td class="code">UY</td><td>Uruguay</td><td><span class="tier t3">Tier 3 – Gehoben mittel</span></td><td class="price">8,90</td></tr>
+
+    <!-- TIER 4: 5,90 -->
+    <tr><td class="code">EG</td><td>Ägypten</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">DZ</td><td>Algerien</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">GQ</td><td>Äquatorialguinea</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">AM</td><td>Armenien</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">AZ</td><td>Aserbaidschan</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">BB</td><td>Barbados</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">BT</td><td>Bhutan</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">BA</td><td>Bosnien und Herzegowina</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">BW</td><td>Botsuana</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">BR</td><td>Brasilien</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">DM</td><td>Dominica</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">EC</td><td>Ecuador</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">GA</td><td>Gabun</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">GD</td><td>Grenada</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">ID</td><td>Indonesien</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">IR</td><td>Iran</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">CO</td><td>Kolumbien</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">XK</td><td>Kosovo</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">LY</td><td>Libyen</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">MX</td><td>Mexiko</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">MD</td><td>Moldau</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">MN</td><td>Mongolei</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">NR</td><td>Nauru</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">PW</td><td>Palau</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">PY</td><td>Paraguay</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">PE</td><td>Peru</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">LK</td><td>Sri Lanka</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">VC</td><td>St. Vincent und die Grenadinen</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">SR</td><td>Suriname</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">TH</td><td>Thailand</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">TM</td><td>Turkmenistan</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">UA</td><td>Ukraine</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+    <tr><td class="code">VN</td><td>Vietnam</td><td><span class="tier t4">Tier 4 – Mittel</span></td><td class="price">5,90</td></tr>
+
+    <!-- TIER 5: 3,90 -->
+    <tr><td class="code">AO</td><td>Angola</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">BD</td><td>Bangladesch</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">BZ</td><td>Belize</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">BO</td><td>Bolivien</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">DJ</td><td>Dschibuti</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">SV</td><td>El Salvador</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">CI</td><td>Elfenbeinküste</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">FJ</td><td>Fidschi</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">GH</td><td>Ghana</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">GT</td><td>Guatemala</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">HN</td><td>Honduras</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">IN</td><td>Indien</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">IQ</td><td>Irak</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">JM</td><td>Jamaika</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">JO</td><td>Jordanien</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">KH</td><td>Kambodscha</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">CV</td><td>Kap Verde</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">KE</td><td>Kenia</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">CG</td><td>Kongo (Republik)</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">LA</td><td>Laos</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">LB</td><td>Libanon</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">MA</td><td>Marokko</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">MH</td><td>Marshallinseln</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">MR</td><td>Mauretanien</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">FM</td><td>Mikronesien</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">NA</td><td>Namibia</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">NI</td><td>Nicaragua</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">NG</td><td>Nigeria</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">PK</td><td>Pakistan</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">PH</td><td>Philippinen</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">WS</td><td>Samoa</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">ZA</td><td>Südafrika</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">TO</td><td>Tonga</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">TN</td><td>Tunesien</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">TV</td><td>Tuvalu</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+    <tr><td class="code">UZ</td><td>Usbekistan</td><td><span class="tier t5">Tier 5 – Unteres Mittel</span></td><td class="price">3,90</td></tr>
+
+    <!-- TIER 6: 1,90 -->
+    <tr><td class="code">ET</td><td>Äthiopien</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">BJ</td><td>Benin</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">BF</td><td>Burkina Faso</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">SZ</td><td>Eswatini</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">GM</td><td>Gambia</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">GN</td><td>Guinea</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">GW</td><td>Guinea-Bissau</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">HT</td><td>Haiti</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">YE</td><td>Jemen</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">CM</td><td>Kamerun</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">KG</td><td>Kirgisistan</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">KI</td><td>Kiribati</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">KM</td><td>Komoren</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">CU</td><td>Kuba</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">LS</td><td>Lesotho</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">ML</td><td>Mali</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">MM</td><td>Myanmar</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">NP</td><td>Nepal</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">TL</td><td>Osttimor</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">PG</td><td>Papua-Neuguinea</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">RW</td><td>Ruanda</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">SB</td><td>Salomonen</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">ZM</td><td>Sambia</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">ST</td><td>São Tomé und Príncipe</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">SN</td><td>Senegal</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">ZW</td><td>Simbabwe</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">SD</td><td>Sudan</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">SY</td><td>Syrien</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">TJ</td><td>Tadschikistan</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">TZ</td><td>Tansania</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">TG</td><td>Togo</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">UG</td><td>Uganda</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">VU</td><td>Vanuatu</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+    <tr><td class="code">VE</td><td>Venezuela</td><td><span class="tier t6">Tier 6 – Niedrig</span></td><td class="price">1,90</td></tr>
+
+    <!-- TIER 7: 0,90 -->
+    <tr><td class="code">AF</td><td>Afghanistan</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">BI</td><td>Burundi</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">CD</td><td>Demokratische Republik Kongo</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">ER</td><td>Eritrea</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">LR</td><td>Liberia</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">MG</td><td>Madagaskar</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">MW</td><td>Malawi</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">MZ</td><td>Mosambik</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">NE</td><td>Niger</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">KP</td><td>Nordkorea</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">SL</td><td>Sierra Leone</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">SO</td><td>Somalia</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">SS</td><td>Südsudan</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">TD</td><td>Tschad</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+    <tr><td class="code">CF</td><td>Zentralafrikanische Republik</td><td><span class="tier t7">Tier 7 – Sehr niedrig</span></td><td class="price">0,90</td></tr>
+  </tbody>
+</table>
+  </div>
+  <p class="note">Der Einmalpreis gilt pro Schüler bzw. Schülerin und gibt dauerhaften Zugang – inklusive aller Updates während der Lizenzperiode. Für Tier-6- und Tier-7-Länder gilt: Statt der Lizenzgebühr kann auch direkt eine Klasse für 29 CHF gesponsert werden (Musterbriefe unten).</p>
+  <h2>„Sponsor a Class“ – Musterbriefe für finanzschwache Länder</h2>
+  <div class="card sponsor">
+    <p>Du möchtest einer Klasse in einem einkommensschwachen Land helfen? Mit diesen drei Musterbriefen (Deutsch, English, Français) kannst du dich einfach an Bildungs-NGOs, Rotary- oder Lions-Clubs und Förderkommissionen wenden – inklusive Hinweis auf den kostenlosen Testzugang für eine Klasse.</p>
+    <ul>
+      <li><a href="ppp_financing_letters/Musterbrief%20Finanzierung%20f%C3%BCr%20finanzschwache%20L%C3%A4nder.pdf"><span class="flag">🇩🇪</span>Deutsch – Musterbrief Finanzierung für finanzschwache Länder (PDF)</a></li>
+      <li><a href="ppp_financing_letters/Sample%20Letter%20Funding%20for%20Low-Income%20Countries.pdf"><span class="flag">🇬🇧</span>English – Sample Letter: Funding for Low-Income Countries (PDF)</a></li>
+      <li><a href="ppp_financing_letters/Lettre%20type%20Financement%20pour%20les%20pays%20%C3%A0%20faibles%20revenus.pdf"><span class="flag">🇫🇷</span>Français – Lettre type Financement pour les pays à faibles revenus (PDF)</a></li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <a href="index.html">Startseite</a> · <a href="sitemap.xml">Sitemap</a> · <a href="robots.txt">robots.txt</a> · <a href="https://github.com/ErikSchiegg/math-lab">GitHub</a>
+    <p style="margin-top:8px">Math Lab von Erik Schiegg – kostenlos, werbefrei, offlinefähig. Keine Tracker, keine Cookies.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var inp=document.getElementById("tblFilter");
+  if(!inp)return;
+  inp.addEventListener("input",function(){
+    var q=inp.value.trim().toLowerCase();
+    var rows=document.querySelectorAll("#pppTable tbody tr");
+    for(var i=0;i<rows.length;i++){
+      var txt=rows[i].textContent.toLowerCase();
+      rows[i].style.display=(!q||txt.indexOf(q)!==-1)?"":"none";
+    }
+  });
+})();
+</script>
+</body>
+</html>

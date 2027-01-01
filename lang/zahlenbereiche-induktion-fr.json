@@ -231,6 +231,22 @@
   "intro.b2": "<b>Un peu d'histoire :</b> Les nombres négatifs furent longtemps considérés comme des nombres « faux » – Cardano les appelait « si absurdes qu'ils sont plus proches de l'arithmétique que le zéro lui-même ». Dedekind (1872) construisit les réels à partir des rationnels ; Hamilton (1843) inventa les complexes comme « paires de nombres réels ». L'induction complète fut systématisée par Peano à la fin du XIXᵉ siècle.",
   "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>√2 est irrationnel</b> – le théorème de Pythagore réfuta la vision du monde des pythagoriciens. <b>1 = 0,999…</b> – les décimales infinies invitent à réfléchir à la complétude. <b>Pièges de l'induction</b> – « tous les chevaux sont de la même couleur » : une étape d'induction apparemment valide qui est fausse. Où exactement le problème coince-t-il ?",
   "intro.limit.title": "🧠 Limite de l'infini : Dénombrabilité",
-  "intro.limit.text": "Toutes les infinis n'ont pas la même taille : ℕ et ℚ sont dénombrables, ℝ est strictement plus grand (argument diagonal de Cantor, 1874)."
+  "intro.limit.text": "Toutes les infinis n'ont pas la même taille : ℕ et ℚ sont dénombrables, ℝ est strictement plus grand (argument diagonal de Cantor, 1874).",
+  "tetris.h2": "./tetris --maths",
+  "tetris.restart": "↻ Rejouer",
+  "tetris.recover": "▲ +10 % de hauteur",
+  "tetris.start": "▶ Jouer",
+  "nav.tetris": "🎮 Tetris Maths",
+  "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Hauteur",
+  "tetris.combo": "COMBO !",
+  "tetris.lives": "Vies",
+  "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+  "tetris.newRecord": "NOUVEAU RECORD !",
+  "tetris.score": "Points",
+  "tetris.best": "Record",
+  "tetris.streak": "Série",
+  "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
  }
 }

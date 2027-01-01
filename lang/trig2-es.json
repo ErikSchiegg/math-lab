@@ -205,6 +205,22 @@
     "t2.intro.b2": "<b>Un poco de historia:</b> Ptolomeo (alrededor del 150 d.C.) publicó la función cuerda como cuna de la trigonometría; matemáticos árabes (al-Battani, Abu al-Wafa) nos dieron las funciones seno/tangente de hoy. Simon Stevin introdujo la idea de la medida en radianes en 1579 – solo Euler hizo inseparables los radianes y el análisis.",
     "t2.intro.b3": "<b>Problemas paradojales clásicos:</b> <b>¿Grados o radianes?</b> – ¿por qué π es el ángulo más natural? <b>El caso SSA</b> – dos lados y un ángulo no determinan el triángulo de forma única: la «ambigüedad». <b>Teoremas de adición</b> – ¿cómo calcular sin(75°) sin calculadora?",
     "t2.intro.limit.title": "🧠 Límite de la predicción: Periodicidad vs. caos",
-    "t2.intro.limit.text": "Aunque el seno y el coseno sean perfectamente periódicos, combinar unas pocas frecuencias o mínimas variaciones en los valores iniciales hace que la predicción a largo plazo sea prácticamente imposible."
+    "t2.intro.limit.text": "Aunque el seno y el coseno sean perfectamente periódicos, combinar unas pocas frecuencias o mínimas variaciones en los valores iniciales hace que la predicción a largo plazo sea prácticamente imposible.",
+    "t2.tetris.h2": "./tetris --matematicas",
+    "t2.tetris.restart": "↻ Jugar de nuevo",
+    "t2.tetris.recover": "▲ +10% de altura",
+    "t2.tetris.start": "▶ Jugar",
+    "t2.nav.tetris": "🎮 Tetris Matemáticas",
+    "t2.tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "t2.tetris.gameover": "¡Fin del juego!",
+    "t2.tetris.danger": "Altura",
+    "t2.tetris.combo": "¡COMBO!",
+    "t2.tetris.lives": "Vidas",
+    "t2.tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "t2.tetris.newRecord": "¡NUEVO RÉCORD!",
+    "t2.tetris.score": "Puntos",
+    "t2.tetris.best": "Récord",
+    "t2.tetris.streak": "Racha",
+    "t2.tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

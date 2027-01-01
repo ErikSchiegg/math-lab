@@ -250,6 +250,22 @@
   "intro.b2": "<b>Un peu d'histoire :</b> Déjà vers 250 av. J.-C., Archimède calcula combien de grains de sable rempliraient le monde entier – avec des puissances allant jusqu'au millionième ordre de grandeur, une sorte de précurseur de la notation scientifique. L'écriture des puissances (aⁿ) que nous utilisons aujourd'hui ne s'est répandue qu'avec René Descartes (1637).",
   "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>0⁰ = 1 ?</b> – même les mathématiciens discutent de cette valeur. <b>(−1)^(1/2)</b> – la racine d'un nombre négatif : elle conduit directement aux nombres complexes. <b>10⁸⁰ grains de sable</b> – le calcul de sable d'Archimède : quelle est vraiment la taille d'un nombre quand on essaie de l'écrire en entier ?",
   "intro.limit.title": "🧠 Limite des règles : Signes & conventions",
-  "intro.limit.text": "Pas tout nombre a une racine carrée réelle (√−1 ∉ ℝ), et 0⁰ est une convention selon le contexte – pas une vérité absolue."
+  "intro.limit.text": "Pas tout nombre a une racine carrée réelle (√−1 ∉ ℝ), et 0⁰ est une convention selon le contexte – pas une vérité absolue.",
+  "tetris.h2": "./tetris --maths",
+  "tetris.restart": "↻ Rejouer",
+  "tetris.recover": "▲ +10 % de hauteur",
+  "tetris.start": "▶ Jouer",
+  "nav.tetris": "🎮 Tetris Maths",
+  "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Hauteur",
+  "tetris.combo": "COMBO !",
+  "tetris.lives": "Vies",
+  "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+  "tetris.newRecord": "NOUVEAU RECORD !",
+  "tetris.score": "Points",
+  "tetris.best": "Record",
+  "tetris.streak": "Série",
+  "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
  }
 }

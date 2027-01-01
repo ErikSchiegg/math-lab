@@ -307,6 +307,22 @@
     "q.bucket": "Un seau conique (tronc de cône) a un rayon inférieur de r = {r} cm, un rayon supérieur de R = {R} cm et une hauteur de h = {h} cm. Combien de litres d’eau contient-le rempli à 85 % ? (1 dm³ = 1 l ; utilise π et arrondis à 2 décimales.)",
     "q.boiler": "Une chaudière a un volume de V₁ = {V1} l. Une chaudière plus petite, de forme similaire, a toutes ses longueurs réduites d’un facteur 1/2 (facteur de similitude k = 1/2). Quel est le volume V₂ de la petite chaudière ? (Indique seulement le nombre.)",
     "q.a3a4": "Tous les formats A ont le même rapport d’aspect et se divisent en deux dans la longueur : on passe de A3 à A4 en coupant en deux le côté long. Quelle est la longueur du côté long de A4 par rapport à A3 ? (En pourcentage, arrondi à 2 décimales.)",
-    "q.paint": "Une pièce mesure a = {a} m de long, b = {b} m de large et H = {H} m de haut. Les quatre murs sont peints ; 2 fenêtres (chacune 1,5 m × 1,2 m) et une porte (2 m × 1 m) restent libres. 1 litre de peinture couvre 9 m² de mur. Combien de litres de peinture sont nécessaires ? (Arrondis à 2 décimales.)"
+    "q.paint": "Une pièce mesure a = {a} m de long, b = {b} m de large et H = {H} m de haut. Les quatre murs sont peints ; 2 fenêtres (chacune 1,5 m × 1,2 m) et une porte (2 m × 1 m) restent libres. 1 litre de peinture couvre 9 m² de mur. Combien de litres de peinture sont nécessaires ? (Arrondis à 2 décimales.)",
+    "tetris.h2": "./tetris --maths",
+    "tetris.restart": "↻ Rejouer",
+    "tetris.recover": "▲ +10 % de hauteur",
+    "tetris.start": "▶ Jouer",
+    "nav.tetris": "🎮 Tetris Maths",
+    "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Hauteur",
+    "tetris.combo": "COMBO !",
+    "tetris.lives": "Vies",
+    "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "tetris.newRecord": "NOUVEAU RECORD !",
+    "tetris.score": "Points",
+    "tetris.best": "Record",
+    "tetris.streak": "Série",
+    "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

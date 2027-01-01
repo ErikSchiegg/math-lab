@@ -198,6 +198,22 @@
     "intro.b2": "<b>Un poco de historia:</b> Euclides demostró ya hacia el 300 a. C. en los Elementos que hay infinitos números primos – una demostración que hasta hoy se considera un modelo de elegancia. La criba de Eratóstenes (hacia el 240 a. C.) los filtra; en el siglo XVII Mersenne encontró primos grandes, y hoy ordenadores distribuidos cazan primos de millones de dígitos.",
     "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>¿Por qué son los primos «solitarios»?</b> – entre dos números primos pueden haber huecos arbitrariamente grandes. <b>La pregunta de los huecos entre primos</b> – ¿cuánto puede llegar a ser pequeño, en general, el intervalo entre primos consecutivos? (¡Desconocido!) <b>1 no es primo</b> – ¿por qué se excluyó de repente al número más obvio?",
     "intro.limit.title": "🧠 Límite del conocimiento: Sin patrón cerrado",
-    "intro.limit.text": "Existen infinitos números primos (Euclides), pero ninguna fórmula simple los genera a todos – y la hipótesis de Riemann sobre su distribución fina sigue sin demostrarse."
+    "intro.limit.text": "Existen infinitos números primos (Euclides), pero ninguna fórmula simple los genera a todos – y la hipótesis de Riemann sobre su distribución fina sigue sin demostrarse.",
+    "tetris.h2": "./tetris --matematicas",
+    "tetris.restart": "↻ Jugar de nuevo",
+    "tetris.recover": "▲ +10% de altura",
+    "tetris.start": "▶ Jugar",
+    "nav.tetris": "🎮 Tetris Matemáticas",
+    "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "tetris.gameover": "¡Fin del juego!",
+    "tetris.danger": "Altura",
+    "tetris.combo": "¡COMBO!",
+    "tetris.lives": "Vidas",
+    "tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "tetris.newRecord": "¡NUEVO RÉCORD!",
+    "tetris.score": "Puntos",
+    "tetris.best": "Récord",
+    "tetris.streak": "Racha",
+    "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

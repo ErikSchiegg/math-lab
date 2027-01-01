@@ -241,6 +241,22 @@
     "intro.b2": "<b>Un poco de historia:</b> En 1999 la NASA perdió el Mars Climate Orbiter porque un equipo calculaba en libras-segundo (sistema imperial) y el otro en newton-segundo (sistema métrico) – un error de unidades costó 125 millones de dólares. Un pequeño error de cálculo, un gran desastre: por eso precisamente los matemáticos e ingenieros practican revisar críticamente los cálculos ajenos.",
     "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La <b>«prueba» de que 1 = 2</b> – escondida hay una división por cero. El <b>cuadrado perdido</b> – de las mismas piezas «se suma» un rectángulo 5×13 con 65 en lugar de 64 unidades: ¿de dónde sale el cuadrado extra? <b>«Todo triángulo es isósceles»</b> – una «prueba» con un dibujo engañoso: ¿qué está mal?",
     "intro.limit.title": "🧠 Límite de la verificación: Prueba vs contraejemplo",
-    "intro.limit.text": "Mil ejemplos conformes nunca prueban un enunciado matemático – pero un solo contraejemplo lo refuta instantáneamente."
+    "intro.limit.text": "Mil ejemplos conformes nunca prueban un enunciado matemático – pero un solo contraejemplo lo refuta instantáneamente.",
+    "tetris.h2": "./tetris --matematicas",
+    "tetris.restart": "↻ Jugar de nuevo",
+    "tetris.recover": "▲ +10% de altura",
+    "tetris.start": "▶ Jugar",
+    "nav.tetris": "🎮 Tetris Matemáticas",
+    "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "tetris.gameover": "¡Fin del juego!",
+    "tetris.danger": "Altura",
+    "tetris.combo": "¡COMBO!",
+    "tetris.lives": "Vidas",
+    "tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "tetris.newRecord": "¡NUEVO RÉCORD!",
+    "tetris.score": "Puntos",
+    "tetris.best": "Récord",
+    "tetris.streak": "Racha",
+    "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

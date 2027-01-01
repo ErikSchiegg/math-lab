@@ -457,6 +457,21 @@
     "intro.sum": "0 · Introduction : De quoi s'agit-il ? Histoire et problèmes paradoxaux",
     "intro.b1": "<b>De quoi s'agit-il et quels problèmes résout-elle ?</b> Les quatre opérations de base et la valeur de position sont le fondement de toute la mathématique : de la caisse du marché au bâtiment et au spatial. Celui qui les maîtrise calcule plus vite, estime mieux et fait moins d'erreurs d'inattention.",
     "intro.b2": "<b>Un peu d'histoire :</b> Les chiffres 0–9 et notre système de position came d'Inde en Europe via des marchands arabes ; le traité d'arithmétique d'al-Khwarizmi donna son nom à l'algorithme. L'art de compter fut pendant des siècles un métier de marchand – « calculer » signifiait « calculer comme un marchand ».",
-    "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Pourquoi ne peut-on pas diviser par 0 ?</b> – la réponse est plus profonde que « c'est impossible ». <b>0,1 + 0,2 ≠ 0,3 sur l'ordinateur ?</b> – la virgule flottante arrondit. <b>Pourquoi « multiplier avant d'ajouter » ?</b> – une convention sans laquelle les caisses des magasins basculeraient dans le chaos."
+    "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Pourquoi ne peut-on pas diviser par 0 ?</b> – la réponse est plus profonde que « c'est impossible ». <b>0,1 + 0,2 ≠ 0,3 sur l'ordinateur ?</b> – la virgule flottante arrondit. <b>Pourquoi « multiplier avant d'ajouter » ?</b> – une convention sans laquelle les caisses des magasins basculeraient dans le chaos.",
+    "tetris.h2": "./tetris --maths",
+    "tetris.restart": "↻ Rejouer",
+    "tetris.start": "▶ Jouer",
+    "nav.tetris": "🎮 Tetris Maths",
+    "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Hauteur",
+    "tetris.combo": "COMBO !",
+    "tetris.lives": "Vies",
+    "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "tetris.newRecord": "NOUVEAU RECORD !",
+    "tetris.score": "Points",
+    "tetris.best": "Record",
+    "tetris.streak": "Série",
+    "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

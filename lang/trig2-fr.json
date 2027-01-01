@@ -205,6 +205,22 @@
     "t2.intro.b2": "<b>Un peu d'histoire :</b> Ptolémée (vers 150 apr. J.-C.) a publié la fonction corde comme berceau de la trigonométrie ; des mathématiciens arabes (al-Battani, Abu al-Wafa) nous ont donné les fonctions sinus/tangente d'aujourd'hui. Simon Stevin a introduit l'idée de la mesure en radians en 1579 – ce n'est qu'Euler qui a rendu les radians et l'analyse inséparables.",
     "t2.intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Degrés ou radians ?</b> – pourquoi π est-il l'angle le plus naturel ? <b>Le cas SSA</b> – deux côtés et un angle ne déterminent pas le triangle de manière unique : l'« ambiguïté ». <b>Théorèmes d'addition</b> – comment calculer sin(75°) sans calculatrice ?",
     "t2.intro.limit.title": "🧠 Limite de la prédiction : Périodicité vs. chaos",
-    "t2.intro.limit.text": "Même si le sinus et le cosinus sont parfaitement périodiques, combiner quelques fréquences ou de minuscules variations des valeurs initiales rend la prédiction à long terme pratiquement impossible."
+    "t2.intro.limit.text": "Même si le sinus et le cosinus sont parfaitement périodiques, combiner quelques fréquences ou de minuscules variations des valeurs initiales rend la prédiction à long terme pratiquement impossible.",
+    "t2.tetris.h2": "./tetris --maths",
+    "t2.tetris.restart": "↻ Rejouer",
+    "t2.tetris.recover": "▲ +10 % de hauteur",
+    "t2.tetris.start": "▶ Jouer",
+    "t2.nav.tetris": "🎮 Tetris Maths",
+    "t2.tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "t2.tetris.gameover": "Game Over!",
+    "t2.tetris.danger": "Hauteur",
+    "t2.tetris.combo": "COMBO !",
+    "t2.tetris.lives": "Vies",
+    "t2.tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "t2.tetris.newRecord": "NOUVEAU RECORD !",
+    "t2.tetris.score": "Points",
+    "t2.tetris.best": "Record",
+    "t2.tetris.streak": "Série",
+    "t2.tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

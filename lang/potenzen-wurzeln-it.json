@@ -250,6 +250,22 @@
   "intro.b2": "<b>Un po' di storia:</b> Già verso il 250 a.C. Archimede calcolò quanti grani di sabbia riempirebbero il mondo intero – con potenze fino al milionesimo ordine di grandezza, una specie di precursore della notazione scientifica. La scrittura delle potenze (aⁿ) che usiamo oggi si diffuse solo con René Descartes (1637).",
   "intro.b3": "<b>Problemi paradossi classici:</b> <b>0⁰ = 1?</b> – anche i matematici discutono di questo valore. <b>(−1)^(1/2)</b> – la radice di un numero negativo: conduce direttamente ai numeri complessi. <b>10⁸⁰ grani di sabbia</b> – il calcolo della sabbia di Archimede: quanto è grande davvero un numero quando si cerca di scriverlo per intero?",
   "intro.limit.title": "🧠 Limite delle regole: Segni & convenzioni",
-  "intro.limit.text": "Non ogni numero ha una radice quadrata reale (√−1 ∉ ℝ), e 0⁰ è una convenzione a seconda del contesto – non una verità assoluta."
+  "intro.limit.text": "Non ogni numero ha una radice quadrata reale (√−1 ∉ ℝ), e 0⁰ è una convenzione a seconda del contesto – non una verità assoluta.",
+  "tetris.h2": "./tetris --matematica",
+  "tetris.restart": "↻ Gioca ancora",
+  "tetris.recover": "▲ +10% altezza",
+  "tetris.start": "▶ Gioca",
+  "nav.tetris": "🎮 Tetris Matematica",
+  "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Altezza",
+  "tetris.combo": "COMBO!",
+  "tetris.lives": "Vite",
+  "tetris.lvlUp": "LIVELLO SU!",
+  "tetris.newRecord": "NUOVO RECORD!",
+  "tetris.score": "Punti",
+  "tetris.best": "Record",
+  "tetris.streak": "Serie",
+  "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
  }
 }

@@ -307,6 +307,22 @@
     "q.bucket": "Un secchio conico (tronco di cono) ha raggio inferiore r = {r} cm, raggio superiore R = {R} cm e altezza h = {h} cm. Quanti litri d’acqua contiene riempiendolo all’85 %? (1 dm³ = 1 l; usa π e arrotonda a 2 cifre decimali.)",
     "q.boiler": "Una caldera ha volume V₁ = {V1} l. Una caldera più piccola, di forma simile, ha tutte le lunghezze ridotte di un fattore 1/2 (fattore di similitudine k = 1/2). Quanto è grande il volume V₂ della caldera più piccola? (Inserisci solo il numero.)",
     "q.a3a4": "Tutti i formati A hanno la stessa proporzione e si dimezzano in lunghezza: da A3 si passa ad A4 dividendo a metà il lato lungo. Quanto è lungo il lato lungo di A4 rispetto ad A3? (In percentuale, arrotondato a 2 cifre decimali.)",
-    "q.paint": "Una stanza è lunga a = {a} m, larga b = {b} m e alta H = {H} m. Le quattro pareti vengono imbiancate; 2 finestre (ciascuna 1,5 m × 1,2 m) e una porta (2 m × 1 m) restano libere. 1 litro di vernice copre 9 m² di parete. Quanti litri di vernice servono? (Arrotonda a 2 cifre decimali.)"
+    "q.paint": "Una stanza è lunga a = {a} m, larga b = {b} m e alta H = {H} m. Le quattro pareti vengono imbiancate; 2 finestre (ciascuna 1,5 m × 1,2 m) e una porta (2 m × 1 m) restano libere. 1 litro di vernice copre 9 m² di parete. Quanti litri di vernice servono? (Arrotonda a 2 cifre decimali.)",
+    "tetris.h2": "./tetris --matematica",
+    "tetris.restart": "↻ Gioca ancora",
+    "tetris.recover": "▲ +10% altezza",
+    "tetris.start": "▶ Gioca",
+    "nav.tetris": "🎮 Tetris Matematica",
+    "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Altezza",
+    "tetris.combo": "COMBO!",
+    "tetris.lives": "Vite",
+    "tetris.lvlUp": "LIVELLO SU!",
+    "tetris.newRecord": "NUOVO RECORD!",
+    "tetris.score": "Punti",
+    "tetris.best": "Record",
+    "tetris.streak": "Serie",
+    "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
   }
 }

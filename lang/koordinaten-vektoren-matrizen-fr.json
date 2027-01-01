@@ -228,6 +228,22 @@
     "intro.b2": "<b>Un peu d'histoire :</b> Au XVIIᵉ siècle, René Descartes unit l'algèbre et la géométrie en observant une larve tracer son sillon dans le motif des carrelages – c'est ainsi qu'est né le système de coordonnées cartésiennes. Les matrices apparurent plus tard dans les systèmes d'équations ; William Rowan Hamilton les nomma en 1843 « matrices », comme une famille : une matrice mère dont dérivent des filles.",
     "intro.b3": "<b>Problèmes paradoxaux classiques :</b> L'<b>itinéraire le plus tordu</b> – dans un labyrinthe ou à la surface de la Terre, la ligne droite n'est souvent pas le chemin le plus court. <b>Tourner une fois, tourner deux fois ?</b> Les vecteurs tournent et se réfléchissent : pourquoi une rotation de 360° remet-elle tout inchangé ? <b>Le déterminant</b> – pourquoi mesure-t-il exactement l'agrandissement de surface d'une application linéaire ?",
     "intro.limit.title": "🧠 Limite de la symétrie : Non-commutativité",
-    "intro.limit.text": "Dans l'espace, A · B ≠ B · A : l'ordre des rotations ou des matrices change le résultat. Et si det(A) = 0, le système perd une dimension et ne peut plus être inversé."
+    "intro.limit.text": "Dans l'espace, A · B ≠ B · A : l'ordre des rotations ou des matrices change le résultat. Et si det(A) = 0, le système perd une dimension et ne peut plus être inversé.",
+    "tetris.h2": "./tetris --maths",
+    "tetris.restart": "↻ Rejouer",
+    "tetris.recover": "▲ +10 % de hauteur",
+    "tetris.start": "▶ Jouer",
+    "nav.tetris": "🎮 Tetris Maths",
+    "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Hauteur",
+    "tetris.combo": "COMBO !",
+    "tetris.lives": "Vies",
+    "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "tetris.newRecord": "NOUVEAU RECORD !",
+    "tetris.score": "Points",
+    "tetris.best": "Record",
+    "tetris.streak": "Série",
+    "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

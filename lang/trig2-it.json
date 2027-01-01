@@ -205,6 +205,22 @@
     "t2.intro.b2": "<b>Un po' di storia:</b> Tolomeo (intorno al 150 d.C.) pubblicò la funzione corda come culla della trigonometria; matematici arabi (al-Battani, Abu al-Wafa) ci diedero le funzioni seno/tangente di oggi. Simon Stevin introdusse l'idea della misura in radianti nel 1579 – solo Euler rese radianti e analisi inseparabili.",
     "t2.intro.b3": "<b>Problemi paradossi classici:</b> <b>Gradi o radianti?</b> – perché π è l'angolo più naturale? <b>Il caso SSA</b> – due lati e un angolo non determinano il triangolo in modo unico: l'«ambiguità». <b>Teoremi di addizione</b> – come calcolare sin(75°) senza calcolatrice?",
     "t2.intro.limit.title": "🧠 Limite della previsione: Periodicità vs. caos",
-    "t2.intro.limit.text": "Anche se seno e coseno sono perfettamente periodici, combinare poche frequenze o minime variazioni nei valori iniziali rende la previsione a lungo termine praticamente impossibile."
+    "t2.intro.limit.text": "Anche se seno e coseno sono perfettamente periodici, combinare poche frequenze o minime variazioni nei valori iniziali rende la previsione a lungo termine praticamente impossibile.",
+    "t2.tetris.h2": "./tetris --matematica",
+    "t2.tetris.restart": "↻ Gioca ancora",
+    "t2.tetris.recover": "▲ +10% altezza",
+    "t2.tetris.start": "▶ Gioca",
+    "t2.nav.tetris": "🎮 Tetris Matematica",
+    "t2.tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+    "t2.tetris.gameover": "Game Over!",
+    "t2.tetris.danger": "Altezza",
+    "t2.tetris.combo": "COMBO!",
+    "t2.tetris.lives": "Vite",
+    "t2.tetris.lvlUp": "LIVELLO SU!",
+    "t2.tetris.newRecord": "NUOVO RECORD!",
+    "t2.tetris.score": "Punti",
+    "t2.tetris.best": "Record",
+    "t2.tetris.streak": "Serie",
+    "t2.tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
   }
 }

@@ -231,6 +231,22 @@
   "intro.b2": "<b>Un po' di storia:</b> I numeri negativi furono a lungo considerati numeri « falsi » – Cardano li chiamava « tanto assurdi da essere più vicini all'aritmetica dello zero stesso ». Dedekind (1872) costruì i reali a partire dai razionali; Hamilton (1843) inventò i complessi come « coppie di numeri reali ». L'induzione completa fu sistematizzata da Peano alla fine del XIX secolo.",
   "intro.b3": "<b>Problemi paradossi classici:</b> <b>√2 è irrazionale</b> – il teorema di Pitagora confutò la visione del mondo dei pitagorici. <b>1 = 0,999…</b> – le decimali infinite spingono a riflettere sulla completezza. <b>Trappole dell'induzione</b> – « tutti i cavalli sono dello stesso colore »: un passo d'induzione apparentemente valido che è sbagliato. Dove si incastra esattamente il problema?",
   "intro.limit.title": "🧠 Limite dell'infinito: Indenumerabilità",
-  "intro.limit.text": "Non tutte le infinità hanno la stessa dimensione: ℕ e ℚ sono numerabili, ℝ è strettamente più grande (argomento diagonale di Cantor, 1874)."
+  "intro.limit.text": "Non tutte le infinità hanno la stessa dimensione: ℕ e ℚ sono numerabili, ℝ è strettamente più grande (argomento diagonale di Cantor, 1874).",
+  "tetris.h2": "./tetris --matematica",
+  "tetris.restart": "↻ Gioca ancora",
+  "tetris.recover": "▲ +10% altezza",
+  "tetris.start": "▶ Gioca",
+  "nav.tetris": "🎮 Tetris Matematica",
+  "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Altezza",
+  "tetris.combo": "COMBO!",
+  "tetris.lives": "Vite",
+  "tetris.lvlUp": "LIVELLO SU!",
+  "tetris.newRecord": "NUOVO RECORD!",
+  "tetris.score": "Punti",
+  "tetris.best": "Record",
+  "tetris.streak": "Serie",
+  "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
  }
 }

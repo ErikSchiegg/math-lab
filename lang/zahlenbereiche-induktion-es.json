@@ -231,6 +231,22 @@
   "intro.b2": "<b>Un poco de historia:</b> Los números negativos se consideraron durante mucho tiempo números «falsos» – Cardano los llamó «tan absurdos que están más cerca de la aritmética que el cero mismo». Dedekind (1872) construyó los reales a partir de los racionales; Hamilton (1843) inventó los complejos como «pares de números reales». La inducción completa la sistematizó Peano a finales del siglo XIX.",
   "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>√2 es irracional</b> – el teorema de Pitágoras refutó la visión del mundo de los pitagóricos. <b>1 = 0,999…</b> – los decimales infinitos invitan a pensar sobre la completitud. <b>Trampas de la inducción</b> – «todos los caballos son del mismo color»: un paso de inducción aparentemente válido que está equivocado. ¿Dónde está exactamente el fallo?",
   "intro.limit.title": "🧠 Límite del infinito: Incapacidad de numeración",
-  "intro.limit.text": "No todas las infinitudes son del mismo tamaño: ℕ y ℚ son numerables, ℝ estrictamente mayor (argumento diagonal de Cantor, 1874)."
+  "intro.limit.text": "No todas las infinitudes son del mismo tamaño: ℕ y ℚ son numerables, ℝ estrictamente mayor (argumento diagonal de Cantor, 1874).",
+  "tetris.h2": "./tetris --matematicas",
+  "tetris.restart": "↻ Jugar de nuevo",
+  "tetris.recover": "▲ +10% de altura",
+  "tetris.start": "▶ Jugar",
+  "nav.tetris": "🎮 Tetris Matemáticas",
+  "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+  "tetris.gameover": "¡Fin del juego!",
+  "tetris.danger": "Altura",
+  "tetris.combo": "¡COMBO!",
+  "tetris.lives": "Vidas",
+  "tetris.lvlUp": "¡SUBE DE NIVEL!",
+  "tetris.newRecord": "¡NUEVO RÉCORD!",
+  "tetris.score": "Puntos",
+  "tetris.best": "Récord",
+  "tetris.streak": "Racha",
+  "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
  }
 }

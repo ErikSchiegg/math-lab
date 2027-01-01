@@ -254,6 +254,22 @@
     "intro.b2": "<b>Un po' di storia:</b> I Babilonesi conoscevano terne pitagoriche (3, 4, 5) circa 1000 anni prima di Pitagora – la tavoletta d'argilla «Plimpton 322» lo prova. Secondo la leggenda, il teorema era un segreto della scuola pitagorica; chi riconobbe √2 come irrazionale fu punito – la leggenda nomina Ippaso.",
     "intro.b3": "<b>Problemi paradossi classici:</b> <b>√2 è irrazionale</b> – la diagonale di un quadrato non si può scrivere come frazione; ciò scatenò la prima crisi della matematica. <b>Tiratori di corde</b> – i geometrici egizi segnavano rettangoli esatti con corde annodate 3-4-5. <b>Percorso più breve</b> – Erone di Alessandria: come si lancia un sasso affinché vada da un punto all'altro rimbalzando su un fiume? La riflessione risolve il problema.",
     "intro.limit.title": "🧠 Limite del piano: Spazi curvi",
-    "intro.limit.text": "La somma degli angoli di 180° e Pitagora valgono solo su un piano piatto (euclideo). Su una sfera come la Terra, un triangolo ha sempre più di 180°."
+    "intro.limit.text": "La somma degli angoli di 180° e Pitagora valgono solo su un piano piatto (euclideo). Su una sfera come la Terra, un triangolo ha sempre più di 180°.",
+    "tetris.h2": "./tetris --matematica",
+    "tetris.restart": "↻ Gioca ancora",
+    "tetris.recover": "▲ +10% altezza",
+    "tetris.start": "▶ Gioca",
+    "nav.tetris": "🎮 Tetris Matematica",
+    "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Altezza",
+    "tetris.combo": "COMBO!",
+    "tetris.lives": "Vite",
+    "tetris.lvlUp": "LIVELLO SU!",
+    "tetris.newRecord": "NUOVO RECORD!",
+    "tetris.score": "Punti",
+    "tetris.best": "Record",
+    "tetris.streak": "Serie",
+    "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
   }
 }

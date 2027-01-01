@@ -126,6 +126,22 @@
   "intro.b2": "<b>Un peu d'histoire :</b> La «règle d'or» (regula de tri) vient du calcul des marchands de l'Italie médiévale. Leonardo Pisano – dit Fibonacci – a transmis ce savoir-faire marchand à l'Europe en 1202 dans son «Liber Abaci», et la règle de trois est vite devenue l'outil standard des boutiques, ateliers et comptables.",
   "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Chats et souris</b> – 1 chat attrape 1 souris en 1 minute : combien de chats faut-il pour 100 souris en 100 minutes ? (Un seul !) <b>Plus c'est moins</b> – grandeurs inversement proportionnelles : 4 peintres en 6 jours, 8 en 3 – pourquoi calcule-t-on «à l'envers» ici ? <b>Règle de trois composée</b> – quand machines, heures et quantité varient en même temps, quand la règle simple échoue-t-elle ?",
   "intro.limit.title": "🧠 Limite de la règle de trois : Pas tout est proportionnel",
-  "intro.limit.text": "La règle de trois ne vaut que pour les relations linéaires passant par l'origine. Dans la réalité (ex. distance de freinage, croissance ou remises), la proportionnalité aveugle trompe souvent."
+  "intro.limit.text": "La règle de trois ne vaut que pour les relations linéaires passant par l'origine. Dans la réalité (ex. distance de freinage, croissance ou remises), la proportionnalité aveugle trompe souvent.",
+  "tetris.h2": "./tetris --maths",
+  "tetris.restart": "↻ Rejouer",
+  "tetris.recover": "▲ +10 % de hauteur",
+  "tetris.start": "▶ Jouer",
+  "nav.tetris": "🎮 Tetris Maths",
+  "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Hauteur",
+  "tetris.combo": "COMBO !",
+  "tetris.lives": "Vies",
+  "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+  "tetris.newRecord": "NOUVEAU RECORD !",
+  "tetris.score": "Points",
+  "tetris.best": "Record",
+  "tetris.streak": "Série",
+  "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
  }
 }

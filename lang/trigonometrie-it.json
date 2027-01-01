@@ -219,6 +219,22 @@
         "intro.b2": "<b>Un po' di storia:</b> Babilonesi e astronomi greci come Ipparco (verso il 150 a.C.) e Tolomeo (verso il 150 d.C.) svilupparono tavole delle corde per carte stellari. Nel XV secolo Regiomontano incentivò il suo sviluppo indipendente; Euler fece del seno e del coseno il fondamento dell'analisi.",
         "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché gli angoli sono periodici?</b> – 360° e 0° descrivono la stessa direzione. <b>sin(x)/x per x→0</b> – il punto «scomparso» che paradossalmente vale esattamente 1. <b>Pitagora come coseno</b> – come è legato un angolo a un rapporto tra lati?",
         "intro.limit.title": "🧠 Limite della costruzione: Trisezione dell'angolo",
-        "intro.limit.text": "Nessun angolo arbitrario può essere esattamente diviso in tre parti uguali solo con riga e compasso (Wantzel, 1837)."
+        "intro.limit.text": "Nessun angolo arbitrario può essere esattamente diviso in tre parti uguali solo con riga e compasso (Wantzel, 1837).",
+        "tetris.h2": "./tetris --matematica",
+        "tetris.restart": "↻ Gioca ancora",
+        "tetris.recover": "▲ +10% altezza",
+        "tetris.start": "▶ Gioca",
+        "nav.tetris": "🎮 Tetris Matematica",
+        "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+        "tetris.gameover": "Game Over!",
+        "tetris.danger": "Altezza",
+        "tetris.combo": "COMBO!",
+        "tetris.lives": "Vite",
+        "tetris.lvlUp": "LIVELLO SU!",
+        "tetris.newRecord": "NUOVO RECORD!",
+        "tetris.score": "Punti",
+        "tetris.best": "Record",
+        "tetris.streak": "Serie",
+        "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
     }
 }

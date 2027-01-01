@@ -195,6 +195,22 @@
     "fkc.intro.b2": "<b>Un poco de historia:</b> las «raíces cuadradas de números negativos» fueron anotadas por primera vez por Cardano (1545) como un acertijo, y Rafael Bombelli (1572) las trató en serio. Euler introdujo después el símbolo i; Gauss dio a los números complejos su representación geométrica como puntos del plano – el plano complejo.",
     "fkc.intro.b3": "<b>Problemas paradójicos clásicos:</b> <b>La paradoja de Zenón</b> – ¿puede una flecha alcanzar jamás su objetivo si primero debe recorrer la mitad del camino? (La serie geométrica lo resuelve.) <b>1 + 2 + 4 + 8 + …</b> – ¿tiene una serie siempre creciente una suma finita? (En la recta real no – pero en sentido 2-ádico, sí.) <b>i · i = −1</b> – ¿cómo puede un número multiplicado por sí mismo dar un negativo? (Rotación de 90° en el plano.)",
     "fkc.intro.limit.title": "🧠 Límite de la intuición: Convergencia vs divergencia",
-    "fkc.intro.limit.text": "En la serie armónica 1 + 1/2 + 1/3 + …, los términos tienden a 0 – y sin embargo la suma supera todo límite (divergencia)."
+    "fkc.intro.limit.text": "En la serie armónica 1 + 1/2 + 1/3 + …, los términos tienden a 0 – y sin embargo la suma supera todo límite (divergencia).",
+    "fkc.tetris.h2": "./tetris --matematicas",
+    "fkc.tetris.restart": "↻ Jugar de nuevo",
+    "fkc.tetris.recover": "▲ +10% de altura",
+    "fkc.tetris.start": "▶ Jugar",
+    "fkc.nav.tetris": "🎮 Tetris Matemáticas",
+    "fkc.tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "fkc.tetris.gameover": "¡Fin del juego!",
+    "fkc.tetris.danger": "Altura",
+    "fkc.tetris.combo": "¡COMBO!",
+    "fkc.tetris.lives": "Vidas",
+    "fkc.tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "fkc.tetris.newRecord": "¡NUEVO RÉCORD!",
+    "fkc.tetris.score": "Puntos",
+    "fkc.tetris.best": "Récord",
+    "fkc.tetris.streak": "Racha",
+    "fkc.tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

@@ -457,6 +457,21 @@
     "intro.sum": "0 · Introduzione: di che cosa si tratta? Storia e problemi paradossi",
     "intro.b1": "<b>Di che cosa si tratta e quali problemi risolve?</b> Le quattro operazioni base e il valore di posizione sono il fondamento di tutta la matematica: dalla cassa del mercato alle costruzioni e allo spazio. Chi li padroneggia con sicurezza calcola più in fretta, stima meglio e commette meno errori di distrazione.",
     "intro.b2": "<b>Un po' di storia:</b> Le cifre 0–9 e il nostro sistema posizionale arrivarono in Europa dall'India tramite mercanti arabi; il trattato di calcolo di al-Khwarizmi diede il nome all'algoritmo. L'aritmetica fu per secoli un mestiere mercantile – «calcolare» significava «calcolare come un mercante».",
-    "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché non si può dividere per 0?</b> – la risposta è più profonda che «non si può». <b>0,1 + 0,2 ≠ 0,3 sul computer?</b> – i floating point arrotondano. <b>Perché «moltiplicare prima di addizionare»?</b> – una convenzione senza la quale le casse del supermercato sprofonderebbero nel caos."
+    "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché non si può dividere per 0?</b> – la risposta è più profonda che «non si può». <b>0,1 + 0,2 ≠ 0,3 sul computer?</b> – i floating point arrotondano. <b>Perché «moltiplicare prima di addizionare»?</b> – una convenzione senza la quale le casse del supermercato sprofonderebbero nel caos.",
+    "tetris.h2": "./tetris --matematica",
+    "tetris.restart": "↻ Gioca ancora",
+    "tetris.start": "▶ Gioca",
+    "nav.tetris": "🎮 Tetris Matematica",
+    "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10%. Se non resta più altezza, hai finito!",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Altezza",
+    "tetris.combo": "COMBO!",
+    "tetris.lives": "Vite",
+    "tetris.lvlUp": "LIVELLO SU!",
+    "tetris.newRecord": "NUOVO RECORD!",
+    "tetris.score": "Punti",
+    "tetris.best": "Record",
+    "tetris.streak": "Serie",
+    "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
   }
 }

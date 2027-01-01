@@ -219,6 +219,22 @@
         "intro.b2": "<b>Un peu d'histoire :</b> Les Babyloniens et les astronomes grecs comme Hipparque (vers 150 av. J.-C.) et Ptolémée (vers 150 ap. J.-C.) développèrent des tables de cordes pour les cartes d'étoiles. Au XVᵉ siècle, Régiomontan encouragea son développement autonome ; Euler fit du sinus et du cosinus le fondement de l'analyse.",
         "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Pourquoi les angles sont-ils périodiques ?</b> – 360° et 0° décrivent la même direction. <b>sin(x)/x quand x→0</b> – le point « disparu » qui, paradoxalement, vaut exactement 1. <b>Pythagore comme cosinus</b> – comment un angle est-il lié à un rapport de côtés ?",
         "intro.limit.title": "🧠 Limite de la construction : Trisection de l'angle",
-        "intro.limit.text": "Aucun angle arbitraire ne peut être exactement divisé en trois parties égales à la règle et au compas seul (Wantzel, 1837)."
+        "intro.limit.text": "Aucun angle arbitraire ne peut être exactement divisé en trois parties égales à la règle et au compas seul (Wantzel, 1837).",
+        "tetris.h2": "./tetris --maths",
+        "tetris.restart": "↻ Rejouer",
+        "tetris.recover": "▲ +10 % de hauteur",
+        "tetris.start": "▶ Jouer",
+        "nav.tetris": "🎮 Tetris Maths",
+        "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+        "tetris.gameover": "Game Over!",
+        "tetris.danger": "Hauteur",
+        "tetris.combo": "COMBO !",
+        "tetris.lives": "Vies",
+        "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+        "tetris.newRecord": "NOUVEAU RECORD !",
+        "tetris.score": "Points",
+        "tetris.best": "Record",
+        "tetris.streak": "Série",
+        "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
     }
 }

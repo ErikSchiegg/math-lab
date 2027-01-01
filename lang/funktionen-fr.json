@@ -219,6 +219,22 @@
     "fn.cheat.t9": "Pente &amp; pente en %",
     "fn.cheat.t10": "Types de croissance",
     "fn.cheat.d9": "Longueur horizontale dx vs longueur de la pente s : s = √(dx² + dy²) · pente en % = (dy/dx)·100 · en ‰ = (dy/dx)·1000",
-    "fn.cheat.d10": "Fonction linéaire : différence constante · fonction quadratique : deuxième différence constante · fonction exponentielle : facteur constant · doublement : N(t) = N₀·2ᵗ"
+    "fn.cheat.d10": "Fonction linéaire : différence constante · fonction quadratique : deuxième différence constante · fonction exponentielle : facteur constant · doublement : N(t) = N₀·2ᵗ",
+    "fn.tetris.h2": "./tetris --maths",
+    "fn.tetris.restart": "↻ Rejouer",
+    "fn.tetris.recover": "▲ +10 % de hauteur",
+    "fn.tetris.start": "▶ Jouer",
+    "fn.nav.tetris": "🎮 Tetris Maths",
+    "fn.tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "fn.tetris.gameover": "Game Over!",
+    "fn.tetris.danger": "Hauteur",
+    "fn.tetris.combo": "COMBO !",
+    "fn.tetris.lives": "Vies",
+    "fn.tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "fn.tetris.newRecord": "NOUVEAU RECORD !",
+    "fn.tetris.score": "Points",
+    "fn.tetris.best": "Record",
+    "fn.tetris.streak": "Série",
+    "fn.tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

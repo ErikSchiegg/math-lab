@@ -228,6 +228,22 @@
     "intro.b2": "<b>Un po' di storia:</b> Nel XVII secolo René Descartes unì algebra e geometria osservando un bruco lasciare la sua traccia nel motivo delle piastrelle del pavimento – così nacque il sistema di coordinate cartesiane. Le matrici apparvero dopo nei sistemi di equazioni; William Rowan Hamilton le chiamò nel 1843 «matrici», come una famiglia: una matrice madre dalla quale derivano figlie.",
     "intro.b3": "<b>Problemi paradossi classici:</b> Il <b>percorso più storto</b> – in un labirinto o sulla superficie della Terra la linea retta spesso non è il cammino più breve. <b>Ruotare una volta, ruotare due volte?</b> I vettori ruotano e si specchiano: perché una rotazione di 360° riporta tutto immutato? <b>Il determinante</b> – perché misura esattamente l'ingrandimento di superficie di una trasformazione lineare?",
     "intro.limit.title": "🧠 Limite della simmetria: Non-commutatività",
-    "intro.limit.text": "Nello spazio, A · B ≠ B · A: l'ordine di rotazioni o matrici cambia il risultato. E se det(A) = 0, il sistema perde una dimensione e non può più essere invertito."
+    "intro.limit.text": "Nello spazio, A · B ≠ B · A: l'ordine di rotazioni o matrici cambia il risultato. E se det(A) = 0, il sistema perde una dimensione e non può più essere invertito.",
+    "tetris.h2": "./tetris --matematica",
+    "tetris.restart": "↻ Gioca ancora",
+    "tetris.recover": "▲ +10% altezza",
+    "tetris.start": "▶ Gioca",
+    "nav.tetris": "🎮 Tetris Matematica",
+    "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Altezza",
+    "tetris.combo": "COMBO!",
+    "tetris.lives": "Vite",
+    "tetris.lvlUp": "LIVELLO SU!",
+    "tetris.newRecord": "NUOVO RECORD!",
+    "tetris.score": "Punti",
+    "tetris.best": "Record",
+    "tetris.streak": "Serie",
+    "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
   }
 }

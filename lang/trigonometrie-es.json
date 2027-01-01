@@ -219,6 +219,22 @@
         "intro.b2": "<b>Un poco de historia:</b> Babilonios y astrónomos griegos como Hiparco (hacia el 150 a. C.) y Ptolomeo (hacia el 150 d. C.) desarrollaron tablas de cuerdas para cartas celestes. En el siglo XV Regiomontano impulsó su desarrollo independiente; Euler convirtió el seno y el coseno en el fundamento del análisis.",
         "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>¿Por qué son los ángulos periódicos?</b> – 360° y 0° describen la misma dirección. <b>sin(x)/x cuando x→0</b> – el punto «desaparecido» que, paradójicamente, vale justo 1. <b>Pitágoras como coseno</b> – ¿cómo se relaciona un ángulo con una razón de lados?",
         "intro.limit.title": "🧠 Límite de la construcción: Trisección del ángulo",
-        "intro.limit.text": "Ningún ángulo arbitrario puede dividirse exactamente en tres partes iguales solo con regla y compás (Wantzel, 1837)."
+        "intro.limit.text": "Ningún ángulo arbitrario puede dividirse exactamente en tres partes iguales solo con regla y compás (Wantzel, 1837).",
+        "tetris.h2": "./tetris --matematicas",
+        "tetris.restart": "↻ Jugar de nuevo",
+        "tetris.recover": "▲ +10% de altura",
+        "tetris.start": "▶ Jugar",
+        "nav.tetris": "🎮 Tetris Matemáticas",
+        "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+        "tetris.gameover": "¡Fin del juego!",
+        "tetris.danger": "Altura",
+        "tetris.combo": "¡COMBO!",
+        "tetris.lives": "Vidas",
+        "tetris.lvlUp": "¡SUBE DE NIVEL!",
+        "tetris.newRecord": "¡NUEVO RÉCORD!",
+        "tetris.score": "Puntos",
+        "tetris.best": "Récord",
+        "tetris.streak": "Racha",
+        "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
     }
 }

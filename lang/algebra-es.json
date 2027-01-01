@@ -199,6 +199,22 @@
   "intro.b2": "<b>Un poco de historia:</b> Hacia el año 820 el matemático persa al-Juarismi escribió su obra «Hisab al-jabr wa-l-muqabala» – sobre la «restauración y el equilibrado». De «al-jabr» procede nuestra palabra <b>álgebra</b>, y de su nombre, el concepto de <b>algoritmo</b>.",
   "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> El <b>epitafio de Diofanto</b> – un poema funerario cuenta la vida de un matemático como una ecuación. El truco de <b>«piensa en un número»</b> – ¿por qué sale siempre el mismo resultado? El <b>problema de los cien pájaros</b> – 100 pájaros por 100 monedas: clásica magia numérica de la India.",
   "intro.limit.title": "🧠 Límite del álgebra: No hay fórmula más allá del grado 5",
-  "intro.limit.text": "Las ecuaciones polinómicas hasta el grado 4 tienen fórmulas radicales cerradas – a partir del grado 5 es demostrablemente imposible (teorema de Abel–Ruffini, 1824)."
+  "intro.limit.text": "Las ecuaciones polinómicas hasta el grado 4 tienen fórmulas radicales cerradas – a partir del grado 5 es demostrablemente imposible (teorema de Abel–Ruffini, 1824).",
+  "tetris.h2": "./tetris --matematicas",
+  "tetris.restart": "↻ Jugar de nuevo",
+  "tetris.recover": "▲ +10% de altura",
+  "tetris.start": "▶ Jugar",
+  "nav.tetris": "🎮 Tetris Matemáticas",
+  "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+  "tetris.gameover": "¡Fin del juego!",
+  "tetris.danger": "Altura",
+  "tetris.combo": "¡COMBO!",
+  "tetris.lives": "Vidas",
+  "tetris.lvlUp": "¡SUBE DE NIVEL!",
+  "tetris.newRecord": "¡NUEVO RÉCORD!",
+  "tetris.score": "Puntos",
+  "tetris.best": "Récord",
+  "tetris.streak": "Racha",
+  "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
  }
 }

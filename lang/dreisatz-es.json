@@ -126,6 +126,22 @@
   "intro.b2": "<b>Un poco de historia:</b> La «regla de oro» (regula de tri) procede de la matemática mercantil de la Italia medieval. Leonardo Pisano – llamado Fibonacci – transmitió este saber mercantil a Europa en 1202 en su «Liber Abaci», y la regla de tres se convirtió rápidamente en la herramienta estándar de tiendas, talleres y contables.",
   "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>Gatos y ratones</b> – 1 gato atrapa 1 ratón en 1 minuto: ¿cuántos gatos necesitan 100 ratones en 100 minutos? (¡Solo uno!) <b>Más es menos</b> – magnitudes inversamente proporcionales: 4 albañiles pintan en 6 días, 8 en 3 – ¿por qué se calcula aquí «al revés»? <b>Regla de tres compuesta</b> – cuando varían a la vez máquinas, horas y cantidad, ¿cuándo falla la regla simple?",
   "intro.limit.title": "🧠 Límite de la regla de tres: No todo es proporcional",
-  "intro.limit.text": "La regla de tres solo vale para relaciones lineales que pasan por el origen. En la realidad (p. ej. distancia de frenado, crecimiento o descuentos), la proporcionalidad ciega engaña a menudo."
+  "intro.limit.text": "La regla de tres solo vale para relaciones lineales que pasan por el origen. En la realidad (p. ej. distancia de frenado, crecimiento o descuentos), la proporcionalidad ciega engaña a menudo.",
+  "tetris.h2": "./tetris --matematicas",
+  "tetris.restart": "↻ Jugar de nuevo",
+  "tetris.recover": "▲ +10% de altura",
+  "tetris.start": "▶ Jugar",
+  "nav.tetris": "🎮 Tetris Matemáticas",
+  "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+  "tetris.gameover": "¡Fin del juego!",
+  "tetris.danger": "Altura",
+  "tetris.combo": "¡COMBO!",
+  "tetris.lives": "Vidas",
+  "tetris.lvlUp": "¡SUBE DE NIVEL!",
+  "tetris.newRecord": "¡NUEVO RÉCORD!",
+  "tetris.score": "Puntos",
+  "tetris.best": "Récord",
+  "tetris.streak": "Racha",
+  "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
  }
 }

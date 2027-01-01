@@ -236,6 +236,22 @@
   "intro.b2": "<b>Un po' di storia:</b> Già babilonesi e egizi calcolavano medie per scorte e salari. La parola «media» nacque nella contabilità; le quattro medie insegnate oggi – H, G, A e Q – furono sistematizzate dalla statistica del XIX secolo, spinta dalla matematica attuariale e dalla domanda di come separare gli estremi dal centro.",
   "intro.b3": "<b>Problemi paradossi classici:</b> <b>Il paradosso del reddito</b> – un miliardario entra nel villaggio: la media balza in alto, eppure nessuno è diventato più ricco. <b>La rana del risparmio</b> – in media si vince, ma la maggioranza perde: perché? <b>Mediana o media?</b> – per prezzi delle case e salari raccontano storie completamente diverse: quale numero è quello onesto?",
   "intro.limit.title": "🧠 Limite delle statistiche: La media ingannevole",
-  "intro.limit.text": "Un solo valore anomalo può distorcere massicciamente la media – e una correlazione non prova mai una causalità (correlazione spuria)."
+  "intro.limit.text": "Un solo valore anomalo può distorcere massicciamente la media – e una correlazione non prova mai una causalità (correlazione spuria).",
+  "tetris.h2": "./tetris --matematica",
+  "tetris.restart": "↻ Gioca ancora",
+  "tetris.recover": "▲ +10% altezza",
+  "tetris.start": "▶ Gioca",
+  "nav.tetris": "🎮 Tetris Matematica",
+  "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Altezza",
+  "tetris.combo": "COMBO!",
+  "tetris.lives": "Vite",
+  "tetris.lvlUp": "LIVELLO SU!",
+  "tetris.newRecord": "NUOVO RECORD!",
+  "tetris.score": "Punti",
+  "tetris.best": "Record",
+  "tetris.streak": "Serie",
+  "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
  }
 }

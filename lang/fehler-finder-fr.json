@@ -241,6 +241,22 @@
     "intro.b2": "<b>Un peu d'histoire :</b> En 1999, la NASA a perdu le Mars Climate Orbiter parce qu'une équipe calculait en livre-seconde (système impérial) et l'autre en newton-seconde (système métrique) – une erreur d'unité a coûté 125 millions de dollars. Une petite erreur de calcul, une grande catastrophe : c'est exactement pourquoi les mathématiciens et les ingénieurs s'entraînent à vérifier de façon critique les calculs d'autrui.",
     "intro.b3": "<b>Problèmes paradoxaux classiques :</b> La <b>«preuve» que 1 = 2</b> – cachée, une division par zéro. Le <b>carré manquant</b> – avec les mêmes pièces, on «additionne» un rectangle 5×13 avec 65 au lieu de 64 unités : d'où vient le carré en plus ? <b>«Tout triangle est isocèle»</b> – une «preuve» avec un dessin trompeur : qu'est-ce qui est faux ?",
     "intro.limit.title": "🧠 Limite de la vérification : Preuve vs contre-exemple",
-    "intro.limit.text": "Mille exemples conformes ne prouvent jamais un énoncé mathématique – mais un seul contre-exemple le réfute instantanément."
+    "intro.limit.text": "Mille exemples conformes ne prouvent jamais un énoncé mathématique – mais un seul contre-exemple le réfute instantanément.",
+    "tetris.h2": "./tetris --maths",
+    "tetris.restart": "↻ Rejouer",
+    "tetris.recover": "▲ +10 % de hauteur",
+    "tetris.start": "▶ Jouer",
+    "nav.tetris": "🎮 Tetris Maths",
+    "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Hauteur",
+    "tetris.combo": "COMBO !",
+    "tetris.lives": "Vies",
+    "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "tetris.newRecord": "NOUVEAU RECORD !",
+    "tetris.score": "Points",
+    "tetris.best": "Record",
+    "tetris.streak": "Série",
+    "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

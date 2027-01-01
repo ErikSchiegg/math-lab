@@ -293,6 +293,22 @@
     "intro.b2": "<b>Un peu d'histoire :</b> Les Romains calculaient en « centièmes » – la « centesima rerum venalium » sous Auguste était un impôt de vente de 1/100. Le pourcentage s'installa dans la comptabilité de la Renaissance ; l'écriture actuelle avec « % » ne s'imposa qu'aux XVIᵉ-XVIIᵉ siècles.",
     "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>L'effet des intérêts composés</b> – 1 % par an semble inoffensif, mais sur 100 ans cela devient un multiple. <b>Remise et majoration</b> – d'abord +20 %, puis −20 % : où en est-on ? <b>« En moyenne »</b> – un prix augmente de 10 % puis baisse de 10 % : est-il resté le même ? (Non !)",
     "intro.limit.title": "🧠 Limite des pourcentages : Piège de la base & paradoxe de Simpson",
-    "intro.limit.text": "Les pourcentages sans valeur de base mentent facilement : +50 % puis −50 % ne donne pas 0 % mais −25 %. Dans les sous-groupes, les deux tendances peuvent s'inverser (paradoxe de Simpson)."
+    "intro.limit.text": "Les pourcentages sans valeur de base mentent facilement : +50 % puis −50 % ne donne pas 0 % mais −25 %. Dans les sous-groupes, les deux tendances peuvent s'inverser (paradoxe de Simpson).",
+    "tetris.h2": "./tetris --maths",
+    "tetris.restart": "↻ Rejouer",
+    "tetris.recover": "▲ +10 % de hauteur",
+    "tetris.start": "▶ Jouer",
+    "nav.tetris": "🎮 Tetris Maths",
+    "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Hauteur",
+    "tetris.combo": "COMBO !",
+    "tetris.lives": "Vies",
+    "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "tetris.newRecord": "NOUVEAU RECORD !",
+    "tetris.score": "Points",
+    "tetris.best": "Record",
+    "tetris.streak": "Série",
+    "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

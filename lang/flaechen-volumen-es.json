@@ -307,6 +307,22 @@
     "q.bucket": "Un cubo cónico (tronco de cono) tiene radio inferior r = {r} cm, radio superior R = {R} cm y altura h = {h} cm. ¿Cuántos litros de agua contiene al llenarlo al 85 %? (1 dm³ = 1 l; usa π y redondea a 2 decimales.)",
     "q.boiler": "Una caldera tiene un volumen de V₁ = {V1} l. Una caldera más pequeña, de forma similar, tiene todas las longitudes reducidas en un factor 1/2 (factor de semejanza k = 1/2). ¿Cuánto mide el volumen V₂ de la caldera más pequeña? (Introduce solo el número.)",
     "q.a3a4": "Todos los formatos A tienen la misma proporción y se dividen por la mitad en longitud: de A3 se pasa a A4 cortando a la mitad el lado largo. ¿Cuánto mide el lado largo de A4 en comparación con A3? (En porcentaje, redondeado a 2 decimales.)",
-    "q.paint": "Una habitación mide a = {a} m de largo, b = {b} m de ancho y H = {H} m de alto. Se pintan las cuatro paredes; 2 ventanas (cada una 1,5 m × 1,2 m) y una puerta (2 m × 1 m) quedan libres. 1 litro de pintura cubre 9 m² de pared. ¿Cuántos litros de pintura se necesitan? (Redondea a 2 decimales.)"
+    "q.paint": "Una habitación mide a = {a} m de largo, b = {b} m de ancho y H = {H} m de alto. Se pintan las cuatro paredes; 2 ventanas (cada una 1,5 m × 1,2 m) y una puerta (2 m × 1 m) quedan libres. 1 litro de pintura cubre 9 m² de pared. ¿Cuántos litros de pintura se necesitan? (Redondea a 2 decimales.)",
+    "tetris.h2": "./tetris --matematicas",
+    "tetris.restart": "↻ Jugar de nuevo",
+    "tetris.recover": "▲ +10% de altura",
+    "tetris.start": "▶ Jugar",
+    "nav.tetris": "🎮 Tetris Matemáticas",
+    "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "tetris.gameover": "¡Fin del juego!",
+    "tetris.danger": "Altura",
+    "tetris.combo": "¡COMBO!",
+    "tetris.lives": "Vidas",
+    "tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "tetris.newRecord": "¡NUEVO RÉCORD!",
+    "tetris.score": "Puntos",
+    "tetris.best": "Récord",
+    "tetris.streak": "Racha",
+    "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

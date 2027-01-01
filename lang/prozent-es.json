@@ -293,6 +293,22 @@
     "intro.b2": "<b>Un poco de historia:</b> Los romanos calculaban con «centésimas» – la «centesima rerum venalium» bajo Augusto era un impuesto sobre las ventas del 1/100. El porcentaje caló en la contabilidad del Renacimiento; la escritura actual con «%» solo se generalizó en los siglos XVI y XVII.",
     "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>El efecto del interés compuesto</b> – un 1 % al año suena inofensivo, pero a 100 años se convierte en una cifra varias veces mayor. <b>Descuento y recargo</b> – primero +20 %, luego −20 %: ¿dónde se queda? <b>«En promedio»</b> – un precio sube un 10 % y baja un 10 %: ¿al final quedó igual? (¡No!)",
     "intro.limit.title": "🧠 Límite de los porcentajes: Trampa de la base & paradoja de Simpson",
-    "intro.limit.text": "Los porcentajes sin valor base engañan fácilmente: +50 % y luego −50 % no da 0 % sino −25 %. En subgrupos, ambas tendencias pueden invertirse (paradoja de Simpson)."
+    "intro.limit.text": "Los porcentajes sin valor base engañan fácilmente: +50 % y luego −50 % no da 0 % sino −25 %. En subgrupos, ambas tendencias pueden invertirse (paradoja de Simpson).",
+    "tetris.h2": "./tetris --matematicas",
+    "tetris.restart": "↻ Jugar de nuevo",
+    "tetris.recover": "▲ +10% de altura",
+    "tetris.start": "▶ Jugar",
+    "nav.tetris": "🎮 Tetris Matemáticas",
+    "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "tetris.gameover": "¡Fin del juego!",
+    "tetris.danger": "Altura",
+    "tetris.combo": "¡COMBO!",
+    "tetris.lives": "Vidas",
+    "tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "tetris.newRecord": "¡NUEVO RÉCORD!",
+    "tetris.score": "Puntos",
+    "tetris.best": "Récord",
+    "tetris.streak": "Racha",
+    "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

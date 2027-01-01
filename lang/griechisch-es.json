@@ -205,6 +205,22 @@
     "intro.b2": "<b>Un poco de historia:</b> Los griegos adoptaron el alfabeto de los fenicios alrededor del 800 a. C. y añadieron las vocales. Sus matemáticos (Euclides, Arquímedes, Apolonio) usaban letras para ángulos y magnitudes. La notación actual se consolidó en la Ilustración y en el s. XIX: Euler eligió π para la «periferia», Σ para sumas, f para funciones; las letras griegas se convirtieron en estándar para variables, coeficientes y partículas (radiación α, mesón μ).",
     "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>La misma letra, diez significados</b> – μ significa micrómetro, media, coeficiente de fricción o rigidez: solo el contexto decide. <b>π no es 3,14</b> – la constante circular es irracional: sus decimales no terminan nunca y no siguen ningún patrón; «π = 22/7» es falso, 3,14 es solo una aproximación. <b>¿Por qué justo griego?</b> – las letras latinas estaban «ocupadas» para magnitudes conocidas, así que se recurrió al alfabeto griego – una convención que hoy comparten todos los idiomas del mundo.",
     "intro.limit.title": "🧠 Límite de la notación: Símbolos ambiguos",
-    "intro.limit.text": "Los símbolos hacen manejable la matemática, pero fácilmente ocultan que el mismo carácter (p. ej. π, λ, σ) puede significar cosas completamente diferentes según el campo."
+    "intro.limit.text": "Los símbolos hacen manejable la matemática, pero fácilmente ocultan que el mismo carácter (p. ej. π, λ, σ) puede significar cosas completamente diferentes según el campo.",
+    "tetris.h2": "./tetris --matematicas",
+    "tetris.restart": "↻ Jugar de nuevo",
+    "tetris.recover": "▲ +10% de altura",
+    "tetris.start": "▶ Jugar",
+    "nav.tetris": "🎮 Tetris Matemáticas",
+    "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "tetris.gameover": "¡Fin del juego!",
+    "tetris.danger": "Altura",
+    "tetris.combo": "¡COMBO!",
+    "tetris.lives": "Vidas",
+    "tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "tetris.newRecord": "¡NUEVO RÉCORD!",
+    "tetris.score": "Puntos",
+    "tetris.best": "Récord",
+    "tetris.streak": "Racha",
+    "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

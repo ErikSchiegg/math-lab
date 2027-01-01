@@ -198,6 +198,22 @@
     "intro.b2": "<b>Un po' di storia:</b> Già verso il 300 a.C. Euclide dimostrò negli Elementi che i numeri primi sono infiniti – una dimostrazione che ancora oggi è un modello di eleganza. Il crivello di Eratostene (verso il 240 a.C.) li filtra; nel XVII secolo Mersenne trovò grandi numeri primi, e oggi computer distribuiti cacciano primi da milioni di cifre.",
     "intro.b3": "<b>Problemi paradossi classici:</b> <b>Perché i numeri primi sono «solitari»?</b> – tra due numeri primi possono esserci intervalli arbitrariamente grandi. <b>La domanda sugli intervalli tra primi</b> – quanto può essere piccolo, in generale, lo spazio tra numeri primi consecutivi? (Sconosciuto!) <b>1 non è primo</b> – perché il numero più ovvio fu improvvisamente escluso?",
     "intro.limit.title": "🧠 Limite della conoscenza: Nessuno schema chiuso",
-    "intro.limit.text": "Esistono infiniti numeri primi (Euclide), ma nessuna formula semplice li genera tutti – e l'ipotesi di Riemann sulla loro distribuzione fine resta da dimostrare."
+    "intro.limit.text": "Esistono infiniti numeri primi (Euclide), ma nessuna formula semplice li genera tutti – e l'ipotesi di Riemann sulla loro distribuzione fine resta da dimostrare.",
+    "tetris.h2": "./tetris --matematica",
+    "tetris.restart": "↻ Gioca ancora",
+    "tetris.recover": "▲ +10% altezza",
+    "tetris.start": "▶ Gioca",
+    "nav.tetris": "🎮 Tetris Matematica",
+    "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Altezza",
+    "tetris.combo": "COMBO!",
+    "tetris.lives": "Vite",
+    "tetris.lvlUp": "LIVELLO SU!",
+    "tetris.newRecord": "NUOVO RECORD!",
+    "tetris.score": "Punti",
+    "tetris.best": "Record",
+    "tetris.streak": "Serie",
+    "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
   }
 }

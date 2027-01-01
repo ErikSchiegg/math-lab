@@ -199,6 +199,22 @@
   "intro.b2": "<b>Un po' di storia:</b> Verso l'anno 820 il matematico persiano al-Khwarizmi scrisse la sua opera «Hisab al-jabr wa-l-muqabala» – sulla «restauratione e il bilanciamento». Da «al-jabr» deriva la nostra parola <b>algebra</b>, e dal suo nome il concetto di <b>algoritmo</b>.",
   "intro.b3": "<b>Problemi paradossi classici:</b> L'<b>epitafio di Diofanto</b> – una poesia funeraria racconta la vita di un matematico come un'equazione. Il trucco di <b>«pensa a un numero»</b> – perché esce sempre lo stesso risultato? Il <b>problema dei cento uccelli</b> – 100 uccelli per 100 monete: classica magia numerica indiana.",
   "intro.limit.title": "🧠 Limite dell'algebra: Nessuna formula oltre il grado 5",
-  "intro.limit.text": "Le equazioni polinomiali fino al grado 4 hanno formule radicali chiuse – dal grado 5 in poi è dimostrabilmente impossibile (teorema di Abel–Ruffini, 1824)."
+  "intro.limit.text": "Le equazioni polinomiali fino al grado 4 hanno formule radicali chiuse – dal grado 5 in poi è dimostrabilmente impossibile (teorema di Abel–Ruffini, 1824).",
+  "tetris.h2": "./tetris --matematica",
+  "tetris.restart": "↻ Gioca ancora",
+  "tetris.recover": "▲ +10% altezza",
+  "tetris.start": "▶ Gioca",
+  "nav.tetris": "🎮 Tetris Matematica",
+  "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Altezza",
+  "tetris.combo": "COMBO!",
+  "tetris.lives": "Vite",
+  "tetris.lvlUp": "LIVELLO SU!",
+  "tetris.newRecord": "NUOVO RECORD!",
+  "tetris.score": "Punti",
+  "tetris.best": "Record",
+  "tetris.streak": "Serie",
+  "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
  }
 }

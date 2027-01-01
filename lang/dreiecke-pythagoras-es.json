@@ -254,6 +254,22 @@
     "intro.b2": "<b>Un poco de historia:</b> Los babilonios conocieron ternas pitagóricas (3, 4, 5) unos 1000 años antes de Pitágoras – la tablilla de arcilla «Plimpton 322» lo prueba. Según la leyenda, el teorema era un secreto de la escuela pitagórica; quien reconoció √2 como irracional fue castigado – la leyenda nombra a Hipaso.",
     "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>√2 es irracional</b> – la diagonal de un cuadrado no se puede escribir como fracción; eso desató la primera crisis de las matemáticas. <b>Agrimensores de cuerdas</b> – los agrimensores egipcios marcaban rectángulos exactos con cuerdas 3-4-5 anudadas. <b>Camino más corto</b> – Herón de Alejandría: ¿cómo se lanza una piedra para que vaya de un punto al otro rebotando en un río? La reflexión lo resuelve.",
     "intro.limit.title": "🧠 Límite del plano: Espacios curvos",
-    "intro.limit.text": "La suma de ángulos de 180° y Pitágoras solo valen en un plano plano (euclidiano). Sobre una esfera como la Tierra, un triángulo siempre tiene más de 180°."
+    "intro.limit.text": "La suma de ángulos de 180° y Pitágoras solo valen en un plano plano (euclidiano). Sobre una esfera como la Tierra, un triángulo siempre tiene más de 180°.",
+    "tetris.h2": "./tetris --matematicas",
+    "tetris.restart": "↻ Jugar de nuevo",
+    "tetris.recover": "▲ +10% de altura",
+    "tetris.start": "▶ Jugar",
+    "nav.tetris": "🎮 Tetris Matemáticas",
+    "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "tetris.gameover": "¡Fin del juego!",
+    "tetris.danger": "Altura",
+    "tetris.combo": "¡COMBO!",
+    "tetris.lives": "Vidas",
+    "tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "tetris.newRecord": "¡NUEVO RÉCORD!",
+    "tetris.score": "Puntos",
+    "tetris.best": "Récord",
+    "tetris.streak": "Racha",
+    "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

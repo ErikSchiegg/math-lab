@@ -213,6 +213,22 @@
     "intro.b2": "<b>Un poco de historia:</b> Ya las tablillas de arcilla babilónicas (ca. 1900 a. C.) contienen relaciones binómicas como acertijos de áreas. Al-Juarismi (ca. 820) resolvía ecuaciones cuadráticas geométricamente mediante «completar el cuadrado». Las fórmulas generales para los grados 2 y 3 surgieron en el Renacimiento italiano (del Ferro, Tartaglia, Cardano, Bombelli); François Vieta (s. XVI) introdujo el simbolismo literal sistemático para magnitudes conocidas e incógnitas.",
     "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> La <b>«prueba» de que 1 = 2</b> – escondida hay una división por (a − b) = 0. <b>(a + b)² ≠ a² + b²</b> – el «sueño del principiante»: ¿de dónde sale el 2ab que falta? Geométricamente, es la esquina que se restó dos veces. <b>x² + 1 = 0</b> – durante siglos se consideró irresoluble; de esas raíces «imposibles» nacieron después los números complejos, sin los cuales hoy no funcionarían la ingeniería eléctrica ni la física cuántica.",
     "intro.limit.title": "🧠 Límite en los reales: Discriminante negativo",
-    "intro.limit.text": "Una parábola no necesariamente corta el eje x: cuando el discriminante es negativo (D < 0), no hay solución real – solo los números complejos restauran el teorema fundamental del álgebra."
+    "intro.limit.text": "Una parábola no necesariamente corta el eje x: cuando el discriminante es negativo (D < 0), no hay solución real – solo los números complejos restauran el teorema fundamental del álgebra.",
+    "tetris.h2": "./tetris --matematicas",
+    "tetris.restart": "↻ Jugar de nuevo",
+    "tetris.recover": "▲ +10% de altura",
+    "tetris.start": "▶ Jugar",
+    "nav.tetris": "🎮 Tetris Matemáticas",
+    "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+    "tetris.gameover": "¡Fin del juego!",
+    "tetris.danger": "Altura",
+    "tetris.combo": "¡COMBO!",
+    "tetris.lives": "Vidas",
+    "tetris.lvlUp": "¡SUBE DE NIVEL!",
+    "tetris.newRecord": "¡NUEVO RÉCORD!",
+    "tetris.score": "Puntos",
+    "tetris.best": "Récord",
+    "tetris.streak": "Racha",
+    "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
   }
 }

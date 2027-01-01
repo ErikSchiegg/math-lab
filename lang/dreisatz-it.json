@@ -126,6 +126,22 @@
   "intro.b2": "<b>Un po' di storia:</b> La «regola d'oro» (regula de tri) proviene dalla matematica mercantile dell'Italia medievale. Leonardo Pisano – detto Fibonacci – trasportò questo savoir-faire mercantile in Europa nel 1202 nel suo «Liber Abaci», e la regola del tre divenne rapidamente lo strumento standard di botteghe, laboratori e contabili.",
   "intro.b3": "<b>Problemi paradossi classici:</b> <b>Gatti e topi</b> – 1 gatto acchiappa 1 topo in 1 minuto: quanti gatti servono per 100 topi in 100 minuti? (Solo uno!) <b>Più è meno</b> – grandezze inversamente proporzionali: 4 muratori imbiancano in 6 giorni, 8 in 3 – perché qui si calcola «al contrario»? <b>Regola del tre composta</b> – quando variano insieme macchine, ore e quantità, quando fallisce la regola semplice?",
   "intro.limit.title": "🧠 Limite della regola del tre: Non tutto è proporzionale",
-  "intro.limit.text": "La regola del tre vale solo per relazioni lineari passanti per l'origine. Nella realtà (es. distanza di frenata, crescita o sconti), la proporzionalità cieca inganna spesso."
+  "intro.limit.text": "La regola del tre vale solo per relazioni lineari passanti per l'origine. Nella realtà (es. distanza di frenata, crescita o sconti), la proporzionalità cieca inganna spesso.",
+  "tetris.h2": "./tetris --matematica",
+  "tetris.restart": "↻ Gioca ancora",
+  "tetris.recover": "▲ +10% altezza",
+  "tetris.start": "▶ Gioca",
+  "nav.tetris": "🎮 Tetris Matematica",
+  "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+  "tetris.gameover": "Game Over!",
+  "tetris.danger": "Altezza",
+  "tetris.combo": "COMBO!",
+  "tetris.lives": "Vite",
+  "tetris.lvlUp": "LIVELLO SU!",
+  "tetris.newRecord": "NUOVO RECORD!",
+  "tetris.score": "Punti",
+  "tetris.best": "Record",
+  "tetris.streak": "Serie",
+  "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
  }
 }

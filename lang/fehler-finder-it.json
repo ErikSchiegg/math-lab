@@ -241,6 +241,22 @@
     "intro.b2": "<b>Un po' di storia:</b> Nel 1999 la NASA perse il Mars Climate Orbiter perché un team calcolava in pound-secondo (sistema imperiale) e l'altro in newton-secondo (sistema metrico) – un errore di unità costò 125 milioni di dollari. Un piccolo errore di calcolo, un grande disastro: è esattamente per questo che matematici e ingegneri si esercitano a controllare in modo critico i calcoli altrui.",
     "intro.b3": "<b>Problemi paradossi classici:</b> La <b>«prova» che 1 = 2</b> – nascosta c'è una divisione per zero. Il <b>quadrato mancante</b> – dagli stessi pezzi si «calcola» un rettangolo 5×13 con 65 invece di 64 unità: da dove viene il quadrato in più? <b>«Ogni triangolo è isoscele»</b> – una «prova» con un disegno ingannevole: cosa c'è di sbagliato?",
     "intro.limit.title": "🧠 Limite della verifica: Prova vs controesempio",
-    "intro.limit.text": "Mille esempi conformi non provano mai un'affermazione matematica – ma un solo controesempio la smentisce immediatamente."
+    "intro.limit.text": "Mille esempi conformi non provano mai un'affermazione matematica – ma un solo controesempio la smentisce immediatamente.",
+    "tetris.h2": "./tetris --matematica",
+    "tetris.restart": "↻ Gioca ancora",
+    "tetris.recover": "▲ +10% altezza",
+    "tetris.start": "▶ Gioca",
+    "nav.tetris": "🎮 Tetris Matematica",
+    "tetris.lead": "Un compito di matematica cade verso di te – catturalo nella colonna giusta! Schiva con ← →, fallo cadere rapidamente con ↓ o Spazio, o tocca semplicemente un campo di risposta. Ogni errore riduce il campo di gioco del 10% – tre risposte esatte di fila ne riportano 10%. Se non resta più altezza, hai finito!",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Altezza",
+    "tetris.combo": "COMBO!",
+    "tetris.lives": "Vite",
+    "tetris.lvlUp": "LIVELLO SU!",
+    "tetris.newRecord": "NUOVO RECORD!",
+    "tetris.score": "Punti",
+    "tetris.best": "Record",
+    "tetris.streak": "Serie",
+    "tetris.controls": "Comandi: ← → cambia colonna · ↓/Spazio = caduta rapida · o tocca un campo di risposta."
   }
 }

@@ -150,6 +150,22 @@
   "intro.b2": "<b>Un poco de historia:</b> Escribas babilonios y egipcios ya calculaban con fracciones hace más de 3500 años (fracciones unitarias egipcias, papiro de Rhind). La escritura con barra de fracción, como la conocemos, se la debemos a la matemática árabe (al-Hasar, s. XI); las palabras «numerador» y «denominador» vienen del latín: contador y divisor.",
   "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>0,999… = 1</b> – ¿existe de verdad ningún número entre 0,999… y 1? <b>La paradoja de Zenón</b> – Aquiles y la tortuga: ¿infinitos pasos parciales y, sin embargo, lo alcanza? <b>Densidad de las fracciones</b> – entre dos fracciones siempre hay infinitas otras: «el número siguiente» no existe.",
   "intro.limit.title": "🧠 Límite de las fracciones: El vacío en ℚ",
-  "intro.limit.text": "Las fracciones son densas en todas partes, pero aún así no cubren la recta numérica: √2 no se puede escribir como fracción (irracionalidad)."
+  "intro.limit.text": "Las fracciones son densas en todas partes, pero aún así no cubren la recta numérica: √2 no se puede escribir como fracción (irracionalidad).",
+  "tetris.h2": "./tetris --matematicas",
+  "tetris.restart": "↻ Jugar de nuevo",
+  "tetris.recover": "▲ +10% de altura",
+  "tetris.start": "▶ Jugar",
+  "nav.tetris": "🎮 Tetris Matemáticas",
+  "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+  "tetris.gameover": "¡Fin del juego!",
+  "tetris.danger": "Altura",
+  "tetris.combo": "¡COMBO!",
+  "tetris.lives": "Vidas",
+  "tetris.lvlUp": "¡SUBE DE NIVEL!",
+  "tetris.newRecord": "¡NUEVO RÉCORD!",
+  "tetris.score": "Puntos",
+  "tetris.best": "Récord",
+  "tetris.streak": "Racha",
+  "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
  }
 }

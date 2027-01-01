@@ -198,6 +198,22 @@
     "intro.b2": "<b>Un peu d'histoire :</b> Déjà vers 300 av. J.-C., Euclide démontra dans les Éléments qu'il existe une infinité de nombres premiers – une démonstration qui reste un modèle d'élégance. Le crible d'Ératosthène (vers 240 av. J.-C.) les filtre ; au XVIIᵉ siècle, Mersenne trouva de grands nombres premiers, et aujourd'hui des calculateurs distribués chassent des nombres premiers de millions de chiffres.",
     "intro.b3": "<b>Problèmes paradoxaux classiques :</b> <b>Pourquoi les nombres premiers sont-ils « seuls » ?</b> – entre deux nombres premiers peuvent se trouver des trous arbitrairement grands. <b>La question des écarts entre premiers</b> – quelle peut être, en général, la plus petite distance entre deux nombres premiers consécutifs ? (Inconnue !) <b>1 n'est pas premier</b> – pourquoi le nombre le plus évident a-t-il été soudainement exclu ?",
     "intro.limit.title": "🧠 Limite du savoir : Pas de motif fermé",
-    "intro.limit.text": "Il existe une infinité de nombres premiers (Euclide), mais aucune formule simple ne les génère tous – et l'hypothèse de Riemann sur leur distribution fine reste à démontrer."
+    "intro.limit.text": "Il existe une infinité de nombres premiers (Euclide), mais aucune formule simple ne les génère tous – et l'hypothèse de Riemann sur leur distribution fine reste à démontrer.",
+    "tetris.h2": "./tetris --maths",
+    "tetris.restart": "↻ Rejouer",
+    "tetris.recover": "▲ +10 % de hauteur",
+    "tetris.start": "▶ Jouer",
+    "nav.tetris": "🎮 Tetris Maths",
+    "tetris.lead": "Une tâche de mathématiques tombe vers vous – attrapez-la dans la bonne colonne ! Esquivez avec ← →, faites-la tomber rapidement avec ↓ ou Espace, ou touchez simplement un champ de réponse. Chaque erreur réduit le terrain de jeu de 10 % – trois bonnes réponses d'affilée en rendent 10 %. S'il ne reste plus de hauteur, c'est terminé !",
+    "tetris.gameover": "Game Over!",
+    "tetris.danger": "Hauteur",
+    "tetris.combo": "COMBO !",
+    "tetris.lives": "Vies",
+    "tetris.lvlUp": "NIVEAU SUPÉRIEUR !",
+    "tetris.newRecord": "NOUVEAU RECORD !",
+    "tetris.score": "Points",
+    "tetris.best": "Record",
+    "tetris.streak": "Série",
+    "tetris.controls": "Commandes : ← → changer de colonne · ↓/Espace = chute rapide · ou touchez un champ de réponse."
   }
 }

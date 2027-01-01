@@ -236,6 +236,22 @@
   "intro.b2": "<b>Un poco de historia:</b> Ya babilonios y egipcios calculaban promedios para provisiones y salarios. La palabra «promedio» surgió en la contabilidad; las cuatro medias que hoy se enseñan – H, G, A y Q – las sistematizó la estadística del siglo XIX, impulsada por la matemática actuarial y por la pregunta de cómo separar los extremos del centro.",
   "intro.b3": "<b>Problemas paradigmáticos clásicos:</b> <b>La paradoja del ingreso</b> – entra un multimillonario al pueblo: el promedio salta por las nubes, y sin embargo nadie se ha hecho más rico. <b>La rana del ahorro</b> – en promedio se gana, pero la mayoría pierde: ¿por qué? <b>¿Mediana o media?</b> – con precios de la vivienda y salarios, ambas cuentan historias totalmente distintas: ¿qué número es el honesto?",
   "intro.limit.title": "🧠 Límite de la estadística: El promedio engañoso",
-  "intro.limit.text": "Un solo valor atípico puede distorsionar masivamente el promedio – y una correlación nunca prueba una causalidad (correlación espuria)."
+  "intro.limit.text": "Un solo valor atípico puede distorsionar masivamente el promedio – y una correlación nunca prueba una causalidad (correlación espuria).",
+  "tetris.h2": "./tetris --matematicas",
+  "tetris.restart": "↻ Jugar de nuevo",
+  "tetris.recover": "▲ +10% de altura",
+  "tetris.start": "▶ Jugar",
+  "nav.tetris": "🎮 Tetris Matemáticas",
+  "tetris.lead": "¡Una tarea de matemáticas cae hacia ti! Atrápala en la columna correcta. Esquiva con ← →, déjala caer rápido con ↓ o Espacio, o simplemente toca un campo de respuesta. Cada error reduce el campo de juego un 10 % – tres aciertos seguidos recuperan un 10 %. ¡Cuando ya no quede altura, se acabó!",
+  "tetris.gameover": "¡Fin del juego!",
+  "tetris.danger": "Altura",
+  "tetris.combo": "¡COMBO!",
+  "tetris.lives": "Vidas",
+  "tetris.lvlUp": "¡SUBE DE NIVEL!",
+  "tetris.newRecord": "¡NUEVO RÉCORD!",
+  "tetris.score": "Puntos",
+  "tetris.best": "Récord",
+  "tetris.streak": "Racha",
+  "tetris.controls": "Controles: ← → cambiar columna · ↓/Espacio = caída rápida · o toca un campo de respuesta."
  }
 }

@@ -84,6 +84,10 @@ table.vt{border-collapse:collapse;margin:8px 0}table.vt th,table.vt td{border:1p
   body.lm-printing #printSheet{display:block!important}
 }
 .intro-limit{border-left:3px solid var(--purple);background:#080c14;border-radius:8px;padding:12px 14px;margin-top:12px}.intro-limit h4{font-size:14px;color:var(--purple);margin-bottom:6px}.intro-limit p{font-size:14px;line-height:1.6}
+/* ---------- Mathe-Tetris (styles injected by ./mathe-tetris.js) ---------- */
+#page-tetris{--pa:var(--teal)}
+#tetrisRoot{margin-top:4px}
+.nav-btn[data-page="tetris"]{--na:var(--teal)}
 </style>
 </head><body>
 <button id="hamburger" title="Menü umschalten">☰</button>
@@ -112,6 +116,7 @@ updateSoundButton();
 <div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
 <div class="lang-panel"><label for="langSelect" data-i18n="fn.ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="fn.ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="fn.ui.exportLang">⇩ Vorlage</button><a class="ui lguide" href="./TRANSLATION_GUIDE.txt" download data-i18n="fn.ui.guide">📘 Guide</a></div><input id="langFile" type="file" accept="application/json,.json"></div>
 <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px">
+<button class="nav-btn" data-page="tetris" data-i18n="fn.nav.tetris">🎮 Mathe-Tetris</button>
 <button class="nav-btn" data-page="info" data-i18n="fn.nav.info">📐 Architektur &amp; Info</button>
 <a class="nav-btn" style="--na:var(--red);text-decoration:none" href="https://github.com/ErikSchiegg/math-lab/issues/new?template=bug_report.md&title=%5Bmath-lab%5D%20funktionen-trainer.html" target="_blank" rel="noopener">🐞 Fehler melden</a>
 <a class="nav-btn" style="--na:var(--blue);text-decoration:none" href="mailto:erik.schiegg@gmail.com?subject=%5Bmath-lab%5D%20Fehler%20in%20funktionen-trainer.html&body=Modul%3A%20funktionen-trainer.html%0ASprache%3A%20%0ALevel%20(1-5)%3A%20%0A%0AAufgabe%20%2F%20Was%20ist%20passiert%3F%0A">✉️ Fehler per E-Mail</a>
@@ -276,9 +281,15 @@ updateSoundButton();
 <p class="muted" style="margin-top:12px" data-i18n="fn.info.ls">Alles wird lokal im Browser gespeichert (localStorage). Es werden keine Daten übertragen.</p>
 </div>
 </section>
+<section class="page" id="page-tetris">
+<h2 data-i18n="fn.tetris.h2">./tetris</h2>
+<p class="lead" data-i18n="fn.tetris.lead"></p>
+<div id="tetrisRoot"></div>
+</section>
 </main>
 <div id="printSheet" aria-hidden="true"></div>
 <div id="lmPreview" aria-hidden="true"><div class="lmp-bar"><button class="ui" type="button" id="btnLmPreviewClose" data-i18n="fn.lm.closePreview">✖ Vorschau schließen</button></div><div class="lmp-sheet" id="lmPreviewSheet"></div></div>
+<script src="./mathe-tetris.js"></script>
 <script>
 "use strict";
 /* ============================== I18N ============================== */
@@ -353,6 +364,8 @@ var I18N={'de':{
 'fn.cheat.t1':"Linear function",'fn.cheat.t2':"Quadratic function",'fn.cheat.t3':"Quadratic formula (p-q)",'fn.cheat.t4':"Exponential function",'fn.cheat.t5':"Logarithm",'fn.cheat.t6':"Inverse function",'fn.cheat.t7':"Rational function",'fn.cheat.t8':"Transformations",'fn.cheat.t9':"Slope & grade",'fn.cheat.t10':"Growth types",'fn.cheat.d9':"Horizontal length dx vs. slope length s: s = √(dx² + dy²) · grade in % = (dy/dx)·100 · in ‰ = (dy/dx)·1000",'fn.cheat.d10':"Linear: constant difference · quadratic: constant 2nd difference · exponential: constant factor · doubling: N(t) = N₀·2ᵗ",
 }
 };/* ---------- helpers ---------- */
+Object.assign(I18N.de,{"fn.nav.tetris":"🎮 Mathe-Tetris","fn.tetris.h2":"./tetris --mathe","fn.tetris.lead":"Eine Rechenaufgabe fällt dir entgegen – fange sie in der richtigen Spalte! Weiche mit ← → aus, lass sie mit ↓ oder Leertaste schnell fallen, oder tipp einfach auf ein Antwortfeld. Jeder Fehler schrumpft das Spielfeld um 10 % – drei Richtige in Folge holen 10 % zurück. Wenn keine Höhe mehr übrig ist, ist Schluss!","fn.tetris.start":"▶ Start","fn.tetris.restart":"↻ Nochmal spielen","fn.tetris.score":"Punkte","fn.tetris.best":"Rekord","fn.tetris.lives":"Leben","fn.tetris.danger":"Höhe","fn.tetris.streak":"Serie","fn.tetris.gameover":"Game Over!","fn.tetris.controls":"Steuerung: ← → Spalte wechseln · ↓/Leertaste = schnell fallen · oder auf ein Antwortfeld tippen.","fn.tetris.newRecord":"NEUER REKORD!","fn.tetris.lvlUp":"LEVEL AUF!","fn.tetris.combo":"KOMBO!","fn.tetris.recover":"▲ +10 % Höhe"});
+Object.assign(I18N.en,{"fn.nav.tetris":"🎮 Math Tetris","fn.tetris.h2":"./tetris --math","fn.tetris.lead":"A math task falls towards you – catch it in the right column! Dodge with ← →, drop it fast with ↓ or Space, or just tap an answer slot. Every mistake shrinks the playfield by 10 % – three correct in a row win 10 % back. When no height is left, you are out.","fn.tetris.start":"▶ Start","fn.tetris.restart":"↻ Play again","fn.tetris.score":"Score","fn.tetris.best":"Best","fn.tetris.lives":"Lives","fn.tetris.danger":"Height","fn.tetris.streak":"Streak","fn.tetris.gameover":"Game Over!","fn.tetris.controls":"Controls: ← → change column · ↓/Space = fast drop · or tap an answer slot.","fn.tetris.newRecord":"NEW RECORD!","fn.tetris.lvlUp":"LVL UP!","fn.tetris.combo":"COMBO!","fn.tetris.recover":"▲ +10% height"});
 Object.assign(I18N.de,{"fn.intro.limit.title":"🧠 Grenze der Anschauung: Stetig, aber nirgends differenzierbar","fn.intro.limit.text":"Unsere Intuition sagt: Jede glatte Linie hat eine Steigung. Tatsächlich gibt es stetige Kurven (z. B. die Weierstraß-Funktion), die an keinem einzigen Punkt eine Tangente besitzen."});Object.assign(I18N.en,{"fn.intro.limit.title":"🧠 Limit of intuition: Continuous, yet nowhere differentiable","fn.intro.limit.text":"Intuition suggests every continuous line has a slope. Yet continuous curves exist (e.g. the Weierstrass function) that have no tangent anywhere."});
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -380,7 +393,7 @@ const PRESET_LANGS=[
 function syncNavLinks(){document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||/^(https?:|mailto:|#)/i.test(raw))return;const url=new URL(raw,location.href);url.searchParams.set('lang',LANG);a.setAttribute('href',url.pathname.split('/').pop()+url.search+url.hash)})}function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerHTML='';const extra=Object.keys(EXTERNAL_LANGS).filter(c=>!PRESET_LANGS.some(p=>p.code===c)).map(c=>({code:c,name:(EXTERNAL_LANGS[c]&&(EXTERNAL_LANGS[c].name||EXTERNAL_LANGS[c]._name))||c.toUpperCase()}));PRESET_LANGS.concat(extra).forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.lang=p.code;const txt=p.label||p.code.toUpperCase();b.innerHTML=(p.flag?'<span class="lflag" aria-hidden="true">'+p.flag+'</span>':'')+'<span>'+txt+'</span>';b.title=p.name;if(p.code===LANG)b.classList.add('active');if(p.comingSoon&&!EXTERNAL_LANGS[p.code])b.classList.add('soon');b.addEventListener('click',()=>pickLang(p.code));box.appendChild(b)})}
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('funktionenTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('fn.lang.installed'))}catch(e){alert(t('fn.lang.invalid'))}}
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
-function applyI18n(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons()}
+function applyI18n(){if(tetrisInstance&&tetrisInstance.refreshLabels)tetrisInstance.refreshLabels();document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons()}
 function refreshLangOptions(){const sel=$('langSelect');if(!sel)return;sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
 function setLang(code){LANG=code;try{localStorage.setItem('funktionenTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderCheat();renderLmChips();renderExplorers();renderActive();if(curTask)$('trainPrompt').innerHTML=curTask.prompt;try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks()}/* ---------- persistence & adaptive levels ---------- */
 const DBKEY='funktionenTrainerV1';
@@ -938,6 +951,14 @@ syncNavLinks();
 if(window.updateSoundButton)window.updateSoundButton();
 }
 init();
+function tetRi(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function tetPick(a){return a[Math.floor(Math.random()*a.length)]}
+function tetShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function tetFinish(ans,ds,txt){var A=String(ans),o=[A],i;for(i=0;i<ds.length&&o.length<3;i++){var s=String(ds[i]);if(o.indexOf(s)<0)o.push(s)}var k=1;while(o.length<3){var s2=A+'~'+k;if(o.indexOf(s2)<0)o.push(s2);k++}tetShuffle(o);return{prompt:txt,choices:o,answerIndex:o.indexOf(A)}}
+function tetGen(level){var r=tetRi(0,2),a,b,x;if(r===0){a=tetRi(1,5);b=tetRi(1,9);x=tetRi(1,5);return tetFinish(a*x+b,[a*x,b*x+a,a*x+b+1],'f(x)='+a+'x+'+b+'  ⇒  f('+x+') = ?')}if(r===1){a=tetRi(1,5);return tetFinish(2*a,[a,a*a,a+2],'f(x)='+a+'x²  ⇒  f′(x) = □·x   ⇒  □ = ?')}a=tetRi(2,5);b=tetRi(1,9);return tetFinish(2*a+b,[a+b,2*b,a*2+b],'f(x)='+a+'x, g(x)='+b+'  ⇒  f(2)+g(1) = ?')}
+function tetLabels(){return{start:t('fn.tetris.start'),restart:t('fn.tetris.restart'),score:t('fn.tetris.score'),best:t('fn.tetris.best'),lives:t('fn.tetris.lives'),streak:t('fn.tetris.streak'),gameover:t('fn.tetris.gameover'),controls:t('fn.tetris.controls'),newRecord:t('fn.tetris.newRecord'),lvlUp:t('fn.tetris.lvlUp'),combo:t('fn.tetris.combo'),danger:t('fn.tetris.danger'),recover:t('fn.tetris.recover')}}
+var tetrisInstance=null;
+if(window.MatheTetris){tetrisInstance=window.MatheTetris.mount({container:'#tetrisRoot',storageKey:'funktionenTetrisBest',labels:tetLabels,generate:tetGen})}
 </script>
 </body>
 </html>

@@ -8,7 +8,7 @@
  *   storageKey: localStorage key for the per-module high score,
  *   labels:     function returning {start, restart, score, best,
  *               streak, gameover, controls, newRecord, lvlUp, combo,
- *               danger}
+ *               danger, recover}
  *               (called on mount & refresh; all keys optional – sensible
  *               built-in fallbacks are used when a key is missing),
  *   generate:   function(level) -> {prompt, choices:[c0,c1,c2], answerIndex}
@@ -78,9 +78,10 @@ var CSS=[
 ".mt-fb.ok{color:var(--green2,#56d364)}",
 ".mt-fb.no{color:var(--red,#f85149)}",
 ".mt-ctl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}",
-".mt-btn{background:linear-gradient(180deg,#1c2534,#10161f);border:1px solid var(--border,#30363d);border-bottom:4px solid var(--border,#30363d);border-radius:12px;color:var(--fg,#e6edf3);font-family:var(--mono,monospace);font-size:18px;padding:12px 20px;min-width:64px;min-height:52px;cursor:pointer;transition:border-color .12s,color .12s,transform .05s}",
-".mt-btn:hover{border-color:var(--teal,#39d2c0);color:var(--teal,#39d2c0)}",
-".mt-btn:active{transform:translateY(3px);border-bottom-width:1px}",
+".mt-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1c2534,#10161f);border:1px solid var(--border,#30363d);border-bottom:4px solid var(--border,#30363d);border-radius:12px;color:var(--fg,#e6edf3);font-family:var(--mono,monospace);font-size:18px;padding:12px 20px;min-width:64px;min-height:52px;cursor:pointer;transition:border-color .12s,color .12s,box-shadow .12s,transform .05s}",
+".mt-btn svg{display:block}",
+".mt-btn:hover{border-color:var(--teal,#39d2c0);color:var(--teal,#39d2c0);box-shadow:0 0 14px rgba(57,210,192,.35)}",
+".mt-btn:active{transform:translateY(3px);border-bottom-width:1px;box-shadow:none}",
 ".mt-btn.primary{background:linear-gradient(180deg,var(--teal,#39d2c0),#2aa89a);border-color:var(--teal,#39d2c0);color:var(--bg,#0d1117);font-weight:bold;padding:12px 26px;font-size:15px;letter-spacing:1px}",
 ".mt-ctrls{color:var(--dim,#8b949e);font-size:12px;text-align:center;margin-top:10px;font-family:var(--mono,monospace)}",
 ".mt-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(9,13,20,.92);text-align:center;padding:16px}",
@@ -144,6 +145,7 @@ var sfx={
   if((streak||0)>=5)tone(f*1.5,0.14,"square",0.05,0.16);
  },
  bad:function(){tone(220,0.28,"sawtooth",0.07,0,110)},
+ recover:function(){tone(587,0.08,"triangle",0.055);tone(784,0.08,"triangle",0.055,0.07);tone(1175,0.13,"triangle",0.05,0.14)},
  lvl:function(){tone(523,0.09,"square",0.06);tone(659,0.09,"square",0.06,0.09);tone(784,0.14,"square",0.06,0.18)},
  over:function(){tone(392,0.16,"triangle",0.07);tone(330,0.16,"triangle",0.07,0.17);tone(262,0.16,"triangle",0.07,0.34);tone(196,0.3,"triangle",0.07,0.51)},
  start:function(){tone(440,0.09,"square",0.06);tone(660,0.12,"square",0.06,0.1)}
@@ -157,7 +159,7 @@ function mount(config){
  var genFn=typeof cfg.generate==="function"?cfg.generate:function(l){return{prompt:l+" + "+l+" = ?",choices:[2*l,l,l+1],answerIndex:0}};
  injectStyles();
  var L=labelsFn()||{};
- var S={score:0,streak:0,misses:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
+ var S={score:0,streak:0,misses:0,recoverStreak:0,baseHeight:0,col:1,y:-80,task:null,running:false,timer:null,nextTimer:null,lock:false,correctCount:0,level:1,best:0,fast:false,record:false};
  try{S.best=Math.max(0,parseInt(localStorage.getItem(storageKey),10)||0)}catch(e){S.best=0}
  var RM=false;
  function checkRM(){RM=reducedMotion()}
@@ -218,9 +220,10 @@ function mount(config){
  var fb=el("div","mt-fb","");
  console_.appendChild(fb);
  var ctl=el("div","mt-ctl");
- var btnL=el("button","mt-btn","◀");btnL.type="button";
- var btnD=el("button","mt-btn","⬇");btnD.type="button";
- var btnR=el("button","mt-btn","▶");btnR.type="button";
+ var MT_ARROW='viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+ var btnL=el("button","mt-btn",'<svg '+MT_ARROW+'><path d="M15 5 L8 12 L15 19"/></svg>');btnL.type="button";btnL.setAttribute("aria-label","left");
+ var btnD=el("button","mt-btn",'<svg '+MT_ARROW+'><path d="M5 9 L12 16 L19 9"/></svg>');btnD.type="button";btnD.setAttribute("aria-label","drop");
+ var btnR=el("button","mt-btn",'<svg '+MT_ARROW+'><path d="M9 5 L16 12 L9 19"/></svg>');btnR.type="button";btnR.setAttribute("aria-label","right");
  ctl.appendChild(btnL);ctl.appendChild(btnD);ctl.appendChild(btnR);
  console_.appendChild(ctl);
  var ctrls=el("p","mt-ctrls","");
@@ -335,7 +338,7 @@ function mount(config){
  function start(){
   clearTimeout(S.nextTimer);S.nextTimer=null;
   clearInterval(S.timer);S.timer=null;
-  S.score=0;S.streak=0;S.misses=0;S.correctCount=0;S.level=1;S.running=true;S.record=false;
+  S.score=0;S.streak=0;S.misses=0;S.recoverStreak=0;S.correctCount=0;S.level=1;S.running=true;S.record=false;
   field.style.height="";
   S.baseHeight=field.clientHeight||680;
   hideOverlay();renderHud();newBlock();
@@ -400,6 +403,18 @@ function mount(config){
     popup(L.lvlUp||"LVL UP!","gold",50,Math.max(40,S.y-30));
     sfx.lvl();
    }
+   /* 3-correct-in-a-row recovery: each 3rd consecutive correct answer while
+      the field is damaged restores 10 % height (one miss forgiven). */
+   if(S.misses>0){
+    S.recoverStreak++;
+    if(S.recoverStreak>=3){
+     S.recoverStreak=0;
+     S.misses=Math.max(0,S.misses-1);
+     applyHeight();
+     popup(L.recover||"\u25B2 +10%","gold",mid,Math.max(40,S.y-12));
+     sfx.recover();
+    }
+   }
    popScore();
    fb.textContent="✓";fb.className="mt-fb ok";
    flashSlot(col,"ok");
@@ -412,7 +427,7 @@ function mount(config){
  }
  function miss(col){
   if(!S.running||S.lock)return;
-  S.lock=true;S.streak=0;
+  S.lock=true;S.streak=0;S.recoverStreak=0;
   S.misses++;
   sfx.bad();
   applyHeight();

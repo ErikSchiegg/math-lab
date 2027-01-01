@@ -41,6 +41,10 @@ label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-si
 @media(max-width:820px){#mobnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;gap:4px;background:var(--bg2);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.35)}#mobnav .mobtab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;margin:0;padding:6px 2px;background:none;border:1px solid transparent;border-radius:8px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.25;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}#mobnav .mobtab .mi{font-size:16px;line-height:1.1}#mobnav .mobtab .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mobnav .mobtab:hover{background:var(--bg3);color:var(--fg)}#mobnav .mobtab.active{background:var(--bg3);border-color:var(--border);color:var(--na,var(--pa,var(--blue)))}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 
 .intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}.intro-card{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:10px;padding:13px 15px}.intro-card.teal{border-left-color:var(--teal)}.intro-card.orange{border-left-color:var(--orange)}.intro-card h4{font-size:14px;margin-bottom:6px;color:var(--blue)}.intro-card.teal h4{color:var(--teal)}.intro-card.orange h4{color:var(--orange)}.intro-card p{font-size:14px;line-height:1.6}.intro-limit{border-left:3px solid var(--purple);background:#080c14;border-radius:8px;padding:12px 14px;margin-top:12px}.intro-limit h4{font-size:14px;color:var(--purple);margin-bottom:6px}.intro-limit p{font-size:14px;line-height:1.6}
+/* ---------- Mathe-Tetris (styles injected by ./mathe-tetris.js) ---------- */
+#page-tetris{--pa:var(--teal)}
+#tetrisRoot{margin-top:4px}
+.nav-btn[data-page="tetris"]{--na:var(--teal)}
 </style>
 </head>
 <body>
@@ -71,6 +75,7 @@ updateSoundButton();
 <div class="sidebar-logo"><img src="./Logoohnetext.png" alt="Xi Logo"></div>
 <div class="lang-panel"><label for="langSelect" data-i18n="ui.language">Sprache</label><select id="langSelect" class="ui"><option value="de">Deutsch</option><option value="en">English</option></select><div class="row"><button class="ui" id="btnInstallLang" data-i18n="ui.install">＋ Sprache installieren</button><button class="ui" id="btnExportLang" data-i18n="ui.exportLang">⇩ Vorlage</button></div><input id="langFile" type="file" accept="application/json,.json"></div>
 <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px">
+<button class="nav-btn" data-page="tetris" data-i18n="nav.tetris">🎮 Mathe-Tetris</button>
 <button class="nav-btn" data-page="info" data-i18n="nav.info">📐 Architektur &amp; Info</button>
 <a class="nav-btn" style="--na:var(--red);text-decoration:none" href="https://github.com/ErikSchiegg/math-lab/issues/new?template=bug_report.md&title=%5Bmath-lab%5D%20dreisatz-trainer.html" target="_blank" rel="noopener">🐞 Fehler melden</a>
 <a class="nav-btn" style="--na:var(--blue);text-decoration:none" href="mailto:erik.schiegg@gmail.com?subject=%5Bmath-lab%5D%20Fehler%20in%20dreisatz-trainer.html&body=Modul%3A%20dreisatz-trainer.html%0ASprache%3A%20%0ALevel%20(1-5)%3A%20%0A%0AAufgabe%20%2F%20Was%20ist%20passiert%3F%0A">✉️ Fehler per E-Mail</a>
@@ -172,11 +177,19 @@ updateSoundButton();
 <div class="darrow">▼ ▲</div>
 <div class="dnode"><b>Persistenz</b> – localStorage-Schlüssel <code>dreisatzTrainerV1</code> · Fortschritt als JSON</div></div></div>
 </section>
+<section class="page" id="page-tetris">
+<h2 data-i18n="tetris.h2">./tetris</h2>
+<p class="lead" data-i18n="tetris.lead"></p>
+<div id="tetrisRoot"></div>
+</section>
 </main>
+<script src="./mathe-tetris.js"></script>
 <script>
 "use strict";
 /* ============ I18N ============ */
 const I18N={de:{},en:{}};
+Object.assign(I18N.de,{"nav.tetris":"🎮 Mathe-Tetris","tetris.h2":"./tetris --mathe","tetris.lead":"Eine Rechenaufgabe fällt dir entgegen – fange sie in der richtigen Spalte! Weiche mit ← → aus, lass sie mit ↓ oder Leertaste schnell fallen, oder tipp einfach auf ein Antwortfeld. Jeder Fehler schrumpft das Spielfeld um 10 % – drei Richtige in Folge holen 10 % zurück. Wenn keine Höhe mehr übrig ist, ist Schluss!","tetris.start":"▶ Start","tetris.restart":"↻ Nochmal spielen","tetris.score":"Punkte","tetris.best":"Rekord","tetris.lives":"Leben","tetris.danger":"Höhe","tetris.streak":"Serie","tetris.gameover":"Game Over!","tetris.controls":"Steuerung: ← → Spalte wechseln · ↓/Leertaste = schnell fallen · oder auf ein Antwortfeld tippen.","tetris.newRecord":"NEUER REKORD!","tetris.lvlUp":"LEVEL AUF!","tetris.combo":"KOMBO!","tetris.recover":"▲ +10 % Höhe"});
+Object.assign(I18N.en,{"nav.tetris":"🎮 Math Tetris","tetris.h2":"./tetris --math","tetris.lead":"A math task falls towards you – catch it in the right column! Dodge with ← →, drop it fast with ↓ or Space, or just tap an answer slot. Every mistake shrinks the playfield by 10 % – three correct in a row win 10 % back. When no height is left, you are out.","tetris.start":"▶ Start","tetris.restart":"↻ Play again","tetris.score":"Score","tetris.best":"Best","tetris.lives":"Lives","tetris.danger":"Height","tetris.streak":"Streak","tetris.gameover":"Game Over!","tetris.controls":"Controls: ← → change column · ↓/Space = fast drop · or tap an answer slot.","tetris.newRecord":"NEW RECORD!","tetris.lvlUp":"LVL UP!","tetris.combo":"COMBO!","tetris.recover":"▲ +10% height"});
 Object.assign(I18N.de,{"intro.limit.title":"🧠 Grenze des Dreisatzes: Nicht alles ist proportional","intro.limit.text":"Der Dreisatz gilt nur für lineare Zusammenhänge durch den Ursprung. In der Realität (z. B. beim Bremsweg, Wachstum oder bei Rabatten) führt blinde Proportionalität oft in die Irre."});Object.assign(I18N.en,{"intro.limit.title":"🧠 Limit of the rule of three: Not everything is proportional","intro.limit.text":"Proportionality only holds for linear relationships through the origin. In reality (e.g. braking distance, growth, or discounts), blind proportionality often misleads."});
 const EXTERNAL_LANGS=JSON.parse(localStorage.getItem('dreisatzTrainerExternalLangs')||'{}');
 const URL_LANG=new URLSearchParams(location.search).get('lang');
@@ -200,7 +213,7 @@ function renderLangButtons(){const box=$('langToggle');if(!box)return;box.innerH
 async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code]){setLang(code);return}const p=PRESET_LANGS.find(x=>x.code===code);if(!p||!p.file)return;try{const res=await fetch(p.file);if(!res.ok)throw 0;const pack=await res.json();if(!pack.code||!pack.name||typeof pack.messages!=='object')throw 0;EXTERNAL_LANGS[pack.code]=pack;try{localStorage.setItem('dreisatzTrainerExternalLangs',JSON.stringify(EXTERNAL_LANGS))}catch(e){}refreshLangOptions();setLang(pack.code);alert(t('lang.installed'))}catch(e){alert(t('lang.invalid'))}}
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)Object.entries(vars).forEach(([k,v])=>s=s.split('{'+k+'}').join(v));return s}
 function refreshLangOptions(){const sel=$('langSelect');sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
-function applyI18n(){document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.documentElement.lang=LANG}
+function applyI18n(){if(tetrisInstance&&tetrisInstance.refreshLabels)tetrisInstance.refreshLabels();document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.documentElement.lang=LANG}
 Object.assign(I18N.de,{
 'intro.sum':'0 · Einführung: Worum geht es? Geschichte & Paradeprobleme','intro.b1':'<b>Worum geht es &amp; welche Probleme löst man damit?</b> Der Dreisatz ist die Mathematik der Proportionalität: 3 kg kosten 9 € – was kosten 5 kg? Rezepte, Temporechnung, Währungen, Zinsen: überall dort, wo zwei Größen im festen Verhältnis stehen, ist der Dreisatz das Werkzeug der Wahl.','intro.b2':'<b>Kleine Geschichte:</b> Die „Goldene Regel“ (regula de tri) stammt aus der Handelsmathematik des mittelalterlichen Italiens. Leonardo Pisano – genannt Fibonacci – übertrug dieses Kaufmanns-Know-how 1202 in seinem „Liber Abaci“ nach Europa, und der Dreisatz wurde schnell zum Standardwerkzeug von Läden, Werkstätten und Buchhaltern.','intro.b3':'<b>Klassische Paradeprobleme:</b> <b>Katzen &amp; Mäuse</b> – 1 Katze fängt 1 Maus in 1 Minute: wie viele Katzen brauchen 100 Mäuse in 100 Minuten? (Nur eine!) <b>Mehr ist weniger</b> – antiproportionale Größen: 4 Handwerker streichen in 6 Tagen, 8 in 3 – warum rechnet man hier „rückwärts“? <b>Zusammengesetzter Dreisatz</b> – wenn gleichzeitig Maschinen, Stunden und Menge variieren, wann versagt die einfache Regel?',
 'app.sub':'Proportional · Antiproportional · Offline · v1.0',
@@ -635,6 +648,14 @@ $('btnHint').addEventListener('click',()=>{if(!cur||unlocked.length>=3)return;un
 $('levelSelect').value=DB.level;
 $('chkProg').checked=DB.prog;
 setLang(LANG);
+function tetRi(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function tetPick(a){return a[Math.floor(Math.random()*a.length)]}
+function tetShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function tetFinish(ans,ds,txt){var A=String(ans),o=[A],i;for(i=0;i<ds.length&&o.length<3;i++){var s=String(ds[i]);if(o.indexOf(s)<0)o.push(s)}var k=1;while(o.length<3){var s2=A+'~'+k;if(o.indexOf(s2)<0)o.push(s2);k++}tetShuffle(o);return{prompt:txt,choices:o,answerIndex:o.indexOf(A)}}
+function tetGen(level){var m=tetRi(2,4),a=tetRi(2,5),b=a*m,k=tetRi(2,5),r=m*k;return tetFinish(r,[r+a,m,b],a+' : '+b+' = '+k+' : ?')}
+function tetLabels(){return{start:t('tetris.start'),restart:t('tetris.restart'),score:t('tetris.score'),best:t('tetris.best'),lives:t('tetris.lives'),streak:t('tetris.streak'),gameover:t('tetris.gameover'),controls:t('tetris.controls'),newRecord:t('tetris.newRecord'),lvlUp:t('tetris.lvlUp'),combo:t('tetris.combo'),danger:t('tetris.danger'),recover:t('tetris.recover')}}
+var tetrisInstance=null;
+if(window.MatheTetris){tetrisInstance=window.MatheTetris.mount({container:'#tetrisRoot',storageKey:'dreisatzTetrisBest',labels:tetLabels,generate:tetGen})}
 </script>
 
 <nav id="mobnav" aria-label="Navigation"></nav>

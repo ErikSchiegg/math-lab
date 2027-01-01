@@ -84,7 +84,7 @@ var CSS=[
 ".mt-btn:active{transform:translateY(3px);border-bottom-width:1px;box-shadow:none}",
 ".mt-btn.primary{background:linear-gradient(180deg,var(--teal,#39d2c0),#2aa89a);border-color:var(--teal,#39d2c0);color:var(--bg,#0d1117);font-weight:bold;padding:12px 26px;font-size:15px;letter-spacing:1px}",
 ".mt-ctrls{color:var(--dim,#8b949e);font-size:12px;text-align:center;margin-top:10px;font-family:var(--mono,monospace)}",
-".mt-actions{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}",
+ ".mt-actions{display:flex;gap:8px;justify-content:flex-start;align-items:center;flex-wrap:wrap;margin-top:8px}",
 ".mt-btn.mini{font-size:12px;padding:7px 12px;min-width:0;min-height:0;border-bottom-width:2px;border-radius:9px;color:var(--dim,#8b949e)}",
 ".mt-btn.mini:hover{color:var(--teal,#39d2c0);border-color:var(--teal,#39d2c0)}",
 ".mt-badge .mt-packchip{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--gold,#e3b341);border-radius:999px;color:var(--gold,#e3b341);font-size:10px;letter-spacing:1px;vertical-align:middle;text-shadow:none}",
@@ -289,14 +289,13 @@ function mount(config){
  console_.appendChild(util);
  var ctrls=el("p","mt-ctrls","");
  console_.appendChild(ctrls);
- /* ---- teacher task-pack actions: import .json / clear / download template ---- */
+ /* ---- student task-pack actions: import .json / clear (template download lives in the teacher area below) ---- */
  var actions=el("div","mt-actions");
  var btnLoad=el("button","mt-btn mini","");btnLoad.type="button";
  var fileInput=document.createElement("input");
  fileInput.type="file";fileInput.accept=".json,application/json";fileInput.style.display="none";
  var btnClear=el("button","mt-btn mini","");btnClear.type="button";btnClear.style.display="none";
- var btnTpl=el("button","mt-btn mini","");btnTpl.type="button";
- actions.appendChild(btnLoad);actions.appendChild(fileInput);actions.appendChild(btnClear);actions.appendChild(btnTpl);
+ actions.appendChild(btnLoad);actions.appendChild(fileInput);actions.appendChild(btnClear);
  console_.appendChild(actions);
  container.appendChild(console_);
  /* ---- collapsible teacher area below the console ---- */
@@ -370,7 +369,6 @@ function mount(config){
  function applyPackLabels(){
   btnLoad.textContent=packLabel("loadJson","\uD83D\uDCC2 Aufgaben (.json)");
   btnClear.textContent=packLabel("clearJson","\u2715 Standard");
-  btnTpl.textContent=packLabel("template","\u21E9 Vorlage");
  }
  function applyUtilLabels(){
   btnPause.title=packLabel("pause","Pause");
@@ -758,7 +756,6 @@ function applyTeacherLabels(){
  btnLoad.addEventListener("click",function(){fileInput.click()});
  fileInput.addEventListener("change",function(){if(this.files&&this.files[0])loadPackFile(this.files[0]);this.value=""});
  btnClear.addEventListener("click",clearPack);
- btnTpl.addEventListener("click",downloadTemplate);
  /* ---- utility bar: pause / quit / sound ---- */
  btnPause.addEventListener("click",function(){setPaused(!S.paused)});
  btnQuit.addEventListener("click",quitToStart);

@@ -70,6 +70,47 @@ svg .glow-fill.glow-active{fill-opacity:.42;filter:drop-shadow(0 0 7px currentCo
 #page-tetris{--pa:var(--teal)}
 #tetrisRoot{margin-top:4px}
 .nav-btn[data-page="tetris"]{--na:var(--teal)}
+
+/* ---------- Detail-View ( clickable Namen in den Übersichtstabellen ) ---------- */
+.name-btn{background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:4px;text-decoration:underline dotted rgba(139,152,184,.55);text-underline-offset:3px;transition:color .15s}
+.name-btn:hover{color:var(--blue);text-decoration-style:solid;text-decoration-color:var(--blue)}
+.name-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;color:var(--blue)}
+.dv-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:22px;background:rgba(4,7,12,.82);backdrop-filter:blur(3px);overflow-y:auto;overscroll-behavior:contain}
+.dv-overlay[hidden]{display:none}
+.dv-panel{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 120px),var(--bg2);border:1px solid var(--border);border-radius:14px;max-width:1060px;width:100%;padding:20px 22px 26px;box-shadow:0 18px 60px rgba(0,0,0,.55);animation:fade .25s}
+.dv-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.dv-back{white-space:nowrap}
+.dv-title{font-size:19px;color:var(--teal);margin:0}
+.dv-desc{color:var(--dim);font-size:14px;margin:0 0 14px;line-height:1.6}
+.dv-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.dv-grid{grid-template-columns:1fr}}
+.dv-box{background:#080c14;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.dv-box h4{font-size:14px;color:var(--accent2);margin-bottom:10px}
+.dv-box h4.dv-h-teal{color:var(--teal)}
+.dv-fig{display:flex;justify-content:center;padding:6px}
+.dv-fig svg{width:100%;max-width:640px;height:auto;display:block}
+.dv-legend{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
+.dv-formula{display:block;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:7px;padding:8px 12px;margin:8px 0;font-size:15px;overflow-x:auto;white-space:nowrap}
+.dv-formula.alt{border-left-color:var(--gold)}
+.dv-gs{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.dv-gs-card{flex:1 1 190px;min-width:180px;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:10px;padding:10px 12px}
+.dv-gs-card h5{font-size:13px;color:var(--blue);margin-bottom:6px}
+.dv-gs-card .dv-formula{font-size:13px;margin:6px 0;background:#080c14}
+.dv-gs-card p{font-size:12px;color:var(--dim);line-height:1.5}
+.dv-gs-arrow{align-self:center;color:var(--teal);font-size:20px;flex:0 0 auto}
+.dv-gs-card.hl{border-left-color:var(--gold)}
+.dv-gs-card.hl h5{color:var(--gold)}
+.dv-note{font-size:13px;color:var(--dim);border-left:3px solid var(--purple);background:rgba(188,140,255,.06);border-radius:0 8px 8px 0;padding:8px 12px;margin-top:10px;line-height:1.55}
+.dv-net{font-size:13px;color:var(--dim);line-height:1.6}
+.dv-con-stage{display:flex;justify-content:center;background:#080c14;border:1px solid var(--border);border-radius:10px;padding:8px}
+.dv-con-stage svg{width:100%;max-width:520px;height:auto;display:block}
+.dv-con-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.dv-con-ctl .ui{padding:7px 12px;font-size:13px}
+.dv-con-cap{margin-top:10px;font-size:13px;color:var(--gold);background:rgba(227,179,65,.07);border:1px solid rgba(227,179,65,.35);border-radius:8px;padding:8px 12px;min-height:38px;line-height:1.5}
+.dv-con-step{font-size:12px;color:var(--dim);margin-left:auto}
+.dv-con .cs-aux{opacity:0;transition:opacity .35s}
+.dv-con .cs-on .cs-aux{opacity:1}
+@media(prefers-reduced-motion:reduce){.dv-con .cs-aux{transition:none}.dv-panel{animation:none}}
 </style>
 </head>
 <body>
@@ -165,12 +206,12 @@ updateSoundButton();
 <p data-i18n="acc1.p1"><b>Der Umfang ist die Länge aller Seiten zusammen</b> (der „Zaun“ um die Figur), <b>der Flächeninhalt ist die Anzahl Quadrateinheiten</b>, die die Figur ausfüllt (der „Rasen“ darin). Die wichtigsten Formeln auf einen Blick:</p>
 <table class="cmp-table">
 <tr><th data-i18n="acc1.th1">Figur</th><th data-i18n="acc1.th2">Umfang u</th><th data-i18n="acc1.th3">Flächeninhalt A</th></tr>
-<tr><td data-i18n="acc1.f1">Quadrat</td><td><b>u = 4a</b></td><td><b>A = a²</b></td></tr>
-<tr><td data-i18n="acc1.f2">Rechteck</td><td><b>u = 2(a+b)</b></td><td><b>A = a·b</b></td></tr>
-<tr><td data-i18n="acc1.f3">Dreieck</td><td>–</td><td><b>A = g·h/2</b></td></tr>
-<tr><td data-i18n="acc1.f4">Parallelogramm</td><td>–</td><td><b>A = g·h</b></td></tr>
-<tr><td data-i18n="acc1.f5">Trapez</td><td>–</td><td><b>A = (a+c)/2 · h</b></td></tr>
-<tr><td data-i18n="acc1.f6">Kreis</td><td><b>u = 2πr</b></td><td><b>A = πr²</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="sq" data-i18n="acc1.f1">Quadrat</button></td><td><b>u = 4a</b></td><td><b>A = a²</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="rect" data-i18n="acc1.f2">Rechteck</button></td><td><b>u = 2(a+b)</b></td><td><b>A = a·b</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="tri" data-i18n="acc1.f3">Dreieck</button></td><td>–</td><td><b>A = g·h/2</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="par" data-i18n="acc1.f4">Parallelogramm</button></td><td>–</td><td><b>A = g·h</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="trap" data-i18n="acc1.f5">Trapez</button></td><td>–</td><td><b>A = (a+c)/2 · h</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="circ" data-i18n="acc1.f6">Kreis</button></td><td><b>u = 2πr</b></td><td><b>A = πr²</b></td></tr>
 </table>
 <div class="fig-grid">
 <div class="fig-card" data-fig="sq" tabindex="0"><h4 data-i18n="acc1.f1">Quadrat</h4>
@@ -276,13 +317,13 @@ updateSoundButton();
 <p data-i18n="acc2.p1"><b>Die Oberfläche O ist die Summe aller Flächenstücke</b> (die „Verpackung“ des Körpers), <b>das Volumen V gibt den Rauminhalt an</b> (wie viel Wasser hineinpasst). Die wichtigsten Formeln:</p>
 <table class="cmp-table">
 <tr><th data-i18n="acc2.th1">Körper</th><th data-i18n="acc2.th2">Oberfläche O</th><th data-i18n="acc2.th3">Volumen V</th></tr>
-<tr><td data-i18n="acc2.f1">Würfel</td><td><b>O = 6a²</b></td><td><b>V = a³</b></td></tr>
-<tr><td data-i18n="acc2.f2">Quader</td><td><b>O = 2(ab+ac+bc)</b></td><td><b>V = a·b·c</b></td></tr>
-<tr><td data-i18n="acc2.f3">Prisma</td><td>O = 2G + Mantel</td><td><b>V = G·h</b></td></tr>
-<tr><td data-i18n="acc2.f4">Zylinder</td><td><b>O = 2πr² + 2πrh</b></td><td><b>V = πr²h</b></td></tr>
-<tr><td data-i18n="acc2.f5">Pyramide</td><td>O = G + Seitenflächen</td><td><b>V = 1/3 · G · h</b></td></tr>
-<tr><td data-i18n="acc2.f6">Kegel</td><td>O = G + Mantel</td><td><b>V = 1/3 · G · h</b></td></tr>
-<tr><td data-i18n="acc2.f7">Kugel</td><td><b>O = 4πr²</b></td><td><b>V = 4/3 · πr³</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="cube" data-i18n="acc2.f1">Würfel</button></td><td><b>O = 6a²</b></td><td><b>V = a³</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="cuboid" data-i18n="acc2.f2">Quader</button></td><td><b>O = 2(ab+ac+bc)</b></td><td><b>V = a·b·c</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="prism" data-i18n="acc2.f3">Prisma</button></td><td>O = 2G + Mantel</td><td><b>V = G·h</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="cylinder" data-i18n="acc2.f4">Zylinder</button></td><td><b>O = 2πr² + 2πrh</b></td><td><b>V = πr²h</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="pyramid" data-i18n="acc2.f5">Pyramide</button></td><td>O = G + Seitenflächen</td><td><b>V = 1/3 · G · h</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="cone" data-i18n="acc2.f6">Kegel</button></td><td>O = G + Mantel</td><td><b>V = 1/3 · G · h</b></td></tr>
+<tr><td><button type="button" class="name-btn" data-dv="sphere" data-i18n="acc2.f7">Kugel</button></td><td><b>O = 4πr²</b></td><td><b>V = 4/3 · πr³</b></td></tr>
 </table>
 <div class="fig-grid">
 <div class="fig-card solid-card" data-solid="cube" tabindex="0"><h4 data-i18n="acc2.f1">Würfel</h4>
@@ -478,6 +519,54 @@ updateSoundButton();
 <div id="tetrisRoot"></div>
 </section>
 </main>
+<!-- ===== Detail-View Overlay (Klick auf Figuren-/Körper-Namen in den Übersichtstabellen) ===== -->
+<div class="dv-overlay" id="dvOverlay" hidden>
+<div class="dv-panel" role="dialog" aria-modal="true" aria-labelledby="dvTitle">
+<div class="dv-top">
+<button type="button" class="ui dv-back" id="dvBack" data-i18n="dv.back">← Zurück zur Übersicht</button>
+<h3 class="dv-title" id="dvTitle"></h3>
+</div>
+<p class="dv-desc" id="dvDesc"></p>
+<div class="dv-grid">
+<div class="dv-col">
+<div class="dv-box">
+<h4 data-i18n="dv.diagram">Detailbild</h4>
+<div class="dv-fig" id="dvFig"></div>
+<p class="dv-legend" id="dvLegend"></p>
+</div>
+<div class="dv-box dv-con" id="dvConBox" hidden>
+<h4 class="dv-h-teal" data-i18n="dv.constr">Konstruktion mit Zirkel &amp; Lineal</h4>
+<div class="dv-con-stage" id="dvConStage"></div>
+<div class="dv-con-ctl">
+<button type="button" class="ui" id="dvConPlay" data-i18n="dv.play">▶ Start</button>
+<button type="button" class="ui" id="dvConPrev" data-i18n="dv.prev">← Schritt</button>
+<button type="button" class="ui" id="dvConNext" data-i18n="dv.next">Schritt →</button>
+<button type="button" class="ui" id="dvConReset" data-i18n="dv.resetCon">↺ Reset</button>
+<span class="dv-con-step" id="dvConStep"></span>
+</div>
+<p class="dv-con-cap" id="dvConCap" aria-live="polite"></p>
+</div>
+</div>
+<div class="dv-col">
+<div class="dv-box">
+<h4 data-i18n="dv.basic">Grundformeln</h4>
+<div id="dvBasic"></div>
+<h4 style="margin-top:14px" data-i18n="dv.ext">Erweiterte Formeln</h4>
+<div id="dvExt"></div>
+</div>
+<div class="dv-box">
+<h4 data-i18n="dv.gen">Allgemeinfall → Spezialfall</h4>
+<div class="dv-gs" id="dvGs"></div>
+<p class="dv-note" id="dvNote" hidden></p>
+</div>
+<div class="dv-box" id="dvNetBox" hidden>
+<h4 data-i18n="dv.net">Konstruktion des Körpers</h4>
+<p class="dv-net" id="dvNet"></p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <script src="./mathe-tetris.js"></script>
 <script>
 "use strict";
@@ -1158,6 +1247,608 @@ function frame(now){
 }
 if(!REDUCE)requestAnimationFrame(frame);
 })();
+/* ---------- Detail-View (klickbare Namen in den Übersichtstabellen) ---------- */
+(function(){
+"use strict";
+var REDUCE=false;
+try{REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+var OV={};
+OV.sq='<g font-size="13" font-family="inherit"><line x1="55" y1="25" x2="145" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="145" y1="25" x2="55" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M67 25 L67 37 L55 37" fill="none" stroke="#8b98b8" stroke-width="1.4"/><path d="M133 115 L133 103 L145 103" fill="none" stroke="#8b98b8" stroke-width="1.4"/><text x="94" y="60" fill="#bc8cff" text-anchor="end">d = a√2</text></g>';
+OV.rect='<g font-size="13" font-family="inherit"><line x1="40" y1="35" x2="160" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="160" y1="35" x2="40" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M54 35 L54 49 L40 49" fill="none" stroke="#8b98b8" stroke-width="1.4"/><text x="94" y="52" fill="#bc8cff" text-anchor="end">d = √(a²+b²)</text></g>';
+OV.tri='<g font-size="13" font-family="inherit"><text x="60" y="64" fill="#8b98b8" text-anchor="end">a</text><text x="140" y="64" fill="#8b98b8">b</text><path d="M50 120 A15 15 0 0 0 43.5 107.6" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="57" y="113" fill="#39d2c0">β</text><path d="M150 120 A15 15 0 0 1 156.5 107.6" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="136" y="113" fill="#39d2c0">γ</text><path d="M92.1 36.6 A14 14 0 0 0 107.9 36.6" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="112" y="50" fill="#39d2c0">α</text></g>';
+OV.par='<g font-size="13" font-family="inherit"><text x="114" y="134" fill="#8b98b8">a</text><text x="52" y="74" fill="#8b98b8" text-anchor="end">b</text><line x1="45" y1="120" x2="175" y2="40" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="145" y1="120" x2="75" y2="40" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="118" y="72" fill="#bc8cff">e</text><text x="82" y="72" fill="#bc8cff" text-anchor="end">f</text><path d="M61 120 A16 16 0 0 1 56.5 106.8" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="70" y="112" fill="#39d2c0">α</text></g>';
+OV.trap='<g font-size="13" font-family="inherit"><text x="27" y="86" fill="#8b98b8" text-anchor="end">b</text><text x="173" y="86" fill="#8b98b8">d</text><line x1="52.5" y1="82.5" x2="147.5" y2="82.5" stroke="#39d2c0" stroke-width="1.8" stroke-dasharray="2 4"/><circle cx="52.5" cy="82.5" r="2.2" fill="#39d2c0"/><circle cx="147.5" cy="82.5" r="2.2" fill="#39d2c0"/><text x="100" y="76" fill="#39d2c0" text-anchor="middle">m = (a+c)/2</text></g>';
+OV.circ='<g font-size="13" font-family="inherit"><circle cx="100" cy="75" r="60" fill="none" stroke="#e3b341" stroke-width="1.6" stroke-dasharray="3 5"/><text x="166" y="30" fill="#e3b341">u</text><text x="93" y="70" fill="#e6edf3" text-anchor="end">M</text></g>';
+OV.cube='<g font-size="13" font-family="inherit"><line x1="50" y1="130" x2="130" y2="50" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="50" y1="50" x2="130" y2="130" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="80" y1="25" x2="160" y2="105" stroke="#8b98b8" stroke-width="1.3" stroke-dasharray="4 5"/><text x="140" y="92" fill="#bc8cff">d_F = a√2</text><text x="58" y="44" fill="#bc8cff">d_R = a√3</text></g>';
+OV.cuboid='<g font-size="13" font-family="inherit"><line x1="40" y1="135" x2="130" y2="55" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="130" y1="55" x2="165" y2="30" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="40" y1="55" x2="130" y2="135" stroke="#8b98b8" stroke-width="1.3" stroke-dasharray="4 5"/><line x1="130" y1="135" x2="165" y2="110" stroke="#8b98b8" stroke-width="1.3" stroke-dasharray="4 5"/><line x1="75" y1="30" x2="165" y2="110" stroke="#8b98b8" stroke-width="1.3" stroke-dasharray="4 5"/><text x="96" y="88" fill="#bc8cff">d_R</text><text x="170" y="70" fill="#8b98b8">d_ac</text></g>';
+OV.prism='<g font-size="13" font-family="inherit"><text x="100" y="152" fill="#39d2c0" text-anchor="middle">u_G</text><text x="150" y="100" fill="#39d2c0">M</text></g>';
+OV.cylinder='<g font-size="13" font-family="inherit"><line x1="55" y1="40" x2="145" y2="40" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="100" y="30" fill="#bc8cff" text-anchor="middle">d = 2r</text><text x="150" y="112" fill="#39d2c0">M</text></g>';
+OV.pyramid='<g font-size="13" font-family="inherit"><line x1="100" y1="30" x2="72" y2="130" stroke="#39d2c0" stroke-width="1.6"/><text x="66" y="76" fill="#39d2c0" text-anchor="end">h_s</text><text x="132" y="80" fill="#8b98b8">s</text></g>';
+OV.cone='<g font-size="13" font-family="inherit"><line x1="100" y1="30" x2="145" y2="140" stroke="#39d2c0" stroke-width="1.8"/><text x="132" y="80" fill="#39d2c0">s</text><line x1="55" y1="140" x2="145" y2="140" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="100" y="156" fill="#bc8cff" text-anchor="middle">d = 2r</text></g>';
+OV.sphere='<g font-size="13" font-family="inherit"><ellipse cx="100" cy="85" rx="55" ry="55" fill="none" stroke="#e3b341" stroke-width="1.4" stroke-dasharray="3 5"/><line x1="45" y1="85" x2="155" y2="85" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="150" y="76" fill="#bc8cff">d = 2r</text><text x="100" y="22" fill="#e3b341" text-anchor="middle">Größter Kreis</text></g>';
+var DETAIL={
+sq:{src:'[data-fig="sq"]',ov:'sq',kind:'2d',b:2,e:3,g:3,cons:6},
+rect:{src:'[data-fig="rect"]',ov:'rect',kind:'2d',b:2,e:3,g:4,cons:6},
+tri:{src:'[data-fig="tri"]',ov:'tri',kind:'2d',b:2,e:4,g:4,cons:4},
+par:{src:'[data-fig="par"]',ov:'par',kind:'2d',b:2,e:4,g:3,cons:6},
+trap:{src:'[data-fig="trap"]',ov:'trap',kind:'2d',b:2,e:4,g:4,cons:7},
+circ:{src:'[data-fig="circ"]',ov:'circ',kind:'2d',b:2,e:4,g:3,cons:5},
+cube:{src:'[data-solid="cube"]',ov:'cube',kind:'3d',b:3,e:3,g:3,net:'cube'},
+cuboid:{src:'[data-solid="cuboid"]',ov:'cuboid',kind:'3d',b:3,e:4,g:3,net:'cuboid'},
+prism:{src:'[data-solid="prism"]',ov:'prism',kind:'3d',b:4,e:3,g:3,net:'prism'},
+cylinder:{src:'[data-solid="cylinder"]',ov:'cylinder',kind:'3d',b:4,e:3,g:2,net:'cylinder'},
+pyramid:{src:'[data-solid="pyramid"]',ov:'pyramid',kind:'3d',b:3,e:4,g:2,net:'pyramid'},
+cone:{src:'[data-solid="cone"]',ov:'cone',kind:'3d',b:3,e:4,g:2,net:'cone'},
+sphere:{src:'[data-solid="sphere"]',ov:'sphere',kind:'3d',b:2,e:3,g:1,net:'sphere'}
+};
+var CON={};
+CON.sq='<svg viewBox="0 0 360 220" role="img" aria-label="Quadrat-Konstruktion"><g class="cs-aux" data-cs="1"><line x1="30" y1="170" x2="210" y2="170" stroke="#8b98b8" stroke-width="1"/><line x1="60" y1="170" x2="180" y2="170" stroke="#58a6ff" stroke-width="2.4"/><circle cx="60" cy="170" r="2.6" fill="#e6edf3"/><circle cx="180" cy="170" r="2.6" fill="#e6edf3"/><text x="120" y="190" fill="#8b98b8" font-size="13" text-anchor="middle" font-family="inherit">a</text></g><g class="cs-aux" data-cs="2"><line x1="60" y1="170" x2="60" y2="40" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><path d="M72 170 L72 158 L60 158" fill="none" stroke="#8b98b8" stroke-width="1.4"/></g><g class="cs-aux" data-cs="3"><path d="M39.2 51.8 A120 120 0 0 1 80.8 51.8" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="60" cy="50" r="2.6" fill="#e6edf3"/></g><g class="cs-aux" data-cs="4"><line x1="180" y1="170" x2="180" y2="40" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><path d="M168 170 L168 158 L180 158" fill="none" stroke="#8b98b8" stroke-width="1.4"/></g><g class="cs-aux" data-cs="5"><path d="M159.2 51.8 A120 120 0 0 1 200.8 51.8" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="180" cy="50" r="2.6" fill="#e6edf3"/></g><g class="cs-aux" data-cs="6"><polygon points="60,170 180,170 180,50 60,50" fill="rgba(88,166,255,.08)" stroke="#58a6ff" stroke-width="2.4"/><line x1="60" y1="50" x2="180" y2="50" stroke="#58a6ff" stroke-width="2.4"/><line x1="60" y1="170" x2="60" y2="50" stroke="#58a6ff" stroke-width="2.4"/><line x1="180" y1="170" x2="180" y2="50" stroke="#58a6ff" stroke-width="2.4"/><path d="M72 50 L72 62 L60 62" fill="none" stroke="#8b98b8" stroke-width="1.4"/><path d="M168 50 L168 62 L180 62" fill="none" stroke="#8b98b8" stroke-width="1.4"/></g></svg>';
+CON.rect='<svg viewBox="0 0 360 220" role="img" aria-label="Rechteck-Konstruktion"><g class="cs-aux" data-cs="1"><line x1="50" y1="170" x2="190" y2="170" stroke="#58a6ff" stroke-width="2.4"/><circle cx="50" cy="170" r="2.6" fill="#e6edf3"/><circle cx="190" cy="170" r="2.6" fill="#e6edf3"/><text x="120" y="190" fill="#8b98b8" font-size="13" text-anchor="middle" font-family="inherit">a</text></g><g class="cs-aux" data-cs="2"><line x1="50" y1="170" x2="50" y2="60" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><path d="M62 170 L62 158 L50 158" fill="none" stroke="#8b98b8" stroke-width="1.4"/></g><g class="cs-aux" data-cs="3"><line x1="250" y1="170" x2="250" y2="90" stroke="#8b98b8" stroke-width="1.6"/><text x="262" y="134" fill="#8b98b8" font-size="13" font-family="inherit">b</text></g><g class="cs-aux" data-cs="4"><path d="M36.1 91.2 A80 80 0 0 1 63.9 91.2" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="50" cy="90" r="2.6" fill="#e6edf3"/></g><g class="cs-aux" data-cs="5"><line x1="190" y1="170" x2="190" y2="60" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><path d="M202 90 A12 12 0 0 0 190 78" fill="none" stroke="#8b98b8" stroke-width="1.4"/><path d="M176.1 91.2 A80 80 0 0 1 203.9 91.2" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="190" cy="90" r="2.6" fill="#e6edf3"/></g><g class="cs-aux" data-cs="6"><polygon points="50,170 190,170 190,90 50,90" fill="rgba(88,166,255,.08)" stroke="#58a6ff" stroke-width="2.4"/><line x1="50" y1="90" x2="190" y2="90" stroke="#58a6ff" stroke-width="2.4"/><line x1="50" y1="170" x2="50" y2="90" stroke="#58a6ff" stroke-width="2.4"/><line x1="190" y1="170" x2="190" y2="90" stroke="#58a6ff" stroke-width="2.4"/><path d="M62 90 L62 102 L50 102" fill="none" stroke="#8b98b8" stroke-width="1.4"/></g></svg>';
+CON.tri='<svg viewBox="0 0 360 220" role="img" aria-label="Dreieck-Konstruktion"><g class="cs-aux" data-cs="1"><line x1="60" y1="170" x2="240" y2="170" stroke="#3fb950" stroke-width="2.4"/><circle cx="60" cy="170" r="2.6" fill="#e6edf3"/><circle cx="240" cy="170" r="2.6" fill="#e6edf3"/><text x="150" y="190" fill="#8b98b8" font-size="13" text-anchor="middle" font-family="inherit">g</text></g><g class="cs-aux" data-cs="2"><path d="M156.1 142.4 A100 100 0 0 0 140.9 111.2" fill="none" stroke="#bc8cff" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M143.9 142.4 A100 100 0 0 1 159.1 111.2" fill="none" stroke="#bc8cff" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="150" y1="170" x2="150" y2="106" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><circle cx="150" cy="170" r="2.6" fill="#e6edf3"/></g><g class="cs-aux" data-cs="3"><line x1="150" y1="170" x2="150" y2="60" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><path d="M162 170 L162 158 L150 158" fill="none" stroke="#8b98b8" stroke-width="1.4"/><text x="158" y="110" fill="#d29922" font-size="13" font-family="inherit">h</text></g><g class="cs-aux" data-cs="4"><line x1="60" y1="170" x2="150" y2="70" stroke="#3fb950" stroke-width="2.4"/><line x1="240" y1="170" x2="150" y2="70" stroke="#3fb950" stroke-width="2.4"/><line x1="60" y1="170" x2="240" y2="170" stroke="#3fb950" stroke-width="2.4"/><line x1="150" y1="70" x2="150" y2="170" stroke="#d29922" stroke-width="1.6" stroke-dasharray="6 5"/><circle cx="150" cy="70" r="2.6" fill="#e6edf3"/></g></svg>';
+CON.par='<svg viewBox="0 0 360 220" role="img" aria-label="Parallelogramm-Konstruktion"><g class="cs-aux" data-cs="1"><line x1="50" y1="170" x2="170" y2="170" stroke="#58a6ff" stroke-width="2.4"/><circle cx="50" cy="170" r="2.6" fill="#e6edf3"/><circle cx="170" cy="170" r="2.6" fill="#e6edf3"/><text x="110" y="190" fill="#8b98b8" font-size="13" text-anchor="middle" font-family="inherit">g</text></g><g class="cs-aux" data-cs="2"><path d="M80 170 A30 30 0 0 0 67.1 146.9" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="86" y="160" fill="#39d2c0" font-size="13" font-family="inherit">α</text></g><g class="cs-aux" data-cs="3"><line x1="50" y1="170" x2="102" y2="40" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/></g><g class="cs-aux" data-cs="4"><path d="M100.8 96.3 A89.4 89.4 0 0 0 78.6 85.3" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="90" cy="90" r="2.6" fill="#e6edf3"/><text x="76" y="80" fill="#8b98b8" font-size="13" text-anchor="end" font-family="inherit">b</text></g><g class="cs-aux" data-cs="5"><path d="M208.8 73.3 A120 120 0 0 1 208.8 106.7" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="210" cy="90" r="2.6" fill="#e6edf3"/></g><g class="cs-aux" data-cs="6"><polygon points="50,170 170,170 210,90 90,90" fill="rgba(88,166,255,.08)" stroke="#58a6ff" stroke-width="2.4"/><line x1="50" y1="170" x2="90" y2="90" stroke="#58a6ff" stroke-width="2.4"/><line x1="170" y1="170" x2="210" y2="90" stroke="#58a6ff" stroke-width="2.4"/><line x1="90" y1="90" x2="210" y2="90" stroke="#58a6ff" stroke-width="2.4"/><line x1="75" y1="170" x2="75" y2="90" stroke="#d29922" stroke-width="1.6" stroke-dasharray="6 5"/><path d="M89 170 L89 158 L75 158" fill="none" stroke="#8b98b8" stroke-width="1.4"/><text x="66" y="134" fill="#d29922" font-size="13" text-anchor="end" font-family="inherit">h</text></g></svg>';
+CON.trap='<svg viewBox="0 0 360 220" role="img" aria-label="Trapez-Konstruktion"><g class="cs-aux" data-cs="1"><line x1="50" y1="170" x2="230" y2="170" stroke="#f0883e" stroke-width="2.4"/><circle cx="50" cy="170" r="2.6" fill="#e6edf3"/><circle cx="230" cy="170" r="2.6" fill="#e6edf3"/><text x="140" y="190" fill="#8b98b8" font-size="13" text-anchor="middle" font-family="inherit">a</text></g><g class="cs-aux" data-cs="2"><path d="M148 120 A110 110 0 0 0 130.5 95" fill="none" stroke="#bc8cff" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M132 120 A110 110 0 0 1 149.5 95" fill="none" stroke="#bc8cff" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="140" y1="170" x2="140" y2="80" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><circle cx="140" cy="170" r="2.6" fill="#e6edf3"/></g><g class="cs-aux" data-cs="3"><line x1="50" y1="170" x2="50" y2="70" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/><path d="M62 170 L62 158 L50 158" fill="none" stroke="#8b98b8" stroke-width="1.4"/></g><g class="cs-aux" data-cs="4"><path d="M36.1 91.2 A80 80 0 0 1 63.9 91.2" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="50" cy="90" r="2.6" fill="#e6edf3"/><text x="38" y="134" fill="#d29922" font-size="13" text-anchor="end" font-family="inherit">h</text></g><g class="cs-aux" data-cs="5"><line x1="40" y1="90" x2="260" y2="90" stroke="#8b98b8" stroke-width="1" stroke-dasharray="4 4"/></g><g class="cs-aux" data-cs="6"><path d="M100.6 83.1 A40 40 0 0 0 100.6 96.9" fill="none" stroke="#bc8cff" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M179.4 83.1 A40 40 0 0 1 179.4 96.9" fill="none" stroke="#bc8cff" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="100" cy="90" r="2.6" fill="#e6edf3"/><circle cx="180" cy="90" r="2.6" fill="#e6edf3"/><text x="140" y="80" fill="#8b98b8" font-size="13" text-anchor="middle" font-family="inherit">c</text></g><g class="cs-aux" data-cs="7"><polygon points="50,170 230,170 180,90 100,90" fill="rgba(240,136,62,.08)" stroke="#f0883e" stroke-width="2.4"/><line x1="50" y1="170" x2="100" y2="90" stroke="#f0883e" stroke-width="2.4"/><line x1="230" y1="170" x2="180" y2="90" stroke="#f0883e" stroke-width="2.4"/><line x1="100" y1="90" x2="180" y2="90" stroke="#f0883e" stroke-width="2.4"/><line x1="100" y1="90" x2="100" y2="170" stroke="#d29922" stroke-width="1.6" stroke-dasharray="6 5"/><path d="M112 170 L112 158 L100 158" fill="none" stroke="#8b98b8" stroke-width="1.4"/></g></svg>';
+CON.circ='<svg viewBox="0 0 360 220" role="img" aria-label="Kreis-Konstruktion"><g class="cs-aux" data-cs="1"><circle cx="150" cy="110" r="2.6" fill="#e6edf3"/><text x="142" y="102" fill="#e6edf3" font-size="13" text-anchor="end" font-family="inherit">M</text></g><g class="cs-aux" data-cs="2"><circle cx="150" cy="110" r="70" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-dasharray="6 5"/></g><g class="cs-aux" data-cs="3"><line x1="80" y1="110" x2="220" y2="110" stroke="#d29922" stroke-width="1.4"/><text x="150" y="128" fill="#d29922" font-size="13" text-anchor="middle" font-family="inherit">d</text></g><g class="cs-aux" data-cs="4"><line x1="150" y1="110" x2="220" y2="110" stroke="#58a6ff" stroke-width="2.4"/><text x="185" y="100" fill="#58a6ff" font-size="13" text-anchor="middle" font-family="inherit">r</text></g><g class="cs-aux" data-cs="5"><circle cx="150" cy="110" r="70" fill="rgba(86,211,100,.08)" stroke="#56d364" stroke-width="2.4"/><circle cx="150" cy="110" r="2.6" fill="#e6edf3"/></g></svg>';
+/* ----- Detail-View engine ----- */
+var overlay=$('dvOverlay'),lastFocus=null,conState=null,conTimer=null,curId=null;
+function formulaRow(key){return '<div class="dv-formula">'+t(key)+'</div>'}
+function pauseCon(){if(conTimer){clearInterval(conTimer);conTimer=null;}setPlayUI(false)}
+function setPlayUI(playing){var b=$('dvConPlay');if(!b)return;b.dataset.i18n=playing?'dv.pause':'dv.play';b.innerHTML=t(b.dataset.i18n);b.setAttribute('aria-pressed',playing?'true':'false')}
+function setCon(n){
+ if(!conState)return;
+ n=Math.max(0,Math.min(conState.total,n));
+ conState.n=n;
+ var stage=$('dvConStage'),els=stage.querySelectorAll('[data-cs]'),i;
+ for(i=0;i<els.length;i++){if(+els[i].getAttribute('data-cs')<=n)els[i].classList.add('cs-on');else els[i].classList.remove('cs-on');}
+ $('dvConCap').innerHTML=n===0?t('dv.conHint'):t('dv.con.'+curId+'.s'+n);
+ $('dvConStep').textContent=t('dv.conStep',{n:n,total:conState.total});
+}
+function togglePlay(){
+ if(!conState)return;
+ if(conTimer){pauseCon();return;}
+ if(conState.n>=conState.total)setCon(0);
+ if(REDUCE){setCon(conState.n+1);return;}
+ setPlayUI(true);
+ conTimer=setInterval(function(){
+  if(conState.n>=conState.total){pauseCon();return;}
+  setCon(conState.n+1);
+ },1400);
+}
+function renderDetail(id){
+ var cfg=DETAIL[id];if(!cfg)return;
+ curId=id;
+ $('dvTitle').innerHTML=t('dv.'+id+'.title');
+ $('dvDesc').innerHTML=t('dv.'+id+'.desc');
+ $('dvLegend').innerHTML=t('dv.'+id+'.legend');
+ var figBox=$('dvFig');figBox.innerHTML='';
+ var src=document.querySelector(cfg.src+' svg');
+ if(src){
+  var cl=src.cloneNode(true);cl.removeAttribute('style');
+  var ov=OV[cfg.ov];
+  if(ov){var holder=document.createElement('div');holder.innerHTML='<svg xmlns="http://www.w3.org/2000/svg">'+ov+'</svg>';var ovSvg=holder.firstElementChild;while(ovSvg.firstChild)cl.appendChild(ovSvg.firstChild);}
+  figBox.appendChild(cl);
+ }
+ var basic='',ext='',i;
+ for(i=1;i<=cfg.b;i++)basic+=formulaRow('dv.'+id+'.b'+i);
+ for(i=1;i<=cfg.e;i++)ext+=formulaRow('dv.'+id+'.e'+i);
+ $('dvBasic').innerHTML=basic;$('dvExt').innerHTML=ext;
+ var gs='',j;
+ for(j=1;j<=cfg.g;j++){
+  gs+='<div class="dv-gs-card'+(j===cfg.g?' hl':'')+'"><h5>'+t('dv.'+id+'.g'+j+'.t')+'</h5><div class="dv-formula">'+t('dv.'+id+'.g'+j+'.f')+'</div><p>'+t('dv.'+id+'.g'+j+'.n')+'</p></div>';
+  if(j<cfg.g)gs+='<div class="dv-gs-arrow" aria-hidden="true">→</div>';
+ }
+ $('dvGs').innerHTML=gs;
+ var noteKey='dv.'+id+'.note',noteEl=$('dvNote');
+ if(Object.prototype.hasOwnProperty.call(I18N.de,noteKey)){noteEl.hidden=false;noteEl.innerHTML=t(noteKey);}else{noteEl.hidden=true;noteEl.innerHTML='';}
+ pauseCon();
+ var conBox=$('dvConBox'),netBox=$('dvNetBox');
+ if(cfg.kind==='2d'){
+  conBox.hidden=false;netBox.hidden=true;
+  $('dvConStage').innerHTML=CON[id];
+  conState={n:0,total:cfg.cons};
+  setCon(0);
+ }else{
+  conBox.hidden=true;netBox.hidden=false;
+  conState=null;
+  $('dvNet').innerHTML=t('dv.net.'+cfg.net);
+ }
+}
+function openDetail(id){
+ if(!DETAIL[id])return;
+ lastFocus=document.activeElement;
+ renderDetail(id);
+ overlay.hidden=false;
+ document.body.style.overflow='hidden';
+ $('dvBack').focus();
+}
+function closeDetail(){
+ if(overlay.hidden)return;
+ pauseCon();
+ overlay.hidden=true;
+ document.body.style.overflow='';
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('.name-btn[data-dv]'):null;
+ if(el)openDetail(el.getAttribute('data-dv'));
+});
+$('dvBack').addEventListener('click',closeDetail);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeDetail();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)closeDetail();});
+$('dvConPlay').addEventListener('click',togglePlay);
+$('dvConNext').addEventListener('click',function(){pauseCon();if(conState)setCon(conState.n+1);});
+$('dvConPrev').addEventListener('click',function(){pauseCon();if(conState)setCon(conState.n-1);});
+$('dvConReset').addEventListener('click',function(){pauseCon();setCon(0);});
+var dvMo=null;
+if(typeof MutationObserver==='function'){
+ dvMo=new MutationObserver(function(){if(curId&&!overlay.hidden)renderDetail(curId);});
+ dvMo.observe(document.getElementById('page-basics'),{childList:true,subtree:true,characterData:true});
+}
+})();
+/* ===== Detail-View Texte (inline, nur de/en) ===== */
+Object.assign(I18N.de,{
+'dv.back':'← Zurück zur Übersicht',
+'dv.diagram':'Detailbild',
+'dv.constr':'Konstruktion mit Zirkel & Lineal',
+'dv.basic':'Grundformeln',
+'dv.ext':'Erweiterte Formeln',
+'dv.gen':'Allgemeinfall → Spezialfall',
+'dv.net':'Konstruktion des Körpers',
+'dv.play':'▶ Start',
+'dv.pause':'❚❚ Pause',
+'dv.prev':'← Schritt',
+'dv.next':'Schritt →',
+'dv.resetCon':'↺ Reset',
+'dv.conHint':'Drücke ▶ Start für die Schritt-für-Schritt-Konstruktion – oder spule mit ← und Schritt → vor und zurück.',
+'dv.conStep':'Schritt {n} von {total}',
+'dv.sq.title':'Das Quadrat',
+'dv.sq.desc':'Das Quadrat ist der regularste aller Vierücke: vier gleiche Seiten und vier rechte Winkel. Eine einzige Seitenlänge a bestimmt ihn vollständig – deshalb ist er das Spezialfall-Endglied der Vierücke-Familie.',
+'dv.sq.legend':'a = Seitenlänge · d = Diagonale (gestrichelt) · alle Winkel = 90°',
+'dv.sq.b1':'u = 4a  (Umfang)',
+'dv.sq.b2':'A = a²  (Flächeninhalt)',
+'dv.sq.e1':'d = a·√2  (Diagonale, aus dem Pythagoras)',
+'dv.sq.e2':'A = ½·d²  (Fläche aus der Diagonale)',
+'dv.sq.e3':'a = √A  und  a = d/√2  (Rückwärtsrechnung)',
+'dv.sq.g1.t':'Parallelogramm','dv.sq.g1.f':'A = g·h','dv.sq.g1.n':'Beliebige Grundlinie g und Höhe h – Seitenlängen und Winkel frei wählbar.',
+'dv.sq.g2.t':'Rechteck','dv.sq.g2.f':'A = a·b','dv.sq.g2.n':'Alle Winkel 90°, aber Seiten unterschiedlich lang.',
+'dv.sq.g3.t':'Quadrat','dv.sq.g3.f':'A = a²','dv.sq.g3.n':'Spezialfall des Rechtecks: a = b, alle vier Seiten gleich lang.',
+'dv.rect.title':'Das Rechteck',
+'dv.rect.desc':'Das Rechteck hat vier rechte Winkel; gegenüberliegende Seiten sind gleich lang (a und b). Es ist das „Zwischenglied“ zwischen Parallelogramm und Quadrat: vom Parallelogramm durch rechte Winkel entstanden, zum Quadrat durch gleiche Seiten.',
+'dv.rect.legend':'a, b = Seiten · d = Diagonale (gestrichelt) · alle Winkel = 90°',
+'dv.rect.b1':'u = 2·(a+b)  (Umfang)',
+'dv.rect.b2':'A = a·b  (Flächeninhalt)',
+'dv.rect.e1':'d = √(a²+b²)  (Diagonale, Pythagoras)',
+'dv.rect.e2':'A = ½·d₁·d₂  (beide Diagonalen sind gleich: d₁ = d₂)',
+'dv.rect.e3':'a = A/b  und  b = A/a  (Rückwärts aus der Fläche)',
+'dv.rect.e4':'u = 2(a+b) ⇔ a+b = u/2  (häufige Umformung)',
+'dv.rect.g1.t':'Parallelogramm','dv.rect.g1.f':'A = g·h','dv.rect.g1.n':'Allgemeiner: schief verzerrt, aber gleiche Grund- und Decklinie.',
+'dv.rect.g2.t':'Rechteck','dv.rect.g2.f':'A = a·b','dv.rect.g2.n':'Spezialfall: alle Winkel 90°.',
+'dv.rect.g3.t':'Quadrat','dv.rect.g3.f':'A = a²','dv.rect.g3.n':'Spezialfall: zusätzlich a = b.',
+'dv.rect.g4.t':'Raute (Kite)','dv.rect.g4.f':'A = ½·d₁·d₂','dv.rect.g4.n':'Verwandt: Raute mit senkrechten Diagonalen – Flächenformel wie beim Rechteck.',
+'dv.tri.title':'Das Dreieck',
+'dv.tri.desc':'Das Dreieck ist das einfachste aller Vielecke: drei Seiten, drei Winkel, ihre Summe beträgt immer 180°. Die Formel A = g·h/2 gilt für JEDES Dreieck – egal ob gleichseitig, gleichschenklig oder schief.',
+'dv.tri.legend':'g = Grundlinie · h = zugehörige Höhe (senkrecht) · a, b, c = Seiten · α, β, γ = Winkel',
+'dv.tri.b1':'A = g·h/2  (Flächeninhalt)',
+'dv.tri.b2':'u = a+b+c  (Umfang)',
+'dv.tri.e1':'α+β+γ = 180°  (Winkelsumme)',
+'dv.tri.e2':'a² = b²+c²−2bc·cos α  (Pythagoras/Cosinus)',
+'dv.tri.e3':'A = ½·a·b·sin γ  (zwei Seiten + eingeschlossener Winkel)',
+'dv.tri.e4':'h = 2A/g  (Höhe aus Fläche und Grundlinie)',
+'dv.tri.g1.t':'Beliebiges Dreieck','dv.tri.g1.f':'A = g·h/2','dv.tri.g1.n':'Allgemeingültig für alle Formen.',
+'dv.tri.g2.t':'Gleichschenkliges Dreieck','dv.tri.g2.f':'a = b','dv.tri.g2.n':'Zwei gleiche Seiten, zwei gleiche Basiswinkel.',
+'dv.tri.g3.t':'Gleichseitiges Dreieck','dv.tri.g3.f':'a = b = c,  α = β = γ = 60°','dv.tri.g3.n':'Alle Seiten und Winkel gleich; A = (√3/4)·a².',
+'dv.tri.g4.t':'Rechtwinkliges Dreieck','dv.tri.g4.f':'a² = b²+c²','dv.tri.g4.n':'Ein Winkel = 90°; die Seiten heißen Katheten und Hypotenuse.',
+});
+Object.assign(I18N.de,{
+'dv.par.title':'Das Parallelogramm',
+'dv.par.desc':'Das Parallelogramm hat jeweils zwei parallele Seitenpaare – gegenüberliegende Seiten sind gleich lang, gegenüberliegende Winkel gleich groß. Es entsteht aus dem Rechteck durch „Schieben“: die rechte Winkel werden schief, Fläche und Umfang bleiben erhalten, wenn Höhe und Grundlinie gleich bleiben (Cavalieri-Prinzip).',
+'dv.par.legend':'g, a = Grund- und Seitenlänge · b = zweiten Seite · h = Höhe auf g · e, f = Diagonalen · α = Winkel',
+'dv.par.b1':'u = 2·(a+b)  (Umfang)',
+'dv.par.b2':'A = g·h  (Flächeninhalt)',
+'dv.par.e1':'α+β = 180°  (benachbarte Winkel sind ergänzend)',
+'dv.par.e2':'A = a·b·sin α  (zwei Seiten + eingeschlossener Winkel)',
+'dv.par.e3':'h = A/g  (Höhe aus Fläche und Grundlinie)',
+'dv.par.e4':'e², f² = a²+b² ± 2ab·cos α  (Parallelogramm-Gleichung)',
+'dv.par.g1.t':'Rechteck','dv.par.g1.f':'A = a·b','dv.par.g1.n':'Spezialfall: alle Winkel 90° (h = b).',
+'dv.par.g2.t':'Quadrat','dv.par.g2.f':'A = a²','dv.par.g2.n':'Spezialfall des Rechtecks: a = b.',
+'dv.par.g3.t':'Raute','dv.par.g3.f':'A = ½·e·f','dv.par.g3.n':'Alle vier Seiten gleich lang; Diagonalen stehen senkrecht aufeinander.',
+'dv.trap.title':'Das Trapez',
+'dv.trap.desc':'Das Trapez hat genau ein Paar paralleler Seiten (a und c). Die Mittellinie m = (a+c)/2 verbindet die Mitten der Beine – sie ist gleichzeitig „effektive Grundlinie“: A = m·h. Ein Parallelogramm ist das Spezialfall-Trapez mit a = c.',
+'dv.trap.legend':'a, c = parallele Seiten · m = Mittellinie (a+c)/2 · h = Höhe · b, d = Beine',
+'dv.trap.b1':'A = (a+c)/2 · h  (Flächeninhalt)',
+'dv.trap.b2':'A = m·h  mit m = (a+c)/2  (Mittellinie)',
+'dv.trap.e1':'u = a+b+c+d  (Umfang)',
+'dv.trap.e2':'h = 2A/(a+c)  (Höhe aus Fläche und Parallelseiten)',
+'dv.trap.e3':'m = (a+c)/2 · h ⇒ A = m·h  (Mittelliniensatz)',
+'dv.trap.e4':'A = ½·(a+c)·h ⇔ 2A = (a+c)·h  (Umformung)',
+'dv.trap.g1.t':'Parallelogramm','dv.trap.g1.f':'A = g·h','dv.trap.g1.n':'Spezialfall: beide parallelen Seiten gleich lang (a = c).',
+'dv.trap.g2.t':'Rechteck','dv.trap.g2.f':'A = a·b','dv.trap.g2.n':'Spezialfall: a = c und rechte Winkel an den Beinen.',
+'dv.trap.g3.t':'Quadrat','dv.trap.g3.f':'A = a²','dv.trap.g3.n':'Spezialfall: a = c = a und alle Winkel 90°.',
+'dv.trap.g4.t':'Dreieck','dv.trap.g4.f':'A = g·h/2','dv.trap.g4.n':'Grenzfall: c = 0 – das Trapez „entartet“ zum Dreieck.',
+'dv.circ.title':'Der Kreis',
+'dv.circ.desc':'Der Kreis ist die perfekt symmetrische ebene Figur: alle Punkte haben den gleichen Abstand r vom Mittelpunkt M. Umfang und Fläche wachsen mit r bzw. r² – die bekannte Konstante π ≈ 3,14159 verknüpft beides.',
+'dv.circ.legend':'r = Radius · d = 2r = Durchmesser · u = Umfang · M = Mittelpunkt',
+'dv.circ.b1':'u = 2·π·r = π·d  (Umfang)',
+'dv.circ.b2':'A = π·r²  (Flächeninhalt)',
+'dv.circ.e1':'r = u/(2π)  und  r = √(A/π)  (Rückwärtsrechnung)',
+'dv.circ.e2':'A = ½·r·u  (Fläche aus Umfang – „entspannte“ Formel)',
+'dv.circ.e3':'Sektor: A = (α/360°)·π·r²,  Bogenlänge b = (α/360°)·2πr',
+'dv.circ.e4':'Ringkreis (Kranz): A = π·(R²−r²)  zwischen zwei konzentrischen Kreisen',
+'dv.circ.g1.t':'Kreissektor','dv.circ.g1.f':'A = (α/360°)·π·r²','dv.circ.g1.n':'Teil „Kuchenschnitt“ mit Mittelpunktswinkel α; α = 360° ⇒ voller Kreis.',
+'dv.circ.g2.t':'Ringkreis','dv.circ.g2.f':'A = π·(R²−r²)','dv.circ.g2.n':'Zwischen zwei konzentrischen Kreisen mit Radien r und R.',
+'dv.circ.g3.t':'Kreis','dv.circ.g3.f':'A = π·r²','dv.circ.g3.n':'Spezialfall: α = 360° (Sektor) bzw. R = r (Ringkreis entartet).',
+});
+Object.assign(I18N.de,{
+'dv.cube.title':'Der Würfel',
+'dv.cube.desc':'Der Würfel ist der regularste Körper: sechs quadratische Flächen mit gleich langer Kante a. Er ist Spezialfall des Quaders (alle Kanten gleich). Alle 12 Kanten gleich lang, alle 6 Flächen deckungsgleich.',
+'dv.cube.legend':'a = Kantenlänge · d_F = Flächendiagonale · d_R = Raumdiagonale',
+'dv.cube.b1':'O = 6a²  (Oberfläche)',
+'dv.cube.b2':'V = a³  (Volumen)',
+'dv.cube.b3':'u_Kanten = 12a  (Summe aller Kantenlängen)',
+'dv.cube.e1':'d_F = a√2  (Flächendiagonale)',
+'dv.cube.e2':'d_R = a√3  (Raumdiagonale)',
+'dv.cube.e3':'a = ³√V = √(O/6)  (Kante aus V bzw. O)',
+'dv.cube.g1.t':'Quader','dv.cube.g1.f':'V = a·b·c','dv.cube.g1.n':'Allgemeiner: drei unterschiedliche Kantenlängen.',
+'dv.cube.g2.t':'Prisma (Quader)','dv.cube.g2.f':'V = G·h','dv.cube.g2.n':'Spezialfall des Prismas: quadratische Grundfläche, rechte Seitenwände.',
+'dv.cube.g3.t':'Würfel','dv.cube.g3.f':'a = b = c','dv.cube.g3.n':'Spezialfall: alle Kanten gleich lang – der regularste Körper.',
+'dv.cube.note':'Merksatz: Beim Würfel sind Oberfläche (6a²) und Volumen (a³) „reine“ Potenzen von a – deshalb spricht man von a² (Fläche) und a³ (Kubik, „würfeln“).',
+'dv.net.cube':'Abwicklung (Netto): Sechs gleiche Quadrate à a×a. Übliche Anordnung: ein „Kreuz“ aus vier Quadraten in der Reihe, darüber und darunter je eines – oder die „T-Anordnung“. Beim Zusammenfalten: vier Quadrate werden Seitenflächen, die beiden übrigen Deckel und Boden.',
+'dv.cuboid.title':'Der Quader',
+'dv.cuboid.desc':'Der Quader hat sechs rechteckige Flächen und drei Kantenlängen a, b, c – die „Alltagsform“ von Ziegelstein, Buch oder Zimmer. Der Würfel ist der Spezialfall a = b = c.',
+'dv.cuboid.legend':'a, b, c = Kanten · d_R = Raumdiagonale · d_ac = Diagonale der Grundfläche',
+'dv.cuboid.b1':'O = 2·(ab+ac+bc)  (Oberfläche)',
+'dv.cuboid.b2':'V = a·b·c  (Volumen)',
+'dv.cuboid.b3':'u_Kanten = 4·(a+b+c)  (Summe aller Kantenlängen)',
+'dv.cuboid.e1':'d_R = √(a²+b²+c²)  (Raumdiagonale)',
+'dv.cuboid.e2':'d_ac = √(a²+b²)  (Grundflächendiagonale)',
+'dv.cuboid.e3':'V = G·h  (Grundfläche × Höhe – stapelbarer Körper)',
+'dv.cuboid.e4':'Seitendiagonalen der Flächen: √(a²+b²), √(a²+c²), √(b²+c²)  (je zwei gleiche)',
+'dv.cuboid.g1.t':'Prisma','dv.cuboid.g1.f':'V = G·h','dv.cuboid.g1.n':'Allgemeiner: beliebige (auch schiefere) Grundfläche, gleiche Höhe.',
+'dv.cuboid.g2.t':'Würfel','dv.cuboid.g2.f':'a = b = c','dv.cuboid.g2.n':'Spezialfall: alle Kanten gleich lang.',
+'dv.cuboid.g3.t':'Quader','dv.cuboid.g3.f':'V = a·b·c','dv.cuboid.g3.n':'Der Normalfall mit drei freien Kanten.',
+'dv.cuboid.note':'Alle stapelbaren Körper (Quader, Prisma, Zylinder) teilen die Formel V = G·h – das „Salami-Scheiben-Prinzip“: hauchdünne gleiche Scheiben übereinander gestapelt.',
+'dv.net.cuboid':'Abwicklung (Netto): Sechs Rechtecke – zwei à a×b (Deckel/Boden), zwei à a×c (vorne/hinten), zwei à b×c (links/rechts). Klassische „T“-Anordnung: vier Seitenrechtecke in einer Zeile, darüber und darunter die Deck- und Bodenrechtecke.',
+});
+Object.assign(I18N.de,{
+'dv.prism.title':'Das Prisma',
+'dv.prism.desc':'Ein Prisma hat zwei parallele, deckungsgleiche Grundflächen (G) und seitliche Parallelogramm-Flächen. Die Höhe h steht senkrecht zwischen den Grundflächen. Wichtig: V = G·h gilt – prismenunabhängig von der Grundflächenform (Dreieck, Sechseck, beliebig).',
+'dv.prism.legend':'G = Grundfläche · h = Höhe (senkrecht) · u_G = Umfang der Grundfläche · M = Mantelfläche',
+'dv.prism.b1':'V = G·h  (Volumen)',
+'dv.prism.b2':'O = 2·G + M  (Oberfläche)',
+'dv.prism.b3':'M = u_G·h  (Mantelfläche)',
+'dv.prism.b4':'V = G·h ⇔ G = V/h  (Umformung)',
+'dv.prism.e1':'Gerades Prisma: Seitenflächen sind Rechtecke, h = Seitenkante.',
+'dv.prism.e2':'Schiefes Prisma: Seitenflächen sind Parallelogramme; h bleibt die senkrechte Höhe (nicht die schräge Kante!).',
+'dv.prism.e3':'Beispiel dreieckiges Prisma: G = g·h_d/2 ⇒ V = (g·h_d/2)·h.',
+'dv.prism.g1.t':'Zylinder','dv.prism.g1.f':'V = πr²·h','dv.prism.g1.n':'Spezialfall: kreisförmige Grundfläche (Grenzfall „unendlich viele“ Seiten).',
+'dv.prism.g2.t':'Quader','dv.prism.g2.f':'V = a·b·c','dv.prism.g2.n':'Spezialfall: rechteckige Grundfläche, gerade Seiten.',
+'dv.prism.g3.t':'Prisma','dv.prism.g3.f':'V = G·h','dv.prism.g3.n':'Der Allgemeinkörper: jede Grundfläche, kongruente Kopie oben.',
+'dv.prism.note':'Achtung bei schiefen Prismen: V = G·h braucht die senkrechte Höhe h – nicht die Länge der schrägen Seitenkante!',
+'dv.net.prism':'Abwicklung (Netto): Zwei deckungsgleiche Grundflächen + Mantel aus so vielen Rechtecken, wie die Grundfläche Seiten hat. Beim Dreieckprisma: 2 Dreiecke + 3 Rechtecke à (Seite × Höhe). Der aufgewickelte Mantelstreifen hat Länge u_G (Grundflächenumfang) und Höhe h.',
+'dv.cylinder.title':'Der Zylinder',
+'dv.cylinder.desc':'Der Zylinder ist das „runde Prisma“: kreisförmige Grundflächen mit Radius r, Höhe h, Mantel als abgewickeltes Rechteck (2πr × h). Er ist stapelbar wie Quader und Prisma: V = G·h mit G = πr².',
+'dv.cylinder.legend':'r = Radius der Grundfläche · h = Höhe · M = Mantelfläche · u = Umfang 2πr',
+'dv.cylinder.b1':'V = π·r²·h  (Volumen)',
+'dv.cylinder.b2':'O = 2πr² + 2πrh  (Oberfläche)',
+'dv.cylinder.b3':'M = 2πr·h  (Mantelfläche)',
+'dv.cylinder.b4':'G = πr²  (Grundfläche)',
+'dv.cylinder.e1':'O = 2πr·(r+h)  (faktoriert)',
+'dv.cylinder.e2':'V = G·h  (stapelbar – wie Prisma/Quader)',
+'dv.cylinder.e3':'h = V/(πr²)  und  r = √(V/(πh))  (Rückwärts)',
+'dv.cylinder.e4':'Mantel abgewickelt: Rechteck mit Seite 2πr (Umfang) und h.',
+'dv.cylinder.g1.t':'Prisma','dv.cylinder.g1.f':'V = G·h','dv.cylinder.g1.n':'Allgemeiner: jede Grundfläche; der Zylinder nimmt den Kreis (u_G = 2πr).',
+'dv.cylinder.g2.t':'Zylinder','dv.cylinder.g2.f':'V = πr²h','dv.cylinder.g2.n':'Spezialfall: Kreis als Grundfläche, gerader Mantel.',
+'dv.cylinder.note':'Faustregel: Alles, was „in der Schicht gleich bleibt“ (Salami-Prinzip), rechnet mit V = G·h – Zylinder, Prisma, Quader sind eine Familie.',
+'dv.net.cylinder':'Abwicklung (Netto): Zwei Kreise (Deckel/Boden, à πr²) + ein Rechteck (Mantel) mit Breite 2πr (Kreisumfang) und Höhe h. Wichtig: Die Rechteckbreite muss exakt dem Kreisumfang entsprechen, sonst schließt der Mantel nicht um die Kreise.',
+});
+Object.assign(I18N.de,{
+'dv.pyramid.title':'Die Pyramide',
+'dv.pyramid.desc':'Eine Pyramide hat eine Vieleck-Grundfläche G, deren Seitenflächen alle in einer Spitze zusammenlaufen. Ihr Volumen ist genau ein Drittel eines stapelbaren Körpers mit gleicher Grundfläche und Höhe: V = ⅓·G·h („Drittel-Volumen-Prinzip“).',
+'dv.pyramid.legend':'G = Grundfläche · h = Höhe (senkrecht zur Grundfläche) · h_s = Seitenhöhe (Spitze → Mitte einer Grundkante) · s = Grundkante',
+'dv.pyramid.b1':'V = ⅓·G·h  (Volumen)',
+'dv.pyramid.b2':'O = G + M  (Oberfläche)',
+'dv.pyramid.b3':'M = Summe der Seitenflächen  (Mantel)',
+'dv.pyramid.e1':'Bei quadratischer Grundfläche (s): G = s²,  V = ⅓·s²·h.',
+'dv.pyramid.e2':'Seitenhöhe: h_s = √(h² + (s/2)²)  (Pythagoras, bei quadr. Grundfläche)',
+'dv.pyramid.e3':'M = 4·(½·s·h_s) = 2s·h_s  (bei quadratischer Grundfläche)',
+'dv.pyramid.e4':'Kegel ist der „runde“ Spezialfall: Kreis als Grundfläche.',
+'dv.pyramid.g1.t':'Kegel','dv.pyramid.g1.f':'V = ⅓·πr²·h','dv.pyramid.g1.n':'Spezialfall: kreisförmige Grundfläche (Grenzfall „unendlich viele“ Seiten).',
+'dv.pyramid.g2.t':'Pyramide','dv.pyramid.g2.f':'V = ⅓·G·h','dv.pyramid.g2.n':'Der Allgemeinkörper: Vieleck-Grundfläche, Spitze darüber.',
+'dv.pyramid.note':'Pyramidenstumpf: oben abgeschnitten (kleinere Grundfläche G′) ⇒ V = ⅓·h·(G + G′ + √(G·G′)). Die „spitze“ Version ist G′ = 0.',
+'dv.net.pyramid':'Abwicklung (Netto): Die Grundfläche (z. B. Quadrat s×s) + so viele gleichschenkliche Dreiecke, wie die Grundfläche Seiten hat (bei quadratisch: 4 Stück à ½·s·h_s). Die Dreieckshöhe ist die Seitenhöhe h_s, nicht die Körperhöhe h!',
+'dv.cone.title':'Der Kegel',
+'dv.cone.desc':'Der Kegel ist die „runde Pyramide“: kreisförmige Grundfläche mit Radius r, die Spitze steht direkt über dem Mittelpunkt. Mantel und Grundfläche ergeben die Oberfläche; das Volumen ist wieder ein Drittel des Zylinders mit derselben Grundfläche und Höhe.',
+'dv.cone.legend':'r = Radius · h = Höhe · s = Mantellinie · G = Grundfläche πr²',
+'dv.cone.b1':'V = ⅓·π·r²·h  (Volumen)',
+'dv.cone.b2':'O = πr² + πrs  (Oberfläche = Grundfläche + Mantel)',
+'dv.cone.b3':'M = π·r·s  (Mantelfläche)',
+'dv.cone.b4':'G = πr²  (Grundfläche)',
+'dv.cone.e1':'s = √(r²+h²)  (Mantellinie, Pythagoras)',
+'dv.cone.e2':'V = ⅓·G·h  (drittel wie jede Pyramide)',
+'dv.cone.e3':'Mantel abgewickelt: Kreissektor mit Radius s und Bogenlänge 2πr.',
+'dv.cone.e4':'Kegelstumpf: V = ⅓·π·h·(R² + Rr + r²).',
+'dv.cone.g1.t':'Pyramide','dv.cone.g1.f':'V = ⅓·G·h','dv.cone.g1.n':'Allgemeiner: Vieleck-Grundfläche; der Kegel nimmt den Kreis.',
+'dv.cone.g2.t':'Kegel','dv.cone.g2.f':'V = ⅓πr²h','dv.cone.g2.n':'Spezialfall: Kreis als Grundfläche, gerader Mantel.',
+'dv.cone.note':'Kegelstumpf (oben abgeschnitten, Radien R und r): V = ⅓·π·h·(R²+Rr+r²). Für r → 0 wird der Stumpf zum Kegel; für R = r wäre er ein Zylinder.',
+'dv.net.cone':'Abwicklung (Netto): Ein Kreis (Grundfläche, πr²) + ein Kreissektor (Mantel) mit Radius s = Mantellinie und Bogenlänge 2πr (Kreisumfang). Der Sektorwinkel beträgt α = (r/s)·360°.',
+'dv.sphere.title':'Die Kugel',
+'dv.sphere.desc':'Die Kugel ist die perfekt symmetrische „runde“ Figur im Raum: alle Oberflächenpunkte haben Abstand r vom Mittelpunkt. Oberfläche und Volumen lassen sich mit dem Archimedischen Prinzip ableiten – die Kugel liegt ein zwischen Zylinder und Doppelkegel, alle mit Radius r und Höhe 2r.',
+'dv.sphere.legend':'r = Radius · d = 2r = Durchmesser · größter Kreis = Kreis durch den Mittelpunkt',
+'dv.sphere.b1':'O = 4πr²  (Oberfläche)',
+'dv.sphere.b2':'V = 4/3·πr³  (Volumen)',
+'dv.sphere.e1':'d = 2r  (Durchmesser)',
+'dv.sphere.e2':'O = 6·(πr²)  (anschaulich: „Sechsfach“ der Kreisfläche – Archimedes)',
+'dv.sphere.e3':'V im Zylinder: Zylinder (2r × 2r) = 2πr³; Kugel = ⅔ davon.',
+'dv.sphere.g1.t':'Kugel','dv.sphere.g1.f':'O = 4πr², V = 4/3πr³','dv.sphere.g1.n':'Der Rundkörper ohne Ecken und Kanten – Spezialfall aller „runden“ Körper.',
+'dv.sphere.note':'Ellipsoid (abgeplattete Kugel, Halbachsen a, b, c): V = 4/3·π·a·b·c – für a = b = r wieder die Kugel. Die Oberfläche hat keine einfache geschlossene Formel.',
+'dv.net.sphere':'Die Kugel lässt sich nicht perfekt eben abwickeln (kein flaches Stück ohne Falten oder Wölbung ergibt eine Kugel). Näherung: viele kleine Segmente („Orangenschalen“-Prinzip) oder ein Gitter aus Vierecken – wie bei einem Fußball: 12 Fünfecke + 20 Sechsecke.',
+});
+Object.assign(I18N.en,{
+'dv.back':'← Back to overview',
+'dv.diagram':'Detail diagram',
+'dv.constr':'Ruler-and-compass construction',
+'dv.basic':'Basic formulas',
+'dv.ext':'Extended formulas',
+'dv.gen':'General case → special case',
+'dv.net':'Constructing the solid',
+'dv.play':'▶ Start',
+'dv.pause':'❚❚ Pause',
+'dv.prev':'← Step',
+'dv.next':'Step →',
+'dv.resetCon':'↺ Reset',
+'dv.conHint':'Press ▶ Start for the step-by-step construction – or use ← and Step → to move back and forth.',
+'dv.conStep':'Step {n} of {total}',
+'dv.sq.title':'The Square',
+'dv.sq.desc':'The square is the most regular of all quadrilaterals: four equal sides and four right angles. A single side length a determines it completely – that is why it is the endpoint of the quadrilateral family.',
+'dv.sq.legend':'a = side length · d = diagonal (dashed) · all angles = 90°',
+'dv.sq.b1':'u = 4a  (perimeter)',
+'dv.sq.b2':'A = a²  (area)',
+'dv.sq.e1':'d = a·√2  (diagonal, via Pythagoras)',
+'dv.sq.e2':'A = ½·d²  (area from the diagonal)',
+'dv.sq.e3':'a = √A  and  a = d/√2  (working backwards)',
+'dv.sq.g1.t':'Parallelogram','dv.sq.g1.f':'A = g·h','dv.sq.g1.n':'Any base g and height h – side lengths and angles freely choosable.',
+'dv.sq.g2.t':'Rectangle','dv.sq.g2.f':'A = a·b','dv.sq.g2.n':'All angles 90°, but sides of different lengths.',
+'dv.sq.g3.t':'Square','dv.sq.g3.f':'A = a²','dv.sq.g3.n':'Special case of the rectangle: a = b, all four sides equal.',
+'dv.rect.title':'The Rectangle',
+'dv.rect.desc':'The rectangle has four right angles; opposite sides are equal (a and b). It is the “middle link” between parallelogram and square: a parallelogram with right angles, becoming a square when a = b.',
+'dv.rect.legend':'a, b = sides · d = diagonal (dashed) · all angles = 90°',
+'dv.rect.b1':'u = 2·(a+b)  (perimeter)',
+'dv.rect.b2':'A = a·b  (area)',
+'dv.rect.e1':'d = √(a²+b²)  (diagonal, Pythagoras)',
+'dv.rect.e2':'A = ½·d₁·d₂  (both diagonals are equal: d₁ = d₂)',
+'dv.rect.e3':'a = A/b  and  b = A/a  (backwards from the area)',
+'dv.rect.e4':'u = 2(a+b) ⇔ a+b = u/2  (frequent rearrangement)',
+'dv.rect.g1.t':'Parallelogram','dv.rect.g1.f':'A = g·h','dv.rect.g1.n':'More general: skewed, but with equal base and top line.',
+'dv.rect.g2.t':'Rectangle','dv.rect.g2.f':'A = a·b','dv.rect.g2.n':'Special case: all angles 90°.',
+'dv.rect.g3.t':'Square','dv.rect.g3.f':'A = a²','dv.rect.g3.n':'Special case: additionally a = b.',
+'dv.rect.g4.t':'Rhombus (kite)','dv.rect.g4.f':'A = ½·d₁·d₂','dv.rect.g4.n':'Related: rhombus with perpendicular diagonals – same area formula as the rectangle.',
+'dv.tri.title':'The Triangle',
+'dv.tri.desc':'The triangle is the simplest of all polygons: three sides, three angles, whose sum is always 180°. The formula A = g·h/2 holds for EVERY triangle – equilateral, isosceles or scalene.',
+'dv.tri.legend':'g = base · h = corresponding height (perpendicular) · a, b, c = sides · α, β, γ = angles',
+'dv.tri.b1':'A = g·h/2  (area)',
+'dv.tri.b2':'u = a+b+c  (perimeter)',
+'dv.tri.e1':'α+β+γ = 180°  (angle sum)',
+'dv.tri.e2':'a² = b²+c²−2bc·cos α  (Pythagoras / law of cosines)',
+'dv.tri.e3':'A = ½·a·b·sin γ  (two sides + included angle)',
+'dv.tri.e4':'h = 2A/g  (height from area and base)',
+'dv.tri.g1.t':'Any triangle','dv.tri.g1.f':'A = g·h/2','dv.tri.g1.n':'Valid for all shapes.',
+'dv.tri.g2.t':'Isosceles triangle','dv.tri.g2.f':'a = b','dv.tri.g2.n':'Two equal sides, two equal base angles.',
+'dv.tri.g3.t':'Equilateral triangle','dv.tri.g3.f':'a = b = c,  α = β = γ = 60°','dv.tri.g3.n':'All sides and angles equal; A = (√3/4)·a².',
+'dv.tri.g4.t':'Right triangle','dv.tri.g4.f':'a² = b²+c²','dv.tri.g4.n':'One angle = 90°; the sides are called legs and hypotenuse.',
+});
+Object.assign(I18N.en,{
+'dv.par.title':'The Parallelogram',
+'dv.par.desc':'The parallelogram has two pairs of parallel sides – opposite sides are equal, opposite angles are equal. It arises from the rectangle by “shearing”: the right angles become oblique, and area and perimeter stay unchanged as long as base and height stay the same (Cavalieri’s principle).',
+'dv.par.legend':'g, a = base and side length · b = second side · h = height on g · e, f = diagonals · α = angle',
+'dv.par.b1':'u = 2·(a+b)  (perimeter)',
+'dv.par.b2':'A = g·h  (area)',
+'dv.par.e1':'α+β = 180°  (adjacent angles are supplementary)',
+'dv.par.e2':'A = a·b·sin α  (two sides + included angle)',
+'dv.par.e3':'h = A/g  (height from area and base)',
+'dv.par.e4':'e², f² = a²+b² ± 2ab·cos α  (parallelogram law)',
+'dv.par.g1.t':'Rectangle','dv.par.g1.f':'A = a·b','dv.par.g1.n':'Special case: all angles 90° (h = b).',
+'dv.par.g2.t':'Square','dv.par.g2.f':'A = a²','dv.par.g2.n':'Special case of the rectangle: a = b.',
+'dv.par.g3.t':'Rhombus','dv.par.g3.f':'A = ½·e·f','dv.par.g3.n':'All four sides equal; the diagonals meet at right angles.',
+'dv.trap.title':'The Trapezoid',
+'dv.trap.desc':'The trapezoid has exactly one pair of parallel sides (a and c). The midline m = (a+c)/2 connects the midpoints of the legs – it acts as the “effective base”: A = m·h. A parallelogram is the special trapezoid with a = c.',
+'dv.trap.legend':'a, c = parallel sides · m = midline (a+c)/2 · h = height · b, d = legs',
+'dv.trap.b1':'A = (a+c)/2 · h  (area)',
+'dv.trap.b2':'A = m·h  with m = (a+c)/2  (midline)',
+'dv.trap.e1':'u = a+b+c+d  (perimeter)',
+'dv.trap.e2':'h = 2A/(a+c)  (height from area and parallel sides)',
+'dv.trap.e3':'m = (a+c)/2 ⇒ A = m·h  (midline theorem)',
+'dv.trap.e4':'A = ½·(a+c)·h ⇔ 2A = (a+c)·h  (rearrangement)',
+'dv.trap.g1.t':'Parallelogram','dv.trap.g1.f':'A = g·h','dv.trap.g1.n':'Special case: both parallel sides equal (a = c).',
+'dv.trap.g2.t':'Rectangle','dv.trap.g2.f':'A = a·b','dv.trap.g2.n':'Special case: a = c and right angles at the legs.',
+'dv.trap.g3.t':'Square','dv.trap.g3.f':'A = a²','dv.trap.g3.n':'Special case: a = c and all angles 90°.',
+'dv.trap.g4.t':'Triangle','dv.trap.g4.f':'A = g·h/2','dv.trap.g4.n':'Limit case: c = 0 – the trapezoid “degenerates” into a triangle.',
+'dv.circ.title':'The Circle',
+'dv.circ.desc':'The circle is the perfectly symmetric plane figure: every point has the same distance r from the centre M. Circumference and area grow with r and r² – the famous constant π ≈ 3.14159 links both.',
+'dv.circ.legend':'r = radius · d = 2r = diameter · u = circumference · M = centre',
+'dv.circ.b1':'u = 2·π·r = π·d  (circumference)',
+'dv.circ.b2':'A = π·r²  (area)',
+'dv.circ.e1':'r = u/(2π)  and  r = √(A/π)  (working backwards)',
+'dv.circ.e2':'A = ½·r·u  (area from the circumference – “relaxed” formula)',
+'dv.circ.e3':'Sector: A = (α/360°)·π·r²,  arc length b = (α/360°)·2πr',
+'dv.circ.e4':'Annulus (ring): A = π·(R²−r²)  between two concentric circles',
+'dv.circ.g1.t':'Circular sector','dv.circ.g1.f':'A = (α/360°)·π·r²','dv.circ.g1.n':'A “slice of cake” with central angle α; α = 360° ⇒ full circle.',
+'dv.circ.g2.t':'Annulus','dv.circ.g2.f':'A = π·(R²−r²)','dv.circ.g2.n':'Between two concentric circles with radii r and R.',
+'dv.circ.g3.t':'Circle','dv.circ.g3.f':'A = π·r²','dv.circ.g3.n':'Special case: α = 360° (sector) or R = r (annulus degenerates).',
+});
+Object.assign(I18N.en,{
+'dv.cube.title':'The Cube',
+'dv.cube.desc':'The cube is the most regular solid: six square faces with equal edge length a. It is the special case of the cuboid (all edges equal). All 12 edges are the same length, all 6 faces are congruent.',
+'dv.cube.legend':'a = edge length · d_F = face diagonal · d_R = space diagonal',
+'dv.cube.b1':'O = 6a²  (surface area)',
+'dv.cube.b2':'V = a³  (volume)',
+'dv.cube.b3':'u_edges = 12a  (sum of all edge lengths)',
+'dv.cube.e1':'d_F = a√2  (face diagonal)',
+'dv.cube.e2':'d_R = a√3  (space diagonal)',
+'dv.cube.e3':'a = ³√V = √(O/6)  (edge from V or O)',
+'dv.cube.g1.t':'Cuboid','dv.cube.g1.f':'V = a·b·c','dv.cube.g1.n':'More general: three different edge lengths.',
+'dv.cube.g2.t':'Prism (cuboid)','dv.cube.g2.f':'V = G·h','dv.cube.g2.n':'Special case of the prism: square base, rectangular side walls.',
+'dv.cube.g3.t':'Cube','dv.cube.g3.f':'a = b = c','dv.cube.g3.n':'Special case: all edges equal – the most regular solid.',
+'dv.cube.note':'Rule of thumb: for the cube, surface area (6a²) and volume (a³) are “pure” powers of a – hence a² (squared, area) and a³ (cubed, “to the power of three”).',
+'dv.net.cube':'Net: six equal squares of a×a. Common arrangement: a “cross” of four squares in a row plus one above and one below – or the “T” layout. When folding: four squares become side faces, the other two become lid and base.',
+'dv.cuboid.title':'The Cuboid',
+'dv.cuboid.desc':'The cuboid has six rectangular faces and three edge lengths a, b, c – the “everyday shape” of a brick, a book or a room. The cube is the special case a = b = c.',
+'dv.cuboid.legend':'a, b, c = edges · d_R = space diagonal · d_ac = base-face diagonal',
+'dv.cuboid.b1':'O = 2·(ab+ac+bc)  (surface area)',
+'dv.cuboid.b2':'V = a·b·c  (volume)',
+'dv.cuboid.b3':'u_edges = 4·(a+b+c)  (sum of all edge lengths)',
+'dv.cuboid.e1':'d_R = √(a²+b²+c²)  (space diagonal)',
+'dv.cuboid.e2':'d_ac = √(a²+b²)  (base-face diagonal)',
+'dv.cuboid.e3':'V = G·h  (base area × height – stackable solid)',
+'dv.cuboid.e4':'Face diagonals: √(a²+b²), √(a²+c²), √(b²+c²)  (two equal each)',
+'dv.cuboid.g1.t':'Prism','dv.cuboid.g1.f':'V = G·h','dv.cuboid.g1.n':'More general: any (even slanted) base shape, same height.',
+'dv.cuboid.g2.t':'Cube','dv.cuboid.g2.f':'a = b = c','dv.cuboid.g2.n':'Special case: all edges equal.',
+'dv.cuboid.g3.t':'Cuboid','dv.cuboid.g3.f':'V = a·b·c','dv.cuboid.g3.n':'The normal case with three free edge lengths.',
+'dv.cuboid.note':'All stackable solids (cuboid, prism, cylinder) share the formula V = G·h – the “salami slice principle”: ultra-thin identical slices stacked on top of each other.',
+'dv.net.cuboid':'Net: six rectangles – two of a×b (lid/base), two of a×c (front/back), two of b×c (left/right). Classic “T” layout: four side rectangles in a row, with lid and base rectangles above and below.',
+'dv.prism.title':'The Prism',
+'dv.prism.desc':'A prism has two parallel, congruent base faces (G) and parallelogram side faces. The height h stands perpendicular between the bases. Important: V = G·h holds for every prism – independent of the base shape (triangle, hexagon, anything).',
+'dv.prism.legend':'G = base area · h = height (perpendicular) · u_G = perimeter of the base · M = lateral surface',
+'dv.prism.b1':'V = G·h  (volume)',
+'dv.prism.b2':'O = 2·G + M  (surface area)',
+'dv.prism.b3':'M = u_G·h  (lateral surface)',
+'dv.prism.b4':'V = G·h ⇔ G = V/h  (rearrangement)',
+'dv.prism.e1':'Right prism: side faces are rectangles, h = lateral edge.',
+'dv.prism.e2':'Oblique prism: side faces are parallelograms; h remains the perpendicular height (not the slanted edge!).',
+'dv.prism.e3':'Triangular prism example: G = g·h_d/2 ⇒ V = (g·h_d/2)·h.',
+'dv.prism.g1.t':'Cylinder','dv.prism.g1.f':'V = πr²·h','dv.prism.g1.n':'Special case: circular base (limit with “infinitely many” sides).',
+'dv.prism.g2.t':'Cuboid','dv.prism.g2.f':'V = a·b·c','dv.prism.g2.n':'Special case: rectangular base, upright sides.',
+'dv.prism.g3.t':'Prism','dv.prism.g3.f':'V = G·h','dv.prism.g3.n':'The general solid: any base shape, congruent copy on top.',
+'dv.prism.note':'Careful with oblique prisms: V = G·h needs the perpendicular height h – not the length of the slanted lateral edge!',
+'dv.net.prism':'Net: two congruent bases + a lateral band of as many rectangles as the base has sides. Triangular prism: 2 triangles + 3 rectangles of (side × height). Unrolled, the lateral band has length u_G (base perimeter) and height h.',
+'dv.cylinder.title':'The Cylinder',
+'dv.cylinder.desc':'The cylinder is the “round prism”: circular bases with radius r, height h, and a lateral surface that unrolls into a rectangle (2πr × h). It is stackable like cuboid and prism: V = G·h with G = πr².',
+'dv.cylinder.legend':'r = radius of the base · h = height · M = lateral surface · u = circumference 2πr',
+'dv.cylinder.b1':'V = π·r²·h  (volume)',
+'dv.cylinder.b2':'O = 2πr² + 2πrh  (surface area)',
+'dv.cylinder.b3':'M = 2πr·h  (lateral surface)',
+'dv.cylinder.b4':'G = πr²  (base area)',
+'dv.cylinder.e1':'O = 2πr·(r+h)  (factored)',
+'dv.cylinder.e2':'V = G·h  (stackable – like prism/cuboid)',
+'dv.cylinder.e3':'h = V/(πr²)  and  r = √(V/(πh))  (working backwards)',
+'dv.cylinder.e4':'Lateral surface unrolled: rectangle with side 2πr (circumference) and h.',
+'dv.cylinder.g1.t':'Prism','dv.cylinder.g1.f':'V = G·h','dv.cylinder.g1.n':'More general: any base; the cylinder takes the circle (u_G = 2πr).',
+'dv.cylinder.g2.t':'Cylinder','dv.cylinder.g2.f':'V = πr²h','dv.cylinder.g2.n':'Special case: circle as base, upright lateral surface.',
+'dv.cylinder.note':'Rule of thumb: everything that “stays the same in each layer” (salami principle) computes with V = G·h – cylinder, prism and cuboid are one family.',
+'dv.net.cylinder':'Net: two circles (lid/base, each πr²) + one rectangle (lateral surface) with width 2πr (circumference) and height h. Important: the rectangle’s width must exactly match the circle’s circumference, otherwise the lateral surface won’t close around the circles.',
+});
+Object.assign(I18N.en,{
+'dv.pyramid.title':'The Pyramid',
+'dv.pyramid.desc':'A pyramid has a polygonal base G whose side faces all meet in one apex. Its volume is exactly one third of a stackable solid with the same base and height: V = ⅓·G·h (the “one-third volume principle”).',
+'dv.pyramid.legend':'G = base area · h = height (perpendicular to the base) · h_s = slant height (apex → midpoint of a base edge) · s = base edge',
+'dv.pyramid.b1':'V = ⅓·G·h  (volume)',
+'dv.pyramid.b2':'O = G + M  (surface area)',
+'dv.pyramid.b3':'M = sum of the side faces  (lateral surface)',
+'dv.pyramid.e1':'Square base (s): G = s²,  V = ⅓·s²·h.',
+'dv.pyramid.e2':'Slant height: h_s = √(h² + (s/2)²)  (Pythagoras, square base)',
+'dv.pyramid.e3':'M = 4·(½·s·h_s) = 2s·h_s  (square base)',
+'dv.pyramid.e4':'The cone is the “round” special case: circle as base.',
+'dv.pyramid.g1.t':'Cone','dv.pyramid.g1.f':'V = ⅓·πr²·h','dv.pyramid.g1.n':'Special case: circular base (limit with “infinitely many” sides).',
+'dv.pyramid.g2.t':'Pyramid','dv.pyramid.g2.f':'V = ⅓·G·h','dv.pyramid.g2.n':'The general solid: polygonal base, apex above.',
+'dv.pyramid.note':'Truncated pyramid (top cut off, smaller base G′): V = ⅓·h·(G + G′ + √(G·G′)). The “pointy” version is G′ = 0.',
+'dv.net.pyramid':'Net: the base (e.g. square s×s) + as many isosceles triangles as the base has sides (square base: 4 pieces of ½·s·h_s). The triangles’ height is the slant height h_s, not the solid’s height h!',
+'dv.cone.title':'The Cone',
+'dv.cone.desc':'The cone is the “round pyramid”: circular base with radius r, apex directly above the centre. Lateral surface plus base give the surface area; the volume is again one third of the cylinder with the same base and height.',
+'dv.cone.legend':'r = radius · h = height · s = slant height (generatrix) · G = base area πr²',
+'dv.cone.b1':'V = ⅓·π·r²·h  (volume)',
+'dv.cone.b2':'O = πr² + πrs  (surface = base + lateral)',
+'dv.cone.b3':'M = π·r·s  (lateral surface)',
+'dv.cone.b4':'G = πr²  (base area)',
+'dv.cone.e1':'s = √(r²+h²)  (slant height, Pythagoras)',
+'dv.cone.e2':'V = ⅓·G·h  (one third, like every pyramid)',
+'dv.cone.e3':'Lateral surface unrolled: circular sector with radius s and arc length 2πr.',
+'dv.cone.e4':'Truncated cone (frustum): V = ⅓·π·h·(R² + Rr + r²).',
+'dv.cone.g1.t':'Pyramid','dv.cone.g1.f':'V = ⅓·G·h','dv.cone.g1.n':'More general: polygonal base; the cone takes the circle.',
+'dv.cone.g2.t':'Cone','dv.cone.g2.f':'V = ⅓πr²h','dv.cone.g2.n':'Special case: circle as base, upright lateral surface.',
+'dv.cone.note':'Frustum (top cut off, radii R and r): V = ⅓·π·h·(R²+Rr+r²). As r → 0 the frustum becomes a cone; for R = r it would be a cylinder.',
+'dv.net.cone':'Net: one circle (base, πr²) + one circular sector (lateral surface) with radius s = slant height and arc length 2πr (circumference). The sector angle is α = (r/s)·360°.',
+'dv.sphere.title':'The Sphere',
+'dv.sphere.desc':'The sphere is the perfectly symmetric “round” figure in space: every surface point has distance r from the centre. Surface area and volume can be derived with Archimedes’ principle – the sphere fits between a cylinder and a double cone, all with radius r and height 2r.',
+'dv.sphere.legend':'r = radius · d = 2r = diameter · greatest circle = circle through the centre',
+'dv.sphere.b1':'O = 4πr²  (surface area)',
+'dv.sphere.b2':'V = 4/3·πr³  (volume)',
+'dv.sphere.e1':'d = 2r  (diameter)',
+'dv.sphere.e2':'O = 6·(πr²)  (visual: “six times” the circle’s area – Archimedes)',
+'dv.sphere.e3':'Sphere in a cylinder: cylinder (2r × 2r) = 2πr³; the sphere is ⅔ of it.',
+'dv.sphere.g1.t':'Sphere','dv.sphere.g1.f':'O = 4πr², V = 4/3πr³','dv.sphere.g1.n':'The round solid without edges or corners – special case of all “round” solids.',
+'dv.sphere.note':'Ellipsoid (flattened sphere, semi-axes a, b, c): V = 4/3·π·a·b·c – for a = b = r this is again the sphere. Its surface has no simple closed formula.',
+'dv.net.sphere':'A sphere cannot be unrolled perfectly flat (no flat piece without folds or bulging yields a sphere). Approximation: many small segments (“orange peel” principle) or a mesh of quadrilaterals – like a football: 12 pentagons + 20 hexagons.',
+});
+Object.assign(I18N.de,{
+'dv.con.sq.s1':'Schritt 1: Zeichne eine Strecke der Länge a – sie wird eine Seite des Quadrats.',
+'dv.con.sq.s2':'Schritt 2: Errichte im linken Streckenende ein Lot (senkrecht zur Strecke).',
+'dv.con.sq.s3':'Schritt 3: Schlage mit dem Zirkel (Öffnung a) vom linken Ende einen Bogen auf das Lot.',
+'dv.con.sq.s4':'Schritt 4: Errichte auch im rechten Ende ein Lot.',
+'dv.con.sq.s5':'Schritt 5: Schlage mit derselben Öffnung a vom rechten Ende einen Bogen auf dessen Lot – so entsteht die vierte Ecke.',
+'dv.con.sq.s6':'Schritt 6: Verbinde die Schnittpunkte. Das Quadrat ist fertig: alle vier Seiten gleich lang (a), alle Winkel 90°.',
+'dv.con.rect.s1':'Schritt 1: Zeichne die Strecke a – die Grundlinie des Rechtecks.',
+'dv.con.rect.s2':'Schritt 2: Errichte im linken Ende ein Lot.',
+'dv.con.rect.s3':'Schritt 3: Die zweite Seitenlänge b ist gegeben – zeichne sie als Hilfslinie.',
+'dv.con.rect.s4':'Schritt 4: Trage mit dem Zirkel b auf das linke Lot ab (Punkt bei Höhe b).',
+'dv.con.rect.s5':'Schritt 5: Errichte im rechten Ende ein Lot und trage auch dort b ab.',
+'dv.con.rect.s6':'Schritt 6: Verbinde die Punkte. Das Rechteck ist fertig: a und b, alle Winkel 90°.',
+'dv.con.tri.s1':'Schritt 1: Gegeben ist die Grundlinie g mit ihren Endpunkten.',
+'dv.con.tri.s2':'Schritt 2: Schlage von beiden Enden gleich große Kreusbögen – die Verbindung der Schnittpunkte steht senkrecht auf g und halbiert es (Hilfslinie zur Mitte).',
+'dv.con.tri.s3':'Schritt 3: Errichte im Mittelpunkt ein Lot und trage die Höhe h ab – die Spitze darf irgendwo auf dieser Linie liegen.',
+'dv.con.tri.s4':'Schritt 4: Verbinde die Endpunkte mit der Spitze. Das Dreieck hat Grundlinie g und Höhe h – Fläche immer g·h/2, egal wo die Spitze sitzt.',
+'dv.con.par.s1':'Schritt 1: Gegeben ist die Grundlinie g.',
+'dv.con.par.s2':'Schritt 2: Trage im linken Ende den Winkel α ab (Zirkel + Lineal).',
+'dv.con.par.s3':'Schritt 3: Der Schenkel zeigt die Richtung der Seite b.',
+'dv.con.par.s4':'Schritt 4: Trage die Länge b auf dem Schenkel ab – die zweite Ecke (links oben).',
+'dv.con.par.s5':'Schritt 5: Schlage von dort mit der Öffnung g einen Bogen parallel zur Grundlinie – die vierte Ecke (rechts oben).',
+'dv.con.par.s6':'Schritt 6: Verbinde: Das Parallelogramm ist fertig. Die Höhe h steht senkrecht auf g – Fläche A = g·h.',
+'dv.con.trap.s1':'Schritt 1: Gegeben ist die Grundlinie a – eine der parallelen Seiten.',
+'dv.con.trap.s2':'Schritt 2: Schlage von beiden Enden gleich große Bögen und verbinde die Schnittpunkte: die Hilfslinie steht senkrecht auf a und halbiert es.',
+'dv.con.trap.s3':'Schritt 3: Errichte im linken Ende ein Lot.',
+'dv.con.trap.s4':'Schritt 4: Trage die Höhe h auf das Lot ab.',
+'dv.con.trap.s5':'Schritt 5: Ziehe durch den markierten Punkt eine Parallele zu a.',
+'dv.con.trap.s6':'Schritt 6: Schneide auf der Parallelen die Strecke c ab (Mittellinie-Trick: c = 2·m − a).',
+'dv.con.trap.s7':'Schritt 7: Verbinde: Das Trapez ist fertig mit parallelen Seiten a und c und Höhe h – Fläche (a+c)/2·h.',
+'dv.con.circ.s1':'Schritt 1: Markiere den Mittelpunkt M.',
+'dv.con.circ.s2':'Schritt 2: Schlage mit dem Zirkel (Öffnung r) den Kreis um M.',
+'dv.con.circ.s3':'Schritt 3: Zeichne den Durchmesser d = 2r durch M.',
+'dv.con.circ.s4':'Schritt 4: Markiere die Hälfte: r = d/2 – der Radius.',
+'dv.con.circ.s5':'Schritt 5: Der Kreis ist fertig: alle Punkte haben Abstand r von M. Umfang 2πr, Fläche πr².',
+});
+Object.assign(I18N.en,{
+'dv.con.sq.s1':'Step 1: Draw a segment of length a – it becomes one side of the square.',
+'dv.con.sq.s2':'Step 2: Erect a perpendicular at the left end of the segment.',
+'dv.con.sq.s3':'Step 3: With the compass (opening a), strike an arc from the left end onto the perpendicular.',
+'dv.con.sq.s4':'Step 4: Erect a perpendicular at the right end too.',
+'dv.con.sq.s5':'Step 5: With the same opening a, strike an arc from the right end onto its perpendicular – this gives the fourth corner.',
+'dv.con.sq.s6':'Step 6: Connect the intersection points. The square is done: all four sides equal (a), all angles 90°.',
+'dv.con.rect.s1':'Step 1: Draw the segment a – the base of the rectangle.',
+'dv.con.rect.s2':'Step 2: Erect a perpendicular at the left end.',
+'dv.con.rect.s3':'Step 3: The second side length b is given – draw it as a helper line.',
+'dv.con.rect.s4':'Step 4: Transfer b onto the left perpendicular with the compass (point at height b).',
+'dv.con.rect.s5':'Step 5: Erect a perpendicular at the right end and transfer b onto it as well.',
+'dv.con.rect.s6':'Step 6: Connect the points. The rectangle is done: sides a and b, all angles 90°.',
+'dv.con.tri.s1':'Step 1: The base g with its endpoints is given.',
+'dv.con.tri.s2':'Step 2: Strike equal-sized arcs from both endpoints – the line through their intersections is perpendicular to g and bisects it (helper line to the midpoint).',
+'dv.con.tri.s3':'Step 3: Erect a perpendicular at the midpoint and mark off the height h – the apex may lie anywhere on this line.',
+'dv.con.tri.s4':'Step 4: Connect the endpoints with the apex. The triangle has base g and height h – area always g·h/2, wherever the apex sits.',
+'dv.con.par.s1':'Step 1: The base g is given.',
+'dv.con.par.s2':'Step 2: Copy the angle α at the left end (compass + straightedge).',
+'dv.con.par.s3':'Step 3: The arm points in the direction of side b.',
+'dv.con.par.s4':'Step 4: Mark off the length b on the arm – the second corner (top left).',
+'dv.con.par.s5':'Step 5: From there, strike an arc with opening g parallel to the base – the fourth corner (top right).',
+'dv.con.par.s6':'Step 6: Connect: the parallelogram is done. The height h stands perpendicular on g – area A = g·h.',
+'dv.con.trap.s1':'Step 1: The base a – one of the parallel sides – is given.',
+'dv.con.trap.s2':'Step 2: Strike equal-sized arcs from both endpoints and connect their intersections: the helper line is perpendicular to a and bisects it.',
+'dv.con.trap.s3':'Step 3: Erect a perpendicular at the left end.',
+'dv.con.trap.s4':'Step 4: Mark off the height h on the perpendicular.',
+'dv.con.trap.s5':'Step 5: Draw a line parallel to a through the marked point.',
+'dv.con.trap.s6':'Step 6: Mark off the segment c on the parallel line (midline trick: c = 2·m − a).',
+'dv.con.trap.s7':'Step 7: Connect: the trapezoid is done with parallel sides a and c and height h – area (a+c)/2·h.',
+'dv.con.circ.s1':'Step 1: Mark the centre M.',
+'dv.con.circ.s2':'Step 2: With the compass (opening r), draw the circle around M.',
+'dv.con.circ.s3':'Step 3: Draw the diameter d = 2r through M.',
+'dv.con.circ.s4':'Step 4: Mark the half: r = d/2 – the radius.',
+'dv.con.circ.s5':'Step 5: The circle is done: every point has distance r from M. Circumference 2πr, area πr².',
+});
 /* ---------- boot ---------- */
 refreshLangOptions();
 applyI18n();

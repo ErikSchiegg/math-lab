@@ -2,7 +2,7 @@
 
 **Live:** [https://erikschiegg.github.io/math-lab-kids/](https://erikschiegg.github.io/math-lab-kids/)
 
-<img src="Dodecahedron.svg" alt="math-lab-kids Dodecahedron" width="1200" height="1200">
+<img src="Dodecahedron.svg" alt="math-lab-kids Dodecahedron" width="200" height="200">
 
 Free, ad-free, offline-ready math trainers built as single-file HTML apps — inspired by the Swiss secondary-school reference (*DMK/DPK Formeln und Tafeln*). Runs entirely in the browser with no trackers, cookies, or backend.
 

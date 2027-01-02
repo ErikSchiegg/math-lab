@@ -1,23 +1,23 @@
-# Math Lab
+# Math Lab Kids
 
-**Live:** [https://erikschiegg.github.io/math-lab/](https://erikschiegg.github.io/math-lab/)
+**Live:** [https://erikschiegg.github.io/math-lab-kids/](https://erikschiegg.github.io/math-lab-kids/)
 
-![Falling Numbers](fallingnumbers.gif)
+<img src="Dodecahedron.svg" alt="math-lab-kids Dodecahedron" width="1200" height="1200">
 
 Free, ad-free, offline-ready math trainers built as single-file HTML apps — inspired by the Swiss secondary-school reference (*DMK/DPK Formeln und Tafeln*). Runs entirely in the browser with no trackers, cookies, or backend.
 
-## Lizenz & Nutzung (Licensing & Usage)
+## Licensing & Usage
 
-- **Für Privatpersonen:** Alle Privatpersonen können das **math-lab** einfach so kostenlos nutzen. Wer möchte, kann als Privatperson freiwillig eine Klasse in einem einkommensschwachen Land für **29 CHF** mit dem math-lab ausrüsten („Sponsor a Class“).
-- **Für kommerziell nutzende Schulen:** Nur für kommerziell nutzende Schulen wird eine **einmalige Lizenzgebühr pro Schüler** fällig – siehe Preistabelle in [pricing.html](https://erikschiegg.github.io/math-lab/pricing.html) (kaufkraftbasiert nach dem PPP-Prinzip).
+- **For private individuals:** Everyone can use **math-lab-kids** completely free of charge. If you would like to, as a private individual you can voluntarily equip a class in a low-income country with math-lab-kids for **29 CHF** ("Sponsor a Class").
+- **For commercially operating schools:** Only commercially operating schools are required to pay a **one-time license fee per student** — see the price table in [pricing.html](https://erikschiegg.github.io/math-lab-kids/pricing.html) (based on purchasing power, following the PPP principle).
 
-**„Sponsor a Class“ – Musterbriefe für finanzschwache Länder** (zum Weitergeben an NGOs, Rotary-/Lions-Clubs und Förderkommissionen):
+**"Sponsor a Class" — sample letters for low-income countries** (to be passed on to NGOs, Rotary/Lions clubs, and funding committees):
 
 - 🇩🇪 [Musterbrief Finanzierung für finanzschwache Länder (DE, PDF)](ppp_financing_letters/Musterbrief%20Finanzierung%20f%C3%BCr%20finanzschwache%20L%C3%A4nder.pdf)
 - 🇬🇧 [Sample Letter: Funding for Low-Income Countries (EN, PDF)](ppp_financing_letters/Sample%20Letter%20Funding%20for%20Low-Income%20Countries.pdf)
 - 🇫🇷 [Lettre type Financement pour les pays à faibles revenus (FR, PDF)](ppp_financing_letters/Lettre%20type%20Financement%20pour%20les%20pays%20%C3%A0%20faibles%20revenus.pdf)
 
-Alle Seiten sind über [`sitemap.xml`](sitemap.xml) indexiert; Crawler-Regeln steht in [`robots.txt`](robots.txt).
+All pages are indexed via [`sitemap.xml`](sitemap.xml); crawler rules are documented in [`robots.txt`](robots.txt).
 
 ## Key Features
 

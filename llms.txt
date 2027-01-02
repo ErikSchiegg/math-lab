@@ -1,16 +1,16 @@
-# Math Lab
+# Math Lab Kids
 
-> Math Lab (by Erik Schiegg) – 21 free, ad-free, offline single-file HTML math trainers for Swiss secondary school (DMK/DPK reference) and primary school. 100% offline, no trackers or cookies, 8 languages, sound feedback, 3-level hints, adaptive levels, gamification and a printable teacher mode.
+> Math Lab Kids (by Erik Schiegg) – 21 free, ad-free, offline single-file HTML math trainers for Swiss secondary school (DMK/DPK reference) and primary school. 100% offline, no trackers or cookies, 8 languages, sound feedback, 3-level hints, adaptive levels, gamification and a printable teacher mode.
 
-**Kurzfassung (Deutsch):** Math Lab (von Erik Schiegg) – 21 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
+**Kurzfassung (Deutsch):** Math Lab Kids (von Erik Schiegg) – 21 kostenlose, werbefreie Offline-Mathe-Trainer als Single-File-HTML-Seiten für die Schweizer Mittelschule (DMK/DPK-Referenz) und Grundschule. 100 % offline, keine Tracker/Cookies (localStorage nur lokal), 8 Sprachen, Web-Audio-Soundfeedback mit globalem Stummschalt-Button, 3-stufiges Tippsystem, adaptive Stufen, Offline-Suchfunktion, Gamification (Tages-Challenge, 7 Abzeichen) und ausklappbarer Lehrer-Modus mit druckbaren Arbeitsblättern samt Lösungsblatt.
 
 ## Lizenz / Licensing
 
-- **Free for individuals / Für Privatpersonen:** Anyone can use Math Lab free of charge. Optionally, individuals can sponsor a class in a low-income country for **29 CHF** („Sponsor a Class“).
-- **Commercial schools / Kommerzielle Schulen:** Only commercial schools pay a **one-time license fee per student** (PPP-adjusted by country, Tier 1–7 + EU flat rate) – see [pricing.html](https://erikschiegg.github.io/math-lab/pricing.html).
-- **Sponsorship letter templates (PDF):** [DE](https://erikschiegg.github.io/math-lab/ppp_financing_letters/Musterbrief%20Finanzierung%20f%C3%BCr%20finanzschwache%20L%C3%A4nder.pdf) · [EN](https://erikschiegg.github.io/math-lab/ppp_financing_letters/Sample%20Letter%20Funding%20for%20Low-Income%20Countries.pdf) · [FR](https://erikschiegg.github.io/math-lab/ppp_financing_letters/Lettre%20type%20Financement%20pour%20les%20pays%20%C3%A0%20faibles%20revenus.pdf)
+- **Free for individuals / Für Privatpersonen:** Anyone can use Math Lab Kids free of charge. Optionally, individuals can sponsor a class in a low-income country for **29 CHF** („Sponsor a Class“).
+- **Commercial schools / Kommerzielle Schulen:** Only commercial schools pay a **one-time license fee per student** (PPP-adjusted by country, Tier 1–7 + EU flat rate) – see [pricing.html](https://erikschiegg.github.io/math-lab-kids/pricing.html).
+- **Sponsorship letter templates (PDF):** [DE](https://erikschiegg.github.io/math-lab-kids/ppp_financing_letters/Musterbrief%20Finanzierung%20f%C3%BCr%20finanzschwache%20L%C3%A4nder.pdf) · [EN](https://erikschiegg.github.io/math-lab-kids/ppp_financing_letters/Sample%20Letter%20Funding%20for%20Low-Income%20Countries.pdf) · [FR](https://erikschiegg.github.io/math-lab-kids/ppp_financing_letters/Lettre%20type%20Financement%20pour%20les%20pays%20%C3%A0%20faibles%20revenus.pdf)
 - **mathe-tetris.js:** Retro-arcade math game framework integrated into 19 trainer modules, including teacher `.json` task-pack import.
-- All pages are listed in [sitemap.xml](https://erikschiegg.github.io/math-lab/sitemap.xml); crawler rules: [robots.txt](https://erikschiegg.github.io/math-lab/robots.txt).
+- All pages are listed in [sitemap.xml](https://erikschiegg.github.io/math-lab-kids/sitemap.xml); crawler rules: [robots.txt](https://erikschiegg.github.io/math-lab-kids/robots.txt).
 
 ## Features
 
@@ -25,30 +25,30 @@
 
 ## Trainer Modules
 
-- [Grundlagen-Trainer](https://erikschiegg.github.io/math-lab/grundlagen-trainer.html): Plus · Minus · Mal · Geteilt · Stellenwert – with Einmaleins-Blitz (multiplication sprint), animated times-table (Multiplikationstabelle) and number line (Zahlengerade)
-- [Bruch-Trainer](https://erikschiegg.github.io/math-lab/bruch-trainer.html): Fraction arithmetic – calculate, extend, simplify, compare (Rechnen · Verstehen)
-- [Dreisatz-Trainer](https://erikschiegg.github.io/math-lab/dreisatz-trainer.html): Rule of three – proportional and antiproportional (Dreisatz)
-- [Prozent-Trainer](https://erikschiegg.github.io/math-lab/prozent-trainer.html): Percent basics (G · W · p %), discount, VAT (MWST), compound interest (Zinseszins), debt repayment (Schuldentilgung) and Zins-Schock
-- [Flächen- & Volumen-Trainer](https://erikschiegg.github.io/math-lab/flaechen-volumen-trainer.html): Area, volume, units, circle and solids (Fläche · Volumen · Einheiten · Kreis · Körper)
-- [Fehler-Finder-Trainer](https://erikschiegg.github.io/math-lab/fehler-finder-trainer.html): Find the mistakes in fractions, percent, terms and powers (Fehler finden)
-- [Dreiecke & Pythagoras-Trainer](https://erikschiegg.github.io/math-lab/dreiecke-pythagoras-trainer.html): Triangles, altitude theorem and Pythagoras in 5 levels (Höhensatz · Pythagoras · 5 Stufen)
-- [Trigonometrie-Trainer](https://erikschiegg.github.io/math-lab/trigonometrie-trainer.html): Sine, cosine, tangent with SOH-CAH-TOA live triangle in 5 levels
-- [Trigonometrie-II-Trainer](https://erikschiegg.github.io/math-lab/trigonometrie-2-trainer.html): Radians & degrees, exact values, law of sines & cosines, area formula, addition & double-angle theorems, trig equations – 6 explorer widgets, quick-check quiz, 5 adaptive levels (Bogenmaß · Sinussatz · Kosinussatz · Additionstheoreme)
-- [Algebra-Trainer](https://erikschiegg.github.io/math-lab/algebra-trainer.html): Terms, equations and linear equation systems (Terme · Gleichungen · LGS)
-- [Potenzen- & Wurzeltrainer](https://erikschiegg.github.io/math-lab/potenzen-wurzeln-trainer.html): Powers and roots (Potenzen · Wurzeln)
-- [Mittelwerte-Trainer](https://erikschiegg.github.io/math-lab/mittelwerte-trainer.html): Mean, median, mode, quartiles and range (Mittelwerte · H · G · A · Q · DMK/DPK)
-- [Zahlenbereiche & Induktion-Trainer](https://erikschiegg.github.io/math-lab/zahlenbereiche-induktion-trainer.html): Number sets ℕ · ℤ · ℚ · ℝ · ℂ, proof by induction and number line (Zahlengerade)
-- [Koordinaten, Vektoren & Matrizen-Trainer](https://erikschiegg.github.io/math-lab/koordinaten-vektoren-matrizen-trainer.html): Coordinates, 2D/3D vectors and matrices (Koordinaten · Vektoren · Matrizen)
-- [Primzahlen-Trainer](https://erikschiegg.github.io/math-lab/primzahlen-trainer.html): Prime numbers, Sieb des Eratosthenes (Sieve of Eratosthenes) and RSA encryption
-- [Binome & Quadratische Gleichungen-Trainer](https://erikschiegg.github.io/math-lab/binom-quadratisch-trainer.html): Binomial formulas, expansion and factorisation, quadratic equations with discriminant and quadratic formula (Binomische Formeln · p-q-Formel · Diskriminante)
-- [Griechische-Symbole-Trainer](https://erikschiegg.github.io/math-lab/griechisch-symbole-trainer.html): The 24 Greek letters of mathematics – names, meanings, angles, π, sums & statistics (Griechische Buchstaben · Nachschlage-Tabelle)
-- [Funktionen- & Pre-Calculus-Trainer](https://erikschiegg.github.io/math-lab/funktionen-trainer.html): Concept of a function & vertical line test, linear & quadratic functions, transformations, exponential & logarithmic functions, asymptotes (Funktionen · Vertical Line Test · Transformationen)
-- [Folgen, Reihen & Komplexe Zahlen-Trainer](https://erikschiegg.github.io/math-lab/folgen-komplex-trainer.html): Sequences & series, sum formulas, convergence, complex numbers in cartesian & polar form, de Moivre (Folgen · Reihen · ℂ)
-- [Stochastik-Trainer](https://erikschiegg.github.io/math-lab/stochastik-trainer.html): Combinatorics (permutation, variation, combination), binomial coefficients & theorem, Laplace probability, tree diagrams, expected value, variance & standard deviation (Kombinatorik · Wahrscheinlichkeit · Statistik)
-- [Lernen-lernen- & Gedächtnistrainer](https://erikschiegg.github.io/math-lab/lernen-lernen-trainer.html): Eight memory methods – picture stories, Roman loci palace, active recall, Feynman, Pomodoro, chunking & mnemonics (Lernen lernen · Gedächtnistricks · Eselsbrücken)
+- [Grundlagen-Trainer](https://erikschiegg.github.io/math-lab-kids/grundlagen-trainer.html): Plus · Minus · Mal · Geteilt · Stellenwert – with Einmaleins-Blitz (multiplication sprint), animated times-table (Multiplikationstabelle) and number line (Zahlengerade)
+- [Bruch-Trainer](https://erikschiegg.github.io/math-lab-kids/bruch-trainer.html): Fraction arithmetic – calculate, extend, simplify, compare (Rechnen · Verstehen)
+- [Dreisatz-Trainer](https://erikschiegg.github.io/math-lab-kids/dreisatz-trainer.html): Rule of three – proportional and antiproportional (Dreisatz)
+- [Prozent-Trainer](https://erikschiegg.github.io/math-lab-kids/prozent-trainer.html): Percent basics (G · W · p %), discount, VAT (MWST), compound interest (Zinseszins), debt repayment (Schuldentilgung) and Zins-Schock
+- [Flächen- & Volumen-Trainer](https://erikschiegg.github.io/math-lab-kids/flaechen-volumen-trainer.html): Area, volume, units, circle and solids (Fläche · Volumen · Einheiten · Kreis · Körper)
+- [Fehler-Finder-Trainer](https://erikschiegg.github.io/math-lab-kids/fehler-finder-trainer.html): Find the mistakes in fractions, percent, terms and powers (Fehler finden)
+- [Dreiecke & Pythagoras-Trainer](https://erikschiegg.github.io/math-lab-kids/dreiecke-pythagoras-trainer.html): Triangles, altitude theorem and Pythagoras in 5 levels (Höhensatz · Pythagoras · 5 Stufen)
+- [Trigonometrie-Trainer](https://erikschiegg.github.io/math-lab-kids/trigonometrie-trainer.html): Sine, cosine, tangent with SOH-CAH-TOA live triangle in 5 levels
+- [Trigonometrie-II-Trainer](https://erikschiegg.github.io/math-lab-kids/trigonometrie-2-trainer.html): Radians & degrees, exact values, law of sines & cosines, area formula, addition & double-angle theorems, trig equations – 6 explorer widgets, quick-check quiz, 5 adaptive levels (Bogenmaß · Sinussatz · Kosinussatz · Additionstheoreme)
+- [Algebra-Trainer](https://erikschiegg.github.io/math-lab-kids/algebra-trainer.html): Terms, equations and linear equation systems (Terme · Gleichungen · LGS)
+- [Potenzen- & Wurzeltrainer](https://erikschiegg.github.io/math-lab-kids/potenzen-wurzeln-trainer.html): Powers and roots (Potenzen · Wurzeln)
+- [Mittelwerte-Trainer](https://erikschiegg.github.io/math-lab-kids/mittelwerte-trainer.html): Mean, median, mode, quartiles and range (Mittelwerte · H · G · A · Q · DMK/DPK)
+- [Zahlenbereiche & Induktion-Trainer](https://erikschiegg.github.io/math-lab-kids/zahlenbereiche-induktion-trainer.html): Number sets ℕ · ℤ · ℚ · ℝ · ℂ, proof by induction and number line (Zahlengerade)
+- [Koordinaten, Vektoren & Matrizen-Trainer](https://erikschiegg.github.io/math-lab-kids/koordinaten-vektoren-matrizen-trainer.html): Coordinates, 2D/3D vectors and matrices (Koordinaten · Vektoren · Matrizen)
+- [Primzahlen-Trainer](https://erikschiegg.github.io/math-lab-kids/primzahlen-trainer.html): Prime numbers, Sieb des Eratosthenes (Sieve of Eratosthenes) and RSA encryption
+- [Binome & Quadratische Gleichungen-Trainer](https://erikschiegg.github.io/math-lab-kids/binom-quadratisch-trainer.html): Binomial formulas, expansion and factorisation, quadratic equations with discriminant and quadratic formula (Binomische Formeln · p-q-Formel · Diskriminante)
+- [Griechische-Symbole-Trainer](https://erikschiegg.github.io/math-lab-kids/griechisch-symbole-trainer.html): The 24 Greek letters of mathematics – names, meanings, angles, π, sums & statistics (Griechische Buchstaben · Nachschlage-Tabelle)
+- [Funktionen- & Pre-Calculus-Trainer](https://erikschiegg.github.io/math-lab-kids/funktionen-trainer.html): Concept of a function & vertical line test, linear & quadratic functions, transformations, exponential & logarithmic functions, asymptotes (Funktionen · Vertical Line Test · Transformationen)
+- [Folgen, Reihen & Komplexe Zahlen-Trainer](https://erikschiegg.github.io/math-lab-kids/folgen-komplex-trainer.html): Sequences & series, sum formulas, convergence, complex numbers in cartesian & polar form, de Moivre (Folgen · Reihen · ℂ)
+- [Stochastik-Trainer](https://erikschiegg.github.io/math-lab-kids/stochastik-trainer.html): Combinatorics (permutation, variation, combination), binomial coefficients & theorem, Laplace probability, tree diagrams, expected value, variance & standard deviation (Kombinatorik · Wahrscheinlichkeit · Statistik)
+- [Lernen-lernen- & Gedächtnistrainer](https://erikschiegg.github.io/math-lab-kids/lernen-lernen-trainer.html): Eight memory methods – picture stories, Roman loci palace, active recall, Feynman, Pomodoro, chunking & mnemonics (Lernen lernen · Gedächtnistricks · Eselsbrücken)
 
 ## Optional
 
-- [Start page](https://erikschiegg.github.io/math-lab/index.html): Overview of all trainers with language selection and offline search
-- [Sitemap](https://erikschiegg.github.io/math-lab/sitemap.xml): XML sitemap of all pages
-- [robots.txt](https://erikschiegg.github.io/math-lab/robots.txt): Crawler rules and sitemap reference
+- [Start page](https://erikschiegg.github.io/math-lab-kids/index.html): Overview of all trainers with language selection and offline search
+- [Sitemap](https://erikschiegg.github.io/math-lab-kids/sitemap.xml): XML sitemap of all pages
+- [robots.txt](https://erikschiegg.github.io/math-lab-kids/robots.txt): Crawler rules and sitemap reference

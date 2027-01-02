@@ -241,6 +241,22 @@
     "intro.b2": "<b>Um pouco de história:</b> Em 1999 a NASA perdeu o Mars Climate Orbiter porque uma equipe calculava em libras-força (imperial) e a outra em newtons-força (métrico) – um erro de unidades custou 125 milhões de dólares. Um pequeno erro de cálculo, um grande desastre: é exatamente por isso que matemáticos e engenheiros praticam verificar criticamente o trabalho dos outros.",
     "intro.b3": "<b>Problemas paradoxais clássicos:</b> A <b>«prova» de que 1 = 2</b> – escondida nela há uma divisão por zero. O <b>quadrado desaparecido</b> – das mesmas peças um retângulo 5×13 com 65 em vez de 64 unidades é «calculado»: de onde vem o quadrado extra? <b>«Todo triângulo é isósceles»</b> – uma «prova» com um desenho enganoso: o que está errado?",
     "intro.limit.title": "🧠 Limite da verificação: Prova vs. contraexemplo",
-    "intro.limit.text": "Mil exemplos conformes nunca provam um enunciado matemático – mas um único contraexemplo o refuta imediatamente."
+    "intro.limit.text": "Mil exemplos conformes nunca provam um enunciado matemático – mas um único contraexemplo o refuta imediatamente.",
+    "nav.tetris": "🎮 Tetris Matemático",
+    "tetris.h2": "./tetris --math",
+    "tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "tetris.start": "▶ Iniciar",
+    "tetris.restart": "↻ Jogar novamente",
+    "tetris.score": "Pontos",
+    "tetris.best": "Recorde",
+    "tetris.lives": "Vidas",
+    "tetris.danger": "Altura",
+    "tetris.streak": "Sequência",
+    "tetris.gameover": "Fim de jogo!",
+    "tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "tetris.newRecord": "NOVO RECORDE!",
+    "tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "tetris.combo": "COMBO!",
+    "tetris.recover": "▲ +10 % de altura"
   }
 }

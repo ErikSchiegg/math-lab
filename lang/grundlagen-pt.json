@@ -457,6 +457,22 @@
     "intro.sum": "0 · Introdução: do que se trata? História e problemas paradoxais",
     "intro.b1": "<b>Do que se trata e que problemas resolve?</b> As quatro operações básicas e o valor de posição são o fundamento de toda a matemática: do caixa do mercado à construção e à exploração espacial. Quem os domina com segurança calcula mais rápido, estima melhor e comete menos erros de distração.",
     "intro.b2": "<b>Um pouco de história:</b> Os dígitos 0–9 e o nosso sistema de posição vieram à Europa, da Índia, via comerciantes árabes; o tratado de cálculo de al-Khwarizmi deu nome ao algoritmo. A arte de calcular foi durante séculos uma profissão mercantil – «calcular» significava «calcular como um comerciante».",
-    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que não se pode dividir por 0?</b> – a resposta é mais profunda do que «não dá». <b>0,1 + 0,2 ≠ 0,3 no computador?</b> – o ponto flutuante arredonda. <b>Por que «multiplicar antes de somar»?</b> – uma convenção sem a qual os caixas dos mercados acabariam no caos."
+    "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>Por que não se pode dividir por 0?</b> – a resposta é mais profunda do que «não dá». <b>0,1 + 0,2 ≠ 0,3 no computador?</b> – o ponto flutuante arredonda. <b>Por que «multiplicar antes de somar»?</b> – uma convenção sem a qual os caixas dos mercados acabariam no caos.",
+    "nav.tetris": "🎮 Tetris Matemático",
+    "tetris.h2": "./tetris --math",
+    "tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "tetris.start": "▶ Iniciar",
+    "tetris.restart": "↻ Jogar novamente",
+    "tetris.score": "Pontos",
+    "tetris.best": "Recorde",
+    "tetris.lives": "Vidas",
+    "tetris.danger": "Altura",
+    "tetris.streak": "Sequência",
+    "tetris.gameover": "Fim de jogo!",
+    "tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "tetris.newRecord": "NOVO RECORDE!",
+    "tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "tetris.combo": "COMBO!",
+    "tetris.recover": "▲ +10 % de altura"
   }
 }

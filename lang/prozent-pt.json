@@ -293,6 +293,22 @@
     "intro.b2": "<b>Um pouco de história:</b> Os romanos calculavam em «centésimos» – a «centesima rerum venalium» sob Augusto era um imposto de venda de 1/100. O sinal de percentagem entrou na contabilidade do Renascimento; a notação atual com «%» só se tornou padrão nos séculos XVI–XVII.",
     "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>O efeito dos juros compostos</b> – 1 % por ano parece inofensivo, mas ao longo de 100 anos transforma-se num múltiplo. <b>Desconto e acréscimo</b> – primeiro +20 %, depois −20 %: onde é que se fica? <b>«Em média»</b> – um preço sobe 10 % e desce 10 %: fica igual no fim? (Não!)",
     "intro.limit.title": "🧠 Limite das porcentagens: Armadilha da base & paradoxo de Simpson",
-    "intro.limit.text": "Porcentagens sem valor base engançam facilmente: +50 % e depois −50 % não resulta em 0 %, mas em −25 %. Em subgrupos, ambas as tendências podem se inverter (paradoxo de Simpson)."
+    "intro.limit.text": "Porcentagens sem valor base engançam facilmente: +50 % e depois −50 % não resulta em 0 %, mas em −25 %. Em subgrupos, ambas as tendências podem se inverter (paradoxo de Simpson).",
+    "nav.tetris": "🎮 Tetris Matemático",
+    "tetris.h2": "./tetris --math",
+    "tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "tetris.start": "▶ Iniciar",
+    "tetris.restart": "↻ Jogar novamente",
+    "tetris.score": "Pontos",
+    "tetris.best": "Recorde",
+    "tetris.lives": "Vidas",
+    "tetris.danger": "Altura",
+    "tetris.streak": "Sequência",
+    "tetris.gameover": "Fim de jogo!",
+    "tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "tetris.newRecord": "NOVO RECORDE!",
+    "tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "tetris.combo": "COMBO!",
+    "tetris.recover": "▲ +10 % de altura"
   }
 }

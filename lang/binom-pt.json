@@ -213,6 +213,22 @@
     "intro.b2": "<b>Um pouco de história:</b> Já as tabuletas de argila babilônicas (c. 1900 a.C.) contêm relações binômias como enigmas de áreas. Al-Khwarizmi (c. 820) resolvia equações quadráticas geometricamente por «completar o quadrado». As fórmulas gerais para os graus 2 e 3 surgiram no Renascimento italiano (del Ferro, Tartaglia, Cardano, Bombelli); François Vieta (séc. XVI) introduziu uma simbolização literal sistemática para grandezas conhecidas e incógnitas.",
     "intro.b3": "<b>Problemas paradoxais clássicos:</b> A <b>«prova» de que 1 = 2</b> – escondida há uma divisão por (a − b) = 0. <b>(a + b)² ≠ a² + b²</b> – o «sonho do principiante»: de onde vem o 2ab que falta? Geometricamente é o canto que foi subtraído duas vezes. <b>x² + 1 = 0</b> – durante séculos considerado insolúvel; dessas raízes «impossíveis» nasceram depois os números complexos, sem os quais hoje a engenharia elétrica e a física quântica não funcionariam.",
     "intro.limit.title": "🧠 Limite nos reais: Discriminante negativo",
-    "intro.limit.text": "Uma parábola não precisa cortar o eixo x: quando o discriminante é negativo (D < 0), não há solução real – apenas os números complexos restauram o teorema fundamental da álgebra."
+    "intro.limit.text": "Uma parábola não precisa cortar o eixo x: quando o discriminante é negativo (D < 0), não há solução real – apenas os números complexos restauram o teorema fundamental da álgebra.",
+    "nav.tetris": "🎮 Tetris Matemático",
+    "tetris.h2": "./tetris --math",
+    "tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "tetris.start": "▶ Iniciar",
+    "tetris.restart": "↻ Jogar novamente",
+    "tetris.score": "Pontos",
+    "tetris.best": "Recorde",
+    "tetris.lives": "Vidas",
+    "tetris.danger": "Altura",
+    "tetris.streak": "Sequência",
+    "tetris.gameover": "Fim de jogo!",
+    "tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "tetris.newRecord": "NOVO RECORDE!",
+    "tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "tetris.combo": "COMBO!",
+    "tetris.recover": "▲ +10 % de altura"
   }
 }

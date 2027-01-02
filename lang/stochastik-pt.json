@@ -152,6 +152,22 @@
     "urn.ev.rw": "primeira vermelha, depois branca",
     "urn.ev.w": "branca",
     "urn.ev.wr": "primeira branca, depois vermelha",
-    "urn.ev.ww": "duas brancas"
+    "urn.ev.ww": "duas brancas",
+    "stoch.nav.tetris": "🎮 Tetris Matemático",
+    "stoch.tetris.h2": "./tetris --math",
+    "stoch.tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "stoch.tetris.start": "▶ Iniciar",
+    "stoch.tetris.restart": "↻ Jogar novamente",
+    "stoch.tetris.score": "Pontos",
+    "stoch.tetris.best": "Recorde",
+    "stoch.tetris.lives": "Vidas",
+    "stoch.tetris.danger": "Altura",
+    "stoch.tetris.streak": "Sequência",
+    "stoch.tetris.gameover": "Fim de jogo!",
+    "stoch.tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "stoch.tetris.newRecord": "NOVO RECORDE!",
+    "stoch.tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "stoch.tetris.combo": "COMBO!",
+    "stoch.tetris.recover": "▲ +10 % de altura"
   }
 }

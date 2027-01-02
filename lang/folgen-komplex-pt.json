@@ -195,6 +195,22 @@
     "fkc.intro.b2": "<b>Um pouco de história:</b> as «raízes quadradas de números negativos» foram anotadas pela primeira vez por Cardano (1545) como um quebra-cabeça, e Rafael Bombelli (1572) lidou com elas a sério. Euler introduziu depois o símbolo i; Gauss deu aos números complexos sua representação geométrica como pontos do plano – o plano complexo.",
     "fkc.intro.b3": "<b>Problemas clássicos de paradoxo:</b> <b>O paradoxo de Zenão</b> – uma flecha pode alguma vez atingir seu alvo se primeiro deve cobrir metade do caminho? (A série geométrica o resolve.) <b>1 + 2 + 4 + 8 + …</b> – uma série sempre crescente tem soma finita? (Na reta real não – mas em sentido 2-ádico, sim.) <b>i · i = −1</b> – como um número multiplicado por si mesmo pode dar um negativo? (Rotação de 90° no plano.)",
     "fkc.intro.limit.title": "🧠 Limite da intuição: Convergência vs divergência",
-    "fkc.intro.limit.text": "Na série harmônica 1 + 1/2 + 1/3 + …, os termos tendem a 0 – e ainda assim a soma ultrapassa todo limite (divergência)."
+    "fkc.intro.limit.text": "Na série harmônica 1 + 1/2 + 1/3 + …, os termos tendem a 0 – e ainda assim a soma ultrapassa todo limite (divergência).",
+    "fkc.nav.tetris": "🎮 Tetris Matemático",
+    "fkc.tetris.h2": "./tetris --math",
+    "fkc.tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "fkc.tetris.start": "▶ Iniciar",
+    "fkc.tetris.restart": "↻ Jogar novamente",
+    "fkc.tetris.score": "Pontos",
+    "fkc.tetris.best": "Recorde",
+    "fkc.tetris.lives": "Vidas",
+    "fkc.tetris.danger": "Altura",
+    "fkc.tetris.streak": "Sequência",
+    "fkc.tetris.gameover": "Fim de jogo!",
+    "fkc.tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "fkc.tetris.newRecord": "NOVO RECORDE!",
+    "fkc.tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "fkc.tetris.combo": "COMBO!",
+    "fkc.tetris.recover": "▲ +10 % de altura"
   }
 }

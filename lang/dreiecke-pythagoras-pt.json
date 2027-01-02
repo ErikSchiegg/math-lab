@@ -254,6 +254,22 @@
     "intro.b2": "<b>Um pouco de história:</b> Os babilónios conheciam ternos pitagóricos (3, 4, 5) cerca de 1000 anos antes de Pitágoras – a tabuleta de argila «Plimpton 322» prova-o. Segundo a lenda, o teorema era um segredo da escola pitagórica; quem reconheceu √2 como irracional foi punido – a lenda chama-lhe Hipaso.",
     "intro.b3": "<b>Problemas paradoxais clássicos:</b> <b>√2 é irracional</b> – a diagonal de um quadrado não se pode escrever como fração; isso despoletou a primeira crise da matemática. <b>Agrimensores de cordas</b> – os agrimensores egípcios marcavam retângulos exatos com cordas 3-4-5 com nós. <b>Caminho mais curto</b> – Herão de Alexandria: como se lança uma pedra para que vá de um ponto ao outro saltando num rio? A reflexão resolve-o.",
     "intro.limit.title": "🧠 Limite do plano: Espaços curvos",
-    "intro.limit.text": "A soma dos ângulos de 180° e Pitágoras valem apenas em um plano plano (euclidiano). Sobre uma esfera como a Terra, um triângulo sempre tem mais de 180°."
+    "intro.limit.text": "A soma dos ângulos de 180° e Pitágoras valem apenas em um plano plano (euclidiano). Sobre uma esfera como a Terra, um triângulo sempre tem mais de 180°.",
+    "nav.tetris": "🎮 Tetris Matemático",
+    "tetris.h2": "./tetris --math",
+    "tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "tetris.start": "▶ Iniciar",
+    "tetris.restart": "↻ Jogar novamente",
+    "tetris.score": "Pontos",
+    "tetris.best": "Recorde",
+    "tetris.lives": "Vidas",
+    "tetris.danger": "Altura",
+    "tetris.streak": "Sequência",
+    "tetris.gameover": "Fim de jogo!",
+    "tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "tetris.newRecord": "NOVO RECORDE!",
+    "tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "tetris.combo": "COMBO!",
+    "tetris.recover": "▲ +10 % de altura"
   }
 }

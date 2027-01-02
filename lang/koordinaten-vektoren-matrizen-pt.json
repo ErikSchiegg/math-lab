@@ -228,6 +228,22 @@
     "intro.b2": "<b>Um pouco de história:</b> No século XVII, René Descartes uniu álgebra e geometria ao observar uma lagarta deixando o rasto no padrão dos azulejos do chão – assim nasceu o sistema de coordenadas cartesianas. As matrizes surgiram mais tarde em sistemas de equações; William Rowan Hamilton chamou-lhes em 1843 «matrices», como uma família: uma matriz-mãe da qual se derivam filhas.",
     "intro.b3": "<b>Problemas paradoxais clássicos:</b> O <b>percurso mais tortuoso</b> – num labirinto ou na superfície da Terra a linha reta muitas vezes não é o caminho mais curto. <b>Girar uma vez, girar duas vezes?</b> Vetores giram e espelham: por que uma rotação de 360° devolve tudo inalterado? <b>O determinante</b> – por que mede exatamente a ampliação de área de uma aplicação linear?",
     "intro.limit.title": "🧠 Limite da simetria: Não comutatividade",
-    "intro.limit.text": "No espaço, A · B ≠ B · A: a ordem de rotações ou matrizes muda o resultado. E se det(A) = 0, o sistema perde uma dimensão e não pode mais ser invertido."
+    "intro.limit.text": "No espaço, A · B ≠ B · A: a ordem de rotações ou matrizes muda o resultado. E se det(A) = 0, o sistema perde uma dimensão e não pode mais ser invertido.",
+    "nav.tetris": "🎮 Tetris Matemático",
+    "tetris.h2": "./tetris --math",
+    "tetris.lead": "Uma tarefa de matemática cai até você – pegue-a na coluna certa! Desvie com ← →, deixe-a cair rapidamente com ↓ ou Espaço, ou apenas toque em um campo de resposta. Cada erro reduz o campo de jogo em 10 % – três acertos seguidos recuperam 10 %. Quando não sobrar altura, fim de jogo!",
+    "tetris.start": "▶ Iniciar",
+    "tetris.restart": "↻ Jogar novamente",
+    "tetris.score": "Pontos",
+    "tetris.best": "Recorde",
+    "tetris.lives": "Vidas",
+    "tetris.danger": "Altura",
+    "tetris.streak": "Sequência",
+    "tetris.gameover": "Fim de jogo!",
+    "tetris.controls": "Controles: ← → trocar de coluna · ↓/Espaço = queda rápida · ou toque em um campo de resposta.",
+    "tetris.newRecord": "NOVO RECORDE!",
+    "tetris.lvlUp": "SUBIU DE NÍVEL!",
+    "tetris.combo": "COMBO!",
+    "tetris.recover": "▲ +10 % de altura"
   }
 }

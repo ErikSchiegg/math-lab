@@ -109,7 +109,7 @@ svg .glow-fill.glow-active{fill-opacity:.42;filter:drop-shadow(0 0 7px currentCo
 .dv-con-cap{margin-top:10px;font-size:13px;color:var(--gold);background:rgba(227,179,65,.07);border:1px solid rgba(227,179,65,.35);border-radius:8px;padding:8px 12px;min-height:38px;line-height:1.5}
 .dv-con-step{font-size:12px;color:var(--dim);margin-left:auto}
 .dv-con .cs-aux{opacity:0;transition:opacity .35s}
-.dv-con .cs-on .cs-aux{opacity:1}
+.dv-con .cs-aux.cs-on{opacity:1}
 @media(prefers-reduced-motion:reduce){.dv-con .cs-aux{transition:none}.dv-panel{animation:none}}
 </style>
 </head>
@@ -1253,7 +1253,7 @@ if(!REDUCE)requestAnimationFrame(frame);
 var REDUCE=false;
 try{REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
 var OV={};
-OV.sq='<g font-size="13" font-family="inherit"><line x1="55" y1="25" x2="145" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="145" y1="25" x2="55" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M67 25 L67 37 L55 37" fill="none" stroke="#8b98b8" stroke-width="1.4"/><path d="M133 115 L133 103 L145 103" fill="none" stroke="#8b98b8" stroke-width="1.4"/><text x="94" y="60" fill="#bc8cff" text-anchor="end">d = a√2</text></g>';
+OV.sq='<g font-size="13" font-family="inherit"><line x1="55" y1="25" x2="145" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="145" y1="25" x2="55" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M67 25 L67 37 L55 37" fill="none" stroke="#8b98b8" stroke-width="1.4"/><path d="M133 115 L133 103 L145 103" fill="none" stroke="#8b98b8" stroke-width="1.4"/><text x="110" y="60" fill="#bc8cff" text-anchor="end">d = a√2</text></g>';
 OV.rect='<g font-size="13" font-family="inherit"><line x1="40" y1="35" x2="160" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="160" y1="35" x2="40" y2="115" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M54 35 L54 49 L40 49" fill="none" stroke="#8b98b8" stroke-width="1.4"/><text x="94" y="52" fill="#bc8cff" text-anchor="end">d = √(a²+b²)</text></g>';
 OV.tri='<g font-size="13" font-family="inherit"><text x="60" y="64" fill="#8b98b8" text-anchor="end">a</text><text x="140" y="64" fill="#8b98b8">b</text><path d="M50 120 A15 15 0 0 0 43.5 107.6" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="57" y="113" fill="#39d2c0">β</text><path d="M150 120 A15 15 0 0 1 156.5 107.6" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="136" y="113" fill="#39d2c0">γ</text><path d="M92.1 36.6 A14 14 0 0 0 107.9 36.6" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="112" y="50" fill="#39d2c0">α</text></g>';
 OV.par='<g font-size="13" font-family="inherit"><text x="114" y="134" fill="#8b98b8">a</text><text x="52" y="74" fill="#8b98b8" text-anchor="end">b</text><line x1="45" y1="120" x2="175" y2="40" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="145" y1="120" x2="75" y2="40" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="118" y="72" fill="#bc8cff">e</text><text x="82" y="72" fill="#bc8cff" text-anchor="end">f</text><path d="M61 120 A16 16 0 0 1 56.5 106.8" fill="none" stroke="#39d2c0" stroke-width="1.4"/><text x="70" y="112" fill="#39d2c0">α</text></g>';
@@ -1268,7 +1268,7 @@ OV.cone='<g font-size="13" font-family="inherit"><line x1="100" y1="30" x2="145"
 OV.sphere='<g font-size="13" font-family="inherit"><ellipse cx="100" cy="85" rx="55" ry="55" fill="none" stroke="#e3b341" stroke-width="1.4" stroke-dasharray="3 5"/><line x1="45" y1="85" x2="155" y2="85" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="150" y="76" fill="#bc8cff">d = 2r</text><text x="100" y="22" fill="#e3b341" text-anchor="middle">Größter Kreis</text></g>';
 var DETAIL={
 sq:{src:'[data-fig="sq"]',ov:'sq',kind:'2d',b:2,e:3,g:3,cons:6},
-rect:{src:'[data-fig="rect"]',ov:'rect',kind:'2d',b:2,e:3,g:4,cons:6},
+rect:{src:'[data-fig="rect"]',ov:'rect',kind:'2d',b:2,e:4,g:4,cons:6},
 tri:{src:'[data-fig="tri"]',ov:'tri',kind:'2d',b:2,e:4,g:4,cons:4},
 par:{src:'[data-fig="par"]',ov:'par',kind:'2d',b:2,e:4,g:3,cons:6},
 trap:{src:'[data-fig="trap"]',ov:'trap',kind:'2d',b:2,e:4,g:4,cons:7},
@@ -1401,7 +1401,7 @@ Object.assign(I18N.de,{
 'dv.conHint':'Drücke ▶ Start für die Schritt-für-Schritt-Konstruktion – oder spule mit ← und Schritt → vor und zurück.',
 'dv.conStep':'Schritt {n} von {total}',
 'dv.sq.title':'Das Quadrat',
-'dv.sq.desc':'Das Quadrat ist der regularste aller Vierücke: vier gleiche Seiten und vier rechte Winkel. Eine einzige Seitenlänge a bestimmt ihn vollständig – deshalb ist er das Spezialfall-Endglied der Vierücke-Familie.',
+'dv.sq.desc':'Das Quadrat ist der regelmäßigste aller Vierecke: vier gleiche Seiten und vier rechte Winkel. Eine einzige Seitenlänge a bestimmt ihn vollständig – deshalb ist er das Spezialfall-Endglied der Vierecke-Familie.',
 'dv.sq.legend':'a = Seitenlänge · d = Diagonale (gestrichelt) · alle Winkel = 90°',
 'dv.sq.b1':'u = 4a  (Umfang)',
 'dv.sq.b2':'A = a²  (Flächeninhalt)',
@@ -1479,7 +1479,7 @@ Object.assign(I18N.de,{
 });
 Object.assign(I18N.de,{
 'dv.cube.title':'Der Würfel',
-'dv.cube.desc':'Der Würfel ist der regularste Körper: sechs quadratische Flächen mit gleich langer Kante a. Er ist Spezialfall des Quaders (alle Kanten gleich). Alle 12 Kanten gleich lang, alle 6 Flächen deckungsgleich.',
+'dv.cube.desc':'Der Würfel ist der regelmäßigste Körper: sechs quadratische Flächen mit gleich langer Kante a. Er ist Spezialfall des Quaders (alle Kanten gleich). Alle 12 Kanten gleich lang, alle 6 Flächen deckungsgleich.',
 'dv.cube.legend':'a = Kantenlänge · d_F = Flächendiagonale · d_R = Raumdiagonale',
 'dv.cube.b1':'O = 6a²  (Oberfläche)',
 'dv.cube.b2':'V = a³  (Volumen)',
@@ -1489,7 +1489,7 @@ Object.assign(I18N.de,{
 'dv.cube.e3':'a = ³√V = √(O/6)  (Kante aus V bzw. O)',
 'dv.cube.g1.t':'Quader','dv.cube.g1.f':'V = a·b·c','dv.cube.g1.n':'Allgemeiner: drei unterschiedliche Kantenlängen.',
 'dv.cube.g2.t':'Prisma (Quader)','dv.cube.g2.f':'V = G·h','dv.cube.g2.n':'Spezialfall des Prismas: quadratische Grundfläche, rechte Seitenwände.',
-'dv.cube.g3.t':'Würfel','dv.cube.g3.f':'a = b = c','dv.cube.g3.n':'Spezialfall: alle Kanten gleich lang – der regularste Körper.',
+'dv.cube.g3.t':'Würfel','dv.cube.g3.f':'a = b = c','dv.cube.g3.n':'Spezialfall: alle Kanten gleich lang – der regelmäßigste Körper.',
 'dv.cube.note':'Merksatz: Beim Würfel sind Oberfläche (6a²) und Volumen (a³) „reine“ Potenzen von a – deshalb spricht man von a² (Fläche) und a³ (Kubik, „würfeln“).',
 'dv.net.cube':'Abwicklung (Netto): Sechs gleiche Quadrate à a×a. Übliche Anordnung: ein „Kreuz“ aus vier Quadraten in der Reihe, darüber und darunter je eines – oder die „T-Anordnung“. Beim Zusammenfalten: vier Quadrate werden Seitenflächen, die beiden übrigen Deckel und Boden.',
 'dv.cuboid.title':'Der Quader',
@@ -1554,7 +1554,7 @@ Object.assign(I18N.de,{
 'dv.pyramid.g1.t':'Kegel','dv.pyramid.g1.f':'V = ⅓·πr²·h','dv.pyramid.g1.n':'Spezialfall: kreisförmige Grundfläche (Grenzfall „unendlich viele“ Seiten).',
 'dv.pyramid.g2.t':'Pyramide','dv.pyramid.g2.f':'V = ⅓·G·h','dv.pyramid.g2.n':'Der Allgemeinkörper: Vieleck-Grundfläche, Spitze darüber.',
 'dv.pyramid.note':'Pyramidenstumpf: oben abgeschnitten (kleinere Grundfläche G′) ⇒ V = ⅓·h·(G + G′ + √(G·G′)). Die „spitze“ Version ist G′ = 0.',
-'dv.net.pyramid':'Abwicklung (Netto): Die Grundfläche (z. B. Quadrat s×s) + so viele gleichschenkliche Dreiecke, wie die Grundfläche Seiten hat (bei quadratisch: 4 Stück à ½·s·h_s). Die Dreieckshöhe ist die Seitenhöhe h_s, nicht die Körperhöhe h!',
+'dv.net.pyramid':'Abwicklung (Netto): Die Grundfläche (z. B. Quadrat s×s) + so viele gleichschenklige Dreiecke, wie die Grundfläche Seiten hat (bei quadratisch: 4 Stück à ½·s·h_s). Die Dreieckshöhe ist die Seitenhöhe h_s, nicht die Körperhöhe h!',
 'dv.cone.title':'Der Kegel',
 'dv.cone.desc':'Der Kegel ist die „runde Pyramide“: kreisförmige Grundfläche mit Radius r, die Spitze steht direkt über dem Mittelpunkt. Mantel und Grundfläche ergeben die Oberfläche; das Volumen ist wieder ein Drittel des Zylinders mit derselben Grundfläche und Höhe.',
 'dv.cone.legend':'r = Radius · h = Höhe · s = Mantellinie · G = Grundfläche πr²',
@@ -1791,7 +1791,7 @@ Object.assign(I18N.de,{
 'dv.con.rect.s5':'Schritt 5: Errichte im rechten Ende ein Lot und trage auch dort b ab.',
 'dv.con.rect.s6':'Schritt 6: Verbinde die Punkte. Das Rechteck ist fertig: a und b, alle Winkel 90°.',
 'dv.con.tri.s1':'Schritt 1: Gegeben ist die Grundlinie g mit ihren Endpunkten.',
-'dv.con.tri.s2':'Schritt 2: Schlage von beiden Enden gleich große Kreusbögen – die Verbindung der Schnittpunkte steht senkrecht auf g und halbiert es (Hilfslinie zur Mitte).',
+'dv.con.tri.s2':'Schritt 2: Schlage von beiden Enden gleich große Kreisbögen – die Verbindung der Schnittpunkte steht senkrecht auf g und halbiert es (Hilfslinie zur Mitte).',
 'dv.con.tri.s3':'Schritt 3: Errichte im Mittelpunkt ein Lot und trage die Höhe h ab – die Spitze darf irgendwo auf dieser Linie liegen.',
 'dv.con.tri.s4':'Schritt 4: Verbinde die Endpunkte mit der Spitze. Das Dreieck hat Grundlinie g und Höhe h – Fläche immer g·h/2, egal wo die Spitze sitzt.',
 'dv.con.par.s1':'Schritt 1: Gegeben ist die Grundlinie g.',

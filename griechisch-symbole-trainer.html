@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <meta name="color-scheme" content="dark">
-<title>Griechische Symbole in der Mathematik – Trainer</title>
-<meta name="description" content="Interaktiver Offline-Trainer: Die 24 griechischen Buchstaben in Mathematik &amp; Naturwissenschaft – Namen, Bedeutung, Winkel, Kreiszahl π, Summen, Statistik &amp; Physik – in 8 Sprachen.">
+<title>Griechische und mathematische Symbole – Trainer</title>
+<meta name="description" content="Interaktiver Offline-Trainer: Die 24 griechischen Buchstaben &amp; alle wichtigen mathematischen Symbole – Rechnen, Mengenlehre, Analysis, Logik &amp; Statistik – mit Nachschlage-Tabelle, Schnellcheck-Quiz und adaptiven Stufen.">
 <style>
 :root{--bg:#0b0f17;--bg2:#131a26;--bg3:#1c2536;--border:#2e3a52;--fg:#e6edf3;--dim:#8b98b8;--green:#3fb950;--green2:#56d364;--blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;--yellow:#d29922;--red:#f85149;--pink:#ff7b9c;--teal:#39d2c0;--gold:#e3b341;--accent:var(--purple);--accent2:var(--blue);--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"DejaVu Sans Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:radial-gradient(1100px 560px at 88% -10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(188,140,255,.09),transparent 60%),var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.55;display:flex;min-height:100vh;min-height:100dvh}a{color:var(--accent2)}::selection{background:rgba(88,166,255,.35)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button,a,.qopt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:6px}
@@ -100,7 +100,7 @@ label.ck{display:inline-flex;gap:8px;align-items:center;color:var(--dim);font-si
 <body>
 <button id="hamburger" title="Menü umschalten">☰</button>
 <nav id="sidebar">
-<h1>Griechische Symbole</h1><div class="sub" data-i18n="app.sub">Die 24 Buchstaben der Mathematik · Offline · v1.0</div><div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
+<h1 data-i18n="app.title">Griechische und mathematische Symbole</h1><div class="sub" data-i18n="app.sub">24 griechische Buchstaben &amp; mathematische Symbole · Offline · v1.1</div><div class="lang-toggle" id="langToggle" role="group" aria-label="Sprache / Language"></div>
 <div class="row" style="margin-top:8px"><button class="ui" id="mlSoundBtn" type="button" aria-pressed="true" title="Sound: an – klicken zum Stummschalten">🔊</button></div>
 <script>
 /* ===== Offline-Sound-Feedback (Web Audio) + Mute-Toggle (localStorage: mathLabSound) ===== */
@@ -160,6 +160,11 @@ updateSoundButton();
 <p class="muted" style="margin-top:10px" data-i18n="start.auto">5 Aufgaben in Folge richtig → Stufe auf · 3 Falsch in Folge → Stufe ab (min. 1, max. 5).</p>
 </div>
 <div class="card">
+<h3 data-i18n="scope.title">Übungsbereich wählen</h3>
+<p class="muted" style="margin-bottom:10px" data-i18n="scope.lead">Wähle, welche Symbole geübt werden: alle, nur griechische Buchstaben oder eine einzelne Kategorie.</p>
+<div class="fchips" id="scopeChips"></div>
+</div>
+<div class="card">
 <h3 data-i18n="start.manage">Fortschritt verwalten</h3>
 <div class="row">
 <button class="ui primary big" id="btnStartTrain">▶ <span data-i18n="btn.start">Training starten</span></button>
@@ -195,6 +200,26 @@ updateSoundButton();
 <table class="gtable" id="letterTable">
 <thead><tr><th data-i18n="tbl.upper">Groß</th><th data-i18n="tbl.lower">Klein</th><th data-i18n="tbl.name">Name</th><th data-i18n="tbl.use">Typische Verwendung</th><th data-i18n="tbl.cat">Bereich</th></tr></thead>
 <tbody id="letterBody"></tbody>
+</table>
+<h3 style="margin-top:22px" data-i18n="tbl.ms.h3">Mathematische Symbole nach Kategorien</h3>
+<p data-i18n="tbl.ms.lead">Zeichen, Bedeutung und Beispiel – nach Kategorie filterbar. Mehrdeutige Zeichen (Σ, Π, π, μ, σ) erscheinen kontextbezogen in ihrer Kategorie:</p>
+<div class="fchips" id="mfilterChips">
+<button class="fchip on" type="button" data-mcat="all" data-i18n="mcat.all">Alle Kategorien</button>
+<button class="fchip" type="button" data-mcat="greek" data-i18n="mcat.greek">Nur griechische Buchstaben</button>
+<button class="fchip" type="button" data-mcat="arith" data-i18n="mcat.arith">Grundrechenarten</button>
+<button class="fchip" type="button" data-mcat="rel" data-i18n="mcat.rel">Vergleichszeichen</button>
+<button class="fchip" type="button" data-mcat="set" data-i18n="mcat.set">Mengenlehre</button>
+<button class="fchip" type="button" data-mcat="alg" data-i18n="mcat.alg">Algebra</button>
+<button class="fchip" type="button" data-mcat="trig" data-i18n="mcat.trig">Trigonometrie</button>
+<button class="fchip" type="button" data-mcat="calc" data-i18n="mcat.calc">Analysis</button>
+<button class="fchip" type="button" data-mcat="logic" data-i18n="mcat.logic">Logik</button>
+<button class="fchip" type="button" data-mcat="prob" data-i18n="mcat.prob">Wahrscheinlichkeit &amp; Statistik</button>
+<button class="fchip" type="button" data-mcat="geom" data-i18n="mcat.geom">Geometrie</button>
+<button class="fchip" type="button" data-mcat="matv" data-i18n="mcat.matv">Matrizen &amp; Vektoren</button>
+</div>
+<table class="gtable" id="msymTable">
+<thead><tr><th style="width:70px" data-i18n="tbl.ms.sym">Symbol</th><th data-i18n="tbl.ms.mean">Bedeutung</th><th data-i18n="tbl.ms.ex">Beispiel</th><th data-i18n="tbl.cat">Kategorie</th></tr></thead>
+<tbody id="msymBody"></tbody>
 </table>
 </div>
 </details>
@@ -332,6 +357,7 @@ updateSoundButton();
 <div id="lmBody">
 <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 10px"><span class="lm-lbl" data-i18n="lm.titleField">Eigener Titel / Thema</span><input class="ui lm-inp" type="text" id="lmTitleInp" data-i18n-ph="lm.titlePh" placeholder="z. B. Referat 7b – griechische Symbole (leer = Standard)" style="flex:1;min-width:220px"></div>
 <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><span class="lm-lbl" data-i18n="lm.level">Stufe</span><span id="lmLevels" style="display:flex;gap:8px;flex-wrap:wrap"></span><label class="lm-ck" style="margin:0"><input type="checkbox" id="lmMix" checked><span data-i18n="lm.mix">Gemischt aus gewählten Stufen</span></label></div>
+<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><span class="lm-lbl" data-i18n="lm.scope">Übungsbereich</span><span id="lmScopes" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
 <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><span class="lm-lbl" data-i18n="lm.count">Anzahl Aufgaben</span><span id="lmCounts" style="display:flex;gap:8px;flex-wrap:wrap"></span><input class="ui lm-inp" type="number" id="lmCountInp" min="4" max="30" step="1" data-i18n-ph="lm.countCustom" placeholder="4–30" title="Eigene Anzahl (4–30)" style="width:86px"><button class="ui" type="button" id="btnLmShuffle" data-i18n="lm.shuffle">↻ Neu mischen</button></div>
 <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><span class="lm-lbl" data-i18n="lm.layout">Layout</span><span id="lmLayouts" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
 <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px">
@@ -459,6 +485,17 @@ var I18N={
 Object.assign(I18N.de,{"nav.tetris":"🎮 Mathe-Tetris","tetris.h2":"./tetris --mathe","tetris.lead":"Eine Rechenaufgabe fällt dir entgegen – fange sie in der richtigen Spalte! Weiche mit ← → aus, lass sie mit ↓ oder Leertaste schnell fallen, oder tipp einfach auf ein Antwortfeld. Jeder Fehler schrumpft das Spielfeld um 10 % – drei Richtige in Folge holen 10 % zurück. Wenn keine Höhe mehr übrig ist, ist Schluss!","tetris.start":"▶ Start","tetris.restart":"↻ Nochmal spielen","tetris.score":"Punkte","tetris.best":"Rekord","tetris.lives":"Leben","tetris.danger":"Höhe","tetris.streak":"Serie","tetris.gameover":"Game Over!","tetris.controls":"Steuerung: ← → Spalte wechseln · ↓/Leertaste = schnell fallen · oder auf ein Antwortfeld tippen.","tetris.newRecord":"NEUER REKORD!","tetris.lvlUp":"LEVEL AUF!","tetris.combo":"KOMBO!","tetris.recover":"▲ +10 % Höhe"});
 Object.assign(I18N.en,{"nav.tetris":"🎮 Math Tetris","tetris.h2":"./tetris --math","tetris.lead":"A math task falls towards you – catch it in the right column! Dodge with ← →, drop it fast with ↓ or Space, or just tap an answer slot. Every mistake shrinks the playfield by 10 % – three correct in a row win 10 % back. When no height is left, you are out.","tetris.start":"▶ Start","tetris.restart":"↻ Play again","tetris.score":"Score","tetris.best":"Best","tetris.lives":"Lives","tetris.danger":"Height","tetris.streak":"Streak","tetris.gameover":"Game Over!","tetris.controls":"Controls: ← → change column · ↓/Space = fast drop · or tap an answer slot.","tetris.newRecord":"NEW RECORD!","tetris.lvlUp":"LVL UP!","tetris.combo":"COMBO!","tetris.recover":"▲ +10% height"});
 Object.assign(I18N.de,{"intro.limit.title":"🧠 Grenze der Notation: Mehrdeutige Symbole","intro.limit.text":"Symbole machen Mathematik erst handhabbar, verbergen aber leicht, dass wir für dasselbe Zeichen (z. B. π, λ, σ) je nach Fachgebiet völlig verschiedene Dinge meinen."});Object.assign(I18N.en,{"intro.limit.title":"🧠 Limit of notation: Ambiguous symbols","intro.limit.text":"Symbols make math manageable, yet easily hide the fact that the same character (e.g. π, λ, σ) can mean completely different things across fields."});
+/* ===== v1.1: Griechische und mathematische Symbole ===== */
+Object.assign(I18N.de,{"app.title":"Griechische und mathematische Symbole","app.sub":"24 griechische Buchstaben & mathematische Symbole · Offline · v1.1","start.lead":"Alle 24 griechischen Buchstaben & die wichtigsten mathematischen Symbole – Namen, Bedeutung, Winkel, Kreiszahl π, Summen, Statistik & Rechenzeichen – mit Nachschlage-Tabelle, 3-stufigen Tipps und adaptiven Stufen.","grundlagen.lead":"Das griechische Alphabet und die wichtigsten mathematischen Symbole: alle 24 Buchstaben und 10 Symbol-Kategorien zum Nachschlagen, vier anschauliche Grafiken und ein Schnellcheck – vor dem Training.","acc1.title":"1. Nachschlage-Tabelle: griechische Buchstaben & mathematische Symbole","tbl.lead":"Groß- und Kleinbuchstabe, Name und typische Verwendung – nach Bereich filterbar:","quiz.title":"6. Schnellcheck: griechische & mathematische Symbole","train.h2":"train --symbole --adaptiv","lm.defaultTitle":"Griechische und mathematische Symbole","lm.titlePh":"z. B. Referat 7b – griechische & mathematische Symbole (leer = Standard)","mcat.all":"Alle Kategorien","mcat.greek":"Nur griechische Buchstaben","mcat.arith":"Grundrechenarten","mcat.rel":"Vergleichszeichen","mcat.set":"Mengenlehre","mcat.alg":"Algebra","mcat.trig":"Trigonometrie","mcat.calc":"Analysis","mcat.logic":"Logik","mcat.prob":"Wahrscheinlichkeit & Statistik","mcat.geom":"Geometrie","mcat.matv":"Matrizen & Vektoren","cat.g":"Griechische Buchstaben","cat.m.arith":"Grundrechenarten","cat.m.rel":"Vergleichszeichen","cat.m.set":"Mengenlehre","cat.m.alg":"Algebra","cat.m.trig":"Trigonometrie","cat.m.calc":"Analysis","cat.m.logic":"Logik","cat.m.prob":"Wahrscheinlichkeit & Statistik","cat.m.geom":"Geometrie","cat.m.matv":"Matrizen & Vektoren","L.delta.u":"Änderung bzw. Differenz Δ (z. B. Δx)","L.eta.u":"Wirkungsgrad η; auch Winkel η","L.kappa.u":"Krümmung κ (Geometrie)","L.lambda.u":"Eigenwerte λ; Wellenlänge λ","L.mu.u":"Mittelwert μ (My); Mikro (10⁻⁶)","L.nu.u":"Frequenz ν (Ny)","L.pi.u":"Kreiszahl π: Verhältnis Umfang zu Durchmesser, ≈ 3,14159","L.rho.u":"Dichte ρ; Korrelationskoeffizient","L.sigma.u":"Summe Σ; Standardabweichung σ","L.tau.u":"Zeitkonstante τ; Winkel τ","L.phi.u":"Winkel φ; Goldener Schnitt φ ≈ 1,618","L.omega.u":"Winkelgeschwindigkeit ω; Grenzwerte Ω; Widerstand Ω"});
+Object.assign(I18N.de,{"msym.plus.m":"Addition (Plus)","msym.plus.x":"3 + 4 = 7","msym.minus.m":"Subtraktion (Minus)","msym.minus.x":"9 − 5 = 4","msym.times.m":"Multiplikation (Mal)","msym.times.x":"6 × 7 = 42","msym.div.m":"Division (Geteilt)","msym.div.x":"12 ÷ 3 = 4","msym.mod.m":"Modulo – Rest der Division","msym.mod.x":"10 mod 3 = 1","msym.pow.m":"Potenzierung – Hochzahlen","msym.pow.x":"2³ = 8","msym.floor.m":"Ganzzahldivision – ganzer Quotient","msym.floor.x":"7 // 2 = 3","msym.eq.m":"ist gleich","msym.eq.x":"2 + 2 = 4","msym.ne.m":"ist nicht gleich","msym.ne.x":"5 ≠ 7","msym.gt.m":"größer als","msym.gt.x":"8 > 3","msym.lt.m":"kleiner als","msym.lt.x":"2 < 9","msym.ge.m":"größer oder gleich","msym.ge.x":"x ≥ 0","msym.le.m":"kleiner oder gleich","msym.le.x":"y ≤ 10","msym.union.m":"Vereinigung zweier Mengen","msym.union.x":"A ∪ B – alle Elemente aus A oder B","msym.intersect.m":"Schnittmenge zweier Mengen","msym.intersect.x":"A ∩ B – nur gemeinsame Elemente","msym.subset.m":"ist Teilmenge von","msym.subset.x":"{1, 2} ⊆ {1, 2, 3}","msym.subset2.m":"ist echte Teilmenge von","msym.subset2.x":"{1} ⊂ {1, 2}","msym.supset.m":"ist Obermenge von","msym.supset.x":"{1, 2, 3} ⊇ {1, 2}","msym.supset2.m":"ist echte Obermenge von","msym.supset2.x":"{1, 2} ⊃ {1}","msym.empty.m":"leere Menge – keine Elemente","msym.empty.x":"∅ – Menge ohne Elemente"});
+Object.assign(I18N.de,{"msym.sqrt.m":"Quadratwurzel","msym.sqrt.x":"√9 = 3","msym.cbrt.m":"Kubikwurzel","msym.cbrt.x":"∛27 = 3","msym.fourth.m":"vierte Wurzel","msym.fourth.x":"∜16 = 2","msym.abs.m":"Betrag – Abstand von 0","msym.abs.x":"|−5| = 5","msym.sin.m":"Sinus","msym.sin.x":"sin(30°) = 0,5","msym.cos.m":"Kosinus","msym.cos.x":"cos(60°) = 0,5","msym.tan.m":"Tangens","msym.tan.x":"tan(45°) = 1","msym.csc.m":"Kosekans","msym.csc.x":"csc(x) = 1 / sin(x)","msym.sec.m":"Sekans","msym.sec.x":"sec(x) = 1 / cos(x)","msym.cot.m":"Kotangens","msym.cot.x":"cot(x) = 1 / tan(x)","msym.int.m":"Integral – Fläche unter dem Graphen","msym.int.x":"∫ f(x) dx","msym.partial.m":"partielle Ableitung","msym.partial.x":"∂f/∂x","msym.nabla.m":"Nabla – Gradientenfeld","msym.nabla.x":"∇f = (∂f/∂x, ∂f/∂y)","msym.deriv.m":"Ableitung nach x","msym.deriv.x":"d/dx (x²) = 2x","msym.sum.m":"Summe – Summenzeichen","msym.sum.x":"Σ i für i = 1 … n","msym.prod.m":"Produkt – Produktzeichen","msym.prod.x":"Π i für i = 1 … 4","msym.inf.m":"unendlich","msym.inf.x":"lim (x→∞) 1/x = 0"});
+Object.assign(I18N.de,{"msym.and.m":"logisches UND","msym.and.x":"wahr ∧ wahr = wahr","msym.or.m":"logisches ODER","msym.or.x":"wahr ∨ falsch = wahr","msym.not.m":"logisches NICHT (Negation)","msym.not.x":"¬wahr = falsch","msym.implies.m":"impliziert – daraus folgt","msym.implies.x":"A ⇒ B","msym.iff.m":"genau dann, wenn – logische Äquivalenz","msym.iff.x":"A ⇔ B","msym.prob.m":"Wahrscheinlichkeit von Ereignis A","msym.prob.x":"P(A) = 0,5","msym.mean.m":"Mittelwert (Erwartungswert)","msym.mean.x":"μ = (x₁ + … + xₙ) / n","msym.sd.m":"Standardabweichung","msym.sd.x":"σ = √Varianz","msym.sum2.m":"Summe (in Formeln)","msym.sum2.x":"Σ xᵢ","msym.fact.m":"Fakultät","msym.fact.x":"5! = 120","msym.angle.m":"Winkel","msym.angle.x":"∠ABC","msym.pi.m":"Kreiszahl Pi","msym.pi.x":"π ≈ 3,14159","msym.perp.m":"senkrecht zu","msym.perp.x":"g ⊥ h","msym.par.m":"parallel zu","msym.par.x":"g ∥ h","msym.tri.m":"Dreieck","msym.tri.x":"△ABC","msym.approx.m":"ungefähr gleich","msym.approx.x":"π ≈ 3,14","msym.det.m":"Determinante der Matrix A","msym.det.x":"|A| = ad − bc","msym.norm.m":"Länge (Betrag) des Vektors v","msym.norm.x":"‖v‖ = √(x² + y²)","msym.transpose.m":"transponierte Matrix","msym.transpose.x":"Aᵀ"});
+Object.assign(I18N.de,{"scope.title":"Übungsbereich wählen","scope.lead":"Wähle, welche Symbole geübt werden: alle, nur griechische Buchstaben oder eine einzelne Kategorie.","mscope.all":"Alle Symbole","mscope.greek":"Griechische Buchstaben","mscope.arith":"Grundrechenarten","mscope.rel":"Vergleichszeichen","mscope.set":"Mengenlehre","mscope.alg":"Algebra","mscope.trig":"Trigonometrie","mscope.calc":"Analysis","mscope.logic":"Logik","mscope.prob":"Statistik & Wahrscheinlichkeit","mscope.geom":"Geometrie","mscope.matv":"Matrizen & Vektoren","cmd.sym1":"Welche Bedeutung hat dieses Symbol?","cmd.sym2":"Welches Symbol passt zu dieser Bedeutung?","cmd.sym3":"Welches Beispiel passt zu diesem Symbol?","cmd.sym4":"Denke an ein einfaches Beispiel aus der Mathematik.","mhint.s1":"Das Zeichen gehört zum Bereich: {0}","mhint.s2":"Ein Beispiel dafür ist: {0}","mhint.s3":"Die richtige Lösung ist: {1}","mhint.s4":"Ein bekanntes Beispiel hilft weiter.","weak.s0":"Griechische Buchstaben","weak.arith":"Grundrechenarten","weak.rel":"Vergleichszeichen","weak.set":"Mengenlehre","weak.alg":"Algebra","weak.trig":"Trigonometrie","weak.calc":"Analysis","weak.logic":"Logik","weak.prob":"Statistik & Wahrscheinlichkeit","weak.geom":"Geometrie","weak.matv":"Matrizen & Vektoren","weak.types":"Noch schwach bei: {0} – gezielt üben!","weak.none":"Noch keine Schwächen erkennbar – weiter so!","lm.scope":"Übungsbereich"});
+Object.assign(I18N.en,{"app.title":"Greek and Mathematical Symbols","app.sub":"24 Greek letters & mathematical symbols · Offline · v1.1","start.lead":"All 24 Greek letters & the most important mathematical symbols – names, meanings, angles, π, sums, statistics & operator signs – with a lookup table, 3-step hints and adaptive levels.","grundlagen.lead":"The Greek alphabet and the most important mathematical symbols: all 24 letters and 10 symbol categories for reference, four illustrative diagrams and a quick check – before training.","acc1.title":"1. Lookup table: Greek letters & mathematical symbols","tbl.lead":"Uppercase and lowercase letter, name and typical use – filterable by area:","quiz.title":"6. Quick check: Greek & mathematical symbols","train.h2":"train --symbols --adaptive","lm.defaultTitle":"Greek and Mathematical Symbols","lm.titlePh":"e.g. Presentation 7b – Greek & mathematical symbols (empty = default)","mcat.all":"All categories","mcat.greek":"Greek letters only","mcat.arith":"Basic arithmetic","mcat.rel":"Comparison signs","mcat.set":"Set theory","mcat.alg":"Algebra","mcat.trig":"Trigonometry","mcat.calc":"Calculus","mcat.logic":"Logic","mcat.prob":"Probability & statistics","mcat.geom":"Geometry","mcat.matv":"Matrices & vectors","cat.g":"Greek letters","cat.m.arith":"Basic arithmetic","cat.m.rel":"Comparison signs","cat.m.set":"Set theory","cat.m.alg":"Algebra","cat.m.trig":"Trigonometry","cat.m.calc":"Calculus","cat.m.logic":"Logic","cat.m.prob":"Probability & statistics","cat.m.geom":"Geometry","cat.m.matv":"Matrices & vectors","L.delta.u":"Change or difference Δ (e.g. Δx)","L.eta.u":"Efficiency η; also angle η","L.kappa.u":"Curvature κ (geometry)","L.lambda.u":"Eigenvalues λ; wavelength λ","L.mu.u":"Mean μ (my); micro (10⁻⁶)","L.nu.u":"Frequency ν (ny)","L.pi.u":"Circle constant π: ratio of circumference to diameter, ≈ 3.14159","L.rho.u":"Density ρ; correlation coefficient","L.sigma.u":"Sum Σ; standard deviation σ","L.tau.u":"Time constant τ; angle τ","L.phi.u":"Angle φ; golden ratio φ ≈ 1.618","L.omega.u":"Angular velocity ω; limits Ω; resistance Ω"});
+Object.assign(I18N.en,{"msym.plus.m":"Addition (plus)","msym.plus.x":"3 + 4 = 7","msym.minus.m":"Subtraction (minus)","msym.minus.x":"9 − 5 = 4","msym.times.m":"Multiplication (times)","msym.times.x":"6 × 7 = 42","msym.div.m":"Division (divided by)","msym.div.x":"12 ÷ 3 = 4","msym.mod.m":"Modulo – remainder of division","msym.mod.x":"10 mod 3 = 1","msym.pow.m":"Exponentiation – powers","msym.pow.x":"2³ = 8","msym.floor.m":"Floor division – integer quotient","msym.floor.x":"7 // 2 = 3","msym.eq.m":"equals","msym.eq.x":"2 + 2 = 4","msym.ne.m":"not equal to","msym.ne.x":"5 ≠ 7","msym.gt.m":"greater than","msym.gt.x":"8 > 3","msym.lt.m":"less than","msym.lt.x":"2 < 9","msym.ge.m":"greater than or equal to","msym.ge.x":"x ≥ 0","msym.le.m":"less than or equal to","msym.le.x":"y ≤ 10","msym.union.m":"Union of two sets","msym.union.x":"A ∪ B – all elements from A or B","msym.intersect.m":"Intersection of two sets","msym.intersect.x":"A ∩ B – only common elements","msym.subset.m":"is a subset of","msym.subset.x":"{1, 2} ⊆ {1, 2, 3}","msym.subset2.m":"is a proper subset of","msym.subset2.x":"{1} ⊂ {1, 2}","msym.supset.m":"is a superset of","msym.supset.x":"{1, 2, 3} ⊇ {1, 2}","msym.supset2.m":"is a proper superset of","msym.supset2.x":"{1, 2} ⊃ {1}","msym.empty.m":"empty set – no elements","msym.empty.x":"∅ – set without elements"});
+Object.assign(I18N.en,{"msym.sqrt.m":"square root","msym.sqrt.x":"√9 = 3","msym.cbrt.m":"cube root","msym.cbrt.x":"∛27 = 3","msym.fourth.m":"fourth root","msym.fourth.x":"∜16 = 2","msym.abs.m":"absolute value – distance from 0","msym.abs.x":"|−5| = 5","msym.sin.m":"sine","msym.sin.x":"sin(30°) = 0.5","msym.cos.m":"cosine","msym.cos.x":"cos(60°) = 0.5","msym.tan.m":"tangent","msym.tan.x":"tan(45°) = 1","msym.csc.m":"cosecant","msym.csc.x":"csc(x) = 1 / sin(x)","msym.sec.m":"secant","msym.sec.x":"sec(x) = 1 / cos(x)","msym.cot.m":"cotangent","msym.cot.x":"cot(x) = 1 / tan(x)","msym.int.m":"integral – area under the graph","msym.int.x":"∫ f(x) dx","msym.partial.m":"partial derivative","msym.partial.x":"∂f/∂x","msym.nabla.m":"nabla – gradient field","msym.nabla.x":"∇f = (∂f/∂x, ∂f/∂y)","msym.deriv.m":"derivative with respect to x","msym.deriv.x":"d/dx (x²) = 2x","msym.sum.m":"sum – summation sign","msym.sum.x":"Σ i for i = 1 … n","msym.prod.m":"product – product sign","msym.prod.x":"Π i for i = 1 … 4","msym.inf.m":"infinity","msym.inf.x":"lim (x→∞) 1/x = 0"});
+Object.assign(I18N.en,{"msym.and.m":"logical AND","msym.and.x":"true ∧ true = true","msym.or.m":"logical OR","msym.or.x":"true ∨ false = true","msym.not.m":"logical NOT (negation)","msym.not.x":"¬true = false","msym.implies.m":"implies – it follows that","msym.implies.x":"A ⇒ B","msym.iff.m":"if and only if – logical equivalence","msym.iff.x":"A ⇔ B","msym.prob.m":"probability of event A","msym.prob.x":"P(A) = 0.5","msym.mean.m":"mean (expected value)","msym.mean.x":"μ = (x₁ + … + xₙ) / n","msym.sd.m":"standard deviation","msym.sd.x":"σ = √variance","msym.sum2.m":"sum (in formulas)","msym.sum2.x":"Σ xᵢ","msym.fact.m":"factorial","msym.fact.x":"5! = 120","msym.angle.m":"angle","msym.angle.x":"∠ABC","msym.pi.m":"pi – circle constant","msym.pi.x":"π ≈ 3.14159","msym.perp.m":"perpendicular to","msym.perp.x":"g ⊥ h","msym.par.m":"parallel to","msym.par.x":"g ∥ h","msym.tri.m":"triangle","msym.tri.x":"△ABC","msym.approx.m":"approximately equal","msym.approx.x":"π ≈ 3.14","msym.det.m":"determinant of matrix A","msym.det.x":"|A| = ad − bc","msym.norm.m":"magnitude (length) of vector v","msym.norm.x":"‖v‖ = √(x² + y²)","msym.transpose.m":"transpose of a matrix","msym.transpose.x":"Aᵀ"});
+Object.assign(I18N.en,{"scope.title":"Choose training scope","scope.lead":"Choose which symbols to practise: all, Greek letters only, or a single category.","mscope.all":"All symbols","mscope.greek":"Greek letters","mscope.arith":"Basic arithmetic","mscope.rel":"Comparison signs","mscope.set":"Set theory","mscope.alg":"Algebra","mscope.trig":"Trigonometry","mscope.calc":"Calculus","mscope.logic":"Logic","mscope.prob":"Statistics & probability","mscope.geom":"Geometry","mscope.matv":"Matrices & vectors","cmd.sym1":"What does this symbol mean?","cmd.sym2":"Which symbol matches this meaning?","cmd.sym3":"Which example fits this symbol?","cmd.sym4":"Think of a simple example from mathematics.","mhint.s1":"The sign belongs to the area: {0}","mhint.s2":"An example for it is: {0}","mhint.s3":"The correct answer is: {1}","mhint.s4":"A well-known example will help.","weak.s0":"Greek letters","weak.arith":"Basic arithmetic","weak.rel":"Comparison signs","weak.set":"Set theory","weak.alg":"Algebra","weak.trig":"Trigonometry","weak.calc":"Calculus","weak.logic":"Logic","weak.prob":"Statistics & probability","weak.geom":"Geometry","weak.matv":"Matrices & vectors","weak.types":"Still weak in: {0} – practise targeted!","weak.none":"No weaknesses visible yet – keep it up!","lm.scope":"Training scope"});
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -488,7 +525,7 @@ async function pickLang(code){if(code==='de'||code==='en'||EXTERNAL_LANGS[code])
 function t(key,vars){let s=(I18N[LANG]&&I18N[LANG][key])||(EXTERNAL_LANGS[LANG]&&EXTERNAL_LANGS[LANG].messages&&EXTERNAL_LANGS[LANG].messages[key])||I18N.de[key]||key;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(vars[k]);return s}
 function applyI18n(){if(tetrisInstance&&tetrisInstance.refreshLabels)tetrisInstance.refreshLabels();document.documentElement.lang=LANG;document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});renderLangButtons()}
 function refreshLangOptions(){const sel=$('langSelect');if(!sel)return;sel.innerHTML='';const mk=(code,label)=>{const o=document.createElement('option');o.value=code;o.textContent=label;sel.appendChild(o)};mk('de','Deutsch');mk('en','English');Object.keys(EXTERNAL_LANGS).forEach(c=>mk(c,EXTERNAL_LANGS[c].name||c));sel.value=LANG}
-function setLang(code){LANG=code;try{localStorage.setItem('griechischTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderCheat();renderLmChips();renderTable();renderActive();if(curTask)$('trainPrompt').innerHTML=curTask.prompt;try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks()}
+function setLang(code){LANG=code;try{localStorage.setItem('griechischTrainerLang',code)}catch(e){}applyI18n();refreshLangOptions();renderStats();renderMinibar();renderQuiz();renderCheat();renderLmChips();renderTable();renderMathTable();renderScopeChips();renderActive();if(curTask)$('trainPrompt').innerHTML=curTask.prompt;try{localStorage.setItem('mathLabLang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}catch(e){}syncNavLinks()}
 /* ---------- persistence & adaptive levels ---------- */
 const DBKEY='griechischTrainerV1';
 function defaultDB(){return{level:1,total:0,ok:0,streak:0,best:0,win:0,lose:0,recent:[],hints:0,prog:true,quiz:{},tasks:{}}}
@@ -504,6 +541,7 @@ function renderStats(){
 $('stTotal').textContent=DB.total;$('stAcc').textContent=accStr();$('stStreak').textContent=DB.streak;$('stBest').textContent=DB.best;$('stLevel').textContent=DB.level;$('stHints').textContent=DB.hints;
 $('levelSelect').value=DB.level;$('chkProg').checked=!!DB.prog;
 const weak=[];for(let l=1;l<=5;l++){const s=DB.tasks['l'+l];if(s&&s.w>s.c&&s.w>=2)weak.push(t('weak.l'+l))}
+for(const wk in DB.tasks){if(/^sym\./.test(wk)){const s=DB.tasks[wk];if(s&&s.w>s.c&&s.w>=2)weak.push(weakLabel(wk))}}
 $('weakTypes').innerHTML=weak.length?t('weak.types',{0:weak.join(', ')}):t('weak.none');
 }
 function renderMinibar(){$('mbStreak').textContent=DB.streak;$('mbAcc').textContent=accStr();$('mbHints').textContent=DB.hints;$('mbLevel').textContent=DB.level;$('trainLevel').textContent=DB.level}
@@ -525,6 +563,31 @@ const LETTERS=[
 var curCat='all';
 function renderTable(){const tb=$('letterBody');if(!tb)return;tb.innerHTML=LETTERS.filter(L=>curCat==='all'||L.cat===curCat).map(L=>'<tr><td class="gu">'+L.u+'</td><td class="gl">'+L.l+'</td><td class="gn">'+L.name+'</td><td>'+t('L.'+L.k+'.u')+'</td><td class="gcat">'+t('cat.'+L.cat)+'</td></tr>').join('')}
 function bindFilterChips(){document.querySelectorAll('#filterChips .fchip').forEach(b=>b.addEventListener('click',()=>{curCat=b.dataset.cat;document.querySelectorAll('#filterChips .fchip').forEach(x=>x.classList.toggle('on',x===b));renderTable()}))}
+/* ---------- Mathematische Symbole (Kategorien) ---------- */
+const MATHCATS=['arith','rel','set','alg','trig','calc','logic','prob','geom','matv'];
+const MSYMS=[
+ {id:'plus',c:'arith',s:'+',q:1},{id:'minus',c:'arith',s:'−',q:1},{id:'times',c:'arith',s:'×',q:1},{id:'div',c:'arith',s:'÷',q:1},{id:'mod',c:'arith',s:'%',q:1},{id:'pow',c:'arith',s:'^',q:1},{id:'floor',c:'arith',s:'//',q:1},
+ {id:'eq',c:'rel',s:'=',q:1},{id:'ne',c:'rel',s:'!=',q:1},{id:'gt',c:'rel',s:'>',q:1},{id:'lt',c:'rel',s:'<',q:1},{id:'ge',c:'rel',s:'>=',q:1},{id:'le',c:'rel',s:'<=',q:1},
+ {id:'union',c:'set',s:'∪',q:1},{id:'intersect',c:'set',s:'∩',q:1},{id:'subset',c:'set',s:'⊆',q:1},{id:'subset2',c:'set',s:'⊂',q:1},{id:'supset',c:'set',s:'⊇',q:1},{id:'supset2',c:'set',s:'⊃',q:1},{id:'empty',c:'set',s:'∅',q:1},
+ {id:'sqrt',c:'alg',s:'√x',q:1},{id:'cbrt',c:'alg',s:'∛x',q:1},{id:'fourth',c:'alg',s:'∜x',q:1},{id:'abs',c:'alg',s:'|x|',q:1},
+ {id:'sin',c:'trig',s:'sin',q:1},{id:'cos',c:'trig',s:'cos',q:1},{id:'tan',c:'trig',s:'tan',q:1},{id:'csc',c:'trig',s:'csc',q:1},{id:'sec',c:'trig',s:'sec',q:1},{id:'cot',c:'trig',s:'cot',q:1},
+ {id:'int',c:'calc',s:'∫',q:1},{id:'partial',c:'calc',s:'∂',q:1},{id:'nabla',c:'calc',s:'∇',q:1},{id:'deriv',c:'calc',s:'d/dx',q:1},{id:'sum',c:'calc',s:'Σ',q:1},{id:'prod',c:'calc',s:'Π',q:1},{id:'inf',c:'calc',s:'∞',q:1},
+ {id:'and',c:'logic',s:'∧',q:1},{id:'or',c:'logic',s:'∨',q:1},{id:'not',c:'logic',s:'¬',q:1},{id:'implies',c:'logic',s:'⇒',q:1},{id:'iff',c:'logic',s:'⇔',q:1},
+ {id:'prob',c:'prob',s:'P(A)',q:1},{id:'mean',c:'prob',s:'μ',q:1},{id:'sd',c:'prob',s:'σ',q:1},{id:'sum2',c:'prob',s:'Σ',q:0},{id:'fact',c:'prob',s:'n!',q:1},
+ {id:'angle',c:'geom',s:'∠',q:1},{id:'pi',c:'geom',s:'π',q:1},{id:'perp',c:'geom',s:'⊥',q:1},{id:'par',c:'geom',s:'∥',q:1},{id:'tri',c:'geom',s:'△',q:1},{id:'approx',c:'geom',s:'≈',q:1},
+ {id:'det',c:'matv',s:'|A|',q:1},{id:'norm',c:'matv',s:'‖v‖',q:1},{id:'transpose',c:'matv',s:'Aᵀ',q:1}
+];
+const MSYM_BY_ID={};MSYMS.forEach(m=>MSYM_BY_ID[m.id]=m);
+/* Quiz-Pool: Ein Zeichen nur einmal (Σ, Π, π, μ, σ bleiben eindeutig) */
+const MSYM_POOL=(function(){const seen={},out=[];MSYMS.forEach(m=>{if(!m.q||seen[m.s])return;seen[m.s]=1;out.push(m)});return out})();
+var curMCat='all';
+function msymCats(m){return t('cat.m.'+m.c)}
+function renderMathTable(){const tb=$('msymBody');if(!tb)return;
+ if(curMCat==='greek'){const tt=$('msymTable');if(tt)tt.style.display='none';tb.innerHTML='';return}
+ const tt=$('msymTable');if(tt)tt.style.display='';
+ const rows=MSYMS.filter(m=>curMCat==='all'||m.c===curMCat);
+ tb.innerHTML=rows.map(m=>'<tr><td class="gu" style="width:70px">'+m.s+'</td><td>'+t('msym.'+m.id+'.m')+'</td><td style="color:var(--dim)">'+t('msym.'+m.id+'.x')+'</td><td class="gcat">'+t('cat.m.'+m.c)+'</td></tr>').join('')}
+function bindMathFilterChips(){document.querySelectorAll('#mfilterChips .fchip').forEach(b=>b.addEventListener('click',()=>{curMCat=b.dataset.mcat;document.querySelectorAll('#mfilterChips .fchip').forEach(x=>x.classList.toggle('on',x===b));renderMathTable()}))}
 /* ---------- Schnellcheck (Quiz) ---------- */
 const QUIZ=[
 {q:'q1',e:'expl1',a:true},{q:'q2',e:'expl2',a:false},{q:'q3',e:'expl3',a:true},{q:'q4',e:'expl4',a:false},
@@ -613,6 +676,43 @@ function genL5(){
  return genL4();
 }
 const GEN=[null,genL1,genL2,genL3,genL4,genL5];
+/* ---------- Übungsbereich (Scope) + Symbol-Aufgaben ---------- */
+var trainScope='all';
+const SCOPES=['all','greek'].concat(MATHCATS);
+function scopePool(){if(trainScope==='all'||trainScope==='greek')return null;return MSYM_POOL.filter(m=>m.c===trainScope)}
+function scopeCats(){if(trainScope==='all')return ['greek'].concat(MATHCATS);if(trainScope==='greek')return ['greek'];return [trainScope]}
+function weakLabel(weak){const m=/^sym\.([a-z]+)$/.exec(weak);if(m){const c=m[1];return c==='greek'?t('weak.s0'):t('weak.'+c)}return t('weak.'+weak)}
+function genFor(l){const p=scopePool();if(p&&p.length&&Math.random()<0.7)return genMSym(l);return GEN[l]()}
+function genMSym(l){
+ const p=scopePool();const m=rnd(p);const nd=Math.min(3,p.length-1);
+ const r=Math.random();
+ if(r<0.4){
+  /* Symbol → Bedeutung */
+  const others=shuffle(p.filter(x=>x.id!==m.id)).slice(0,nd).map(x=>t('msym.'+x.id+'.m'));
+  const opts=shuffle([t('msym.'+m.id+'.m')].concat(others));
+  return mkMc('sym-mean','sym.'+m.c,opts,opts.indexOf(t('msym.'+m.id+'.m')),
+   function(){return t('cmd.sym1')+'<br><b style="font-size:26px">'+m.s+'</b>'},
+   function(){return[t('mhint.s1',{0:msymCats(m)}),t('mhint.s2',{0:t('msym.'+m.id+'.x')}),t('mhint.s3',{1:t('msym.'+m.id+'.m')})]},t('msym.'+m.id+'.m'));
+ }
+ if(r<0.7){
+  /* Bedeutung → Symbol */
+  const others=shuffle(p.filter(x=>x.id!==m.id)).slice(0,nd).map(x=>x.s);
+  const opts=shuffle([m.s].concat(others));
+  return mkMc('sym-sym','sym.'+m.c,opts,opts.indexOf(m.s),
+   function(){return t('cmd.sym2')+'<br><b>'+t('msym.'+m.id+'.m')+'</b>'},
+   function(){return[t('mhint.s1',{0:msymCats(m)}),t('mhint.s2',{0:t('msym.'+m.id+'.x')}),t('mhint.s3',{1:m.s})]},m.s);
+ }
+ /* Symbol → Beispiel */
+ const others=shuffle(p.filter(x=>x.id!==m.id)).slice(0,nd).map(x=>t('msym.'+x.id+'.x'));
+ const opts=shuffle([t('msym.'+m.id+'.x')].concat(others));
+ return mkMc('sym-ex','sym.'+m.c,opts,opts.indexOf(t('msym.'+m.id+'.x')),
+  function(){return t('cmd.sym3')+'<br><b style="font-size:26px">'+m.s+'</b> ('+t('msym.'+m.id+'.m')+')'},
+  function(){return[t('mhint.s1',{0:msymCats(m)}),t('mhint.s4'),t('mhint.s3',{1:t('msym.'+m.id+'.x')})]},t('msym.'+m.id+'.x'));
+}
+function renderScopeChips(){const txt=sc=>t('mscope.'+sc);
+ const box=$('scopeChips');if(box){box.innerHTML='';SCOPES.forEach(sc=>{const b=document.createElement('button');b.type='button';b.className='fchip'+(trainScope===sc?' on':'');b.textContent=txt(sc);b.addEventListener('click',()=>{trainScope=sc;renderScopeChips();renderLmChips()});box.appendChild(b)})}
+ const lm=$('lmScopes');if(lm){lm.innerHTML='';SCOPES.forEach(sc=>{const b=document.createElement('button');b.type='button';b.className='lm-chip'+(trainScope===sc?' on':'');b.textContent=txt(sc);b.addEventListener('click',()=>{trainScope=sc;renderScopeChips();renderLmChips()});lm.appendChild(b)})}}
+function autoScope(){const p=scopePool();const hasLevel=!!(DB.tasks&&DB.tasks['l'+DB.level]);if(p&&p.length&&!hasLevel)trainScope='greek';else if(!p&&hasLevel)trainScope='all'}
 /* ---------- Trainer-UI ---------- */
 var curTask=null,hintStep=0;
 function showPage(id){
@@ -624,7 +724,7 @@ function showPage(id){
 function renderProgress(){$('trainProgress').style.width=Math.min(100,DB.win/5*100)+'%'}
 function updateHintBtn(){const b=$('btnHint');if(!b)return;b.innerHTML=t('hint.btn',{0:hintStep});b.style.display=hintStep>=3?'none':''}
 function renderActive(){updateHintBtn();const h=$('hintArea');if(h)h.innerHTML=''}
-function nextTask(){curTask=GEN[DB.level]();hintStep=0;
+function nextTask(){curTask=genFor(DB.level);hintStep=0;
  $('trainPrompt').innerHTML=curTask.prompt;
  $('trainFeedback').innerHTML='';$('trainFeedback').className='feedback';
  $('hintArea').innerHTML='';$('btnNext').style.display='none';$('btnCheck').style.display='';
@@ -679,7 +779,7 @@ function buildLmTasks(){
  const levels=Object.keys(lmSelLevels).map(Number);
  const use=levels.length?levels:[DB.level];
  const pick=($('lmMix')&&$('lmMix').checked)?use:[use[0]];
- lmTasks=[];for(let i=0;i<lmCount;i++)lmTasks.push(GEN[pick[i%pick.length]]());
+ lmTasks=[];for(let i=0;i<lmCount;i++)lmTasks.push(genFor(pick[i%pick.length]));
 }
 function lmSheetHtml(){
  const withName=$('lmName').checked,withSol=$('lmSol').checked,withCheat=$('lmCheat').checked;
@@ -730,7 +830,7 @@ if(window.innerWidth<=760)document.getElementById('sidebar').classList.add('hidd
  $('btnStartTrain').addEventListener('click',()=>{showPage('trainer');nextTask()});
  $('btnExport').addEventListener('click',exportProgress);
  $('btnReset').addEventListener('click',resetProgress);
- $('levelSelect').addEventListener('change',()=>{DB.level=parseInt($('levelSelect').value,10)||1;saveDB();renderStats()});
+ $('levelSelect').addEventListener('change',()=>{DB.level=parseInt($('levelSelect').value,10)||1;saveDB();autoScope();renderScopeChips();renderStats()});
  $('chkProg').addEventListener('change',()=>{DB.prog=$('chkProg').checked;saveDB()});
  $('btnCheck').addEventListener('click',checkAnswer);
  $('btnNext').addEventListener('click',nextTask);
@@ -738,6 +838,7 @@ if(window.innerWidth<=760)document.getElementById('sidebar').classList.add('hidd
  $('btnQuitTrain').addEventListener('click',()=>showPage('start'));
  $('btnQuizReset').addEventListener('click',()=>{DB.quiz={};saveDB();renderQuiz()});
  bindFilterChips();
+ bindMathFilterChips();
  var ls=$('langSelect');if(ls)ls.addEventListener('change',()=>setLang(ls.value));
  var bi=$('btnInstallLang');if(bi)bi.addEventListener('click',()=>$('langFile').click());
  var lf=$('langFile');if(lf)lf.addEventListener('change',()=>{if(lf.files&&lf.files[0])importLangFile(lf.files[0]);lf.value=''});
@@ -749,9 +850,10 @@ if(window.innerWidth<=760)document.getElementById('sidebar').classList.add('hidd
  $('btnLmPreviewClose').addEventListener('click',closeLmPreview);
  var lci=$('lmCountInp');if(lci)lci.addEventListener('input',()=>{var v=parseInt(lci.value,10);if(v>=4&&v<=30){lmCount=v;renderLmChips()}});
  lmSelLevels[DB.level]=1;renderLmChips();
+ autoScope();renderScopeChips();
  buildMobnav();
  applyI18n();refreshLangOptions();
- renderStats();renderMinibar();renderQuiz();renderCheat();renderTable();
+ renderStats();renderMinibar();renderQuiz();renderCheat();renderTable();renderMathTable();
  syncNavLinks();
  if(URL_LANG&&URL_LANG!=='de'&&URL_LANG!=='en'&&!EXTERNAL_LANGS[URL_LANG])pickLang(URL_LANG);
 }
